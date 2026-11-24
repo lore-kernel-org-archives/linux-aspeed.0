@@ -2,81 +2,81 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A070606A325
-	for <linux-aspeed@archiver.kernel.org>; Sun, 29 Nov 2026 23:25:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C099E606A31C
+	for <linux-aspeed@archiver.kernel.org>; Sun, 29 Nov 2026 23:25:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=YwhTEqPN
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=MwcZVBnR
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jd3Cr0wfpz2y8p;
-	Mon, 30 Nov 2026 10:25:12 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2a00:1450:4864:20::629"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1795533267;
-	cv=none; b=WnTmho4RBveDylbatgrJsAAHc4QkAWjPHdJhMgCZvpTCzCs7XCq4GfbesqwQFqUyiZUqEnAWoMeBhrX2DlZ/fZauKNVliYom2GYdOggAHbkYR9jBFtzfy6ilnQ2WZyH5mhr+cQC5gDuv9TpIASdumyptkWmWtyRJZy9823HkuvAgZ4agvU31OGiOFEvW5cp1Voe8K77mrSAeYSllKOFFTvrixMgfMVYjd5ywmL76eSSBHHoND7oJQJRcBktv4ByHdBz8sDAeXctzERhCFJZGa8p8oSGT0PYkQIKL/4TYkbeScmU4giSjDRxFt2gfru08s3XM2ItaYBzOfnCU2LBqug==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jd3Cx3P4zz2y96;
+	Mon, 30 Nov 2026 10:25:17 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2a00:1450:4864:20::530"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1795533203;
+	cv=none; b=V0c+UK8kSTcJyNdjCQiPM/2vaAeL9ieyFK+nBsVUH+yDm+ZHe4ZjMxuAw05Ob9B/S7Dp+2gUiRKbYKvx3aljGaftqj2dCVv0UviVbdQuZ/K02veF1a7vgRyxotFro+9kbdnbUBMq8qcH49fKib21efhr7uTif21cRp9nX5inkktakYSC4voRh+NH2ig4JCbvmOsmSi6Ym/2+Xn34Qg84GCFlmVo+ItnP4WUqfz6pJTxCrtNwnbxQSMrc3pO/BJ1dUTMBAa+kjeSiTDYjKsnQPzgZsZ+T3mzwMbD/uj+Nh8KDT1a+j3DX7qYJo54g566z+wHUQNTvdwa/oeYAA4YQ7w==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1795533267; c=relaxed/relaxed;
-	bh=PVJS6gkYs1IOy2J1QEN8soh2l1ljp7ZJVoiYPlTtrQ8=;
+	t=1795533203; c=relaxed/relaxed;
+	bh=OavKAVZv+OA0pfYHqsDmPh81k4IRaCsSuMGSaPHhIPw=;
 	h=Message-ID:Date:MIME-Version:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type; b=A/qFiv1w/VKYXSnXfCp7ptZW65Fpwa2Sia0mXQ4MnWuGfI39syL9R47+PQQVwDUFrm4aOOfkLD4D750nw9Q1ik3vNP+LpwrmsqtdAE0a/po+3NfpuTPxz5JRDVm86XAEalWy74lDy/F03KgWA2nGnki/Njj5FPj6OBQ9vBk34MVhcHw0TxO77rFhGlFez3M5uqgNWzF7MSvkh8FI4sJx77ZD1fwhmEyfvgjaQJHL7AgKY4/7Q/QvTMzkUmPLCcUrx7ejauDfv0IByUKqFNdJJI0lyftSKWsg2T1NUe2dQXO7MjyZM0v7CbrMuD9N/bSOLcHriBNZprtYnpwy5j4Yhg==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com; dkim=pass (2048-bit key; unprotected) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=YwhTEqPN; dkim-atps=neutral; spf=pass (client-ip=2a00:1450:4864:20::629; helo=mail-ej1-x629.google.com; envelope-from=jgross@suse.com; receiver=lists.ozlabs.org) smtp.mailfrom=suse.com
+	 In-Reply-To:Content-Type; b=eahyYTntaGamtINSSrFYrCdTZ/bFzjwGXlZjR5uqkstCy5G4vpzyB+nw3VN4vYuGCNg31x8Oi2e1CscsB/oaJIoeYRLRGvRgxnKQFz8+/qRG1IumvKo+TzeeH84RgLnXfvxlnuQaO3ar/3nWgy+eHa1qZWgu5DS6SQGCW7c/Xl/IezHaA2cR7pxCTgHknG30rvMUd3HKWLoCRmk7rwkHtASfntl88OVIggnTirkAZiGJ/JXTHfNup/v1F3n+y2Ex0OWWFZKSezESGdErWZFiwJejZZvQPq63mPCHCjXMZ3P+JU/a8u4EqNpBE7VR286O2948ikjciqivWgw6GF+dTA==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com; dkim=pass (2048-bit key; unprotected) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=MwcZVBnR; dkim-atps=neutral; spf=pass (client-ip=2a00:1450:4864:20::530; helo=mail-ed1-x530.google.com; envelope-from=jgross@suse.com; receiver=lists.ozlabs.org) smtp.mailfrom=suse.com
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=YwhTEqPN;
+	dkim=pass (2048-bit key; unprotected) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=MwcZVBnR;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=suse.com (client-ip=2a00:1450:4864:20::629; helo=mail-ej1-x629.google.com; envelope-from=jgross@suse.com; receiver=lists.ozlabs.org)
-Received: from mail-ej1-x629.google.com (mail-ej1-x629.google.com [IPv6:2a00:1450:4864:20::629])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=suse.com (client-ip=2a00:1450:4864:20::530; helo=mail-ed1-x530.google.com; envelope-from=jgross@suse.com; receiver=lists.ozlabs.org)
+Received: from mail-ed1-x530.google.com (mail-ed1-x530.google.com [IPv6:2a00:1450:4864:20::530])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jYmYt44mbz3bjD
-	for <linux-aspeed@lists.ozlabs.org>; Wed, 25 Nov 2026 02:14:26 +1100 (AEDT)
-Received: by mail-ej1-x629.google.com with SMTP id a640c23a62f3a-c516a1623d0so400247366b.2
-        for <linux-aspeed@lists.ozlabs.org>; Tue, 24 Nov 2026 07:14:26 -0800 (PST)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jYmXf17ZDz3bcf
+	for <linux-aspeed@lists.ozlabs.org>; Wed, 25 Nov 2026 02:13:21 +1100 (AEDT)
+Received: by mail-ed1-x530.google.com with SMTP id 4fb4d7f45d1cf-6b894d9a075so5081254a12.2
+        for <linux-aspeed@lists.ozlabs.org>; Tue, 24 Nov 2026 07:13:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1795533263; x=1796138063; darn=lists.ozlabs.org;
+        d=suse.com; s=google; t=1795533198; x=1796137998; darn=lists.ozlabs.org;
         h=content-type:in-reply-to:autocrypt:from:content-language:references
          :cc:to:subject:user-agent:mime-version:date:message-id:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=PVJS6gkYs1IOy2J1QEN8soh2l1ljp7ZJVoiYPlTtrQ8=;
-        b=YwhTEqPN31aS3oxP+YUpRlATBOog6UgxU17m1bBCnJqGCyqkZV8NWt7nN71BJVrnuR
-         JU+vepu3VCFHY6+fW7Wv+cjF2Wfohs5vyyVUOKWkP0yGCdne4ThCMwPkE5l7p+RAyh+x
-         +Z1aoFUOdz8uOmJTr9gwvLCnnD38FM642rnJwCK8p7nGbCc4bhfB24Xa7+hpQolW1/lP
-         Ah+2p+Olgkl0J47o9LMvw3tJ/WnV/Rzw/xfi1kWUKw9ydkJdp5vWIuPR6A2ql7KACvpZ
-         XY1nQfR/993aLysdrpBtg9+lStN9L58bVna10BwIvq91yfwh87QeyIQMRGmSxNeUufIl
-         X4cw==
+        bh=OavKAVZv+OA0pfYHqsDmPh81k4IRaCsSuMGSaPHhIPw=;
+        b=MwcZVBnREzVyyu8oOeNxwtVbpNu6kneXWubX+5OTpysRwReOJBITMM4TI+IEsRVp1g
+         4hBxwyXU79KAagbXxK0ppwuFShy/vMlkGh38fZA25ATbaXVzQeicJLqPF7Dv1KrovNLl
+         yvH7ILz1aORQcARtkgn3dHOn6zG996schNazUoT+xdd4Z2Ih0ifHmHImqq6cFr//2NLU
+         GdQQyBUGblrCxxpsZeqm/ZPVOB0LBmCpr3hs70ZiW23THTgjHU0VfG39zemntTKOx6qi
+         u9sj5iL8zu1oG6d1ZPCoxNajZ3hSiFL1VYGLCUzLYytPwZdtedDhJ+6JLW4ffOcgn1oh
+         Tf/w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795533263; x=1796138063;
+        d=1e100.net; s=20260707; t=1795533198; x=1796137998;
         h=content-type:in-reply-to:autocrypt:from:content-language:references
          :cc:to:subject:user-agent:mime-version:date:message-id:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=PVJS6gkYs1IOy2J1QEN8soh2l1ljp7ZJVoiYPlTtrQ8=;
-        b=ateama33aPFKvoeQiYg56sWgoA6aEQwWP3O/G46SgdBxT8LNTfoHxN2mxYtcH0NFHA
-         2A+JPUuFi5I6hW9KiqnfLdjlb17F1q6rH9poYz2eD6Xv3epocle5NqdzkUGEwamWxSH3
-         Jf7rMIAttF/BTJWlbk6WkY7ZCgM3ljH4+7ABA4GuaCUExxaRMsps7auAM7LzZchUmDDU
-         iHOXn1eN65dvZb3vOcTpeTsWBYnO/5nQcMjUE3RLUVg46mk0iPHwAhBJw6ZdXPX6wAL1
-         NgZxVPOaM27wrGOXPiJDl1kcaEHirt1oepIMOzN8ew7+ykl5vOSeB/aXPnEDQqz8dEAY
-         ZuhQ==
-X-Forwarded-Encrypted: i=1; AL+hErEdaPFeBgPAQMgTNZawc8T3jRjJdVGvneSG+ezEXBKu7vg1EDyo4E0qDDnU5eT6FhTt3adDE3kW/UpZSfM=@lists.ozlabs.org
-X-Gm-Message-State: APuU4Z9hGxPdNqd30y7h9Elhv876LPC0PgGjam936qRoe47E+jVrjpYX
-	IlKzAH+W0ZeFvBLBUCNLvwVsQ2O/eYowTBNtck8iataJBXx4MYnGMALmDwOa3drs0ao=
-X-Gm-Gg: AZFdTZfAZFxZtavLAvYA7MdiAf4tSPRtiuNuTiGKu48x6dWfmdFoiKnHFuvaXDxG/N3
-	dePxdJS+weZJ5gKT5TVAA7mKfvBKUiDL0mlVMt6L58ilajZRS6IyLqvaKX+zVQXMcWccQ7Uq1dt
-	lZZbOwnAX21OoE9oS0azwyX54qTGuq+dqfEtMAE5OG0IeA4DCIfrwDYpZPadxySGAw0yRZ7hLpJ
-	ZdSwYBvqVK4IsghOPJxnZeqmhUtJRc2dRN8pw2fRgqfPYDd0/kWDEuQOq2A038SLtuSE8KkR/Sa
-	ofy3KLPmIRvW2/8u58hv+B0SXwRKYp0cbLsNOm2z3kji7lpA+zViqODTbRTx81E1veMvnS3gkHG
-	s4gLvS3ee55uM4sw2hF8F6J8TV/4NwI8DgJimrfH++slPVZpJ+Cgt6PplRwDFdorJOZ7k/SeZlQ
-	o9hSQ/v9t68hQm0IAJYTkP2A59E/zGx/qRG7nYMtCRTSh4m2oOtap6lYS4lMh0KSg2N6HosCbSv
-	uXr/D7ug/aFQt3keOqVjrR+R3OjSBY3luDw1L1PtV/u5cKevntyMrzIJKc0DEERpUwsG2dJEmXu
-	fGVbdOqSjxx9UBb15N+n3yVXPxGjWDGjSkZMhRRxtpGQYa98I4jCSQ7x5+9J1j59GH23dbMW3ZG
-	3khlzisf2k21X6dtlE3pJBOpBRgjEHuCHp2p71paJeZaB24ix1d0=
-X-Received: by 2002:a17:906:c14b:b0:c35:babe:ab44 with SMTP id a640c23a62f3a-c513a1e0076mr1490288666b.0.1795533262820;
-        Tue, 24 Nov 2026 07:14:22 -0800 (PST)
+        bh=OavKAVZv+OA0pfYHqsDmPh81k4IRaCsSuMGSaPHhIPw=;
+        b=fzU0OPZcBFaFNX27pz1sj+Iexjg6gtQgQp4bCqgRNJHMah4PoygPR+9+l28r4efUnh
+         +Xmq1eHclpmeKpvT4u1l+f3Je7NzkVXXXtWBB/rsjj6AWOgvTT3Op3aWCBSbMocgtlIa
+         jhMMFGZsbI2m+eolfHV2bVzvfbT3kxcP0RFx3pEMwU6Z4ZM4i9Q9wYdsS7V08JS8XcBD
+         NqyHWFsqLAx7NM3ZMQo6dBSlmkpXKlD/Kb1Ux9loHCoA2o3gWUgAekezsMtqOBQM7ZSI
+         1YQeFGJKUOxyUVogFLTq7hyscnscAilfMgq3pTh1X63XiLsBgLZoNPc1Ju8Wq+f9aJMg
+         tmHg==
+X-Forwarded-Encrypted: i=1; AL+hErH8IyBEaG7MSkK8aN7SpL+iE/FbVQLtXCUycEyzvrY3XALYx1m94BmfH59RtxBY+LCzU8PqWN8gKNSZtbE=@lists.ozlabs.org
+X-Gm-Message-State: APuU4Z+FFIpsqq/4CniBioplu6qZjfH/RztrIyX++ePrOzqMDQvlKsO+
+	fCmv/C0TJTYIJHmIaB/BrHNW/oxRVKIb3BNHBM/FWWEJR+NW4c5pqL7l/LQhKG+Sxlw=
+X-Gm-Gg: AZFdTZcALGYX73vMydVU/uYVoSyQYDt4YtYnDfmqLwBsUiIFi/TTi/HBtYBVheSrD4X
+	6riDzNNPp16/HTkENsAXqk5CT+TLQHoFDQRA7qH+7CsJwc+e1blXLnSNyCks+N5rDx13yFnQplm
+	AC/n87d/1kCscsw9pwaTs1LHmf5ROGpr1Iag3318bWf+PEQx3g2Z3CdtCtLh1z/wVT7jLNTKa3q
+	+QEgWAEXlgeQESTVFB847KibjDt6jZexqm27dryyxXdAEQsNX+JJCH7tOktWgsm+W4OVgEUHJgp
+	cP0LcdzOKz0v+fF+Lv4AO76M0zfMaXo2V+VLzXVyTTDtHjK9TbyW4OzXxJn5I/SIP3wV30zkVdZ
+	402p14QsdBt4vxDTWQTHHpqLdvuwCkUbu86RFeMoz9XCtfWLQIv1djI5kTT4X3J0flJstwEOgta
+	OTf7mUMGvIERRkqac2FMCQxZQkxgWh1+hII8KzKO0ekIFw3X/es1Xl/gTccku3XsBBxNTmshmBW
+	Vaa3lhdObG0cip2L0JYoR0IvbVEMX3zu903U8h1IWWQ7eLxQpVTyT9biQIRLirIANXbl+R8/wEV
+	qB5sWjHnF0/1JFD8Gq7SI6VAo7ViGbr+UQeKMr965NhRwl4C6+xq2EldQaA08wYr66qfsZViV9m
+	90WLlwHtRo37X3rL31soxwTOPslrxKA+WgpDjRZ92dXRXnqB9fOI=
+X-Received: by 2002:a17:907:e00b:20b0:c4d:22e2:1a2b with SMTP id a640c23a62f3a-c513a47e2ffmr818303866b.1.1795533197737;
+        Tue, 24 Nov 2026 07:13:17 -0800 (PST)
 Received: from ?IPV6:2a00:12d0:afa3:c01:92cc:e257:77ba:97a1? (2a00-12d0-afa3-c01-92cc-e257-77ba-97a1.ip.tng.de. [2a00:12d0:afa3:c01:92cc:e257:77ba:97a1])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513ae698ccsm534442066b.26.2026.11.24.07.14.21
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513ae8d0dbsm543097066b.31.2026.11.24.07.13.16
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 24 Nov 2026 07:14:22 -0800 (PST)
-Message-ID: <589d567e-912d-4913-9949-ee28dfd7f719@suse.com>
-Date: Tue, 24 Nov 2026 16:14:21 +0100
+        Tue, 24 Nov 2026 07:13:17 -0800 (PST)
+Message-ID: <f9ddfaa9-9a78-4fcb-a142-6c466d215492@suse.com>
+Date: Tue, 24 Nov 2026 16:13:16 +0100
 X-Mailing-List: linux-aspeed@lists.ozlabs.org
 List-Id: <linux-aspeed.lists.ozlabs.org>
 List-Help: <mailto:linux-aspeed+help@lists.ozlabs.org>
@@ -91,8 +91,7 @@ Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 07/13] xen: convert xenstore interface mmap hooks to
- mmap_prepare
+Subject: Re: [PATCH v2 01/13] xen/privcmd: convert mmap hook to mmap_prepare
 To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
  Andrew Morton <akpm@linux-foundation.org>,
  Stefano Stabellini <sstabellini@kernel.org>,
@@ -135,7 +134,7 @@ Cc: xen-devel@lists.xenproject.org, linux-kernel@vger.kernel.org,
  linux-arm-msm@vger.kernel.org, op-tee@lists.trustedfirmware.org,
  netdev@vger.kernel.org, linux-mm@kvack.org
 References: <20261124-late-2026-mmap_prepare-v2-0-0b0d99d655f9@kernel.org>
- <20261124-late-2026-mmap_prepare-v2-7-0b0d99d655f9@kernel.org>
+ <20261124-late-2026-mmap_prepare-v2-1-0b0d99d655f9@kernel.org>
 Content-Language: en-US
 From: =?UTF-8?B?SsO8cmdlbiBHcm/Dnw==?= <jgross@suse.com>
 Autocrypt: addr=jgross@suse.com; keydata=
@@ -161,10 +160,10 @@ Autocrypt: addr=jgross@suse.com; keydata=
  HwB2BHdIAkYce3hEoDQXt/mKlgEGsLpzJcnLKimtPXQQy9TxUaLBe9PInPd+Ohix0XOlY+Uk
  QFEx50Ki3rSDl2Zt2tnkNYKUCvTJq7jvOlaPd6d/W0tZqpyy7KVay+K4aMobDsodB3dvEAs6
  ScCnh03dDAFgIq5nsB11j3KPKdVoPlfucX2c7kGNH+LUMbzqV6beIENfNexkOfxHfw==
-In-Reply-To: <20261124-late-2026-mmap_prepare-v2-7-0b0d99d655f9@kernel.org>
+In-Reply-To: <20261124-late-2026-mmap_prepare-v2-1-0b0d99d655f9@kernel.org>
 Content-Type: multipart/signed; micalg=pgp-sha256;
  protocol="application/pgp-signature";
- boundary="------------rZw0QHKmzMvHx5VSPSOUKur0"
+ boundary="------------q205G5Arex3sh2KHaxisqvnr"
 X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
@@ -174,15 +173,14 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---------------rZw0QHKmzMvHx5VSPSOUKur0
-Content-Type: multipart/mixed; boundary="------------1hIkmj8WyEEdRHjB5CXVAQ0q";
+--------------q205G5Arex3sh2KHaxisqvnr
+Content-Type: multipart/mixed; boundary="------------AjT5XFhC0OM07fDCW0uVTora";
  protected-headers="v1"; hp="clear"
-Message-ID: <589d567e-912d-4913-9949-ee28dfd7f719@suse.com>
-Date: Tue, 24 Nov 2026 16:14:21 +0100
+Message-ID: <f9ddfaa9-9a78-4fcb-a142-6c466d215492@suse.com>
+Date: Tue, 24 Nov 2026 16:13:16 +0100
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 07/13] xen: convert xenstore interface mmap hooks to
- mmap_prepare
+Subject: Re: [PATCH v2 01/13] xen/privcmd: convert mmap hook to mmap_prepare
 To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
  Andrew Morton <akpm@linux-foundation.org>,
  Stefano Stabellini <sstabellini@kernel.org>,
@@ -225,7 +223,7 @@ Cc: xen-devel@lists.xenproject.org, linux-kernel@vger.kernel.org,
  linux-arm-msm@vger.kernel.org, op-tee@lists.trustedfirmware.org,
  netdev@vger.kernel.org, linux-mm@kvack.org
 References: <20261124-late-2026-mmap_prepare-v2-0-0b0d99d655f9@kernel.org>
- <20261124-late-2026-mmap_prepare-v2-7-0b0d99d655f9@kernel.org>
+ <20261124-late-2026-mmap_prepare-v2-1-0b0d99d655f9@kernel.org>
 Content-Language: en-US
 From: =?UTF-8?B?SsO8cmdlbiBHcm/Dnw==?= <jgross@suse.com>
 Autocrypt: addr=jgross@suse.com; keydata=
@@ -251,39 +249,38 @@ Autocrypt: addr=jgross@suse.com; keydata=
  HwB2BHdIAkYce3hEoDQXt/mKlgEGsLpzJcnLKimtPXQQy9TxUaLBe9PInPd+Ohix0XOlY+Uk
  QFEx50Ki3rSDl2Zt2tnkNYKUCvTJq7jvOlaPd6d/W0tZqpyy7KVay+K4aMobDsodB3dvEAs6
  ScCnh03dDAFgIq5nsB11j3KPKdVoPlfucX2c7kGNH+LUMbzqV6beIENfNexkOfxHfw==
-In-Reply-To: <20261124-late-2026-mmap_prepare-v2-7-0b0d99d655f9@kernel.org>
+In-Reply-To: <20261124-late-2026-mmap_prepare-v2-1-0b0d99d655f9@kernel.org>
 
---------------1hIkmj8WyEEdRHjB5CXVAQ0q
+--------------AjT5XFhC0OM07fDCW0uVTora
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: base64
 
 T24gMjQuMTEuMjYgMTU6MDIsIExvcmVuem8gU3RvYWtlcyAoQVJNKSB3cm90ZToNCj4gTW92
 ZSBmcm9tIHRoZSBkZXByZWNhdGVkIG1tYXAgaG9vayB0byB0aGUgbmV3IG1tYXBfcHJlcGFy
-ZSBob29rIGZvciB0aGUNCj4geGVuZnMgeHNkX2t2YSBmaWxlIGFuZCB0aGUgeGVuYnVzX2Jh
-Y2tlbmQgZGV2aWNlLCBib3RoIG9mIHdoaWNoIHJlbWFwIHRoZQ0KPiB4ZW5zdG9yZSBpbnRl
-cmZhY2UgcGFnZS4NCj4gDQo+IFVzZSB0aGUgUEZOIHJlbWFwIG1tYXAgYWN0aW9uIHRvIGRv
-IHNvLCByZXRhaW5pbmcgdGhlIC1FQUdBSU4gZXJyb3Igb24NCj4gZmFpbHVyZSB2aWEgdGhl
-IGFjdGlvbiBlcnJvciBvdmVycmlkZS4NCj4gDQo+IFNpZ25lZC1vZmYtYnk6IExvcmVuem8g
-U3RvYWtlcyAoQVJNKSA8bGpzQGtlcm5lbC5vcmc+DQpBY2tlZC1ieTogSnVlcmdlbiBHcm9z
-cyA8amdyb3NzQHN1c2UuY29tPg0KDQoNCkp1ZXJnZW4NCg==
+ZSBob29rLg0KPiANCj4gVGhlIGhvb2sgb25seSBzZXRzIFZNQSBmbGFncyBhbmQgb3BlcmF0
+aW9ucy4gVGhlIFZNQSBwcml2YXRlIGRhdGEgaXMNCj4gYWxyZWFkeSBOVUxMIGF0IHRoaXMg
+cG9pbnQsIHNvIHdlIG5vIGxvbmdlciBleHBsaWNpdGx5IGNsZWFyIGl0Lg0KPiANCj4gU2ln
+bmVkLW9mZi1ieTogTG9yZW56byBTdG9ha2VzIChBUk0pIDxsanNAa2VybmVsLm9yZz4NCkFj
+a2VkLWJ5OiBKdWVyZ2VuIEdyb3NzIDxqZ3Jvc3NAc3VzZS5jb20+DQoNCg0KSnVlcmdlbg0K
 
---------------1hIkmj8WyEEdRHjB5CXVAQ0q--
 
---------------rZw0QHKmzMvHx5VSPSOUKur0
+--------------AjT5XFhC0OM07fDCW0uVTora--
+
+--------------q205G5Arex3sh2KHaxisqvnr
 Content-Type: application/pgp-signature; name="OpenPGP_signature.asc"
 Content-Description: OpenPGP digital signature
 Content-Disposition: attachment; filename="OpenPGP_signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-wsB5BAABCAAjFiEEhRJncuj2BJSl0Jf3sN6d1ii/Ey8FAmsFqc0FAwAAAAAACgkQsN6d1ii/Ey8U
-agf9EKmbZX8l548UDsdyJg6oJvCYHOXjuS/ExKBuNpmGhFgk7GREMY+3u3PwwH5i8jr55bbeWohR
-PQZmJLsVx91G2Go2UnTECf+ux5hcQK/L88QRCcbKXHLPL5o2jl4qSVtCpjc4+Zq8UulQYIwYP35a
-OS34bD2osQ81MOzn9C89cW+1W2vyw6436TybryP/f0H8AtinZ/cTr3yFyQO/tR2V2NBHtEzwqslP
-jNDjxr1xdpiDdCL4jZ8rdh7WfCE5cgGr89hzbDR9ZyzH4ka8x2ICUX++Mym777GSOuxLf3wzSPuW
-OkTRlKQEHsYqdVjYj7TAHGOBC56IwBlTfAmWefOR2g==
-=vFml
+wsB5BAABCAAjFiEEhRJncuj2BJSl0Jf3sN6d1ii/Ey8FAmsFqYwFAwAAAAAACgkQsN6d1ii/Ey9P
+6wgAhB7FWWxaGPhKVeHejmUgx+jnN5sGJc29B5zeOJ/udOQfrpojRJR0JMaTJNeJ8g/QXkTWmCZt
+Zd6lRhkVQVMmVrlatIREKD6+lx0mr154pd31nTm9ffbjdyAK9RPk6czEHFUxkktbU/9vv+pBcZEa
+4SaEbJuidUtK7Vgek2j0JKYNWpqv8R80d+nRsMU+RX0YbRKCuT8Jtt3uB/TLb76UL/eK81vzE7j3
+bGBh83GA0cSOumIzSg72te0PCuz4U9UgccJbDbwLIPRkV2Gx83sLPaLOj5968cz/vyT0qZwJ5LfI
+2oGgirhriBPAdLJrm4WtpkDGIWO5CaJWyZf5I3zVZQ==
+=Eyqx
 -----END PGP SIGNATURE-----
 
---------------rZw0QHKmzMvHx5VSPSOUKur0--
+--------------q205G5Arex3sh2KHaxisqvnr--
 
