@@ -2,33 +2,81 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0656606A31C
-	for <linux-aspeed@archiver.kernel.org>; Sun, 29 Nov 2026 23:24:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A070606A325
+	for <linux-aspeed@archiver.kernel.org>; Sun, 29 Nov 2026 23:25:13 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=YwhTEqPN
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jd3BS70W3z2yGT;
-	Mon, 30 Nov 2026 10:24:00 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1795968576;
-	cv=none; b=aJuiDs7gxoAvCTCZlmVt7X2rMRjsKBwJf2U5mBcur6+RL9c4tpBIE30avNHvn01P3bL3mlnZKhRRuBixhEJIhSwENoMHILpvPZ1mSt5NZP5DqU7Cuu5pt6ordUG9fRQsDKuPHPImRDxGRawCkApexN1QWcgh4jMZqG0OZkUH4B54ZqXBZNBCoUxgVMo+Y6ptVz6QU2LGWY/eSVYs+8Urp468uT9yUl6F0rw0R3tu9OJHV0bzKOH3a2Ye6c8zb71wZyx1wsOkRlAT4waWOxy/Z+Rcb0ikFJ/1PZTD9v20yVDq0ki1GcoiiWmYAy6gU0sWmPjdULcOybL7IeFWMgwYHQ==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jd3Cr0wfpz2y8p;
+	Mon, 30 Nov 2026 10:25:12 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2a00:1450:4864:20::629"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1795533267;
+	cv=none; b=WnTmho4RBveDylbatgrJsAAHc4QkAWjPHdJhMgCZvpTCzCs7XCq4GfbesqwQFqUyiZUqEnAWoMeBhrX2DlZ/fZauKNVliYom2GYdOggAHbkYR9jBFtzfy6ilnQ2WZyH5mhr+cQC5gDuv9TpIASdumyptkWmWtyRJZy9823HkuvAgZ4agvU31OGiOFEvW5cp1Voe8K77mrSAeYSllKOFFTvrixMgfMVYjd5ywmL76eSSBHHoND7oJQJRcBktv4ByHdBz8sDAeXctzERhCFJZGa8p8oSGT0PYkQIKL/4TYkbeScmU4giSjDRxFt2gfru08s3XM2ItaYBzOfnCU2LBqug==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1795968576; c=relaxed/relaxed;
-	bh=rQ3EmzSkGhLvmIcSafwlmOPEmEsZSr7frQbOzaXtDUg=;
-	h=MIME-Version:Content-Type:Subject:From:To:Cc:In-Reply-To:
-	 References:Date:Message-Id; b=YZaqH0dB89WJrzaqR4tzCI5CRgP1obLqDe6ARrv2r8wXztpMm3QrTjSB7Xu7xc9qiWHyBKSB/z8kK/8ndBCNQ/yBPDXShc6QrPcjYEvxWzPM602TcfHROr5hUGMLpLerxY5h41rwur52wq0El4yrLNYvOZ/n79kwjGac8JPXEgqv6Vr+rtOBeDdHWlgW/u2gciIywexe6mxeDZ3N4dPkihsz+upUUjpDbBHc+46RyIDViQKjOm1FGlHsNz0qtPALKkPCdHewn330Ekfz+fzR0gkk4Wgg216dMcMTDnQ0k/Zs2AyR8aJN+Jn5bpSGyAMJ1D8OM2rzAUSb/9J13MhDpw==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=fail (p=none dis=none) header.from=oss.qualcomm.com; spf=pass (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=srs0=tpyi=js=oss.qualcomm.com=manivannan.sadhasivam@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
-Authentication-Results: lists.ozlabs.org; dmarc=fail (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=srs0=tpyi=js=oss.qualcomm.com=manivannan.sadhasivam@kernel.org; receiver=lists.ozlabs.org)
-Received: from sea.source.kernel.org (sea.source.kernel.org [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
+	t=1795533267; c=relaxed/relaxed;
+	bh=PVJS6gkYs1IOy2J1QEN8soh2l1ljp7ZJVoiYPlTtrQ8=;
+	h=Message-ID:Date:MIME-Version:Subject:To:Cc:References:From:
+	 In-Reply-To:Content-Type; b=A/qFiv1w/VKYXSnXfCp7ptZW65Fpwa2Sia0mXQ4MnWuGfI39syL9R47+PQQVwDUFrm4aOOfkLD4D750nw9Q1ik3vNP+LpwrmsqtdAE0a/po+3NfpuTPxz5JRDVm86XAEalWy74lDy/F03KgWA2nGnki/Njj5FPj6OBQ9vBk34MVhcHw0TxO77rFhGlFez3M5uqgNWzF7MSvkh8FI4sJx77ZD1fwhmEyfvgjaQJHL7AgKY4/7Q/QvTMzkUmPLCcUrx7ejauDfv0IByUKqFNdJJI0lyftSKWsg2T1NUe2dQXO7MjyZM0v7CbrMuD9N/bSOLcHriBNZprtYnpwy5j4Yhg==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com; dkim=pass (2048-bit key; unprotected) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=YwhTEqPN; dkim-atps=neutral; spf=pass (client-ip=2a00:1450:4864:20::629; helo=mail-ej1-x629.google.com; envelope-from=jgross@suse.com; receiver=lists.ozlabs.org) smtp.mailfrom=suse.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: lists.ozlabs.org;
+	dkim=pass (2048-bit key; unprotected) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=YwhTEqPN;
+	dkim-atps=neutral
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=suse.com (client-ip=2a00:1450:4864:20::629; helo=mail-ej1-x629.google.com; envelope-from=jgross@suse.com; receiver=lists.ozlabs.org)
+Received: from mail-ej1-x629.google.com (mail-ej1-x629.google.com [IPv6:2a00:1450:4864:20::629])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jcsYC20QCz2xLt
-	for <linux-aspeed@lists.ozlabs.org>; Mon, 30 Nov 2026 03:09:35 +1100 (AEDT)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 1FD83431DE;
-	Sun, 29 Nov 2026 16:09:32 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D95EA1F000C1;
-	Sun, 29 Nov 2026 16:09:26 +0000 (UTC)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jYmYt44mbz3bjD
+	for <linux-aspeed@lists.ozlabs.org>; Wed, 25 Nov 2026 02:14:26 +1100 (AEDT)
+Received: by mail-ej1-x629.google.com with SMTP id a640c23a62f3a-c516a1623d0so400247366b.2
+        for <linux-aspeed@lists.ozlabs.org>; Tue, 24 Nov 2026 07:14:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=suse.com; s=google; t=1795533263; x=1796138063; darn=lists.ozlabs.org;
+        h=content-type:in-reply-to:autocrypt:from:content-language:references
+         :cc:to:subject:user-agent:mime-version:date:message-id:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=PVJS6gkYs1IOy2J1QEN8soh2l1ljp7ZJVoiYPlTtrQ8=;
+        b=YwhTEqPN31aS3oxP+YUpRlATBOog6UgxU17m1bBCnJqGCyqkZV8NWt7nN71BJVrnuR
+         JU+vepu3VCFHY6+fW7Wv+cjF2Wfohs5vyyVUOKWkP0yGCdne4ThCMwPkE5l7p+RAyh+x
+         +Z1aoFUOdz8uOmJTr9gwvLCnnD38FM642rnJwCK8p7nGbCc4bhfB24Xa7+hpQolW1/lP
+         Ah+2p+Olgkl0J47o9LMvw3tJ/WnV/Rzw/xfi1kWUKw9ydkJdp5vWIuPR6A2ql7KACvpZ
+         XY1nQfR/993aLysdrpBtg9+lStN9L58bVna10BwIvq91yfwh87QeyIQMRGmSxNeUufIl
+         X4cw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795533263; x=1796138063;
+        h=content-type:in-reply-to:autocrypt:from:content-language:references
+         :cc:to:subject:user-agent:mime-version:date:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=PVJS6gkYs1IOy2J1QEN8soh2l1ljp7ZJVoiYPlTtrQ8=;
+        b=ateama33aPFKvoeQiYg56sWgoA6aEQwWP3O/G46SgdBxT8LNTfoHxN2mxYtcH0NFHA
+         2A+JPUuFi5I6hW9KiqnfLdjlb17F1q6rH9poYz2eD6Xv3epocle5NqdzkUGEwamWxSH3
+         Jf7rMIAttF/BTJWlbk6WkY7ZCgM3ljH4+7ABA4GuaCUExxaRMsps7auAM7LzZchUmDDU
+         iHOXn1eN65dvZb3vOcTpeTsWBYnO/5nQcMjUE3RLUVg46mk0iPHwAhBJw6ZdXPX6wAL1
+         NgZxVPOaM27wrGOXPiJDl1kcaEHirt1oepIMOzN8ew7+ykl5vOSeB/aXPnEDQqz8dEAY
+         ZuhQ==
+X-Forwarded-Encrypted: i=1; AL+hErEdaPFeBgPAQMgTNZawc8T3jRjJdVGvneSG+ezEXBKu7vg1EDyo4E0qDDnU5eT6FhTt3adDE3kW/UpZSfM=@lists.ozlabs.org
+X-Gm-Message-State: APuU4Z9hGxPdNqd30y7h9Elhv876LPC0PgGjam936qRoe47E+jVrjpYX
+	IlKzAH+W0ZeFvBLBUCNLvwVsQ2O/eYowTBNtck8iataJBXx4MYnGMALmDwOa3drs0ao=
+X-Gm-Gg: AZFdTZfAZFxZtavLAvYA7MdiAf4tSPRtiuNuTiGKu48x6dWfmdFoiKnHFuvaXDxG/N3
+	dePxdJS+weZJ5gKT5TVAA7mKfvBKUiDL0mlVMt6L58ilajZRS6IyLqvaKX+zVQXMcWccQ7Uq1dt
+	lZZbOwnAX21OoE9oS0azwyX54qTGuq+dqfEtMAE5OG0IeA4DCIfrwDYpZPadxySGAw0yRZ7hLpJ
+	ZdSwYBvqVK4IsghOPJxnZeqmhUtJRc2dRN8pw2fRgqfPYDd0/kWDEuQOq2A038SLtuSE8KkR/Sa
+	ofy3KLPmIRvW2/8u58hv+B0SXwRKYp0cbLsNOm2z3kji7lpA+zViqODTbRTx81E1veMvnS3gkHG
+	s4gLvS3ee55uM4sw2hF8F6J8TV/4NwI8DgJimrfH++slPVZpJ+Cgt6PplRwDFdorJOZ7k/SeZlQ
+	o9hSQ/v9t68hQm0IAJYTkP2A59E/zGx/qRG7nYMtCRTSh4m2oOtap6lYS4lMh0KSg2N6HosCbSv
+	uXr/D7ug/aFQt3keOqVjrR+R3OjSBY3luDw1L1PtV/u5cKevntyMrzIJKc0DEERpUwsG2dJEmXu
+	fGVbdOqSjxx9UBb15N+n3yVXPxGjWDGjSkZMhRRxtpGQYa98I4jCSQ7x5+9J1j59GH23dbMW3ZG
+	3khlzisf2k21X6dtlE3pJBOpBRgjEHuCHp2p71paJeZaB24ix1d0=
+X-Received: by 2002:a17:906:c14b:b0:c35:babe:ab44 with SMTP id a640c23a62f3a-c513a1e0076mr1490288666b.0.1795533262820;
+        Tue, 24 Nov 2026 07:14:22 -0800 (PST)
+Received: from ?IPV6:2a00:12d0:afa3:c01:92cc:e257:77ba:97a1? (2a00-12d0-afa3-c01-92cc-e257-77ba-97a1.ip.tng.de. [2a00:12d0:afa3:c01:92cc:e257:77ba:97a1])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513ae698ccsm534442066b.26.2026.11.24.07.14.21
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 24 Nov 2026 07:14:22 -0800 (PST)
+Message-ID: <589d567e-912d-4913-9949-ee28dfd7f719@suse.com>
+Date: Tue, 24 Nov 2026 16:14:21 +0100
 X-Mailing-List: linux-aspeed@lists.ozlabs.org
 List-Id: <linux-aspeed.lists.ozlabs.org>
 List-Help: <mailto:linux-aspeed+help@lists.ozlabs.org>
@@ -42,155 +90,200 @@ List-Subscribe: <mailto:linux-aspeed+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: =?utf-8?q?=E5=9B=9E=E8=A6=86=3A_=5BPATCH=5D_PCI=3A_aspeed=3A_Dro?=
- =?utf-8?q?p_PROBE=5FPREFER=5FASYNCHRONOUS_to_fix_enumeration_race?=
-From: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-To: Jacky Chou <jacky_chou@aspeedtech.com>
-Cc: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>, 
- Lorenzo Pieralisi <lpieralisi@kernel.org>, 
- =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
- Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>, 
- Bjorn Helgaas <bhelgaas@google.com>, Joel Stanley <joel@jms.id.au>, 
- Andrew Jeffery <andrew@codeconstruct.com.au>, 
- Ryan Chen <ryan_chen@aspeedtech.com>, 
- Billy Tsai <billy_tsai@aspeedtech.com>, linux-aspeed@lists.ozlabs.org, 
- linux-pci@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-kernel@vger.kernel.org
-In-Reply-To: <SEYPR06MB513455ADB80786FF8E4AD6A89D452@SEYPR06MB5134.apcprd06.prod.outlook.com>
-References: <20261109-aspeed-pcie-sync-probe-v1-1-71cc9e718623@aspeedtech.com>
- <179539502571.13869.8848645925220262755.b4-reply@b4>
- <SEYPR06MB513455ADB80786FF8E4AD6A89D452@SEYPR06MB5134.apcprd06.prod.outlook.com>
-Date: Sun, 29 Nov 2026 21:39:22 +0530
-Message-Id: <179596856291.2288.11802318260827917932.b4-reply@b4>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=6646;
- i=manivannan.sadhasivam@oss.qualcomm.com; h=from:subject:message-id;
- bh=I6ZC9jypf4y/NSzJew8thfQ8O4iJYuPQ4kDxau3zJXo=;
- b=owEBbQGS/pANAwAKAVWfEeb+kc71AcsmYgBrDE41cEwApynWobCRUZ/60B6HpbJRH6fYz4vJ2
- NW1+fvqdFqJATMEAAEKAB0WIQRnpUMqgUjL2KRYJ5dVnxHm/pHO9QUCawxONQAKCRBVnxHm/pHO
- 9dwLCACOOsodCIkBfUSxAuKo4QcSwlrqyUtlCA/HNOE5vfi1apHFnT08EpuOBKjnBsM5Ae0DnNw
- h/dKSUUyEDtvWGrVoYL6IdHK4HjYmYpLgo0RrhaUCAokt3Gf8KjyM1RqIRCFYCBPlgqlAHlN8RZ
- +merR5Gxpvg014ZhVZ+oGYT6KuFoHUVryVKJMAdD6ocWWw5VRosW337gtEi0np8N8Val8Q+mw9d
- zS6vZ1KPKpSXlSYkxh/BlilpPF6IPQiDfqrOymC/tJaWwJhO7W71jjJP4ioW5e3zUVyD/FNQgmw
- 0RIRl1ZoyPYqj8aBdVi/5WHieh2R/J4WQ/FalyxUP8KPuW5v
-X-Developer-Key: i=manivannan.sadhasivam@oss.qualcomm.com; a=openpgp;
- fpr=C668AEC3C3188E4C611465E7488550E901166008
-X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 07/13] xen: convert xenstore interface mmap hooks to
+ mmap_prepare
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Stefano Stabellini <sstabellini@kernel.org>,
+ Oleksandr Tyshchenko <oleksandr_tyshchenko@epam.com>,
+ Madhavan Srinivasan <maddy@linux.ibm.com>,
+ Nicholas Piggin <npiggin@gmail.com>, Michael Ellerman <mpe@ellerman.id.au>,
+ "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+ "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+ Shrikanth Hegde <sshegde@linux.ibm.com>,
+ Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>,
+ Dexuan Cui <decui@microsoft.com>, "Michael S. Tsirkin" <mst@redhat.com>,
+ Jason Wang <jasowangio@gmail.com>, =?UTF-8?Q?Eugenio_P=C3=A9rez?=
+ <eperezma@redhat.com>, Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+ Jarkko Sakkinen <jarkko@kernel.org>,
+ Dave Hansen <dave.hansen@linux.intel.com>, Thomas Gleixner
+ <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+ Borislav Petkov <bp@alien8.de>, x86@kernel.org,
+ "H. Peter Anvin" <hpa@zytor.com>, Jan Kara <jack@suse.com>,
+ Paul Moore <paul@paul-moore.com>,
+ Stephen Smalley <stephen.smalley.work@gmail.com>,
+ =?UTF-8?B?T25kcmVqIE1vc27DocSNZWs=?= <omosnacek@gmail.com>,
+ Joel Stanley <joel@jms.id.au>, Andrew Jeffery <andrew@codeconstruct.com.au>,
+ Ryan Chen <ryan_chen@aspeedtech.com>, Billy Tsai
+ <billy_tsai@aspeedtech.com>, Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+ Jens Wiklander <jenswi@kernel.org>, Sumit Garg <sumit.garg@kernel.org>,
+ Scott Branden <scott.branden@broadcom.com>,
+ Broadcom internal kernel review list
+ <bcm-kernel-feedback-list@broadcom.com>, Arnd Bergmann <arnd@arndb.de>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Richard Cochran <richardcochran@gmail.com>,
+ David Woodhouse <dwmw2@infradead.org>, Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Cc: xen-devel@lists.xenproject.org, linux-kernel@vger.kernel.org,
+ linuxppc-dev@lists.ozlabs.org, kvm@vger.kernel.org,
+ linux-hyperv@vger.kernel.org, virtualization@lists.linux.dev,
+ linux-sgx@vger.kernel.org, selinux@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-aspeed@lists.ozlabs.org,
+ linux-arm-msm@vger.kernel.org, op-tee@lists.trustedfirmware.org,
+ netdev@vger.kernel.org, linux-mm@kvack.org
+References: <20261124-late-2026-mmap_prepare-v2-0-0b0d99d655f9@kernel.org>
+ <20261124-late-2026-mmap_prepare-v2-7-0b0d99d655f9@kernel.org>
+Content-Language: en-US
+From: =?UTF-8?B?SsO8cmdlbiBHcm/Dnw==?= <jgross@suse.com>
+Autocrypt: addr=jgross@suse.com; keydata=
+ xsBNBFOMcBYBCACgGjqjoGvbEouQZw/ToiBg9W98AlM2QHV+iNHsEs7kxWhKMjrioyspZKOB
+ ycWxw3ie3j9uvg9EOB3aN4xiTv4qbnGiTr3oJhkB1gsb6ToJQZ8uxGq2kaV2KL9650I1SJve
+ dYm8Of8Zd621lSmoKOwlNClALZNew72NjJLEzTalU1OdT7/i1TXkH09XSSI8mEQ/ouNcMvIJ
+ NwQpd369y9bfIhWUiVXEK7MlRgUG6MvIj6Y3Am/BBLUVbDa4+gmzDC9ezlZkTZG2t14zWPvx
+ XP3FAp2pkW0xqG7/377qptDmrk42GlSKN4z76ELnLxussxc7I2hx18NUcbP8+uty4bMxABEB
+ AAHNH0p1ZXJnZW4gR3Jvc3MgPGpncm9zc0BzdXNlLmNvbT7CwHkEEwECACMFAlOMcK8CGwMH
+ CwkIBwMCAQYVCAIJCgsEFgIDAQIeAQIXgAAKCRCw3p3WKL8TL8eZB/9G0juS/kDY9LhEXseh
+ mE9U+iA1VsLhgDqVbsOtZ/S14LRFHczNd/Lqkn7souCSoyWsBs3/wO+OjPvxf7m+Ef+sMtr0
+ G5lCWEWa9wa0IXx5HRPW/ScL+e4AVUbL7rurYMfwCzco+7TfjhMEOkC+va5gzi1KrErgNRHH
+ kg3PhlnRY0Udyqx++UYkAsN4TQuEhNN32MvN0Np3WlBJOgKcuXpIElmMM5f1BBzJSKBkW0Jc
+ Wy3h2Wy912vHKpPV/Xv7ZwVJ27v7KcuZcErtptDevAljxJtE7aJG6WiBzm+v9EswyWxwMCIO
+ RoVBYuiocc51872tRGywc03xaQydB+9R7BHPzsBNBFOMcBYBCADLMfoA44MwGOB9YT1V4KCy
+ vAfd7E0BTfaAurbG+Olacciz3yd09QOmejFZC6AnoykydyvTFLAWYcSCdISMr88COmmCbJzn
+ sHAogjexXiif6ANUUlHpjxlHCCcELmZUzomNDnEOTxZFeWMTFF9Rf2k2F0Tl4E5kmsNGgtSa
+ aMO0rNZoOEiD/7UfPP3dfh8JCQ1VtUUsQtT1sxos8Eb/HmriJhnaTZ7Hp3jtgTVkV0ybpgFg
+ w6WMaRkrBh17mV0z2ajjmabB7SJxcouSkR0hcpNl4oM74d2/VqoW4BxxxOD1FcNCObCELfIS
+ auZx+XT6s+CE7Qi/c44ibBMR7hyjdzWbABEBAAHCwF8EGAECAAkFAlOMcBYCGwwACgkQsN6d
+ 1ii/Ey9D+Af/WFr3q+bg/8v5tCknCtn92d5lyYTBNt7xgWzDZX8G6/pngzKyWfedArllp0Pn
+ fgIXtMNV+3t8Li1Tg843EXkP7+2+CQ98MB8XvvPLYAfW8nNDV85TyVgWlldNcgdv7nn1Sq8g
+ HwB2BHdIAkYce3hEoDQXt/mKlgEGsLpzJcnLKimtPXQQy9TxUaLBe9PInPd+Ohix0XOlY+Uk
+ QFEx50Ki3rSDl2Zt2tnkNYKUCvTJq7jvOlaPd6d/W0tZqpyy7KVay+K4aMobDsodB3dvEAs6
+ ScCnh03dDAFgIq5nsB11j3KPKdVoPlfucX2c7kGNH+LUMbzqV6beIENfNexkOfxHfw==
+In-Reply-To: <20261124-late-2026-mmap_prepare-v2-7-0b0d99d655f9@kernel.org>
+Content-Type: multipart/signed; micalg=pgp-sha256;
+ protocol="application/pgp-signature";
+ boundary="------------rZw0QHKmzMvHx5VSPSOUKur0"
+X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 2026-11-23 05:21 +0000, Jacky Chou wrote:
-> Hi Mani,
-> 
-> Thank you for your reply.
-> 
-> > > The ASPEED PCIe RC driver opts in to asynchronous probing via
-> > > PROBE_PREFER_ASYNCHRONOUS. This allows the driver core to probe it on
-> > > a kthread in parallel with other drivers instead of waiting for it to
-> > > finish during the synchronous probe pass.
-> > >
-> > > On boards where a PCIe endpoint driver is bound early (e.g. built into
-> > > the kernel or probed from an initcall that runs before late_
-> > > initcall), this races against the RC driver: the EP driver can start
-> > > probing before the RC driver has finished enumerating the bus, so the
-> > > EP device is not yet present and the EP driver fails to bind.
-> > >
-> > > Remove PROBE_PREFER_ASYNCHRONOUS so the RC driver probes
-> > synchronously
-> > > again, guaranteeing that bus enumeration completes before any
-> > > downstream EP driver's probe() runs.
-> > >
-> > 
-> > I don't understand the problem here. EP drivers will get enumerated only
-> > during bus scan, which depends on the RC driver's pci_host_probe() call.
-> > 
-> > Are you saying that the PCI devices are created before RC driver probe and
-> > gettting enumerated? Not sure how that can happen.
-> > 
-> 
-> We found there is a NIC from Realtek (10ec:8168) could reproduce this.
-> The following log is from dmesg when booting on our system.
-> 
-> ```
-> [    2.127140] aspeed-pcie 120f0000.pcie: PCI host bridge to bus
-> ** replaying previous printk message **
-> [    2.127140] aspeed-pcie 120f0000.pcie: PCI host bridge to bus 0001:00
-> [    2.127158] pci_bus 0001:00: root bus resource [bus 00-ff]
-> [    2.127168] pci_bus 0001:00: root bus resource [mem 0x80000000-0x9fffffff]
-> [    2.127259] pci 0001:00:00.0: [1a03:1150] type 01 class 0x060400 PCIe Root Port
-> [    2.127281] pci 0001:00:00.0: PCI bridge to [bus 00]
-> [    2.127291] pci 0001:00:00.0:   bridge window [io  0x0000-0x0fff]
-> [    2.127299] pci 0001:00:00.0:   bridge window [mem 0x00000000-0x000fffff]
-> [    2.127311] pci 0001:00:00.0:   bridge window [mem 0x00000000-0x000fffff 64bit pref]
-> [    2.127324] pci 0001:00:00.0: enabling Extended Tags
-> [    2.130479] pci 0001:00:00.0: bridge configuration invalid ([bus 00-00]), reconfiguring
-> [    2.130629] pci 0001:01:00.0: [10ec:8168] type 00 class 0x020000 PCIe Endpoint
-> [    2.130780] pci 0001:01:00.0: BAR 0 [io  0x0000-0x00ff]
-> [    2.130796] pci 0001:01:00.0: BAR 2 [mem 0x00000000-0x00000fff 64bit]
-> [    2.130808] pci 0001:01:00.0: BAR 4 [mem 0x00000000-0x00003fff 64bit pref]
-> [    2.130966] pci 0001:01:00.0: supports D1 D2
-> [    2.130972] pci 0001:01:00.0: PME# supported from D0 D1 D2 D3hot D3cold
-> [    2.131287] pci_bus 0001:01: busn_res: [bus 01-ff] end is updated to 01
-> [    2.131324] pci 0001:00:00.0: bridge window [mem 0x80000000-0x800fffff]: assigned
-> [    2.131335] pci 0001:00:00.0: bridge window [mem 0x80100000-0x801fffff 64bit pref]: assigned
-> [    2.131344] pci 0001:00:00.0: bridge window [io  size 0x1000]: can't assign; no space
-> [    2.131351] pci 0001:00:00.0: bridge window [io  size 0x1000]: failed to assign
-> [    2.131368] pci 0001:00:00.0: bridge window [io  size 0x1000]: can't assign; no space
-> [    2.131375] pci 0001:00:00.0: bridge window [io  size 0x1000]: failed to assign
-> [    2.131385] pci 0001:01:00.0: BAR 4 [mem 0x80100000-0x80103fff 64bit pref]: assigned
-> [    2.131411] pci 0001:01:00.0: BAR 2 [mem 0x80000000-0x80000fff 64bit]: assigned
-> [    2.131434] pci 0001:01:00.0: BAR 0 [io  size 0x0100]: can't assign; no space
-> [    2.131440] pci 0001:01:00.0: BAR 0 [io  size 0x0100]: failed to assign
-> [    2.131455] pci 0001:01:00.0: BAR 0 [io  size 0x0100]: can't assign; no space
-> [    2.131462] pci 0001:01:00.0: BAR 0 [io  size 0x0100]: failed to assign
-> [    2.131476] pci 0001:00:00.0: PCI bridge to [bus 01]
-> [    2.131485] pci 0001:00:00.0:   bridge window [mem 0x80000000-0x800fffff]
-> [    2.131494] pci 0001:00:00.0:   bridge window [mem 0x80100000-0x801fffff 64bit pref]
-> [    2.131504] pci_bus 0001:00: Some PCI device resources are unassigned, try booting with pci=realloc
-> [    2.131510] pci_bus 0001:00: resource 4 [mem 0x80000000-0x9fffffff]
-> [    2.131517] pci_bus 0001:01: resource 0 [io  size 0x1000]
-> [    2.131524] pci_bus 0001:01: resource 1 [mem 0x80000000-0x800fffff]
-> [    2.131531] pci_bus 0001:01: resource 2 [mem 0x80100000-0x801fffff 64bit pref]
-> [    2.131876] pcieport 0001:00:00.0: enabling device (0000 -> 0002)
-> [    2.133870] pcieport 0001:00:00.0: PME: Signaling with IRQ 68
-> [    2.134638] r8169 0001:01:00.0: enabling device (0000 -> 0002)
-> [    2.135491] ------------[ cut here ]------------
-> [    2.135497] WARNING: kernel/module/kmod.c:145 at __request_module+0x1bc/0x2c0, CPU#0: kworker/u16:1/41
-> [    2.455514] Modules linked in:
-> [    2.458928] CPU: 0 UID: 0 PID: 41 Comm: kworker/u16:1 Tainted: G        W       T   7.4.0-rc3+ #8 PREEMPT(full)
-> [    2.470290] Tainted: [W]=WARN, [T]=RANDSTRUCT
-> [    2.475147] Hardware name: AST2700 EVB (DT)
-> [    2.479812] Workqueue: async async_run_entry_fn
-> [    2.484874] pstate: 60000005 (nZCv daif -PAN -UAO -TCO -DIT -SSBS BTYPE=--)
-> [    2.492645] pc : __request_module+0x1bc/0x2c0
-> [    2.497506] lr : __request_module+0x1b8/0x2c0
-> [    2.502367] sp : ffff8000820bb370
-> [    2.506061] x29: ffff8000820bb370 x28: ffff000006ed6000 x27: ffff000006ed5000
-> [    2.514032] x26: ffff000006ed60b8 x25: ffff000005d5ea80 x24: 0000000000000000
-> [    2.522004] x23: ffff000006ed5000 x22: ffff80008098fd6c x21: 0000000000000001
-> [    2.529976] x20: 00000000001cc915 x19: ffff800081470d78 x18: 0000000000000002
-> [    2.537948] x17: 0000000000000000 x16: 0000000000000001 x15: 0000000000000000
-> [    2.545920] x14: 0000000000000000 x13: 0000000000000000 x12: 0000000000000001
-> [    2.553891] x11: 0000000000000000 x10: 0000000000000001 x9 : 0000000000000000
-> [    2.561861] x8 : ffff8000820bb428 x7 : 0000000000000000 x6 : 0000000000000000
-> [    2.569831] x5 : 0000000000000000 x4 : 0000000000000000 x3 : 0000000000000030
-> [    2.577802] x2 : 0000000000000008 x1 : ffff80008008ba74 x0 : 0000000000000001
-> [    2.585774] Call trace:
-> [    2.588499]  __request_module+0x1bc/0x2c0 (P)
-> [    2.593363]  phy_request_driver_module+0x118/0x17c
-> [    2.598713]  phy_device_create+0x238/0x264
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+--------------rZw0QHKmzMvHx5VSPSOUKur0
+Content-Type: multipart/mixed; boundary="------------1hIkmj8WyEEdRHjB5CXVAQ0q";
+ protected-headers="v1"; hp="clear"
+Message-ID: <589d567e-912d-4913-9949-ee28dfd7f719@suse.com>
+Date: Tue, 24 Nov 2026 16:14:21 +0100
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 07/13] xen: convert xenstore interface mmap hooks to
+ mmap_prepare
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Stefano Stabellini <sstabellini@kernel.org>,
+ Oleksandr Tyshchenko <oleksandr_tyshchenko@epam.com>,
+ Madhavan Srinivasan <maddy@linux.ibm.com>,
+ Nicholas Piggin <npiggin@gmail.com>, Michael Ellerman <mpe@ellerman.id.au>,
+ "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+ "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+ Shrikanth Hegde <sshegde@linux.ibm.com>,
+ Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>,
+ Dexuan Cui <decui@microsoft.com>, "Michael S. Tsirkin" <mst@redhat.com>,
+ Jason Wang <jasowangio@gmail.com>, =?UTF-8?Q?Eugenio_P=C3=A9rez?=
+ <eperezma@redhat.com>, Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+ Jarkko Sakkinen <jarkko@kernel.org>,
+ Dave Hansen <dave.hansen@linux.intel.com>, Thomas Gleixner
+ <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+ Borislav Petkov <bp@alien8.de>, x86@kernel.org,
+ "H. Peter Anvin" <hpa@zytor.com>, Jan Kara <jack@suse.com>,
+ Paul Moore <paul@paul-moore.com>,
+ Stephen Smalley <stephen.smalley.work@gmail.com>,
+ =?UTF-8?B?T25kcmVqIE1vc27DocSNZWs=?= <omosnacek@gmail.com>,
+ Joel Stanley <joel@jms.id.au>, Andrew Jeffery <andrew@codeconstruct.com.au>,
+ Ryan Chen <ryan_chen@aspeedtech.com>, Billy Tsai
+ <billy_tsai@aspeedtech.com>, Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+ Jens Wiklander <jenswi@kernel.org>, Sumit Garg <sumit.garg@kernel.org>,
+ Scott Branden <scott.branden@broadcom.com>,
+ Broadcom internal kernel review list
+ <bcm-kernel-feedback-list@broadcom.com>, Arnd Bergmann <arnd@arndb.de>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Richard Cochran <richardcochran@gmail.com>,
+ David Woodhouse <dwmw2@infradead.org>, Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Cc: xen-devel@lists.xenproject.org, linux-kernel@vger.kernel.org,
+ linuxppc-dev@lists.ozlabs.org, kvm@vger.kernel.org,
+ linux-hyperv@vger.kernel.org, virtualization@lists.linux.dev,
+ linux-sgx@vger.kernel.org, selinux@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-aspeed@lists.ozlabs.org,
+ linux-arm-msm@vger.kernel.org, op-tee@lists.trustedfirmware.org,
+ netdev@vger.kernel.org, linux-mm@kvack.org
+References: <20261124-late-2026-mmap_prepare-v2-0-0b0d99d655f9@kernel.org>
+ <20261124-late-2026-mmap_prepare-v2-7-0b0d99d655f9@kernel.org>
+Content-Language: en-US
+From: =?UTF-8?B?SsO8cmdlbiBHcm/Dnw==?= <jgross@suse.com>
+Autocrypt: addr=jgross@suse.com; keydata=
+ xsBNBFOMcBYBCACgGjqjoGvbEouQZw/ToiBg9W98AlM2QHV+iNHsEs7kxWhKMjrioyspZKOB
+ ycWxw3ie3j9uvg9EOB3aN4xiTv4qbnGiTr3oJhkB1gsb6ToJQZ8uxGq2kaV2KL9650I1SJve
+ dYm8Of8Zd621lSmoKOwlNClALZNew72NjJLEzTalU1OdT7/i1TXkH09XSSI8mEQ/ouNcMvIJ
+ NwQpd369y9bfIhWUiVXEK7MlRgUG6MvIj6Y3Am/BBLUVbDa4+gmzDC9ezlZkTZG2t14zWPvx
+ XP3FAp2pkW0xqG7/377qptDmrk42GlSKN4z76ELnLxussxc7I2hx18NUcbP8+uty4bMxABEB
+ AAHNH0p1ZXJnZW4gR3Jvc3MgPGpncm9zc0BzdXNlLmNvbT7CwHkEEwECACMFAlOMcK8CGwMH
+ CwkIBwMCAQYVCAIJCgsEFgIDAQIeAQIXgAAKCRCw3p3WKL8TL8eZB/9G0juS/kDY9LhEXseh
+ mE9U+iA1VsLhgDqVbsOtZ/S14LRFHczNd/Lqkn7souCSoyWsBs3/wO+OjPvxf7m+Ef+sMtr0
+ G5lCWEWa9wa0IXx5HRPW/ScL+e4AVUbL7rurYMfwCzco+7TfjhMEOkC+va5gzi1KrErgNRHH
+ kg3PhlnRY0Udyqx++UYkAsN4TQuEhNN32MvN0Np3WlBJOgKcuXpIElmMM5f1BBzJSKBkW0Jc
+ Wy3h2Wy912vHKpPV/Xv7ZwVJ27v7KcuZcErtptDevAljxJtE7aJG6WiBzm+v9EswyWxwMCIO
+ RoVBYuiocc51872tRGywc03xaQydB+9R7BHPzsBNBFOMcBYBCADLMfoA44MwGOB9YT1V4KCy
+ vAfd7E0BTfaAurbG+Olacciz3yd09QOmejFZC6AnoykydyvTFLAWYcSCdISMr88COmmCbJzn
+ sHAogjexXiif6ANUUlHpjxlHCCcELmZUzomNDnEOTxZFeWMTFF9Rf2k2F0Tl4E5kmsNGgtSa
+ aMO0rNZoOEiD/7UfPP3dfh8JCQ1VtUUsQtT1sxos8Eb/HmriJhnaTZ7Hp3jtgTVkV0ybpgFg
+ w6WMaRkrBh17mV0z2ajjmabB7SJxcouSkR0hcpNl4oM74d2/VqoW4BxxxOD1FcNCObCELfIS
+ auZx+XT6s+CE7Qi/c44ibBMR7hyjdzWbABEBAAHCwF8EGAECAAkFAlOMcBYCGwwACgkQsN6d
+ 1ii/Ey9D+Af/WFr3q+bg/8v5tCknCtn92d5lyYTBNt7xgWzDZX8G6/pngzKyWfedArllp0Pn
+ fgIXtMNV+3t8Li1Tg843EXkP7+2+CQ98MB8XvvPLYAfW8nNDV85TyVgWlldNcgdv7nn1Sq8g
+ HwB2BHdIAkYce3hEoDQXt/mKlgEGsLpzJcnLKimtPXQQy9TxUaLBe9PInPd+Ohix0XOlY+Uk
+ QFEx50Ki3rSDl2Zt2tnkNYKUCvTJq7jvOlaPd6d/W0tZqpyy7KVay+K4aMobDsodB3dvEAs6
+ ScCnh03dDAFgIq5nsB11j3KPKdVoPlfucX2c7kGNH+LUMbzqV6beIENfNexkOfxHfw==
+In-Reply-To: <20261124-late-2026-mmap_prepare-v2-7-0b0d99d655f9@kernel.org>
 
-Ah, the classic PHY/driver core issue with async probing. We were bitten by it
-already [1], but no fix yet.
+--------------1hIkmj8WyEEdRHjB5CXVAQ0q
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: base64
 
-I'll apply this one.
+T24gMjQuMTEuMjYgMTU6MDIsIExvcmVuem8gU3RvYWtlcyAoQVJNKSB3cm90ZToNCj4gTW92
+ZSBmcm9tIHRoZSBkZXByZWNhdGVkIG1tYXAgaG9vayB0byB0aGUgbmV3IG1tYXBfcHJlcGFy
+ZSBob29rIGZvciB0aGUNCj4geGVuZnMgeHNkX2t2YSBmaWxlIGFuZCB0aGUgeGVuYnVzX2Jh
+Y2tlbmQgZGV2aWNlLCBib3RoIG9mIHdoaWNoIHJlbWFwIHRoZQ0KPiB4ZW5zdG9yZSBpbnRl
+cmZhY2UgcGFnZS4NCj4gDQo+IFVzZSB0aGUgUEZOIHJlbWFwIG1tYXAgYWN0aW9uIHRvIGRv
+IHNvLCByZXRhaW5pbmcgdGhlIC1FQUdBSU4gZXJyb3Igb24NCj4gZmFpbHVyZSB2aWEgdGhl
+IGFjdGlvbiBlcnJvciBvdmVycmlkZS4NCj4gDQo+IFNpZ25lZC1vZmYtYnk6IExvcmVuem8g
+U3RvYWtlcyAoQVJNKSA8bGpzQGtlcm5lbC5vcmc+DQpBY2tlZC1ieTogSnVlcmdlbiBHcm9z
+cyA8amdyb3NzQHN1c2UuY29tPg0KDQoNCkp1ZXJnZW4NCg==
 
-- Mani
+--------------1hIkmj8WyEEdRHjB5CXVAQ0q--
 
-[1] https://lore.kernel.org/linux-pci/20260226101032.1042-1-linux.amoon@gmail.com/
+--------------rZw0QHKmzMvHx5VSPSOUKur0
+Content-Type: application/pgp-signature; name="OpenPGP_signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="OpenPGP_signature.asc"
 
+-----BEGIN PGP SIGNATURE-----
+
+wsB5BAABCAAjFiEEhRJncuj2BJSl0Jf3sN6d1ii/Ey8FAmsFqc0FAwAAAAAACgkQsN6d1ii/Ey8U
+agf9EKmbZX8l548UDsdyJg6oJvCYHOXjuS/ExKBuNpmGhFgk7GREMY+3u3PwwH5i8jr55bbeWohR
+PQZmJLsVx91G2Go2UnTECf+ux5hcQK/L88QRCcbKXHLPL5o2jl4qSVtCpjc4+Zq8UulQYIwYP35a
+OS34bD2osQ81MOzn9C89cW+1W2vyw6436TybryP/f0H8AtinZ/cTr3yFyQO/tR2V2NBHtEzwqslP
+jNDjxr1xdpiDdCL4jZ8rdh7WfCE5cgGr89hzbDR9ZyzH4ka8x2ICUX++Mym777GSOuxLf3wzSPuW
+OkTRlKQEHsYqdVjYj7TAHGOBC56IwBlTfAmWefOR2g==
+=vFml
+-----END PGP SIGNATURE-----
+
+--------------rZw0QHKmzMvHx5VSPSOUKur0--
 
