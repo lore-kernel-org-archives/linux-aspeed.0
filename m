@@ -1,58 +1,128 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D231D606A31A
-	for <linux-aspeed@archiver.kernel.org>; Tue,  1 Dec 2026 02:39:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE54F606A31A
+	for <linux-aspeed@archiver.kernel.org>; Tue,  1 Dec 2026 05:33:59 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=aspeedtech.com header.i=@aspeedtech.com header.a=rsa-sha256 header.s=selector1 header.b=aTRK7729
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jdlTK1cB6z2yCP;
-	Tue, 01 Dec 2026 13:39:17 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2a01:4f9:3051:3f93::2"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796092757;
-	cv=none; b=HQq35ohtcLjj2+TdruPDuUQ6v5wZnQikcwxBjkX2qQx3KeGDfrmZkanpgRsQ+PBSXq7enngiJniRZzZmSIYAkDf+52HTFiW5r8CWq0AtKqI1KRvbjJ5ET4B81wuS2Fp2R8SFuKVU46nUFMt0gfhKdaUhShaHh5+hjsubk4AHegwtaMgzCqiGWXm9HWvMUhojQkFCryxbbd1X5K6mAyWbDxfYwn9evU73AWyy5CHzs/HG29JmI40eHMl/JAhfRKsMgEi7QXsbYEHF9OFBLwgGo1ssTa+kxbR5MxWfHGHc9LBTBPIwFLBTAVQ+slRDXHaefDz2i1fSGeT6l3pZ/VQpOw==
-ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796092757; c=relaxed/relaxed;
-	bh=T3op7Tog9qvlmYSJHXnyR5QMPB0GS18TtuJfE1+UgJw=;
-	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To; b=WKVtEQ0qV+x1pNlh7wpJKb2mjhKbzKGwMyJ1VCFxsOEGlO7fIa8vjCQvutZ3C1GwsgrlEi6Zm9AJ3DfP3seNXIpplBszd8V0MemWH3ZHjeaPlFH+8hHOpVyTai4nHBnUtL9/DqLjWAQSf3ExEtgrejtVKHWtkj6iUumIqJz28rARsBicAmCY4jEjs1XbAH6QkdO0zRjE7B9ceR5JCHWy6lyMmMdtKjoApCsi3PfS9PkK5akWhd/1so7FTZ+phlY5iA1nEowM7dvrt/g5FjtQM0nzUPhcb53rrGFaulVHfoKcoy0fQS4QonmDF+jgPzUW2NZcodAL0gNwpvv0yOyJjw==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=alien8.de; spf=pass (client-ip=2a01:4f9:3051:3f93::2; helo=mail.alien8.de; envelope-from=bp@alien8.de; receiver=lists.ozlabs.org) smtp.mailfrom=alien8.de
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=alien8.de
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=alien8.de (client-ip=2a01:4f9:3051:3f93::2; helo=mail.alien8.de; envelope-from=bp@alien8.de; receiver=lists.ozlabs.org)
-Received: from mail.alien8.de (mail.alien8.de [IPv6:2a01:4f9:3051:3f93::2])
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jdqLs6dYzz3bn7;
+	Tue, 01 Dec 2026 16:33:57 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=pass smtp.remote-ip="2a01:111:f403:c405::5" arc.chain=microsoft.com
+ARC-Seal: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796103237;
+	cv=pass; b=jOw0EaSLeBam2gUHY2Mo4Cn9d3n7i4QjwQyITua/0xuG9HzYRVkmoRbK36+9InrzmD2JzyXlku74U3YdQx42cYeFoz5O94XK1tGcbuxB8uXg+TNfGOqYDGFr4JynigR8Eph1n3hTCROEWI5SR3RLG7xT0C8PdJQBkv83Py+U1Ca1GVqQFbdE5q549NnGqOnNE82YvBSvvyuZDp/2CouuCau/mRYKx5OHf8pLguV35uUcAnBdbkQl/RwZ/qzIsO4Um99PE9t7fYOD7J6EfIh1kGlTdCYgNZMzbJnKkW8doLi2G5i04YuU62jZsQvxSizxksNZOHn+EEtqFrEvCu6xaA==
+ARC-Message-Signature: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
+	t=1796103237; c=relaxed/relaxed;
+	bh=vTjpzLM5Otq8GA4Jbj60GKwg9JVo8cbSjtx9zHKoFTc=;
+	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
+	 Content-Type:MIME-Version; b=cZrnG530tMKTOYA87mbBOlMjdzxvjquYlbvJGdAy8grzzWgfiyj0uqC9+WLay/lnSgqEjFcPRD9p8K1Q/2JZ2HtbSUPxhqSb3QXZdPm9JXLbnQoYJncSicyDir+oZX3XNEnuWVvpzSr6tQXA5z5rodhUhgqygRZDDDwVHZ1o4WSqXgsZcvyZNyTiSaU5+63PBKChrWr6Aoc/vSira3JjTTHCacHQW+wWqjiZxGV00AggAE9cqf7y36fmGldFsUkaO5kgUpCtARfIxBrx3UVrgBucanScAWnSbLroFV72VoOAjaIlW9Vn6nkuqWvxmSnCix2HXrN0p+TsE+tM6VQyAg==
+ARC-Authentication-Results: i=2; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=aspeedtech.com; dkim=pass (2048-bit key; unprotected) header.d=aspeedtech.com header.i=@aspeedtech.com header.a=rsa-sha256 header.s=selector1 header.b=aTRK7729; dkim-atps=neutral; spf=pass (client-ip=2a01:111:f403:c405::5; helo=typpr03cu001.outbound.protection.outlook.com; envelope-from=ryan_chen@aspeedtech.com; receiver=lists.ozlabs.org) smtp.mailfrom=aspeedtech.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=aspeedtech.com
+Authentication-Results: lists.ozlabs.org;
+	dkim=pass (2048-bit key; unprotected) header.d=aspeedtech.com header.i=@aspeedtech.com header.a=rsa-sha256 header.s=selector1 header.b=aTRK7729;
+	dkim-atps=neutral
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=aspeedtech.com (client-ip=2a01:111:f403:c405::5; helo=typpr03cu001.outbound.protection.outlook.com; envelope-from=ryan_chen@aspeedtech.com; receiver=lists.ozlabs.org)
+Received: from TYPPR03CU001.outbound.protection.outlook.com (mail-japaneastazlp170120005.outbound.protection.outlook.com [IPv6:2a01:111:f403:c405::5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	 key-exchange secp256r1 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jdlTH5BNRz2y1W
-	for <linux-aspeed@lists.ozlabs.org>; Tue, 01 Dec 2026 13:39:15 +1100 (AEDT)
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id ACC3A40E01E1;
-	Tue,  1 Dec 2026 02:39:07 +0000 (UTC)
-X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
-Received: from mail.alien8.de ([127.0.0.1])
-	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
-	with ESMTP id IfQ4HqojRNlv; Tue,  1 Dec 2026 02:39:04 +0000 (UTC)
-Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::2b])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
-	(No client certificate requested)
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id DA05240E0140;
-	Tue,  1 Dec 2026 02:38:49 +0000 (UTC)
-Date: Mon, 30 Nov 2026 18:38:46 -0800
-From: Borislav Petkov <bp@alien8.de>
-To: Ryan Chen <ryan_chen@aspeedtech.com>
-Cc: Stefan Schaeckeler <sschaeck@cisco.com>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Joel Stanley <joel@jms.id.au>,
-	Andrew Jeffery <andrew@codeconstruct.com.au>,
-	Tony Luck <tony.luck@intel.com>,
-	Billy Tsai <billy_tsai@aspeedtech.com>, devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, linux-aspeed@lists.ozlabs.org,
-	linux-kernel@vger.kernel.org, linux-edac@vger.kernel.org
-Subject: Re: [PATCH v7 01/10] EDAC/aspeed: Stop keeping driver state in
- global variables
-Message-ID: <20261201023846.GAaw4zNheOnmaP9Y4T@fat_crate.local>
-References: <20261130-edac-v7-0-3aaf6d243f07@aspeedtech.com>
- <20261130-edac-v7-1-3aaf6d243f07@aspeedtech.com>
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jdqLr2Ff3z3bmQ
+	for <linux-aspeed@lists.ozlabs.org>; Tue, 01 Dec 2026 16:33:56 +1100 (AEDT)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=p7p/v2zcDXPQq7XnzDtgpXAo0MEP1UnQjZ3C/GJSVwWmrRdOoDFT5yZ4z+/i8vduU4OQbho673+i6sUMoM+dXSCgVxFYQ5zAH5P6eTueLTUXQxhkXqyOgrGgR/KGJtQTZVym/sIr6kBvUDiQjBgAEHHyv9Q/qpkbVqjjmQIJnLviKl2bEpTv6ZWEfM3YRhK3BXaEV3LAIBvs/SnP2F67nxv6kFAJkXiVNBPV6aX/xlrbsPr0JgiwSG8dlZ+3LvpimwrdMGt97r6eOOjKYLYZEHRNqPRwuHVoLH3tetDfCxJN6qI6NfMixj6BErddfW6CA99wNN9ytM9aus93zc30kQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=vTjpzLM5Otq8GA4Jbj60GKwg9JVo8cbSjtx9zHKoFTc=;
+ b=RhlpxQWCpYVIi5vYotLgZxXN1OaFCafBzWVYYI/aUXAQgtzaPAJOTIsyniA4V+wODhp96q/g6GhwUVFnKcyR35feTDwx7IoN6xY/fgZbfHAEgKtr8ub/JKOH7x1Vq4ZiQJj2AQf3kU2RaQWR2l9lM0Tth7a5M6+I0LprqJI9HKmXswvqfhn5M65nw9T4E8S6QndUzJRQG/5yZUY9a58tB7cJTRBDgyOBHyuxNBSqOzC+M7yT/DW4fQK4OPNBLx/raL7qVwKHmnY0aNC748Bi/sSKqo48gQ2nMaTAjgeUhh4lrDGC0meEMrjpjvMOgzaC4alvybZQq4fvkPC3A3An+A==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=aspeedtech.com; dmarc=pass action=none
+ header.from=aspeedtech.com; dkim=pass header.d=aspeedtech.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=aspeedtech.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=vTjpzLM5Otq8GA4Jbj60GKwg9JVo8cbSjtx9zHKoFTc=;
+ b=aTRK7729IM61kZAdNCCtfuRJ7AkgM/uZozW/Dd6Tx3f5BT9Nx7LEoolcKkeXPnvQ5NFcPhoQveeGgSro2rDJPmxiUxDlB0EWkgANrELzDLhk7QJ0OEk93J0yVv2MAa41MkcKB4sKteWDqXAKxWSYMgCbixDHY86UUkhFCgdmw+zerG3eDbxl0vuzoGjNlyUIOkN82e/bso/LZnuLoxkCBENvyDtuHnraEEYs3ri1a2OECzDHbIFCvzW956khSJ/AHcbcD2eBXLEku5PMRGHc01pqN5eWRzkOT4FUCQjRAtmPJTSctMFdq8DeAAgfqG+yeAzAOmJcIR3l1YJanjXQhA==
+Received: from TYZPR06MB7920.apcprd06.prod.outlook.com (2603:1096:405:24::8)
+ by KUXPR06MB9179.apcprd06.prod.outlook.com with HTTP via P2P; Tue, 1 Dec 2026
+ 05:33:38 +0000
+Received: from TYZPR06MB7920.apcprd06.prod.outlook.com
+ ([fe80::f787:b04e:6ef9:c0d9]) by TYZPR06MB7920.apcprd06.prod.outlook.com
+ ([fe80::f787:b04e:6ef9:c0d9%5]) with mapi id 15.21.0688.009; Tue, 1 Dec 2026
+ 05:33:38 +0000
+From: Ryan Chen <ryan_chen@aspeedtech.com>
+To: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>, Stefan Schaeckeler
+	<sschaeck@cisco.com>, Borislav Petkov <bp@alien8.de>, Tony Luck
+	<tony.luck@intel.com>
+CC: Joel Stanley <joel@jms.id.au>, Andrew Jeffery
+	<andrew@codeconstruct.com.au>, Billy Tsai <billy_tsai@aspeedtech.com>,
+	"linux-edac@vger.kernel.org" <linux-edac@vger.kernel.org>,
+	"linux-arm-kernel@lists.infradead.org"
+	<linux-arm-kernel@lists.infradead.org>, "linux-aspeed@lists.ozlabs.org"
+	<linux-aspeed@lists.ozlabs.org>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>
+Subject: RE: [PATCH] EDAC/aspeed: do not fail probe when ECC is disabled
+Thread-Topic: [PATCH] EDAC/aspeed: do not fail probe when ECC is disabled
+Thread-Index: AQHdd3BGL+x8V/QOC0WV0ABPx0sHY7dHu/6g
+Date: Tue, 1 Dec 2026 05:33:38 +0000
+Message-ID:
+ <TYZPR06MB79205B86C683412398EF00A7F24D2@TYZPR06MB7920.apcprd06.prod.outlook.com>
+References: <20261118151907.3949719-1-ericyunlinchiang@gmail.com>
+In-Reply-To: <20261118151907.3949719-1-ericyunlinchiang@gmail.com>
+Accept-Language: zh-TW, en-US
+Content-Language: zh-TW
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=aspeedtech.com;
+x-ms-traffictypediagnostic: TYZPR06MB7920:EE_|KUXPR06MB9179:EE_
+x-ms-publictraffictype: Email
+client-request-id: 73aa5420-f17d-4fa1-b29a-bc47fe436b40
+request-id: 5486a28d-c416-424b-0eb2-08df4f6ca6d4
+x-ms-office365-filtering-correlation-id: 5486a28d-c416-424b-0eb2-08df4f6ca6d4
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|7416014|376014|366016|23010399003|1800799024|38070700021|261022075727099003|56012099006|261022105027099003|5023799004|10067099003|261102123227099003|261009223027099003|261021123027099003|261021121427099003|261026140227099003|261026121527099003|261028144727099003|22082099003|18002099003|6133799003;
+x-microsoft-antispam-message-info:
+ FqeTW8ARtYaSG+5L9IG7OrG6C6/30qDzuaRp6vDfvM/p5sdmZoAUKIKJ7DRHb3+hgyqnrRC9maRtmx/mZLZHUvIa4XGKoxsLVSHVqf/OFh+S1MKhfvdDFx/QH7F/KjnaC6WTugwFoNPKphFeBveNZTV/WuSImzN7uZPy5WXealLePXWqxmB0fzHQzlzoCkh4arBLyMQoGPLmB0fqedcZLJkrYqQqa+MYA1UT1EIH6hGrBIjWYjFGREx4nLhXabiz1nJNIFBQQmNic40eYPQKgPcPP3ybO5fbCZoW9KE5foKw5sBYcVeCL/zI7B2jX+p3zhb354jnPPm94Zec/HjqKyOLlFnWnO6efoQHfCVAQEt3P12B2y0/txCiKX80XvvVSa8qKBCnRhJpCXas/vyVwe54LdQiLmSxq2cps0vLLh0zg4IHUEBPHorQrQAYTEqkiSqx1afvVhLSPgRpo4JZfa8ihLBSZp16NfGQEF9XnAz5oPlhxUj453jn7Ad6SPFX58fI/tG1aon6mcj3jcOSV14LXd0lsKtmTZR/FYAKquDaym0zpVNl/wLnF5GFetTM5LV8qylLlzSEyqCOKzG2EMKUT8yfTiRSOtHQIdvF1HlaP7mcgV7H2aj+oI1m91V3+YGTIiQfTCToF9zfYigSFnz3delM0pNuDGk1MFrnqEABXtdCXTo/Ka7aRm2GRKiYxW+EzAj9fgF7lXmKPbwLFWuQxR73Dq27HeO3RvGuets=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(366016)(23010399003)(1800799024)(38070700021)(261022075727099003)(56012099006)(261022105027099003)(5023799004)(10067099003)(261102123227099003)(261009223027099003)(261021123027099003)(261021121427099003)(261026140227099003)(261026121527099003)(261028144727099003)(22082099003)(18002099003)(6133799003);DIR:OUT;SFP:1102;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?us-ascii?Q?RxPYYgNPmTwPb6J0D9HAaf9FXQ3xv4SdqH1l3HrwWeZLRZM/rD7w3owdyLn2?=
+ =?us-ascii?Q?T2kFeFRH1yLXz1eitT2RtIsfbwzR8a2keIWScDwN4V9vRBR0aDhO5DV+zba4?=
+ =?us-ascii?Q?fZF74F3hmgevnTBdQbpw0SZzT0O4W+GJ28/wNtkdqHEQ/k6xXmVz2SMvu5Lt?=
+ =?us-ascii?Q?4Z+ZaBq9w7X3ilRR4Ni+AHFrg8bvhJihTp4qv0COPoE8AcQoZfM43dP4//fA?=
+ =?us-ascii?Q?kOgpayaWcQ9DNKDnWdaq1WIGwkqDsDCChqS+tQIQwaxdB5qoUkRFgFvypSl8?=
+ =?us-ascii?Q?YxMdu4xQWcZiqt4mg70+iJtHv7QCaNBfu5uusiAx/KjqFGPr4vcmgtgUr84v?=
+ =?us-ascii?Q?6kYEWaC9nxM+P+BlCEO5jxLL4PQGJGsJFDd/neKHEdQD/hwhYx+pK8iJhOq7?=
+ =?us-ascii?Q?vIRXdS0j/wjJs3THzWolkPVQaGpVnKpe6PXj9+gom0kPuko09Fj8zjh0Bu+F?=
+ =?us-ascii?Q?96Zh7i3NmYwIUn1dgotCvjvX1474PlLYmH6QHpeIYqlInBaMj38Re1HrR6q6?=
+ =?us-ascii?Q?W67PKRSz2bRacoQc9XuZRdzosMxcT255cdZwMy/wiMRo1g175bql66EfJHdZ?=
+ =?us-ascii?Q?hAsa03nMkGRbZKlfv/RxQQPIj5YA7b6wcoTe4Lr3cOaDuwiYTV8dkLE0Fg1C?=
+ =?us-ascii?Q?sP5x5NfhPlsgcQ2ZtXXnq94ZPjwfNTOt5U7UfHBeTB5dTY/8JNQAuR/y2Bdk?=
+ =?us-ascii?Q?gbBKlpSmOnN31sWocs/3cOIat/UxZSCMRx0eH1JPm+Sfc2wlp8CFgR2QJR+M?=
+ =?us-ascii?Q?OyAjAQlyfzPYd2wKujdod8LQF2ZiouRqtQBAacXICnw/hbqZ+Gf2PqSW7xdP?=
+ =?us-ascii?Q?m0at58DO/1SCblyfQtqgfHPNHW9JkWJcwSsbman/rJbjOFiPp3QeqiunUXKH?=
+ =?us-ascii?Q?/AoJP+m/AZm+dXGaIMDaQFnQO/FvUuKs9UaoPpnNSyC26xToeG+jd+9XXZCX?=
+ =?us-ascii?Q?/UNnsRvynrFtzdZN4KV4EkynH4oeG7LQY7v6mCMlTwyHGoCLmC4UUVKQqGXx?=
+ =?us-ascii?Q?hCUZXAqH5vPGxuROsEiGUqGyjnNvEbbpQFFlEkC6pLFxzARAuZ1ysNTA4/2L?=
+ =?us-ascii?Q?iuncRBZcHR2pc65BvAFQXKcSfViTtkxEJ1iuBx5FydqbgIxhdDmKdo1Cir+n?=
+ =?us-ascii?Q?51bCU7/WdZg5wcTDJSEEoKeVbgpUu6tH59Q2hMShQHQJio6T1Og/EqEOf4l6?=
+ =?us-ascii?Q?pPChHRtnT37YPY/9qvquZicXGXKPlN77Ke175akREBOFXYQymiFtw5iA7nEM?=
+ =?us-ascii?Q?XjRl0R8fMC1w+H/23zl5kRGlmI7hf6eU42XLVMI0QNPSIltzoqVrouUOHQsK?=
+ =?us-ascii?Q?vLPyLGfMDySCuDEAttoMEHjVdS4fGSQUwO4rD68pPYCcHhYHp8eKJTyjnqC8?=
+ =?us-ascii?Q?+IYOo+gPpMMSV84Um6ma2y0AjOyc9o/T0FPMNvLCaslKkRyTm5N/EbIJUTyr?=
+ =?us-ascii?Q?2+njggodYOceessi01kpN7nPCOe7ncP24g7PnxJsAnRF6XeyzLYDuPbtqusE?=
+ =?us-ascii?Q?09boxg/xkUyviqxWsNzktZFZ0JtxsAcg+kpV1LrmbjD5SllcFaVBS5KW/rlv?=
+ =?us-ascii?Q?oqn172Uy+s5hTvDv9zD1bt+AFxCzlmDlo3JCyVnGV6ZzWFijD4IGxVFzrAmz?=
+ =?us-ascii?Q?ZSEF9cObUbkRYjX5/HQw4yK1wYa7Q0qTRt6vtVVbKXwBSeUn4rR0CtDDAFep?=
+ =?us-ascii?Q?pkvNVT0xQPQOMkHyBKRn7pIdglne8W8nIaZG3xnPNeAXncRAOlyudn01p4xv?=
+ =?us-ascii?Q?Q4Zmhld9mA=3D=3D?=
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-aspeed@lists.ozlabs.org
 List-Id: <linux-aspeed.lists.ozlabs.org>
 List-Help: <mailto:linux-aspeed+help@lists.ozlabs.org>
@@ -66,64 +136,106 @@ List-Subscribe: <mailto:linux-aspeed+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261130-edac-v7-1-3aaf6d243f07@aspeedtech.com>
-X-Spam-Status: No, score=-3.8 required=3.0 tests=BAYES_00,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Exchange-RoutingPolicyChecked:
+	duBvY3eUmtsuKWWlw/zTduHlikKcHLuw3k8xI3VZhqiHqhoc/YmZQ4nWOAENFlrkNtbUH8YyzF+vLvEy7A3/5DmFkkLzfYc82x5g6OusGdVvbltmp1uOCjPUeUx2hZr8x5Kh6IdFMFtAxxmvuf77dVg5x6P/yXL912oP6GPIdihzpYmULomJhPjtzhAxesVjkvQKldcqMAiLo2ylL5drKuV+Gyly5iQL915cX7CVzRqKzke1kNYCkpNBmUE49inkKHYSyMnUyR50Cbrj1AlTftJHl2XQFswWO+OXDIGtVchEUWsF34jFMYGYznmpSG5MMoF9erCqgUPeV17JcPtEMQ==
+X-OriginatorOrg: aspeedtech.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: TYZPR06MB7920.apcprd06.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 5486a28d-c416-424b-0eb2-08df4f6ca6d4
+X-MS-Exchange-CrossTenant-originalarrivaltime: 01 Dec 2026 05:33:38.3794
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 43d4aa98-e35b-4575-8939-080e90d5a249
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: 9Ptx4erep1zKh+Sjoz8YPHAwiI9LMflGCGlHAhIClJ/CTcpXTluIzjO7MQ0WmPe1/tsrAK1dNF4wkYQQJyPAkFpakLLFjD0i9n+uzFWt5qg=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: KUXPR06MB9179
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Nov 30, 2026 at 03:24:28PM +0800, Ryan Chen wrote:
-> The register map and the interrupt number are global variables. The
-> following changes need to keep more state for the device, such as a
-> lock and the chip type, and adding more globals for that is not the
-> right way.
+> Subject: [PATCH] EDAC/aspeed: do not fail probe when ECC is disabled
+>=20
+> The AST2600 memory-controller EDAC node is enabled by default in
+> aspeed-g6.dtsi (it has no status property), so aspeed_edac binds on every
+> AST2600 board. aspeed_probe() reads the memory-controller configuration
+> and, when DRAM ECC was not turned on by firmware, prints an error and
+> returns -EPERM:
+>=20
+>   aspeed-edac 1e6e0000.sdram: ECC mode is not configured in u-boot
+>   aspeed-edac 1e6e0000.sdram: probe with driver aspeed-edac failed with
+> error -1
+>=20
+> Running without DRAM ECC is a normal platform choice, not a failure.
+> -EPERM is both the wrong errno (this is not a permission problem) and one=
+ the
+> driver core reports as a probe error, so every non-ECC AST2600 board logs=
+ a
+> spurious "failed with error -1" at boot.
+>=20
+> Return -ENODEV instead, which the driver core treats as "no device to bin=
+d"
+> and does not log as an error, and lower the message to dev_info so the re=
+ason
+> EDAC did not register is still visible once without looking like a fault.=
+ The
+> AST2500 node is disabled by default, so only boards that explicitly enabl=
+e it are
+> affected there. No other error path is changed.
+>=20
+> This change was prepared with the help of an AI coding assistant, which
+> analysed the probe path and drafted this changelog; the author has review=
+ed it
+> and stands behind the change.
+>=20
 
-Change that commit text to:
+Agreed, -EPERM is the wrong error here and the extra "failed with
+error -1" line on every non-ECC AST2600 is just noise.
 
-"EDAC/aspeed: Add a driver private struct
+A few comments on the patch itself:
+- The changelog is long for a two-line change. Saying that a board
+  without ECC is a normal setup and that -ENODEV keeps the driver core
+  quiet is enough; there is no need to walk through the probe path.
+- The note about the AI assistant belongs below the --- line, not in
+  the commit message.
 
-Collect all driver-specific variables in a private driver structure, like it
-is usually done for EDAC drivers."
 
-This is much clearer.
+> Fixes: 9b7e6242ee4e ("EDAC, aspeed: Add an Aspeed AST2500 EDAC driver")
+> Signed-off-by: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>
+> ---
+> Tested: the pre-fix "failed with error -1" was reproduced on an AST2600
+> (Facebook Bletchley) BMC by triggering the aspeed-edac probe over sysfs; =
+the
+> fixed driver builds (W=3D1, no new warnings) and passes checkpatch, and t=
+he
+> resulting behaviour -- aspeed_probe() now returns -ENODEV, which the driv=
+er
+> core does not log as an error -- was confirmed by disassembly of the buil=
+t
+> object. NOT boot-tested on hardware (the kernel was not booted).
+>=20
+>  drivers/edac/aspeed_edac.c | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
+>=20
+> diff --git a/drivers/edac/aspeed_edac.c b/drivers/edac/aspeed_edac.c inde=
+x
+> 6e069b255..e6f8cf78a 100644
+> --- a/drivers/edac/aspeed_edac.c
+> +++ b/drivers/edac/aspeed_edac.c
+> @@ -295,8 +295,8 @@ static int aspeed_probe(struct platform_device *pdev)
+>  	/* bail out if ECC mode is not configured */
+>  	regmap_read(aspeed_regmap, ASPEED_MCR_CONF, &reg04);
+>  	if (!(reg04 & ASPEED_MCR_CONF_ECC)) {
+> -		dev_err(&pdev->dev, "ECC mode is not configured in u-boot\n");
+> -		return -EPERM;
+> +		dev_info(&pdev->dev, "ECC mode is not configured in u-boot\n");
+> +		return -ENODEV;
+>  	}
+>=20
+>  	edac_op_state =3D EDAC_OPSTATE_INT;
+> --
+> 2.53.0
 
-Also, what is "struct aspeed_edac"'s name telling me?
-
-Your struct names should be descriptive and say what they are. For example:
-
-struct driver_priv or so.
-
-And then declarations like:
-
-	struct driver_priv *priv = mci->pvt_info;
-
-make perfect sense.
-
-Same with:
-
-struct aspeed_edac_chip
-
-which appears later.
-
-This is not an "EDAC chip" but an aspeed memory controller chip, AFAICT.
-Right?
-
-So "struct aspeed_mc" perhaps?
-
-Naming is sooo important.
-
-And so on.
-
-Other than that, I cannot spot any more nasties.
-
-Thx.
-
--- 
-Regards/Gruss,
-    Boris.
-
-https://people.kernel.org/tglx/notes-about-netiquette
 
