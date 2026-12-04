@@ -1,68 +1,155 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E4EB606A33A
-	for <linux-aspeed@archiver.kernel.org>; Fri,  4 Dec 2026 05:44:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68E32606A32C
+	for <linux-aspeed@archiver.kernel.org>; Fri,  4 Dec 2026 16:05:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=OnK+oHLs
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fieIW707
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jggRh68Jtz2xns;
-	Fri, 04 Dec 2026 16:44:32 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=203.29.241.158
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796363072;
-	cv=none; b=O+QvWxiEAachfPPG1VtQc2NwKBSTWWBONMHR1k6dIZ77pBbU7faiQe/dkTfkEjTPswoVgLLmK40yy/gnBT+Xbt5rQk6YsvLh+negSSO8feVDUTfQ9JUTZPsN+twBddqi+uUeJk6vB6J1gn41aEjhKfse7u9/tI/O3f1/+2r2qEjqDzdBjVYLP79V96+sIPY24D7URwhcvI1Gc1RRTrKI8WFbUDf0IDbwvaXIi/5ZYcUYLS/qEdT2U+a8FJBdsWBeDK1mUXhgNN4xwAXhKVazU7opRTCxOUBYHdXrmjcg5pJVW4Go/OiPt3wA+s+WL9QwZTLpC4gP6Qkd5W8QGzSpNA==
-ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796363072; c=relaxed/relaxed;
-	bh=kgrPtAfZFAOm0Lp+lESJ3JRZzUbzXB7l96G5QC0RBHI=;
-	h=Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
-	 Content-Type:MIME-Version; b=QDzQwNPWtigGzdEXdAizfjkbgt11nmDWsOpvY1DMiJgbKTAV7CIVEHDGn1Fu4LmlieS/dYvwLmgf2WNeP5KgNRROmn3CwKQTwsbIX44bxRDX/KAG6Z2craTe+1GpD3fXpldgD4rYhAXeAIZi9q8jPA+P0vFNYDRUs5CSLyu5G1Ohviw1J1mMN14fokJUK+3Lgi6KM3uIMfX33lDEmUbFBkI8mZJXzlNUhZufGam3WTr/9vzaGuIur/63KXtkHAWCyBrhvjDGV7jZ4DDnfziEGdfisf8AzgbSfNOUMwD52J703b3N6giB6VKAhahuTAazw9iLV4FvHZZIundvX9hccw==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=codeconstruct.com.au; dkim=pass (2048-bit key; unprotected) header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=OnK+oHLs; dkim-atps=neutral; spf=pass (client-ip=203.29.241.158; helo=codeconstruct.com.au; envelope-from=andrew@codeconstruct.com.au; receiver=lists.ozlabs.org) smtp.mailfrom=codeconstruct.com.au
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=codeconstruct.com.au
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jgxDY3MGHz2y2J;
+	Sat, 05 Dec 2026 03:05:49 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=pass smtp.remote-ip=192.198.163.11 arc.chain=microsoft.com
+ARC-Seal: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796400349;
+	cv=pass; b=PIe+m3Sp+SVIeuh7qCupJximmtxWIQiVd8nDEw9OIMWfCoRVAWVNT1AqYxiihHaiVu7eR9Lfseu/zyuxllpccQVL20nyj1bPu9+8I0GsI+DHi1LGty/lLYWytYg5eISORYs099oSLJWTpWnmb3fK+OAHkYtPBLjYIQNPYQyXZWfV80vm8Dl/D7OHYoOOggZDckEoSvJzy6+iE81Wphvrt4EpdsEtgP4L9MNfJeqhVJljWkfFzLNOL8zJGsvmQ8+Hx18kSy0GNGF+IRBslv+38avW1E+o7KnXu3qYo89FRaVx59WgtfpHJalvzbCcOIM3VjKhh8K3mFv8pqe7F5Ar2w==
+ARC-Message-Signature: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
+	t=1796400349; c=relaxed/relaxed;
+	bh=ugRCiAvg0wNpCojrMISJxzldjHTzoeROk5RcwwOZ46c=;
+	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
+	 Content-Type:MIME-Version; b=mV2ChxfRKStkxk1BuahBY23q0ALvn8XthvMX8tl9WuKarXRutRSGjP5dx93gSyZkodne7GoQpzfxHPIP24VY/EXF+h47uy3sY9x/yQYiDDz8l5LQiZYBXoe1uSfVTHGa0iPfohDCgxoksjSc4QH6tBgwj4dgly4SQQIlbEFUH3J7+c5fhzWVBeuxoT5k/LhUOd8U1pnzsE8B8IJkon9TZdIZQkwB40oJUL1+ZwznHgpouURqI+bXH94dZOzOWZoZKfTFGke/s37QChvV4UbyR5DG36Nbj0xIxHYZPDfsXlQttILjC/MdXbvrHtO/qqgYCWYaP8YHiHagjONIL1L+Vw==
+ARC-Authentication-Results: i=2; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=intel.com; dkim=pass (2048-bit key; unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fieIW707; dkim-atps=neutral; spf=pass (client-ip=192.198.163.11; helo=mgamail.intel.com; envelope-from=tony.luck@intel.com; receiver=lists.ozlabs.org) smtp.mailfrom=intel.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=OnK+oHLs;
+	dkim=pass (2048-bit key; unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fieIW707;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=codeconstruct.com.au (client-ip=203.29.241.158; helo=codeconstruct.com.au; envelope-from=andrew@codeconstruct.com.au; receiver=lists.ozlabs.org)
-Received: from codeconstruct.com.au (pi.codeconstruct.com.au [203.29.241.158])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=intel.com (client-ip=192.198.163.11; helo=mgamail.intel.com; envelope-from=tony.luck@intel.com; receiver=lists.ozlabs.org)
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
+	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jggRg36Hgz2xmV
-	for <linux-aspeed@lists.ozlabs.org>; Fri, 04 Dec 2026 16:44:31 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jgxDW08q2z2xL4
+	for <linux-aspeed@lists.ozlabs.org>; Sat, 05 Dec 2026 03:05:44 +1100 (AEDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=codeconstruct.com.au; s=2022a; t=1796363069;
-	bh=kgrPtAfZFAOm0Lp+lESJ3JRZzUbzXB7l96G5QC0RBHI=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=OnK+oHLss6FQ65t6ABSIZfXLNeBdNXxJTcQvtIrvupvVqQhTn4Zdi/nPG3XkiyRSn
-	 bjfuD8L1wxYBYZkPz9HyZBulA+722v05Q+hJo4NTnI3jatVddXt1UlQKUVGIp8Jt6X
-	 vo+cUZSvjr+H439ZYYZn8Y4VsRSj9Eoy0PZJsCQGCxuwOnurdwljV05Ux0XoNMKIkg
-	 1r5zda6gMzrxuJfFQNNqbfg3TbLMKn8sFpxqGpPsBKi/4wjzAcgz3TYN5kNN9RfAZ3
-	 wmPi+MLHiOY8kiT5pg1uyL7gwmCu1p6zegOfGFtiWEmMYgmsMAjOll8eCoX5DB0vQB
-	 tYZaE6qbJxJVw==
-Received: from [192.168.68.117] (unknown [180.150.112.139])
-	by mail.codeconstruct.com.au (Postfix) with ESMTPSA id 104AB60016;
-	Fri,  4 Dec 2026 13:44:27 +0800 (AWST)
-Message-ID: <e92989540519f4c136dae00d8d1d7cdaf1530b5d.camel@codeconstruct.com.au>
-Subject: Re: [PATCH v4 2/2] nvmem: aspeed: Add read-only AST2600 OTP support
-From: Andrew Jeffery <andrew@codeconstruct.com.au>
-To: Prasanth <prasanth.padarthi10@gmail.com>
-Cc: Srinivas Kandagatla <srini@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski	 <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Joel Stanley	 <joel@jms.id.au>, Ryan Chen
- <ryan_chen@aspeedtech.com>, Billy Tsai	 <billy_tsai@aspeedtech.com>, Neal
- Liu <neal_liu@aspeedtech.com>, Tan Siewert	 <tan.siewert@9elements.com>,
- Uwe =?ISO-8859-1?Q?Kleine-K=F6nig?=	 <u.kleine-koenig@baylibre.com>,
- devicetree@vger.kernel.org, 	linux-arm-kernel@lists.infradead.org,
- linux-aspeed@lists.ozlabs.org, 	linux-kernel@vger.kernel.org
-Date: Fri, 04 Dec 2026 16:14:26 +1030
-In-Reply-To: <CAMFFDGgU2rVreDZp53e8Kviy247omqNJCLTRZrVv03nfCm7-SA@mail.gmail.com>
-References: <20261127025817.20090-1-prasanth.padarthi10@gmail.com>
-	 <20261127025817.20090-3-prasanth.padarthi10@gmail.com>
-	 <9c7e2c877422850b71221efc3c1316157e563a90.camel@codeconstruct.com.au>
-	 <CAMFFDGgU2rVreDZp53e8Kviy247omqNJCLTRZrVv03nfCm7-SA@mail.gmail.com>
-Content-Type: text/plain; charset="UTF-8"
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796400347; x=1827936347;
+  h=from:to:cc:subject:date:message-id:references:
+   in-reply-to:content-transfer-encoding:mime-version;
+  bh=ugRCiAvg0wNpCojrMISJxzldjHTzoeROk5RcwwOZ46c=;
+  b=fieIW707B2Q732LGGtX8gDk7L2S+ZBT9qXrdDQ+jAqD9/01ugM6QKgcW
+   gF4uNEZ3BaZE1AfCP1aDcbl0mjZ8OVvVGo2JaYXoYLXUGnnNnRfvaoLyo
+   6Y0XMTN5Pd9cKzEEZwIIDiXmDFbb5Q/4y/9RcKtxDs+3YNLrZQmYXg0Ay
+   YEueNpnTqLUF7VuCQAjVSmOPgGHTTr6Ot3x48BsAgk2BUwwBtolwxkemM
+   0wYmYR9KIaO6+KieFAqGi/JG6dxfQBv7h2gpyz6vnQdPk9HRH/kek/vTR
+   aDUwA6Q0Avrg3JXhveo39BtLEQ/VOK3XaNsHvDIHZnBidYixUwheToF2c
+   Q==;
+X-CSE-ConnectionGUID: ZGwqQe6hSCeMViF0hgZA7g==
+X-CSE-MsgGUID: KZV6uPYfQwCSLKGJtvtmYg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5292332"
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="5292332"
+Received: from orviesa006.jf.intel.com ([10.64.159.146])
+  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 08:05:41 -0800
+X-CSE-ConnectionGUID: 60pOa2I0SEmko+QcpBji+Q==
+X-CSE-MsgGUID: 3k2FsFI8SDmrs3jIZtYq1w==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
+   d="scan'208";a="14016691"
+Received: from orsmsx901.amr.corp.intel.com ([10.22.229.23])
+  by orviesa006.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 08:05:40 -0800
+Received: from ORSMSX902.amr.corp.intel.com (10.22.229.24) by
+ ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Fri, 4 Dec 2026 08:05:40 -0800
+Received: from ORSEDG902.ED.cps.intel.com (10.7.248.12) by
+ ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57 via Frontend Transport; Fri, 4 Dec 2026 08:05:40 -0800
+Received: from PH7PR06CU001.outbound.protection.outlook.com (52.101.201.17) by
+ edgegateway.intel.com (134.134.137.112) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Fri, 4 Dec 2026 08:05:39 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=PO9MoJHssCcF5KO5Zl1llUlAvTmlvsvVCOlK/GtQuETmJqExSD4kLzGhXjoHr5Q9ZYxqTPIWzAv2R79RqB84UzBUpscV/t0wMgZC9gHkXSsBZtuCk6jMA8QVUsJOZ1msXpMvOslUyX/7+bwhsd955D9mSCksNL40tZGOmVc+vmgsp85jF6o45rOk1l1fDgZCraXXntAlT7UuBM5sxUug/vQ306im/Psv1LOoSXeVtp6OIhpMa1eO9RBYAu194cT2+hbwhu2KJDGam1qX6nsZxmq2zxwFvTUnvF0YuPm0M9c7MxbRA14HDQ/1Za8ZJVBaQv+OjtvtpBvmD6jOpZVk9A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=ugRCiAvg0wNpCojrMISJxzldjHTzoeROk5RcwwOZ46c=;
+ b=DeeXG5ik6SYloanzxrsM500VIO5kPxWeYIEN607ycy4SYTz99+gBRa4pYpcID8+Lh6r6y3Kd1tgDhzST14zFNUM9A/J+cW9NPLGtHGD1bHCR4OJjFwWluqRemqoVdAqApKDsIYefxqzvdIBpCVYNJagBSIGZM5jVWSSijgMA66IvvQpgoRZdIJEPrJDfSTBgJ6omBJt+/wlIUeo4qhxcMATL0Z9jR52AKVNe0uXZrv1mOfxx502FdqBzNFnroXmxSIXllAVznxj2Orwbz3AuddH5BTrZuHEnLKEMdDukJbUZvQ2vxW44hJ0i5k0qwWtZ5KfQbcFNvWPs6KIBoojtaw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Received: from CH8PR11MB403433.namprd11.prod.outlook.com
+ (2603:10b6:610:32f::10) by DM4PR11MB5279.namprd11.prod.outlook.com
+ (2603:10b6:5:38a::13) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Fri, 4 Dec
+ 2026 16:05:36 +0000
+Received: from CH8PR11MB403433.namprd11.prod.outlook.com
+ ([fe80::b087:96e4:50ea:b5de]) by CH8PR11MB403433.namprd11.prod.outlook.com
+ ([fe80::b087:96e4:50ea:b5de%4]) with mapi id 15.21.0688.011; Fri, 4 Dec 2026
+ 16:05:36 +0000
+From: "Luck, Tony" <tony.luck@intel.com>
+To: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>, Stefan Schaeckeler
+	<sschaeck@cisco.com>, Borislav Petkov <bp@alien8.de>
+CC: Joel Stanley <joel@jms.id.au>, Andrew Jeffery
+	<andrew@codeconstruct.com.au>, "Chen, Ryan" <ryan_chen@aspeedtech.com>, Billy
+ Tsai <billy_tsai@aspeedtech.com>, "linux-edac@vger.kernel.org"
+	<linux-edac@vger.kernel.org>, "linux-arm-kernel@lists.infradead.org"
+	<linux-arm-kernel@lists.infradead.org>, "linux-aspeed@lists.ozlabs.org"
+	<linux-aspeed@lists.ozlabs.org>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>
+Subject: RE: [PATCH v2] EDAC/aspeed: do not fail probe when ECC is disabled
+Thread-Topic: [PATCH v2] EDAC/aspeed: do not fail probe when ECC is disabled
+Thread-Index: AQHdg4p3ZZQhA9iKYEaRiq+fLgyRy7dNCn5w
+Date: Fri, 4 Dec 2026 16:05:36 +0000
+Message-ID: <CH8PR11MB40343352584477366613868821FC4A2@CH8PR11MB403433.namprd11.prod.outlook.com>
+References: <20261204005637.2354401-1-ericyunlinchiang@gmail.com>
+In-Reply-To: <20261204005637.2354401-1-ericyunlinchiang@gmail.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: CH8PR11MB403433:EE_|DM4PR11MB5279:EE_
+x-ms-office365-filtering-correlation-id: e15869b8-db75-45a1-08d4-08df52206f1e
+x-ld-processed: 46c98d88-e344-4ed4-8496-4ed7712e255d,ExtAddr
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;ARA:13230040|23010399003|366016|7416014|376014|1800799024|18002099003|11063799006|22082099003|56012099006|10067099003|261026121527099003|261026140227099003|261022105027099003|261028144727099003|38070700021;
+x-microsoft-antispam-message-info: ZI8TEsw0pTidc2mAtRSTA4rCrbPqfDcAkPuOGtNHEab7M66/P0So0wv0GZ+GT7/Gc3YrNKpvTTbdHPg30beQMvOlZoZWpu/2rofupNFtc3XsZkym6OQc2Rgzh2b2Ytk1CC4dr9oI/oV5aS4H8cdgEFPd22PJh7vHdUmtbUCoBVo/x026I/XElySdE6jneoK8/vBXXEUy5r7CxpKUA+TiyzDfSslkRxolDHhV1kVsSxYdL+XGmmjHl+8sTEXr6TaNIB+aXcAGa9Myv7ljYkoJF437Ssve3ApOFuSrHT1SI8H7a9hDJU5D/HfWsWd8jExnOflUcu0bra20nFSRudhGmXFUy04usxtS9OikQN4hUYVV/1icolXmjIC/stml4BkzDpR9ggjCAkAzd/a/m/SPIo/7fWxO9n66qkXyF9FA8bgcrbx3kYW4u07B4R4Z0K+sGHRkT/w9sscEb4lQ0pUDglUv0i1v4FfXsMv4xtCmwBh966CSOeb+YRlX4NhyVKE5IgeoWEOcVPnrnXpgpvLp+CtnPcQDe8YkGrj4iaUoohpdF/loq2qYIKATYjyB1R6jj5Ug+XicAbrRM7BTkSP53XvRSd1zBN1FJY3dIeI975qCCdo8csVZuiOGLlozl45kaLTHIfVqgWQcmcTy6FcRD4KMCYBpuO9FRCIt8JZvmIDCmUbS+xCf0cnkRCUl4FDlPOUQhAOZUWxvAvrIt64oTRZac6wH+inuS8cmazhrg1M=
+x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CH8PR11MB403433.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(7416014)(376014)(1800799024)(18002099003)(11063799006)(22082099003)(56012099006)(10067099003)(261026121527099003)(261026140227099003)(261022105027099003)(261028144727099003)(38070700021);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?i7h/W9Qw2moN+dFwFhFd9ezTSyB3k9GOJqSHMYrTff26lzbaqfLkbL9v257W?=
+ =?us-ascii?Q?I0990Kk8xk2BWmGMFHnIw5Is8TyC8sK9+HwqHvR3K5DffUB1AFgt/qfExkA4?=
+ =?us-ascii?Q?qrmG80SkwRegNf2fwePOdtTUTgk+2bw4inTWUBf9AP0Yb7gK/xsV+JZTZwH6?=
+ =?us-ascii?Q?0JsZHMFdl5zomt2vsPITvIg/GFOIpzqPHK5tw4yCAxlSZImheONKR2Rn58Dx?=
+ =?us-ascii?Q?U9jof1f3QoP+Z11b7TnMGDmFVdDUcjXRVmiXC6qNcAOsajXy/h8fF3WEXu0m?=
+ =?us-ascii?Q?qJZf6UYGwaz/74IlVtHSdWhFOE63ATqWJQsDLvSP9lPaKC0Fx/GkrB5V9Mjl?=
+ =?us-ascii?Q?YEV8yUwZUxkBDZ4O0BW2z7wryaF1cjBcy2mIeWHJpOykeN6tTJ213f9Y3bbi?=
+ =?us-ascii?Q?pq1RbCVdz4I6uO1lj7Zwbuy6lvPpz36XZpEr01v1r9UvY7EjU0IbvRzNdQ6o?=
+ =?us-ascii?Q?01smUdTGlw1Dz9JudDBNd7C1yiPYEJIveypChyKzjck7zmsimh+GmZNKRHzE?=
+ =?us-ascii?Q?EUtNdAm4b1pgQSoMqgsXCiOc5OFl9zVUt3JXqGKTBx7u0agTO2iV6zwh2h2K?=
+ =?us-ascii?Q?z2X+j3u/FRI6M0HndbOmZMgvuNUJYMG3y3z/rVsC4Yc8XJOhRMTDCfzJCSBn?=
+ =?us-ascii?Q?QxaWVpTXuuPOm8CUVMgwMo04pvO9I03lC896Pji8BIu0nE3HvrgpRwWD7Z/J?=
+ =?us-ascii?Q?hHwf8NbzBi8/7JswSrs1zqoCVLlNghfcMCYnDa03WcNPuWcNLHIg9iXk+bgu?=
+ =?us-ascii?Q?8Bt1UjUueO5dJS9yeyw0pfqJnk8g7FHFguEbou+PM2lcbrp4lFh4nNSelOEF?=
+ =?us-ascii?Q?MMTZBesP5zSxmeAici9BBzW6sQvnwh1ZqvOnddkc5Pmum4DWipnwQBo2+hOJ?=
+ =?us-ascii?Q?vk77ii663YnpYKeHclRLOPxMCzjHSEbMheIc9EQWQxZBBwBkqlEsvWQaK2i4?=
+ =?us-ascii?Q?PYIh0CujuPQlsce04hK8+4Dwiex0kFFjxFO2Ohc65tFDa14r/NMy2AfzxZhK?=
+ =?us-ascii?Q?/NM/6EKvEXyzmIj9zM/fR6Pmpyapn6uYZ0f40VAdU17lmgk2YDWwHeuE+XXZ?=
+ =?us-ascii?Q?kulRvQWhd7ugKMQcaOc3kKIU+ixJ+v3WGyTGJjQNIiecxa+Sn2wibPGrRV/k?=
+ =?us-ascii?Q?GIrEdAOqWQO4Paa2ewzKXjru90GurjRfiUPRpeZcWUy8PDRlUlPY9briCObH?=
+ =?us-ascii?Q?kya2FFQsBm4qvUcTkrRLpHBDKx8dlx7ZMWjO9E+xmiXMNdp05Rc7RPXhpNhp?=
+ =?us-ascii?Q?1wRzNRuvN6jmCs+kZCzdxnPALjVxhKKbINGjoCffUPNpiY9EBa1/3pPPDwYe?=
+ =?us-ascii?Q?a/nf4o5HjvuxflX8IRL22+JBWskSBzO4jnKX+NRRDwKxKQlwRWK7iLtQgdFo?=
+ =?us-ascii?Q?QMaN7PdYWlo7yZpCNb6kbyqw+GK9uP2LfF/oZU0sMDdS4lq8ySbQ4ouBv0oy?=
+ =?us-ascii?Q?CwAxROm1wRwqgBOkYhGjVWqn3k/WrQdfdXxVKPOQNMxxzKhD0BcVL3YtK5cB?=
+ =?us-ascii?Q?9CCjR50PkueXDr/B1giX8NfJMl5ZKu4J9CXi+LS6T9pkOs+SmM0PNN25UeRY?=
+ =?us-ascii?Q?v2Z6ywqSqKReA5kElFwLBbKJNkJZIKIOGumRxQ/EAbPFjkNBvaQ8L4MjIjsC?=
+ =?us-ascii?Q?BRLodBLR5RJN0dLA5gxHKpFDuBFQhG/80jICFXodMz+Tl/8Li7nmjRSjPCyx?=
+ =?us-ascii?Q?kj+8FzwcSbZFiRpoJUp3yzYBylEHKxInt/FgMMY8fLevUb/x?=
+Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-0+deb13u1 
 X-Mailing-List: linux-aspeed@lists.ozlabs.org
 List-Id: <linux-aspeed.lists.ozlabs.org>
 List-Help: <mailto:linux-aspeed+help@lists.ozlabs.org>
@@ -76,61 +163,34 @@ List-Subscribe: <mailto:linux-aspeed+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Exchange-RoutingPolicyChecked: jZ23q2vV318N1oSA5EKd40qwz7xibckV0CCFhgl137Z6U3WfnMCeM9toa8unA9vhrLzhrZQ0DXEQIctDR3Uj27M9Z9QvzQQKLg8BPYWLJZviVBieb4HxQgP2WtjxmAYayoaGcJDBtUvoA61xKzh0VrQ0VXtXee3bNePAIBqnPCYhoRUxqQlTW2EWw9Bke+HUVlJddFgXZT8FB+zzeb0G6cmCPceU2OtML5XsshviZmzDq3PovsogPHl9qPa5ELa7x8CkT6kQCX1tY5Jvb8g6Idyc/kbLNTI1ClpvBohn9Z8e2y0KCSNeOgGUR0yA6CUMR8PlIgwbNLL8iTbTzZIwJA==
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: CH8PR11MB403433.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: e15869b8-db75-45a1-08d4-08df52206f1e
+X-MS-Exchange-CrossTenant-originalarrivaltime: 04 Dec 2026 16:05:36.5999
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: uPVNQmSMxLaheX6nTA9ZOXvXdji52mmUA3xl2ITc+edpo30g46iPDS0RBeWb4ANo1+qd9nPQTfPiWkFluXo+kg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM4PR11MB5279
+X-OriginatorOrg: intel.com
+X-Spam-Status: No, score=-6.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Prasanth,
+> Running an AST2600 without DRAM ECC is a normal setup, but
+> aspeed_probe() returns -EPERM in that case, so every such board logs
+> "probe with driver aspeed-edac failed with error -1" at boot.
 
-On Fri, 2026-12-04 at 07:21 +0530, Prasanth wrote:
-> Hi Andrew,
->=20
-> Thanks for the detailed review. I=E2=80=99ll address these points in the =
-next revision.
-> - fix the continuation indentation and unwrap the short bounds check.
-> - use readl_poll_timeout() for idle polling. The 1 =C2=B5s delay will
-> remain only after issuing an OTP command, as required by ASPEED=E2=80=99s
-> clarification.
-> - reject odd addresses in the internal pair-read helper. Public reads
-> may still begin at an odd word by selecting the containing even pair.
-> - move offset and length validation into the helper that performs the
-> arithmetic and copying, while preserving zero-length success and
-> overflow-safe bounds checks.
-> - ensure the failure latch is checked before any further controller
-> operation. Probe already stops after the first initialization failure
-> and only performs relock cleanup.
-> - consider the mutex annotations and context-analysis support for
-> state protected by the mutex.
-> - inline the single-use initialization helper if that makes the flow clea=
-rer.
-> - use devm_kzalloc_obj() if there is no compatibility concern with the
-> supported kernel baseline.
->=20
-> The probe-time NVMEM keepout covers the fixed CONF0 range. Neal
-> confirmed that SEC54 can increase until an ARM reset, including while
-> Linux is running,
->=20
+What's the use of an EDAC driver on a system that doesn't have ECC enabled?
 
-Sure, but what actually increases it? Nothing I saw in the driver does
-so.
+Checking that ECC was enabled was an original goal of the "Bluesmoke" commu=
+nity
+project that spawned EDAC drivers.
 
->  and recommended checking it on each read.
-> https://lore.kernel.org/linux-aspeed/KL1PR0601MB3986A356BD06F98D0FF9AD5E8=
-0792@KL1PR0601MB3986.apcprd06.prod.outlook.com/
-
-I don't think we should be accounting for it changing outside of the
-driver's control.
-
-> If SEC54 grows after probe and a request falls within the newly
-> protected range, would you prefer the driver to return -EACCES before
-> issuing the read, or rely on the controller=E2=80=99s response?
-
-If we can't rely on the controller's response here I wonder how we rely
-on the controller at all? Can you describe its behaviour when you try
-accessing the secure region?
-
-Andrew
+-Tony
 
