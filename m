@@ -1,97 +1,60 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5859C606A31F
-	for <linux-aspeed@archiver.kernel.org>; Mon,  7 Dec 2026 00:54:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95DB2606A31F
+	for <linux-aspeed@archiver.kernel.org>; Mon,  7 Dec 2026 01:11:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FGo//mE3
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Wck0yaA/
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jjNsr1jl9z2y7r;
-	Mon, 07 Dec 2026 11:54:40 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::102c"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796604880;
-	cv=none; b=RYvLx26oCrTBeHRfrAV9aqIGlz8eoKBcqVcFlpSIIpOlbqnCQ3T+Iab2flduPEKAx4pu6/OTyb2VM2GdqqikW/Qivxm5CRolIIE4kCXxjjMqyWtHZ3D2Pf+JsK4TZuTgWeXOPpE70GyfAC3mpGmYlvvQkIJdVyBVMj0SGb7p9qr2L3aW9cLPOoYZStPkCJHpZLk2YCnCQwRZ9KzJC1LmlQs4DgH54vf/0D0WGghNTPDT0i92VsPGDv4NxvR1dmwg/7/3SovUK0b8uEZp38uCQr8M1riXuuSX31DvRsQcxJpZGtWEVazJJHCbLBX9AEncjT31p3jgpl2fM02GGupI4g==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jjPF717bsz2xSN;
+	Mon, 07 Dec 2026 12:11:23 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=117.135.210.2
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796350852;
+	cv=none; b=SQiSj9N4agcY208QGNuEVjVhnp7HmITaFai76iXFoh0z8CVwd9QeKp77WPJD6hYjNAGV2gf9ucd+C5C8CiZtRNmUT2ns8Qkj/tZuTQkGIqPfS0N1EE7Jrkft0exSV9Yn8ENrRufS0CyPx37Om4t/3Ay/WlIljpW+YoMnIe7Py5BbGYSEltM+4SZMaBX42mf9VaoKiK6itGQPOr/6tMFqlRss8JBAauhUtEddwh/4LiI6dzGjuKW/NpdWwQyMhoOgY2RVfLkHeMPfJTvJgO8ZOwSlVUAcHKRjrtTov39gZ2u/1Qub3TvT5ko8IM1A4ollV5WzqGDlFZYBSwPOXpomOw==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796604880; c=relaxed/relaxed;
-	bh=PluSXD6pfmAK2MlNTEqI+/6EnvPeUzLJwWTm7yRpfhs=;
-	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version; b=QqRe78mV8mQ57Llt/KqUxFOr/FtQ2e75I1D2JEDVZALGhHqmK7dHSCkWJWb/O9ZQKBbcioPr1rEvmokM5vFyfq2Sh7+rq/wwdQAEmZdZe9hc4s/y/212ldHOJXSJ5hmzYcBv8SRtTg0ymifciP/VeRuiJA3yKbUzlqvRaKAFoB8Aonqjk5e1Hm8zC9OXrtvygQ/TM/mu+ZNWAWsr3Qb1uZ10gMFyMY9SF44jtgPFnkIKf2WSzwwKXAVuyAWnhD1YNfINf8UlmkP6PZXVdwBhOlLS0wVnkz4WkeoFUVL9afbX0Ak0JSkJTuTJCt4oUuZvqbUFSClM7Za/scv12+thgA==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FGo//mE3; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::102c; helo=mail-pj1-x102c.google.com; envelope-from=ericyunlinchiang@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+	t=1796350852; c=relaxed/relaxed;
+	bh=l3xxJT3227cUJ9vk3u2v6H0gsUKNNcf1I0YXjOYX7Kk=;
+	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version; b=aRr4+ea4ZnvHQknzcIih+kFSYg4yy+MuJ9mZBYviGQ7WTNmav6f8dKNHp5OfjJYObP6wyMn/blMjgo7F/16HxbA3pVhut/wculXq7wdUE/K/WXyTGCUz/IyJDZmVQ2kN9a7vdny1jPdSt9fM1vY9hbcq7I8iaO+lQL4w7UPj2x+YmspyTqXr9RthdHIpFponAFDpZ/xo4z4MWq+2999u5Um/7JP3cHpmlAF+8kVqBrnUBW/oIdmEA5WkRjf79urOTzI3jJcPDqeBujXI+du4dFUT7z5cDBMceWxOJOV5MhaLwf0WU2TYXF9Cv9lECfMYi4NFnmWrWxJQtJJURSw4yA==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=163.com; dkim=pass (1024-bit key; unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Wck0yaA/; dkim-atps=neutral; spf=pass (client-ip=117.135.210.2; helo=m16.mail.163.com; envelope-from=hppiscas@163.com; receiver=lists.ozlabs.org) smtp.mailfrom=163.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FGo//mE3;
+	dkim=pass (1024-bit key; unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Wck0yaA/;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2607:f8b0:4864:20::102c; helo=mail-pj1-x102c.google.com; envelope-from=ericyunlinchiang@gmail.com; receiver=lists.ozlabs.org)
-Received: from mail-pj1-x102c.google.com (mail-pj1-x102c.google.com [IPv6:2607:f8b0:4864:20::102c])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=163.com (client-ip=117.135.210.2; helo=m16.mail.163.com; envelope-from=hppiscas@163.com; receiver=lists.ozlabs.org)
+X-Greylist: delayed 410 seconds by postgrey-1.37 at boromir; Fri, 04 Dec 2026 13:20:50 AEDT
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jjNsp6z4Nz2xqt
-	for <linux-aspeed@lists.ozlabs.org>; Mon, 07 Dec 2026 11:54:38 +1100 (AEDT)
-Received: by mail-pj1-x102c.google.com with SMTP id 98e67ed59e1d1-3b439e37813so1782681a91.3
-        for <linux-aspeed@lists.ozlabs.org>; Sun, 06 Dec 2026 16:54:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796604876; x=1797209676; darn=lists.ozlabs.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=PluSXD6pfmAK2MlNTEqI+/6EnvPeUzLJwWTm7yRpfhs=;
-        b=FGo//mE3hypwZKVub2UT6jV3vFHazDzxQPrr0uyOHL7HXLyG0A8YgDNGZ8/Y12c0pg
-         5psTfAom9JWRwha4i1kZtMOf/kkkOwKDKj26rAVB36Y1f0r0v2vz0sLS673cxz6naT8A
-         HSPB2LgsYPw1479OLATjo0cTaCrxuG3RaXBOH8mAwgWSKdo0SlvKZina5BkN09lh0g39
-         X2B2WhId6+nmcqJmvqn5cKQhNFYifA7qoMl2Pix28/61s+gl8/LOziOOH4fnAOpBRz+G
-         tCMuL2it3LLDv4b12Rl9nnOWPnROPTtlc+W0WgrrAknFoFq+oNtOh262AiibRITqZcqM
-         dWoQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796604876; x=1797209676;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=PluSXD6pfmAK2MlNTEqI+/6EnvPeUzLJwWTm7yRpfhs=;
-        b=SxdRUMyCO2pwRin9QsvVFRPuJvaxJKFw2Xlo82+Za8njMB+uAV7bBYz9Mxy/ULhgw/
-         r7h0S8YZPH9piAejx4xB4d9i1WYEN0W9ENuSUmAiPw0C8uV1CSwPO/cEQRK24AxqGZ1E
-         o4xXj7hIg+C2bjLwhCddexhYJwm1D4pvX3wjsdQfqy6PgUAmdgZ8pJWv1qs7JOUxQxIO
-         NLC3HsudexhPTJkNTlEE7AOVU+qVubTlL1pH/g4KPS/yzRwQb9bMCaD1sWMxUCpyna69
-         FXjPoe6TJl6f0Qv3JijwGhxbcvOmmIuH805iteJb0aejhx5yLzfCYhJWnijwgmRpSPkM
-         i07g==
-X-Forwarded-Encrypted: i=1; AL+hErFkwTk6iUjwS6TVtnvzYJ6VhaSEKhlAwLnCL7SVfS1lDkIePElxaH8YtiW0PPTn7uSM5b5A6GL5+7mveu4=@lists.ozlabs.org
-X-Gm-Message-State: AB4q+uE4hwx1fjsNA8nH8XB6o59yNAcx5kd7p0USS6NzWEERRIS2XXkc
-	RxlskI3Q/OApnuAC4LPNlmavn0Pnm3LbA4DDdBvraB1aBPB13rbvZM5Y
-X-Gm-Gg: AZFdTZcZtW2EncRA5KBDttr0fw8ZV0YmzLPM+j9eA2O0EDfwABct5ikJ199yCt2Ot/c
-	gnYnq9i/mON0UUjinkiot4OimTvD57KdBCesKz2a9Z2Aj2nwhS8fX/heMPBJRTJRxs6bAn0bxJ+
-	KZLEiEZMHN2eRGNYHWjmUEw7NnPpFH7f4+FNMXDuheor58DyYVmX6jAy1qP68OrtAOxKM4C/j4g
-	Cxri+tgzYQtxH1+jfoupATTHxdApgnvMS1Kg0m+a1Hfg3XODKSsTJ24VCXV7f5FdFlbvFtQMLy3
-	ZSJTvfouwycFrWpvlDGcb7zpWnABzMDrbFrbB7qlKJUjenRAmLOca0+Q9Lk83PoyGKr5s4Em5Zc
-	pHPM0XK0F7NYXEKttMkfZCklVTRWc1qjpE1hbysDNv8iRXzqctRRgIrGdSB836qWMo89mBd2cV1
-	eTSHvMOZ/7WAOYF+/xf/psO1wmNWyR173ESdGiXdSXA+0bIe0oWqP1tzSvUiYNf2fJ85z1E93FJ
-	PNzuoNpFsLHeIvVrwylBKzqzfEDSJ3VPVO4eJq5vh0WYTAubkw64h2509/ZQIAss0DZwqfz5Fvd
-	ddRJM9tUZ8uONfebZW5tpiY5gqXzgJMahyf6fx3I8s3KkOG57NawL4/8gjqTIPYnR0sg2WccN/S
-	BrwVgqY+q1SRcSfY=
-X-Received: by 2002:a17:90b:4987:b0:3b5:cf2c:be2 with SMTP id 98e67ed59e1d1-3b5e0622dc2mr7344693a91.28.1796604875553;
-        Sun, 06 Dec 2026 16:54:35 -0800 (PST)
-Received: from eric-N-A (61-220-246-151.hinet-ip.hinet.net. [61.220.246.151])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5ddc35aecsm13721434a91.9.2026.12.06.16.54.32
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 16:54:35 -0800 (PST)
-From: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>
-To: "Luck, Tony" <tony.luck@intel.com>
-Cc: Stefan Schaeckeler <sschaeck@cisco.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Joel Stanley <joel@jms.id.au>,
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jgZwf26jyz2xmV
+	for <linux-aspeed@lists.ozlabs.org>; Fri, 04 Dec 2026 13:20:49 +1100 (AEDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=l3
+	xxJT3227cUJ9vk3u2v6H0gsUKNNcf1I0YXjOYX7Kk=; b=Wck0yaA/oLdWuAu1d/
+	23LHIKCsAGmbFY+Fe2/oUxqaWSFGs+SvIEE8BIpwo+VKFFKLz0CoBAQzq+TVvb8b
+	s+ZKbA685KYFlVM/z0pYnocLO4/RRSBUcDthdox3ddWnNjCr1WT3J/he4pLEie8p
+	oB5tB4I55NepqiJql620OqNXg=
+Received: from localhost.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wCnrxOfIRJrHi7rMA--.54130S2;
+	Fri, 04 Dec 2026 10:12:48 +0800 (CST)
+From: Pengpeng Hou <hppiscas@163.com>
+To: Neal Liu <neal_liu@aspeedtech.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>
+Cc: Joel Stanley <joel@jms.id.au>,
 	Andrew Jeffery <andrew@codeconstruct.com.au>,
-	Ryan Chen <ryan_chen@aspeedtech.com>,
-	Billy Tsai <billy_tsai@aspeedtech.com>,
-	linux-edac@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
 	linux-aspeed@lists.ozlabs.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] EDAC/aspeed: do not fail probe when ECC is disabled
-Date: Mon,  7 Dec 2026 08:53:54 +0800
-Message-ID: <20261207005355.2257138-1-ericyunlinchiang@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <CH8PR11MB40343352584477366613868821FC4A2@CH8PR11MB403433.namprd11.prod.outlook.com>
-References: <20261204005637.2354401-1-ericyunlinchiang@gmail.com> <CH8PR11MB40343352584477366613868821FC4A2@CH8PR11MB403433.namprd11.prod.outlook.com>
+	linux-crypto@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Pengpeng Hou <hppiscas@163.com>,
+	Ryan Chen <ryan_chen@aspeedtech.com>,
+	Billy Tsai <billy_tsai@aspeedtech.com>
+Subject: [PATCH] crypto: aspeed - fix debug Kconfig guard in aspeed-hace-crypto.c
+Date: Fri,  4 Dec 2026 10:12:45 +0800
+Message-ID: <179635036578.74470.16637355587084242712@163.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-aspeed@lists.ozlabs.org
 List-Id: <linux-aspeed.lists.ozlabs.org>
 List-Help: <mailto:linux-aspeed+help@lists.ozlabs.org>
@@ -106,38 +69,56 @@ Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-CM-TRANSID:_____wCnrxOfIRJrHi7rMA--.54130S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7uw1fuw4fGFyrAw4rAF1xGrg_yoW8WryDpa
+	yrtFWkJrW5JwsIk34vyFyFgF9Yga9IkFWagFWxJ3WUXFy3Aw4ktr4ak3yjqFyUZF1xZr13
+	X397Gr43ury8ArJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0piT7KcUUUUU=
+X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7QDPmGsSIaCnpwAA3C
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 04, 2026 at 04:05:36PM +0000, Luck, Tony wrote:
-> What's the use of an EDAC driver on a system that doesn't have ECC enabled?
+The Aspeed cipher debug macro tests an option that does not exist. The
+driver-wide CRYPTO_DEV_ASPEED_DEBUG option controls the corresponding
+diagnostics elsewhere in HACE.
 
-None, and the v2 changelog should have said that this patch keeps it
-so: without ECC the driver still does not bind, and it still logs why
-("ECC mode is not configured in u-boot"), at info level instead of
-error. What changes is the return code. The driver core reports -EPERM
-as "probe with driver aspeed-edac failed with error -1"; -ENODEV only
-gets a dev_dbg (drivers/base/dd.c, really_probe()). Returning -ENODEV
-with an info message is what i5100_edac and synopsys_edac do when ECC
-is off ("ECC not enabled", KERN_INFO). altera_edac returns -ENODEV too
-but logs at KERN_ERR, so the message can stay at dev_err if you prefer
-the check to stay loud.
+Use that option here too. This changes the diagnostic path, not the
+cipher implementation.
 
-The driver is probed at all because the sdram node in aspeed-g6.dtsi
-has no status property, and no AST2600 dts in mainline overrides it,
-while aspeed_g5_defconfig (which also builds AST2600, MACH_ASPEED_G6=y)
-has EDAC_ASPEED=y. The AST2500 node is status = "disabled".
+The issue was found by our static-analysis tool and manually reviewed.
 
-The other way would be to disable the node in aspeed-g6.dtsi and let
-ECC boards enable it. That leaves the driver alone, but ECC boards
-would need a dts change to keep EDAC, and an old dtb would still probe
-it.
+Fixes: 62f58b1637b7 ("crypto: aspeed - add HACE crypto driver")
+Signed-off-by: Pengpeng Hou <hppiscas@163.com>
+---
+The original patch was prepared with Gemini. Codex assisted with this
+review and revision (Assisted-by: gpt 5).
+Built aspeed-hace-crypto.o on x86-64 with GCC 11.4 and W=1
+(CONFIG_CRYPTO_DEV_ASPEED=m, CONFIG_CRYPTO_DEV_ASPEED_DEBUG=y,
+CONFIG_CRYPTO_DEV_ASPEED_HACE_CRYPTO=y). No runtime or hardware test was
+performed.
 
-Which would you take: this patch, this patch with the message kept at
-dev_err, or the dtsi change? I'll do that in v3, with the reason in the
-changelog.
+ drivers/crypto/aspeed/aspeed-hace-crypto.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/crypto/aspeed/aspeed-hace-crypto.c b/drivers/crypto/aspeed/aspeed-hace-crypto.c
+index e7d3f611df05cbe3a8ed12f68f4f8e0ce0437b58..f73a46d36a760672ab38cea9dcaad6b3a9e966c3 100644
+--- a/drivers/crypto/aspeed/aspeed-hace-crypto.c
++++ b/drivers/crypto/aspeed/aspeed-hace-crypto.c
+@@ -16,7 +16,7 @@
+ #include <linux/scatterlist.h>
+ #include <linux/string.h>
+ 
+-#ifdef CONFIG_CRYPTO_DEV_ASPEED_HACE_CRYPTO_DEBUG
++#ifdef CONFIG_CRYPTO_DEV_ASPEED_DEBUG
+ #define CIPHER_DBG(h, fmt, ...)	\
+ 	dev_info((h)->dev, "%s() " fmt, __func__, ##__VA_ARGS__)
+ #else
+
+base-commit: d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
+
 
