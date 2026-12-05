@@ -2,38 +2,94 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDE6E606A322
-	for <linux-aspeed@archiver.kernel.org>; Sat,  5 Dec 2026 00:54:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FF08606A32C
+	for <linux-aspeed@archiver.kernel.org>; Sat,  5 Dec 2026 01:04:41 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gpLIiZ9a
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jh8y56LvGz308H;
-	Sat, 05 Dec 2026 11:54:05 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=211.20.114.72
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796432045;
-	cv=none; b=ZE7dqx9kugAMJTMyTfSMaJRpV0/KvTRnQtsf78MfWAeJyeJ52cWEafabC1msvpTJh97EfvkAq9F6SSKQ6zcU+o92mXzUvGEkrm2/OD/DX+V2LELA5Gw46Slai0Jd4RvBwpMeXfBv9eleeiu2nQdfI1zHojacV+QcjP/EXCFGaJBERIjUPXNMPTIA9KNv7eIoTlGMZnc1HFmixqGhRNjJQZnK6r1qI0H683rbX+96bb17WH1zYukAnlsxR/DhiyAMy/h9OXEzWt2brwjCLGOWwC3mroDfLa+pLszwvEeRkg+noT1T5bBvHNI32GDJt89j/lVHFnSvZOuLMuC1NypbHQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796432045; c=relaxed/relaxed;
-	bh=tCNcpdYzS1h9z75uWV4JWMmPtilPLs2wyFyWlzfH1ro=;
-	h=From:Date:Subject:MIME-Version:Content-Type:Message-ID:References:
-	 In-Reply-To:To:CC; b=dqsehv8p2+3UrIDtztccxxew35GtfpwTan+VuJFPnolEjwOA0f8w1eN5pUevUNBFjZGSVwoC0dGqara31TNsarekN/HqwgHyySAKJRazTIc7sRKPrwfpQgcaiZbYHCZCofiDBvu+8tLG2nfKUtiW92tAtIAix4gAEGBQ9n3pBZxEcLXRtRe8oBVc5D4yahel4piOMN7kv198z2Zr06ivnxCWDZeOVn9Ke8D1BrDoanNwhn3Z5tsuYKTeYGA6vZn68JkQcm+wauhMfO7c4XOoa3WDELMr7s8e24Rpf6iY6JLGzqRzi+O+MY5neZmpFQmP06/9oU3pHljGlxRaedzU3Q==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=aspeedtech.com; spf=pass (client-ip=211.20.114.72; helo=twmbx01.aspeedtech.com; envelope-from=ryan_chen@aspeedtech.com; receiver=lists.ozlabs.org) smtp.mailfrom=aspeedtech.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=aspeedtech.com
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=aspeedtech.com (client-ip=211.20.114.72; helo=twmbx01.aspeedtech.com; envelope-from=ryan_chen@aspeedtech.com; receiver=lists.ozlabs.org)
-Received: from twmbx01.aspeedtech.com (mail.aspeedtech.com [211.20.114.72])
-	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jh9BH2CwXz2xwP;
+	Sat, 05 Dec 2026 12:04:39 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=pass smtp.remote-ip="2607:f8b0:4864:20::112c" arc.chain=google.com
+ARC-Seal: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796432679;
+	cv=pass; b=FDag0ZyeqZUw8l9ynlVv+OsRUVxeUWlvB4NrzaVCY2++44yjNfQv6OlF6aFQ6/v04a4lgE28dgBB3J4AWNZOuVc/FFQ3BaGYYwVq6/HpnvsTWFBY5q3/5AZGRraIp/9s7HcQPaMVbQWXScuDgDsX+8tnEcbb0htbpQnKwPHfxCmxHXULltHfJwy3gaQ+wtARXkPkL6YJyZfLQkWKUPwAK6ps0mFVR8R8Hr+exN4fMbt6S8jQjjotDx8U3ZEr/MqBrmPUdr+oQ1UujUXS6vYFvA9aL/F7ACQmnG3dHNN9YQ5YSM+1OLycihTesxBSK3SwDPmFFladPzcuxP3LYwfwYg==
+ARC-Message-Signature: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
+	t=1796432679; c=relaxed/relaxed;
+	bh=dUZc2R9euBRXDI0rtG2i76outZIulZ+y8t+zVo+1Wio=;
+	h=MIME-Version:References:In-Reply-To:From:Date:Message-ID:Subject:
+	 To:Cc:Content-Type; b=SWd5Cl7/mCCSwiFEAhBH+hGJ/tySjIpOICrcq1zDDirp39ALvgtgcrqu85MiWrcRsQbIiOu16ySPLy7P6IO+BST4cjKQFpedpjQ2mBzXc6CHvOTHRnfENijHGIUnoyH/GiLYRf55VOlrSuPipGApGrnLFa13AU3SKPjYSFWjYK1Z8JszSPRp5WK8twOe/UYMp/npQmQY2cDA1oVhGU9PvEPIVRehfAZOTAaIuA4RPgooPOV9rPY02LdS3tpomlgoAo81bHuusQgv5aV3Jv4nYKPFvvGCBNOLzc0pEdryDYQ9GHmDYbd65EFfLFCMopJIHTx9wuq8PEa+UoQN24ED1Q==
+ARC-Authentication-Results: i=2; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gpLIiZ9a; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::112c; helo=mail-yw1-x112c.google.com; envelope-from=prasanth.padarthi10@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: lists.ozlabs.org;
+	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gpLIiZ9a;
+	dkim-atps=neutral
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2607:f8b0:4864:20::112c; helo=mail-yw1-x112c.google.com; envelope-from=prasanth.padarthi10@gmail.com; receiver=lists.ozlabs.org)
+Received: from mail-yw1-x112c.google.com (mail-yw1-x112c.google.com [IPv6:2607:f8b0:4864:20::112c])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jh8y43GXQz2yMk
-	for <linux-aspeed@lists.ozlabs.org>; Sat, 05 Dec 2026 11:54:04 +1100 (AEDT)
-Received: from TWMBX01.aspeed.com (192.168.0.62) by TWMBX01.aspeed.com
- (192.168.0.62) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.1748.39; Sat, 5 Dec
- 2026 08:53:35 +0800
-Received: from [127.0.1.1] (192.168.10.13) by TWMBX01.aspeed.com
- (192.168.0.62) with Microsoft SMTP Server id 15.2.1748.39 via Frontend
- Transport; Sat, 5 Dec 2026 08:53:35 +0800
-From: Ryan Chen <ryan_chen@aspeedtech.com>
-Date: Sat, 5 Dec 2026 08:53:42 +0800
-Subject: [PATCH v8 10/10] MAINTAINERS: Step down as Aspeed AST2500 EDAC
- driver maintainer
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jh9BF3Dhyz2xmV
+	for <linux-aspeed@lists.ozlabs.org>; Sat, 05 Dec 2026 12:04:37 +1100 (AEDT)
+Received: by mail-yw1-x112c.google.com with SMTP id 00721157ae682-8b4d86f5328so11436597b3.0
+        for <linux-aspeed@lists.ozlabs.org>; Fri, 04 Dec 2026 17:04:37 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796432675; cv=none;
+        d=google.com; s=arc-20260327;
+        b=s0BJniEyUiSF3d9px8DOAWpta3QqkawUev4iAj9IKc57rDkih1PYA5zwBz75LQ5rvG
+         B1+UR95/4qYlcvASr6Svsbkk78a6VgTjVA3E8UP13pNlXAIxePqTrr5+eyKQK5Vqn8zS
+         8BCMAlNgxFHRumNTk/tgGNOiMw9XqL0vDHBJF+2IDKlP5+GXteXNJxQDxno1xQvmbFEh
+         iKNJEJrgM9sxdNSkO1UsXKtqVcbxWSmrB1ZacLVy5yp9uK/Icvbcd4VlfsV+p3hkViL9
+         QMDKLGQOXRdhNP+z4QHiB9UM32gDXWbRmlJWFZ1JjgaS0hW10LSmfWvsIZfPEdgP2M2+
+         SRBQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=dUZc2R9euBRXDI0rtG2i76outZIulZ+y8t+zVo+1Wio=;
+        fh=+FSrnGfmX6tbICosS4jDd+dBA31QtMZqVamP1wdd6iE=;
+        b=QpfJfREV8/TSMwLucGazTFq0vvPOphOPeZwlyqqCChLaJ5u1FpkBcFO6EEbzjEILpi
+         zG2pSCWU/jbzpngG81b6N9HdbByCrWoPFGA03YIeLVMI2D6cG560KOWsOFq85fc6HTFu
+         Mt+YypmPvhLpqiIrTyMKoBxPwjn2kEkPc5rHy+DCWiPmoyGuFZBXGDa/elFlIB2XSjRg
+         xEFPDrscnsLOf4X/Ayr89fUfrJIU3CWmYK/GG5qGh7uQmFL9aFWVF0THEaz/kiZ8mHuI
+         tHktz/ssKweyyYbfbGTY+l/4u7p/5PzzvW9zY91g43gRPEdzTYp70FnFendzfFvjjWJZ
+         +CIA==;
+        darn=lists.ozlabs.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796432675; x=1797037475; darn=lists.ozlabs.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=dUZc2R9euBRXDI0rtG2i76outZIulZ+y8t+zVo+1Wio=;
+        b=gpLIiZ9ay44ChgqCFtkpd4//eav2zz0ef2S87WVb9jPPcGSFOoT4MjDKac83Rrhqvi
+         uyRRKAv10vxVrP/ti1f0rEOOu/MFQNN7hj0pAEcD7PO/vbXV5cQeCJZyqQPEqVbYVdfU
+         5X67cHAz8J1qFOpnUnJmKVQ82qBWD2CLwJCfpqHKwoZRaOlO8kH4laPnv1zp05qHWyon
+         oksW2BXKYa2v5bV+b00J18a+pq1vdQlpSKMly38clRR2GNH0ld8CLpxOFH9FWRsUgW/B
+         rUPbXTVWo28+nIZdUWWAkGOh0okjX9mosfBjDxysDywGLJxnylXE9Y0vz/tWlUghNDis
+         JA9A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796432675; x=1797037475;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=dUZc2R9euBRXDI0rtG2i76outZIulZ+y8t+zVo+1Wio=;
+        b=KkYFHi6WLZjGEsoHG9U66HoLi5bsn7AvCa10HkjDRz184ipNgLg4nJ4yvqkuFy/g/Q
+         e4WrcyXgcweKcxilwxxou3kQH8JlzrdfDCEqr9H6Its2HdKVezDudfAqnE09QVPDer9F
+         +viN/NKaAdfe617+l5PbSCzt+mSoZoJuJi5Z1eePcYY9hffEFjdXAoFjbHAxZGV7W+Ea
+         /9TuQEqZANxmAfk26/1RDZ6CjksUo5+37gc01yUJa1RK2UN/k2yyh22pxdB+QXNNK8da
+         yMUYgTIl0ObKuA4qEVtTyyqzve5rV3NFMzHo4Yj231cvP/zRiPxnnPORBKrqnV9WO6Kf
+         8CBw==
+X-Forwarded-Encrypted: i=1; AL+hErFnbQ4q1kqj5Ntko/93NsMAbhZphuUP/KKveY1vOESVgiCHp/J0bCGSCKWyufM7hhuHt/0mb5UIFaX603Q=@lists.ozlabs.org
+X-Gm-Message-State: AB4q+uFUhAyQUhSBe8u0O1j4p+rgfWnjFqdkLnCGy/JMbtEob/pRAPrY
+	f/VOYwg4mhfe0yqQGjI0aO//Km20mDjuSIqB3ZXOSnFoBX/mtLoMC78pq+hw3WeVHfAoIUMNkG9
+	4yJr4S7UT0zXc4BQzlxw0CttlFcJJio8=
+X-Gm-Gg: AZFdTZezLIXxi985v3Wr5NzWzeyyPH8E03VROIThllE9ahBZSpMtB4SuH7voRx/3TG/
+	COOPg1QlMwkW8l4qw5tMeifOKy6Y52tvXA1ZkuJz2i+VZB0sCW5Ll18X/kE7c3Ff/sFpZ7NfcC5
+	nx1Z533H+bvq4pwgVikt8MJnZMD+l2JkdIxSHKg/sfuYC0WQH3a+XCoD+usdHg2Xi8noQyAPXzQ
+	EOckiDjetu4IjwbWbTQ/cRP1NEa+n3dLZ7m4Ne4+jZ0qLCbFBKSTHdCiQK04bwKHzLM+0koOJ1/
+	of+TeieVis1LRBX0xb4mVW8QTC7b6w6dI2YUpYPKhvw+42FNKUUvutIStXw0WntZgXsRL6RZ7tn
+	Ykeogn8CK7Vp59jfCcSRnyvbK2LALPN2MIfsDMkg=
+X-Received: by 2002:a05:690c:3608:b0:8b0:df71:44cf with SMTP id
+ 00721157ae682-8b660662a9emr23463427b3.15.1796432674752; Fri, 04 Dec 2026
+ 17:04:34 -0800 (PST)
 X-Mailing-List: linux-aspeed@lists.ozlabs.org
 List-Id: <linux-aspeed.lists.ozlabs.org>
 List-Help: <mailto:linux-aspeed+help@lists.ozlabs.org>
@@ -47,114 +103,93 @@ List-Subscribe: <mailto:linux-aspeed+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-ID: <20261205-edac-v8-10-8a27981a6053@aspeedtech.com>
-References: <20261205-edac-v8-0-8a27981a6053@aspeedtech.com>
-In-Reply-To: <20261205-edac-v8-0-8a27981a6053@aspeedtech.com>
-To: Stefan Schaeckeler <sschaeck@cisco.com>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
-	Joel Stanley <joel@jms.id.au>, Andrew Jeffery <andrew@codeconstruct.com.au>,
-	Borislav Petkov <bp@alien8.de>, Tony Luck <tony.luck@intel.com>, Billy Tsai
-	<billy_tsai@aspeedtech.com>
-CC: <devicetree@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
-	<linux-aspeed@lists.ozlabs.org>, <linux-kernel@vger.kernel.org>,
-	<linux-edac@vger.kernel.org>, Ryan Chen <ryan_chen@aspeedtech.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796432014; l=2944;
- i=ryan_chen@aspeedtech.com; s=20251126; h=from:subject:message-id;
- bh=G3PC/QkgRIYDVHFsxEsU/LG3WHjKg5hH8g0SdTPjZw4=;
- b=lWuvajU52OeYlzO7/6FqQHYqD25aZYCJ2PniNYqhZcK1IlbxAeeIX/hhwjtNIFhdH+F81FN5l
- PrpLsn0P/9xDIQTwChRkwmEM4/dWv46Th8dzFu/ea9txmiCPAzZ5aGg
-X-Developer-Key: i=ryan_chen@aspeedtech.com; a=ed25519;
- pk=Xe73xY6tcnkuRjjbVAB/oU30KdB3FvG4nuJuILj7ZVc=
-X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+References: <CAMFFDGg26O-ex2fKH+x1ts+yXcfARkbr=Rk2vjUNaiAxf35N3Q@mail.gmail.com>
+In-Reply-To: <CAMFFDGg26O-ex2fKH+x1ts+yXcfARkbr=Rk2vjUNaiAxf35N3Q@mail.gmail.com>
+From: Prasanth <prasanth.padarthi10@gmail.com>
+Date: Sat, 5 Dec 2026 06:34:23 +0530
+X-Gm-Features: Aa3M54rOh8kbxU2A8cRSnuIyQYcJ0htm-ewFX1gJLAaqj4ECPoQqz7wtr3hlCr8
+Message-ID: <CAMFFDGgvcz5TGu8uHpPFa78xWe7uchkAVt2x+Vgh6JkxOF0K4Q@mail.gmail.com>
+Subject: Re: AST2600 A3 OTP programming: hardware questions for OTP Write Operation
+To: Neal Liu <neal_liu@aspeedtech.com>
+Cc: Ryan Chen <ryan_chen@aspeedtech.com>, 
+	"linux-aspeed@lists.ozlabs.org" <linux-aspeed@lists.ozlabs.org>, Billy Tsai <billy_tsai@aspeedtech.com>, 
+	Tan Siewert <tan.siewert@9elements.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Stefan M Schaeckeler <sschaeck@cisco.com>
+Hi Neal,
 
-I am stepping down as a maintainer for drivers/edac/aspeed_edac.c and
-Documentation/devicetree/bindings/edac/aspeed,ast2400-sdram-edac.yaml
+I=E2=80=99m following up on the AST2600 A3 OTP programming questions below.
 
-Move my entry from the MAINTAINERS file to CREDITS to reflect my past
-contributions.
+The write-driver design is currently being held before any physical
+programming. In particular, confirmation of the A3 programming
+sequence, SEC14[9] handling, timeout/retry behavior, and the permitted
+data-region exclusions would help us avoid making unsupported
+assumptions.
 
-[ ryan: keep the EDAC-AST2500 entry and list myself as its reviewer
-  rather than removing it, and take over the binding's maintainers
-  field ]
+Could you please confirm whether the downstream sequence and values
+are applicable to AST2600 A3, or point us to any public guidance that
+we may cite in the upstream discussion?
 
-Signed-off-by: Stefan M Schaeckeler <sschaeck@cisco.com>
-Link: https://lore.kernel.org/r/20260920225846.4039017-1-sschaeck@cisco.com
-Acked-by: Rob Herring (Arm) <robh@kernel.org>
-Signed-off-by: Ryan Chen <ryan_chen@aspeedtech.com>
----
-Changes in v5:
-- Also hand over the maintainers field inside the binding, which
-  get_maintainer.pl reads directly for .yaml files.
+No physical OTP programming has been performed on the board.
 
-Changes in v4:
-- Merge Stefan's step-down patch into this one, keeping the MAINTAINERS
-  entry alive with a reviewer instead of removing it.
+Thanks again for your help.
 
-Changes in v3:
-- New patch.
----
- CREDITS                                                           | 8 ++++++++
- .../devicetree/bindings/edac/aspeed,ast2400-sdram-edac.yaml       | 2 +-
- MAINTAINERS                                                       | 2 +-
- 3 files changed, 10 insertions(+), 2 deletions(-)
+Regards,
+Prasanth Kumar Padarthi
 
-diff --git a/CREDITS b/CREDITS
-index c6c7b173b064..855062c309fe 100644
---- a/CREDITS
-+++ b/CREDITS
-@@ -3696,6 +3696,14 @@ D: I2O kernel layer (config, block, core, pci, net). I2O disk support for LILO
- D: XScale (IOP, IXP) porting and other random ARM bits
- S: Portland, OR
- 
-+N: Stefan Schaeckeler
-+E: sschaeck@cisco.com
-+E: schaecsn@gmx.net
-+D: Author and initial maintainer of the Aspeed AST2500 EDAC driver
-+S: 2253 Anna Dr.
-+S: Santa Clara, CA 95050
-+S: USA
-+
- N: Eric Schenk
- E: Eric.Schenk@dna.lth.se
- D: Random kernel debugging.
-diff --git a/Documentation/devicetree/bindings/edac/aspeed,ast2400-sdram-edac.yaml b/Documentation/devicetree/bindings/edac/aspeed,ast2400-sdram-edac.yaml
-index 685b6815f293..971d4c862fe7 100644
---- a/Documentation/devicetree/bindings/edac/aspeed,ast2400-sdram-edac.yaml
-+++ b/Documentation/devicetree/bindings/edac/aspeed,ast2400-sdram-edac.yaml
-@@ -7,7 +7,7 @@ $schema: http://devicetree.org/meta-schemas/core.yaml#
- title: Aspeed BMC SoC SDRAM EDAC controller
- 
- maintainers:
--  - Stefan Schaeckeler <sschaeck@cisco.com>
-+  - Ryan Chen <ryan_chen@aspeedtech.com>
- 
- description: >
-   The Aspeed BMC SoCs support DDR memory with and without ECC (error
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 93abbb315065..323b2f90536d 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -9607,7 +9607,7 @@ F:	Documentation/devicetree/bindings/memory-controllers/marvell,mvebu-sdram-cont
- F:	drivers/edac/armada_xp_*
- 
- EDAC-AST2500
--M:	Stefan Schaeckeler <sschaeck@cisco.com>
-+R:	Ryan Chen <ryan_chen@aspeedtech.com>
- S:	Supported
- F:	Documentation/devicetree/bindings/edac/aspeed,ast2400-sdram-edac.yaml
- F:	drivers/edac/aspeed_edac.c
-
--- 
-2.34.1
-
+On Sat, Nov 28, 2026 at 11:58=E2=80=AFAM Prasanth <prasanth.padarthi10@gmai=
+l.com> wrote:
+>
+> Subject: AST2600 A3 OTP programming hardware questions
+>
+> Hi Neal,
+>
+> I am working on OTP Write Linux driver support for programming
+> readable AST2600 A3 user data with ECC disabled. Physical programming
+> remains untested. Could you share the programming guide or clarify the
+> points below in a reply I can cite upstream?
+>
+> 1. Are the downstream A3 MR/MRA/MRB and SEC08 normal/soak values
+> applicable unchanged? SEC08's documented 40-ns units give 200 us and
+> 600 us. Are clock, supply, temperature or charge-pump prerequisites
+> required?
+> 2. Should verification reads remain in normal/soak settings as
+> downstream does? Is RETRY=3D20 appropriate, and may already-set
+> programmed-polarity bits receive the initial pulses that otp_prog_dw
+> currently issues?
+> 3. Is otp_write(0, mask) required before every pulse? Are any
+> additional completion, protection or readiness checks required before
+> command 0x364?
+> 4. After both idle flags are set, does SEC14[9] reflect that completed
+> programming command? When does it clear/update? Should SEC18 or
+> SEC14[8] also be sampled, and is protection rejection safely reported
+> as EACCES followed by read-mode restoration and relock without retry?
+> 5. Is 100 ms a suitable programming completion bound? After timeout,
+> is relock-only plus blocking commands appropriate? After exhausted
+> verify retries with known-idle completion, is restoring read mode
+> sufficient?
+> 6. How do SEC50[5:0], the fixed secure prefix and CONF3[29:24]
+> interact? We currently reject nonzero extra-program ranges rather than
+> guess.
+> 7. Are the first 16 data words, patch descriptor range, tool-reserved
+> patch tail, ECC storage and final SLT pair the right initial
+> exclusions? Are there other silicon reservations or repeated-program
+> restrictions? I understand key payload/application ownership depends
+> on provisioning, and a board burn-test allocation is not supplied by
+> the silicon datasheet.
+>
+> The existing board tests cover configuration reads, preflight and a
+> guarded no-change engine request with zero programming pulses.
+> References to the public downstream driver with any necessary
+> corrections would help.
+>
+> Thanks,
+> Prasanth Kumar Padarthi
 
