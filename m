@@ -1,155 +1,38 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68E32606A32C
-	for <linux-aspeed@archiver.kernel.org>; Fri,  4 Dec 2026 16:05:51 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fieIW707
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FD5D606A68A
+	for <linux-aspeed@archiver.kernel.org>; Sat,  5 Dec 2026 00:53:56 +0000 (UTC)
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jgxDY3MGHz2y2J;
-	Sat, 05 Dec 2026 03:05:49 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=pass smtp.remote-ip=192.198.163.11 arc.chain=microsoft.com
-ARC-Seal: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796400349;
-	cv=pass; b=PIe+m3Sp+SVIeuh7qCupJximmtxWIQiVd8nDEw9OIMWfCoRVAWVNT1AqYxiihHaiVu7eR9Lfseu/zyuxllpccQVL20nyj1bPu9+8I0GsI+DHi1LGty/lLYWytYg5eISORYs099oSLJWTpWnmb3fK+OAHkYtPBLjYIQNPYQyXZWfV80vm8Dl/D7OHYoOOggZDckEoSvJzy6+iE81Wphvrt4EpdsEtgP4L9MNfJeqhVJljWkfFzLNOL8zJGsvmQ8+Hx18kSy0GNGF+IRBslv+38avW1E+o7KnXu3qYo89FRaVx59WgtfpHJalvzbCcOIM3VjKhh8K3mFv8pqe7F5Ar2w==
-ARC-Message-Signature: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796400349; c=relaxed/relaxed;
-	bh=ugRCiAvg0wNpCojrMISJxzldjHTzoeROk5RcwwOZ46c=;
-	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
-	 Content-Type:MIME-Version; b=mV2ChxfRKStkxk1BuahBY23q0ALvn8XthvMX8tl9WuKarXRutRSGjP5dx93gSyZkodne7GoQpzfxHPIP24VY/EXF+h47uy3sY9x/yQYiDDz8l5LQiZYBXoe1uSfVTHGa0iPfohDCgxoksjSc4QH6tBgwj4dgly4SQQIlbEFUH3J7+c5fhzWVBeuxoT5k/LhUOd8U1pnzsE8B8IJkon9TZdIZQkwB40oJUL1+ZwznHgpouURqI+bXH94dZOzOWZoZKfTFGke/s37QChvV4UbyR5DG36Nbj0xIxHYZPDfsXlQttILjC/MdXbvrHtO/qqgYCWYaP8YHiHagjONIL1L+Vw==
-ARC-Authentication-Results: i=2; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=intel.com; dkim=pass (2048-bit key; unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fieIW707; dkim-atps=neutral; spf=pass (client-ip=192.198.163.11; helo=mgamail.intel.com; envelope-from=tony.luck@intel.com; receiver=lists.ozlabs.org) smtp.mailfrom=intel.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fieIW707;
-	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=intel.com (client-ip=192.198.163.11; helo=mgamail.intel.com; envelope-from=tony.luck@intel.com; receiver=lists.ozlabs.org)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jh8xv1Y6yz2yMl;
+	Sat, 05 Dec 2026 11:53:55 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=211.20.114.72
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796432035;
+	cv=none; b=H5WMNnZx1BW/Jos7EoKYyFC3e3okf6Ox5yIKHURX1J8Wts7e6WTBJnil7MKJVl/XOrZMl0/qdRQymrF4CoGT5H785rf6C7a+a6oke1jM4P24nHPbILepXaNyqPjUE9x1wcbYoetl5YGEjlvVW21yWKld2gaL7JQxxpt1ToxbfIkOYv8xR19V3mDGmanGXJEsB7JGtDUAh1nhnQWjgPizqcPvFcpKHDMapVSiPK9+2RpRlD2bC7RXLQzXFLJwjGO/m0Xf7F4w6SbLxfMr8VqLny1zI/Tot1b69ZGeTfF32nQ1APKAw0u8lNEJEJ1nbozpdkzHQZ17NhjRrHjqbDZYlw==
+ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
+	t=1796432035; c=relaxed/relaxed;
+	bh=6W15TG+aSRlAA6vn2/xsRjYW/+dj4EmTdc13bdYqky8=;
+	h=From:Subject:Date:Message-ID:MIME-Version:Content-Type:To:CC; b=WsY3ndgTLVBdJPVL8P/W7y3pZoSEjIz7Q/QfkkgKXcLJEns5pKK/TTLwGxfSjYoOLJKY/qs9/wHZferM4362zNyKpCUWHEbt9w4d+Dkayfc7B8XBQXKBiVYaaIgEkBJm4hkPXbM/PIGTbYRV5b5KnSjpiuzcxZggvxVLCdDkOUUhXCz5scoLvylfNzMDgdgSBAInlChsP1F8WMjCaK4BDpiZrMDnZYI2mpwVE1ugZw+EN5z+hO/XRilIuFXum5etQiS+g6WU1vFSqxPyOZ2Zy3OacyB5fzE2cuH08PoualVGG93t5lYIM7ZkqLGcfFrpD3gue+TQjjmSaCKSuNNHvQ==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=aspeedtech.com; spf=pass (client-ip=211.20.114.72; helo=twmbx01.aspeedtech.com; envelope-from=ryan_chen@aspeedtech.com; receiver=lists.ozlabs.org) smtp.mailfrom=aspeedtech.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=aspeedtech.com
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=aspeedtech.com (client-ip=211.20.114.72; helo=twmbx01.aspeedtech.com; envelope-from=ryan_chen@aspeedtech.com; receiver=lists.ozlabs.org)
+Received: from twmbx01.aspeedtech.com (mail.aspeedtech.com [211.20.114.72])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jgxDW08q2z2xL4
-	for <linux-aspeed@lists.ozlabs.org>; Sat, 05 Dec 2026 03:05:44 +1100 (AEDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796400347; x=1827936347;
-  h=from:to:cc:subject:date:message-id:references:
-   in-reply-to:content-transfer-encoding:mime-version;
-  bh=ugRCiAvg0wNpCojrMISJxzldjHTzoeROk5RcwwOZ46c=;
-  b=fieIW707B2Q732LGGtX8gDk7L2S+ZBT9qXrdDQ+jAqD9/01ugM6QKgcW
-   gF4uNEZ3BaZE1AfCP1aDcbl0mjZ8OVvVGo2JaYXoYLXUGnnNnRfvaoLyo
-   6Y0XMTN5Pd9cKzEEZwIIDiXmDFbb5Q/4y/9RcKtxDs+3YNLrZQmYXg0Ay
-   YEueNpnTqLUF7VuCQAjVSmOPgGHTTr6Ot3x48BsAgk2BUwwBtolwxkemM
-   0wYmYR9KIaO6+KieFAqGi/JG6dxfQBv7h2gpyz6vnQdPk9HRH/kek/vTR
-   aDUwA6Q0Avrg3JXhveo39BtLEQ/VOK3XaNsHvDIHZnBidYixUwheToF2c
-   Q==;
-X-CSE-ConnectionGUID: ZGwqQe6hSCeMViF0hgZA7g==
-X-CSE-MsgGUID: KZV6uPYfQwCSLKGJtvtmYg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5292332"
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="5292332"
-Received: from orviesa006.jf.intel.com ([10.64.159.146])
-  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 08:05:41 -0800
-X-CSE-ConnectionGUID: 60pOa2I0SEmko+QcpBji+Q==
-X-CSE-MsgGUID: 3k2FsFI8SDmrs3jIZtYq1w==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,78,1794902400"; 
-   d="scan'208";a="14016691"
-Received: from orsmsx901.amr.corp.intel.com ([10.22.229.23])
-  by orviesa006.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 08:05:40 -0800
-Received: from ORSMSX902.amr.corp.intel.com (10.22.229.24) by
- ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Fri, 4 Dec 2026 08:05:40 -0800
-Received: from ORSEDG902.ED.cps.intel.com (10.7.248.12) by
- ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Fri, 4 Dec 2026 08:05:40 -0800
-Received: from PH7PR06CU001.outbound.protection.outlook.com (52.101.201.17) by
- edgegateway.intel.com (134.134.137.112) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Fri, 4 Dec 2026 08:05:39 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=PO9MoJHssCcF5KO5Zl1llUlAvTmlvsvVCOlK/GtQuETmJqExSD4kLzGhXjoHr5Q9ZYxqTPIWzAv2R79RqB84UzBUpscV/t0wMgZC9gHkXSsBZtuCk6jMA8QVUsJOZ1msXpMvOslUyX/7+bwhsd955D9mSCksNL40tZGOmVc+vmgsp85jF6o45rOk1l1fDgZCraXXntAlT7UuBM5sxUug/vQ306im/Psv1LOoSXeVtp6OIhpMa1eO9RBYAu194cT2+hbwhu2KJDGam1qX6nsZxmq2zxwFvTUnvF0YuPm0M9c7MxbRA14HDQ/1Za8ZJVBaQv+OjtvtpBvmD6jOpZVk9A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ugRCiAvg0wNpCojrMISJxzldjHTzoeROk5RcwwOZ46c=;
- b=DeeXG5ik6SYloanzxrsM500VIO5kPxWeYIEN607ycy4SYTz99+gBRa4pYpcID8+Lh6r6y3Kd1tgDhzST14zFNUM9A/J+cW9NPLGtHGD1bHCR4OJjFwWluqRemqoVdAqApKDsIYefxqzvdIBpCVYNJagBSIGZM5jVWSSijgMA66IvvQpgoRZdIJEPrJDfSTBgJ6omBJt+/wlIUeo4qhxcMATL0Z9jR52AKVNe0uXZrv1mOfxx502FdqBzNFnroXmxSIXllAVznxj2Orwbz3AuddH5BTrZuHEnLKEMdDukJbUZvQ2vxW44hJ0i5k0qwWtZ5KfQbcFNvWPs6KIBoojtaw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Received: from CH8PR11MB403433.namprd11.prod.outlook.com
- (2603:10b6:610:32f::10) by DM4PR11MB5279.namprd11.prod.outlook.com
- (2603:10b6:5:38a::13) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Fri, 4 Dec
- 2026 16:05:36 +0000
-Received: from CH8PR11MB403433.namprd11.prod.outlook.com
- ([fe80::b087:96e4:50ea:b5de]) by CH8PR11MB403433.namprd11.prod.outlook.com
- ([fe80::b087:96e4:50ea:b5de%4]) with mapi id 15.21.0688.011; Fri, 4 Dec 2026
- 16:05:36 +0000
-From: "Luck, Tony" <tony.luck@intel.com>
-To: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>, Stefan Schaeckeler
-	<sschaeck@cisco.com>, Borislav Petkov <bp@alien8.de>
-CC: Joel Stanley <joel@jms.id.au>, Andrew Jeffery
-	<andrew@codeconstruct.com.au>, "Chen, Ryan" <ryan_chen@aspeedtech.com>, Billy
- Tsai <billy_tsai@aspeedtech.com>, "linux-edac@vger.kernel.org"
-	<linux-edac@vger.kernel.org>, "linux-arm-kernel@lists.infradead.org"
-	<linux-arm-kernel@lists.infradead.org>, "linux-aspeed@lists.ozlabs.org"
-	<linux-aspeed@lists.ozlabs.org>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>
-Subject: RE: [PATCH v2] EDAC/aspeed: do not fail probe when ECC is disabled
-Thread-Topic: [PATCH v2] EDAC/aspeed: do not fail probe when ECC is disabled
-Thread-Index: AQHdg4p3ZZQhA9iKYEaRiq+fLgyRy7dNCn5w
-Date: Fri, 4 Dec 2026 16:05:36 +0000
-Message-ID: <CH8PR11MB40343352584477366613868821FC4A2@CH8PR11MB403433.namprd11.prod.outlook.com>
-References: <20261204005637.2354401-1-ericyunlinchiang@gmail.com>
-In-Reply-To: <20261204005637.2354401-1-ericyunlinchiang@gmail.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: CH8PR11MB403433:EE_|DM4PR11MB5279:EE_
-x-ms-office365-filtering-correlation-id: e15869b8-db75-45a1-08d4-08df52206f1e
-x-ld-processed: 46c98d88-e344-4ed4-8496-4ed7712e255d,ExtAddr
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;ARA:13230040|23010399003|366016|7416014|376014|1800799024|18002099003|11063799006|22082099003|56012099006|10067099003|261026121527099003|261026140227099003|261022105027099003|261028144727099003|38070700021;
-x-microsoft-antispam-message-info: ZI8TEsw0pTidc2mAtRSTA4rCrbPqfDcAkPuOGtNHEab7M66/P0So0wv0GZ+GT7/Gc3YrNKpvTTbdHPg30beQMvOlZoZWpu/2rofupNFtc3XsZkym6OQc2Rgzh2b2Ytk1CC4dr9oI/oV5aS4H8cdgEFPd22PJh7vHdUmtbUCoBVo/x026I/XElySdE6jneoK8/vBXXEUy5r7CxpKUA+TiyzDfSslkRxolDHhV1kVsSxYdL+XGmmjHl+8sTEXr6TaNIB+aXcAGa9Myv7ljYkoJF437Ssve3ApOFuSrHT1SI8H7a9hDJU5D/HfWsWd8jExnOflUcu0bra20nFSRudhGmXFUy04usxtS9OikQN4hUYVV/1icolXmjIC/stml4BkzDpR9ggjCAkAzd/a/m/SPIo/7fWxO9n66qkXyF9FA8bgcrbx3kYW4u07B4R4Z0K+sGHRkT/w9sscEb4lQ0pUDglUv0i1v4FfXsMv4xtCmwBh966CSOeb+YRlX4NhyVKE5IgeoWEOcVPnrnXpgpvLp+CtnPcQDe8YkGrj4iaUoohpdF/loq2qYIKATYjyB1R6jj5Ug+XicAbrRM7BTkSP53XvRSd1zBN1FJY3dIeI975qCCdo8csVZuiOGLlozl45kaLTHIfVqgWQcmcTy6FcRD4KMCYBpuO9FRCIt8JZvmIDCmUbS+xCf0cnkRCUl4FDlPOUQhAOZUWxvAvrIt64oTRZac6wH+inuS8cmazhrg1M=
-x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CH8PR11MB403433.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(7416014)(376014)(1800799024)(18002099003)(11063799006)(22082099003)(56012099006)(10067099003)(261026121527099003)(261026140227099003)(261022105027099003)(261028144727099003)(38070700021);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?i7h/W9Qw2moN+dFwFhFd9ezTSyB3k9GOJqSHMYrTff26lzbaqfLkbL9v257W?=
- =?us-ascii?Q?I0990Kk8xk2BWmGMFHnIw5Is8TyC8sK9+HwqHvR3K5DffUB1AFgt/qfExkA4?=
- =?us-ascii?Q?qrmG80SkwRegNf2fwePOdtTUTgk+2bw4inTWUBf9AP0Yb7gK/xsV+JZTZwH6?=
- =?us-ascii?Q?0JsZHMFdl5zomt2vsPITvIg/GFOIpzqPHK5tw4yCAxlSZImheONKR2Rn58Dx?=
- =?us-ascii?Q?U9jof1f3QoP+Z11b7TnMGDmFVdDUcjXRVmiXC6qNcAOsajXy/h8fF3WEXu0m?=
- =?us-ascii?Q?qJZf6UYGwaz/74IlVtHSdWhFOE63ATqWJQsDLvSP9lPaKC0Fx/GkrB5V9Mjl?=
- =?us-ascii?Q?YEV8yUwZUxkBDZ4O0BW2z7wryaF1cjBcy2mIeWHJpOykeN6tTJ213f9Y3bbi?=
- =?us-ascii?Q?pq1RbCVdz4I6uO1lj7Zwbuy6lvPpz36XZpEr01v1r9UvY7EjU0IbvRzNdQ6o?=
- =?us-ascii?Q?01smUdTGlw1Dz9JudDBNd7C1yiPYEJIveypChyKzjck7zmsimh+GmZNKRHzE?=
- =?us-ascii?Q?EUtNdAm4b1pgQSoMqgsXCiOc5OFl9zVUt3JXqGKTBx7u0agTO2iV6zwh2h2K?=
- =?us-ascii?Q?z2X+j3u/FRI6M0HndbOmZMgvuNUJYMG3y3z/rVsC4Yc8XJOhRMTDCfzJCSBn?=
- =?us-ascii?Q?QxaWVpTXuuPOm8CUVMgwMo04pvO9I03lC896Pji8BIu0nE3HvrgpRwWD7Z/J?=
- =?us-ascii?Q?hHwf8NbzBi8/7JswSrs1zqoCVLlNghfcMCYnDa03WcNPuWcNLHIg9iXk+bgu?=
- =?us-ascii?Q?8Bt1UjUueO5dJS9yeyw0pfqJnk8g7FHFguEbou+PM2lcbrp4lFh4nNSelOEF?=
- =?us-ascii?Q?MMTZBesP5zSxmeAici9BBzW6sQvnwh1ZqvOnddkc5Pmum4DWipnwQBo2+hOJ?=
- =?us-ascii?Q?vk77ii663YnpYKeHclRLOPxMCzjHSEbMheIc9EQWQxZBBwBkqlEsvWQaK2i4?=
- =?us-ascii?Q?PYIh0CujuPQlsce04hK8+4Dwiex0kFFjxFO2Ohc65tFDa14r/NMy2AfzxZhK?=
- =?us-ascii?Q?/NM/6EKvEXyzmIj9zM/fR6Pmpyapn6uYZ0f40VAdU17lmgk2YDWwHeuE+XXZ?=
- =?us-ascii?Q?kulRvQWhd7ugKMQcaOc3kKIU+ixJ+v3WGyTGJjQNIiecxa+Sn2wibPGrRV/k?=
- =?us-ascii?Q?GIrEdAOqWQO4Paa2ewzKXjru90GurjRfiUPRpeZcWUy8PDRlUlPY9briCObH?=
- =?us-ascii?Q?kya2FFQsBm4qvUcTkrRLpHBDKx8dlx7ZMWjO9E+xmiXMNdp05Rc7RPXhpNhp?=
- =?us-ascii?Q?1wRzNRuvN6jmCs+kZCzdxnPALjVxhKKbINGjoCffUPNpiY9EBa1/3pPPDwYe?=
- =?us-ascii?Q?a/nf4o5HjvuxflX8IRL22+JBWskSBzO4jnKX+NRRDwKxKQlwRWK7iLtQgdFo?=
- =?us-ascii?Q?QMaN7PdYWlo7yZpCNb6kbyqw+GK9uP2LfF/oZU0sMDdS4lq8ySbQ4ouBv0oy?=
- =?us-ascii?Q?CwAxROm1wRwqgBOkYhGjVWqn3k/WrQdfdXxVKPOQNMxxzKhD0BcVL3YtK5cB?=
- =?us-ascii?Q?9CCjR50PkueXDr/B1giX8NfJMl5ZKu4J9CXi+LS6T9pkOs+SmM0PNN25UeRY?=
- =?us-ascii?Q?v2Z6ywqSqKReA5kElFwLBbKJNkJZIKIOGumRxQ/EAbPFjkNBvaQ8L4MjIjsC?=
- =?us-ascii?Q?BRLodBLR5RJN0dLA5gxHKpFDuBFQhG/80jICFXodMz+Tl/8Li7nmjRSjPCyx?=
- =?us-ascii?Q?kj+8FzwcSbZFiRpoJUp3yzYBylEHKxInt/FgMMY8fLevUb/x?=
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jh8xs5Kgbz2yMk
+	for <linux-aspeed@lists.ozlabs.org>; Sat, 05 Dec 2026 11:53:52 +1100 (AEDT)
+Received: from TWMBX01.aspeed.com (192.168.0.62) by TWMBX01.aspeed.com
+ (192.168.0.62) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.1748.39; Sat, 5 Dec
+ 2026 08:53:34 +0800
+Received: from [127.0.1.1] (192.168.10.13) by TWMBX01.aspeed.com
+ (192.168.0.62) with Microsoft SMTP Server id 15.2.1748.39 via Frontend
+ Transport; Sat, 5 Dec 2026 08:53:34 +0800
+From: Ryan Chen <ryan_chen@aspeedtech.com>
+Subject: [PATCH v8 00/10] Add Aspeed AST2700 SDRAM EDAC support
+Date: Sat, 5 Dec 2026 08:53:32 +0800
+Message-ID: <20261205-edac-v8-0-8a27981a6053@aspeedtech.com>
 X-Mailing-List: linux-aspeed@lists.ozlabs.org
 List-Id: <linux-aspeed.lists.ozlabs.org>
 List-Help: <mailto:linux-aspeed+help@lists.ozlabs.org>
@@ -163,34 +46,180 @@ List-Subscribe: <mailto:linux-aspeed+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked: jZ23q2vV318N1oSA5EKd40qwz7xibckV0CCFhgl137Z6U3WfnMCeM9toa8unA9vhrLzhrZQ0DXEQIctDR3Uj27M9Z9QvzQQKLg8BPYWLJZviVBieb4HxQgP2WtjxmAYayoaGcJDBtUvoA61xKzh0VrQ0VXtXee3bNePAIBqnPCYhoRUxqQlTW2EWw9Bke+HUVlJddFgXZT8FB+zzeb0G6cmCPceU2OtML5XsshviZmzDq3PovsogPHl9qPa5ELa7x8CkT6kQCX1tY5Jvb8g6Idyc/kbLNTI1ClpvBohn9Z8e2y0KCSNeOgGUR0yA6CUMR8PlIgwbNLL8iTbTzZIwJA==
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: CH8PR11MB403433.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: e15869b8-db75-45a1-08d4-08df52206f1e
-X-MS-Exchange-CrossTenant-originalarrivaltime: 04 Dec 2026 16:05:36.5999
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: uPVNQmSMxLaheX6nTA9ZOXvXdji52mmUA3xl2ITc+edpo30g46iPDS0RBeWb4ANo1+qd9nPQTfPiWkFluXo+kg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM4PR11MB5279
-X-OriginatorOrg: intel.com
-X-Spam-Status: No, score=-6.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAIxgE2sC/23QS27DIBCA4atErEsFwzur3qPqAjNDzaJxZCKrV
+ eS7FyduYqleDuL7QXNllcZClR0PVzbSVGoZTm3wLweW+nj6JF6wzQwEWGHBcMKYuKdgBQkglx1
+ rV88j5fJ9y7x/tLkv9TKMP7fqJJfTe8BLuAcmyQUXKgQgpAjBvcV6JsILpf41DV9sqUywkaBXC
+ U0mj77rbFDG212pnjJIu0rVJCgKhJA7zGFX6o1UYpV6eRPIgM2K0O1L85BSCLdK06RJSuZkMOu
+ Ud6V9Sin/pG0yQnTadaEV9qXbyMdvXZMqxmwRtMri/27nef4FPV+lV/kBAAA=
+X-Change-ID: 20260625-edac-8e960e02e7f7
+To: Stefan Schaeckeler <sschaeck@cisco.com>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+	Joel Stanley <joel@jms.id.au>, Andrew Jeffery <andrew@codeconstruct.com.au>,
+	Borislav Petkov <bp@alien8.de>, Tony Luck <tony.luck@intel.com>, Billy Tsai
+	<billy_tsai@aspeedtech.com>
+CC: <devicetree@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
+	<linux-aspeed@lists.ozlabs.org>, <linux-kernel@vger.kernel.org>,
+	<linux-edac@vger.kernel.org>, Ryan Chen <ryan_chen@aspeedtech.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796432014; l=7253;
+ i=ryan_chen@aspeedtech.com; s=20251126; h=from:subject:message-id;
+ bh=CC6To2strQDnUwElouvk7Dis4ll4lvHsqdAAkli0Nc4=;
+ b=F2CAlui1wghmnkF7EfrDv/klY93r80TzejdTVEst2kfMLAglTXL3QqfqH8yTvUBqBlJNZ5KFi
+ USYCFDW8NzaBfYYT4gKfzgvstw1ARDGVsFTLIi2cWJ4X8+56JcZVhDr
+X-Developer-Key: i=ryan_chen@aspeedtech.com; a=ed25519;
+ pk=Xe73xY6tcnkuRjjbVAB/oU30KdB3FvG4nuJuILj7ZVc=
+X-Spam-Status: No, score=-22.0 required=3.0 tests=BAYES_00,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-> Running an AST2600 without DRAM ECC is a normal setup, but
-> aspeed_probe() returns -EPERM in that case, so every such board logs
-> "probe with driver aspeed-edac failed with error -1" at boot.
+Add ECC error reporting for the Aspeed AST2700 to the aspeed_edac
+driver.
 
-What's the use of an EDAC driver on a system that doesn't have ECC enabled?
+The AST2700 memory controller reports ECC errors much like the older
+Aspeed chips, but its registers are laid out differently, it has
+separate registers to read, clear and mask its interrupts, and it uses
+DDR4 or DDR5 memory.
 
-Checking that ECC was enabled was an original goal of the "Bluesmoke" commu=
-nity
-project that spawned EDAC drivers.
+This series is based on the edac-drivers-aspeed branch of
+git://git.kernel.org/pub/scm/linux/kernel/git/bp/bp.git, which already
+has v5 patches 1-5.
 
--Tony
+Patches 1-3 prepare the driver: they drop the global variables and the
+regmap, and put the differences between chips in a table. Patch 4 stops
+unlocking the interrupt control register on the AST2600, which doesn't
+need it. Patches 5-8 prepare for the way the AST2700 handles interrupts
+and reports error addresses. Patch 9 adds the AST2700. Patch 10 is
+Stefan's step-down patch, changed to keep the entry with me as its
+reviewer.
+
+Claude, an AI coding assistant, was used in developing patches 1-9. It
+drafted parts of the code and of the commit messages. I reviewed every
+change and tested the series on AST2600 and AST2700 hardware; the
+results are below the --- line in patches 4 and 9.
+
+Signed-off-by: Ryan Chen <ryan_chen@aspeedtech.com>
+---
+Changes in v8:
+- Patch 1: refine the commit message as suggested by the reviewer.
+- Rename struct aspeed_edac to struct driver_priv and struct
+  aspeed_edac_chip to struct aspeed_mc, together with the variables
+  and tables that go with them.
+- Name the interrupt handlers and the enable functions after the SoC
+  (ast2400_irq_handler, ast2400_set_irq, ast2700_irq_handler) and
+  rename the unlock flag to unlock_needed.
+- Link to v7: https://lore.kernel.org/r/20261130-edac-v7-0-3aaf6d243f07@aspeedtech.com
+
+Changes in v7:
+- Split the three driver patches of v6 into nine, one change each.
+- Patch 4 is new: v6 changed the AST2600 unlock as part of the chip
+  table patch.
+- Patch 8 is new: v6 disabled the interrupts before requesting the
+  line as part of the chip table and AST2700 patches.
+- Rewrite the commit messages in plain English and give only the
+  reason for each change.
+- Move test results out of the commit messages to below the --- line.
+- Drop the aspeed_ prefix from the static functions. aspeed_probe() and
+  aspeed_remove() keep theirs, like the probe and remove functions of
+  the other EDAC drivers.
+- Link to v6: https://lore.kernel.org/r/20261117-edac-v6-0-a2a747b95c3f@aspeedtech.com
+
+Changes in v6:
+- Rebase onto the edac-drivers-aspeed branch of bp.git and drop the five
+  v5 patches applied there (v5 patches 1-5). v5 patches 6-9 are now
+  patches 1-4.
+- Patch 1: use a spinlock_t rather than a raw_spinlock_t for the
+  register lock, as regmap did; the interrupt handler is not
+  IRQF_NO_THREAD. Patches 2 and 3 follow.
+- Patch 1: drop the __guarded_by() annotations and the context analysis
+  opt-in, and assign the register base in probe without taking the
+  lock, so aspeed_probe() no longer mixes scoped_guard() with goto
+  unwinding.
+- Link to v5: https://lore.kernel.org/r/20261007-edac-v5-0-5c31fc5df4cf@aspeedtech.com
+
+Changes in v5:
+- v5 patch 2: register the ECC interrupt with request_irq() instead of
+  devm_request_irq() followed by an explicit free, and keep the
+  interrupt number alongside the driver's other state so
+  aspeed_remove() does not have to call platform_get_irq() again.
+- Link to v4: https://lore.kernel.org/r/20260930-edac-v4-0-c2e526f3ed79@aspeedtech.com
+
+Changes in v4:
+- Put the bug fixes first: the two fixes became v4 patches 1 and 2, the
+  cleanups v4 patches 3 and 4, and the bindings patch moved to v4
+  patch 5 ahead of the AST2700 work.
+- Explain in v4 patch 1 where the grain value comes from, rather than
+  the warning it silences.
+- Drop the Cc: stable tags from the two fixes. Neither meets the bar in
+  Documentation/process/stable-kernel-rules.rst; the Fixes: tags stay.
+- Merge Stefan's step-down patch into v4 patch 9 (now patch 4),
+  keeping the MAINTAINERS entry alive with a reviewer instead of
+  removing it.
+- Link to v3: https://lore.kernel.org/r/20260916-edac-v3-0-23e9ed2fbdf9@aspeedtech.com
+
+Changes in v3:
+- Establish the AST2700 interrupt mask in the driver rather than
+  deriving it from the register's contents: ast2700_set_irq() now
+  writes the mask outright, masking every source and unmasking only
+  the ECC ones, and the mask is established before the interrupt is
+  requested.
+- New patch: add myself as a reviewer for the driver in MAINTAINERS.
+- Tested on an AST2600 with CONFIG_PROVE_LOCKING=y; injected correctable
+  errors are reported from the interrupt handler with no lockdep reports.
+- Link to v2: https://lore.kernel.org/r/20260824-edac-v2-0-c8d8bb693586@aspeedtech.com
+
+Changes in v2:
+- New patch (v5 patch 2, now applied): free the ECC interrupt before
+  the mem_ctl_info in aspeed_remove(). The interrupt is requested with
+  devm_request_irq() and is only released after .remove() has returned,
+  so edac_mc_free() could free the handler's context while the handler
+  was still running on another CPU.
+- Acquire the register lock with the irqsave variant in init_csrows() and
+  in aspeed_probe(). The interrupt handler takes the same lock in hardirq
+  context.
+- Move the dev_dbg() of the interrupt status register out of the
+  raw_spinlock critical section in the interrupt handler.
+- Opt aspeed_edac.o into context analysis in drivers/edac/Makefile. The
+  check is opt-in per object, so without it the __guarded_by() annotation
+  added by the same patch was never actually verified.
+- Return IRQ_NONE from ast2700_dramc_isr() when no ECC interrupt status
+  bit is set; the handler clears only the ECC bits, so unconditionally
+  claiming the interrupt could livelock the level-triggered line.
+- Tested v2 on both AST2600 and AST2700 by injecting a correctable
+  error with the memory controller's ECC error injection; each is
+  reported as a CE with the expected failure address.
+- Link to v1: https://lore.kernel.org/r/20260812-edac-v1-0-03992edea297@aspeedtech.com
+
+---
+Ryan Chen (9):
+      EDAC/aspeed: Add a driver private struct
+      EDAC/aspeed: Replace regmap with direct register access
+      EDAC/aspeed: Put the differences between chips in a table
+      EDAC/aspeed: Don't unlock the interrupt control register on AST2600
+      EDAC/aspeed: Let each chip provide its own interrupt handling
+      EDAC/aspeed: Allow reporting an error without an address
+      EDAC/aspeed: Allow error addresses above 4 GiB
+      EDAC/aspeed: Disable interrupts before requesting the interrupt line
+      EDAC/aspeed: Add AST2700 support
+
+Stefan M Schaeckeler (1):
+      MAINTAINERS: Step down as Aspeed AST2500 EDAC driver maintainer
+
+ CREDITS                                            |   8 +
+ .../bindings/edac/aspeed,ast2400-sdram-edac.yaml   |   2 +-
+ MAINTAINERS                                        |   2 +-
+ drivers/edac/aspeed_edac.c                         | 310 ++++++++++++++-------
+ 4 files changed, 225 insertions(+), 97 deletions(-)
+---
+base-commit: 65d0a904696bae7e99a2c6eef61d4df03bac025f
+change-id: 20260625-edac-8e960e02e7f7
+
+Best regards,
+-- 
+Ryan Chen <ryan_chen@aspeedtech.com>
+
 
