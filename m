@@ -1,101 +1,79 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 999C9606A684
-	for <linux-aspeed@archiver.kernel.org>; Sun,  6 Dec 2026 18:24:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C1F5606A31F
+	for <linux-aspeed@archiver.kernel.org>; Sun,  6 Dec 2026 20:07:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XTac1Y8w
+	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=V7aFt4ni
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jjDD92Kf4z2xLq;
-	Mon, 07 Dec 2026 05:24:57 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::132f"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796581497;
-	cv=none; b=C3etMZL7RmG4UPTYvnHJ4WxSYou116AfS99dWnGcmHaB/+V7Hq/wah3zgcs5Nssd2+PhQkng2bmLn5alwpoiMf1CNTt9irJ00JzXFxNtSP2r+DbgIygiE+hnPpj/weo8wZ9tSikXmQwWqFACCCkro/qabYwQ7MRuhoyPqUCSQYbV0kUJ3CvxFBYh1RJzMvAh1gm6uxWVTGIS3I9QyAb+35z1CicjlMa03xiHRDt4970s1SWVxyOUxzt7qFD697EKfmGxeRwzArIralVOo+7BmK53oYjESu/ACJghPtllX7EowLwwzVIvVsoF0yqXvQ+vdyTKTeSs8HiOuADxLLNHyg==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jjGVh2vjDz2xGr;
+	Mon, 07 Dec 2026 07:07:40 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2a01:4f9:3051:3f93::2"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796587660;
+	cv=none; b=ko4rv1NycQzn1phU6/qNHlTaYCsy5XkqCfVDA661fpA+/0xmmiOpfllakhSBhdMWBPS0Pst5k1nHCXmj05ckwUYk/BIU02bPJvKgnV7BWs5N0ArSx7SXW6CwG6v/0PcxLlY2GfhIphkHwcVCyTiP7TtmcxpzZQ/tyYGQMSwfmnUK/5IyZHTEMf2oYjVdV+3psVHIokjIWhV9aLkntYVaI6ikb2/plXQm1pbCoJrduNh81euiSEX5ax9trYpmPbn8oGs1Pv6usmL2Vc4F06mjZikpPNjqf8ojVCgySmI/mZSM4GWeu3S7qSpBymZ1b0vBbUveOrePuXJRyT7CapMo0w==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796581497; c=relaxed/relaxed;
-	bh=b1qCBNpPrF96AVUvtYxlcpCaDnSRQF9zaJvf4DR4msg=;
-	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version; b=VO/4A6bVo+8INHuaRrb9fMe3p/IjaWISYGCeGsNTGe/NaaYBd7cxrnbbUT5GvbQy6LMz/l+KIzX43+hdKbktfZgAfa+N5Uk9VBZfoaJVj4dgKE25aTYiQ4e59ceLto+OhUIUDWOyl6QK74lC/EAnjjnzkT0R7c+BKS4bpNFCe1NO5k+YU6NMe7MleRGshSXiE9RHiZmhkku15aOTdUHqD470b6wJ0Hp9Mt++LSTHX86rmbVXkWy7IHBV84jrwSy+SQCiyCLODvdBgyDgL7UajR3JexYNpqevvVXkdEE9iJX+/T/OqTxPR8ltYa3NorBC2sG43yuS+/zXlYUA8LJMRg==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XTac1Y8w; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::132f; helo=mail-dy1-x132f.google.com; envelope-from=prasanth.padarthi10@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+	t=1796587660; c=relaxed/relaxed;
+	bh=ibO1KLSVp0TV2Nte6DHk/vbvBTopAQHp5jYdzVqmnHQ=;
+	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To; b=FI1KvWS03sg2zqpLGzu710Zo9+QjGxIuXbz1ChFCmJXxauGf1Q6+1UpufWA/cBjLULHnvyajsPYwGzoJilNDha7Ou3oDgRTIu/tvWYM2wVUlASNq6B02OYguQuSBcx49DEUz2rmTHM6sGE++h32w1Rf828WH8PauZQdOY+up5UPAdBjc2qasP1bei4MASIITB/axjI2IjXYjUleKT63xYimNrH7qNnt9TiPge31H5zYrNZ5F954WXQPo8px9ORwRMjAmEwN8+3lpPdeSSSbKVRFCfHZObvTRkn/b7yBQ8E+c1qFfiYW/JdVZPJURA/W9SCxjw3VNYHlzPsfrDzsF+Q==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=alien8.de; dkim=pass (4096-bit key; unprotected) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=V7aFt4ni; dkim-atps=neutral; spf=pass (client-ip=2a01:4f9:3051:3f93::2; helo=mail.alien8.de; envelope-from=bp@alien8.de; receiver=lists.ozlabs.org) smtp.mailfrom=alien8.de
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=alien8.de
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XTac1Y8w;
+	dkim=pass (4096-bit key; unprotected) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=V7aFt4ni;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2607:f8b0:4864:20::132f; helo=mail-dy1-x132f.google.com; envelope-from=prasanth.padarthi10@gmail.com; receiver=lists.ozlabs.org)
-Received: from mail-dy1-x132f.google.com (mail-dy1-x132f.google.com [IPv6:2607:f8b0:4864:20::132f])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=alien8.de (client-ip=2a01:4f9:3051:3f93::2; helo=mail.alien8.de; envelope-from=bp@alien8.de; receiver=lists.ozlabs.org)
+Received: from mail.alien8.de (mail.alien8.de [IPv6:2a01:4f9:3051:3f93::2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jjDD847hHz2xDD
-	for <linux-aspeed@lists.ozlabs.org>; Mon, 07 Dec 2026 05:24:56 +1100 (AEDT)
-Received: by mail-dy1-x132f.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso5789065eec.0
-        for <linux-aspeed@lists.ozlabs.org>; Sun, 06 Dec 2026 10:24:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796581495; x=1797186295; darn=lists.ozlabs.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=b1qCBNpPrF96AVUvtYxlcpCaDnSRQF9zaJvf4DR4msg=;
-        b=XTac1Y8wjMZXEOYl9kP9vEhyRBrrddkQja+etsy7Kf7AAtgj+FEBEyoYxG7geSWFK3
-         eaxN0NtkYXteLrhaFb1B8107c8IpG7NrrvYFK+j2Dm4mrsNcQHh545lUKN7lfViRUP/m
-         rBEkZS3SMWQ7WRuvqqQmxB28P2OVPTcyG/ldYHhGsTtdhHlLe1HthYRxtJaN0Q9uXnJ+
-         0Yt9LrjxFQpWHFOdKcutVQc4Hm0aWtlkCaMUhuuXhZwIch3JJP1FJ2TGWLF3hHq1O7ok
-         CAFluiht/v1gcxQT8FRtVzNMaT5a024Cjqlzg3H6CVVniu4W8h/PZay1+3v6TI47mOD8
-         l8Pg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796581495; x=1797186295;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=b1qCBNpPrF96AVUvtYxlcpCaDnSRQF9zaJvf4DR4msg=;
-        b=ScQ+5AvF1KgpmVBCO3x0xVlQ7KeNSZfndD1mSM/8CvFl+iK7L2LpqkfAAtQWoxmE6z
-         E+LKqUhw2t1kvNFKBPuKSradhrSyF5y/aiRk1QKA4RxqakSwRvbXO2ff/dC5svT04P8G
-         orBMWWiddRgI4cNhj+pva4KP9qOiHK7mhrDPQUZOEqjrIGD8aGLyKxeAE2XWNIt42C5G
-         EVzL2RKN6gvRqmE1PSgppJYtGkCgWVelsa5Vz/VhMnlGMjEqR1heYyRzmWZq1Zz3fHja
-         JC6xIGcRtBpvKn4P52YqicASnq3c+rXUyFKxNzwMI1I9fASqZIY2H/sCRGkSfy0v9jFI
-         MKbw==
-X-Forwarded-Encrypted: i=1; AL+hErHWcNKgdudN/q8OH3mS46MqgYemd55QpFkj4JHiFioQ6rcs7eL7HC+/lLWLmu+Ck68Nw5TguWMOz4hEABk=@lists.ozlabs.org
-X-Gm-Message-State: AB4q+uHtNn4sSV+Pf733VI5mh6IT9vO5BG0/wTHzECVSxZxYOt0SMJvo
-	5IlQQi9tBwmFwlWeEWGXogZQRqzMFGNnNL+qbC7yp2lzFGbHuyAgV7/V
-X-Gm-Gg: AZFdTZc/b/OEu4VNFZESor3MhGmc2RGOHDZKilTfkzBqp2izQpkmD4eRGMlOZTbMrIv
-	ju4/eCq1RvS2l0qniV0j0dAhDoS2Db8N3OVjo9E4A74s4HlqwYQmtmGVPl766hEMNLaCwOXcw6L
-	/Fp87yVL/I72gDC+bIU4OdYOPdqgU5IyKaY/L1zIjhg9iZKJgIdPFmpBNbpu39KiVDCEstK8cw3
-	pUTELxlJtIpwSrVf4ywkrvjnReaxkUQvJ+ZYk+S32OR73Pyan94A2i3cZitzH6voHO/K3ayKZt0
-	DXsGThMn4/+oMTvb5tkuBchSFfw0yLW1BSDIJio6O8HKB3U9wg2ZktpFVj8gDhpH81O8rslNT86
-	tqcz+IEyr3iiQrGq4PuzIT6Xy5hOzj3vxB1vYLJR8AMFzLY8+CrKOqzELVokXiEafWMICOsoNG2
-	znYyCrSmrmh2IT3Dw37IwTGY0l8YVyWDEqAWVXIF6xNdrSXB3an0sMwFbcZIbJa85XhVVD/qu2+
-	DsRPCuKZIrdkJScnysiArF28B5vKkZqRBxI/Z9rkhDrhHBEIX94gWWwRCS2y9kC17RWP1i0Mr47
-	OxRxgz7NbcyLw17uj25asN7CSqruUGryJN9+cHn2jkPm0dQ=
-X-Received: by 2002:a05:693c:8843:b0:381:c532:3d88 with SMTP id 5a478bee46e88-3875212ff71mr9425800eec.23.1796581494501;
-        Sun, 06 Dec 2026 10:24:54 -0800 (PST)
-Received: from debian.prasanth ([103.175.135.204])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bdedbsm33301315eec.12.2026.12.06.10.24.50
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 10:24:54 -0800 (PST)
-From: Prasanth Kumar Padarthi <prasanth.padarthi10@gmail.com>
-To: linux-remoteproc@vger.kernel.org
-Cc: Bjorn Andersson <andersson@kernel.org>,
-	Mathieu Poirier <mathieu.poirier@linaro.org>,
-	Rob Herring <robh@kernel.org>,
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jjGVd3qVqz2xDD
+	for <linux-aspeed@lists.ozlabs.org>; Mon, 07 Dec 2026 07:07:37 +1100 (AEDT)
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id AA03240E023A;
+	Sun,  6 Dec 2026 20:07:22 +0000 (UTC)
+X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
+Authentication-Results: mail.alien8.de (amavisd-new); dkim=pass (4096-bit key)
+	header.d=alien8.de
+Received: from mail.alien8.de ([127.0.0.1])
+	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
+	with ESMTP id kuFrBS4PxkaY; Sun,  6 Dec 2026 20:07:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
+	t=1796587638; bh=ibO1KLSVp0TV2Nte6DHk/vbvBTopAQHp5jYdzVqmnHQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=V7aFt4niUNXnbsjYGsLz/yvqxO3Itgrmq0F12dV4TwK06EkDfJ0K/G6HP/iF7pNnf
+	 nOyawU2Ey7yao9FPk/XUWyuP9LapRBDbt8Bx+rOk33L57PlmKVeug/bOxrzXTCvD4p
+	 y9lVOLMGa4Q7ttVN0HfYe7bqfeooCMX692o9O0NTFvx5VbiF4JAAR1PCiYW07cKZ9c
+	 BvaZvvRTKfwxqUVmaSrWqqSmPJ892QMTJYtn2SZcTYTlKoJjIpZ8X0SGnADr2YNdI4
+	 eN6vponWVytsWHO3Pq09VBhmngGHwQUp7RXAZ3eQUTXlP/OKFbD8tQgKlh0T9u148x
+	 DYEENDOm9NGuu8+Vjj9kFP/9wUTLoxVUVyJQ1ofx+xxYrf0zibB9/DqjWlez4PGFkE
+	 McTuKQH7hjs1nnxzdWKzGFFjzfNmYoAaOSGcffLJS0pl8NDfzeNLtYFoRlkJmweL6+
+	 FU43NN3V3tNcIgdyyFfH+fRDCc7TkMOXtHXR1UagR2vcwJDXwTguIqgIMCIuy1TNNV
+	 a4611i8jBsfjyyGZEKtt0hxixMSmJkqzYRiPhGFjCT+67cghe/XdOgcJ+89sFn12GG
+	 Xsz7K9t2aLcufcVw0qfZL11ilMmQcQGf9ernCBZfLmXLlbSonQfwiklzQHhbAnKO4E
+	 nzxZYECNUZCLTzFmApGb7F0A=
+Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::2b])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
+	(No client certificate requested)
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 4C96440E01B5;
+	Sun,  6 Dec 2026 20:07:04 +0000 (UTC)
+Date: Sun, 6 Dec 2026 12:07:01 -0800
+From: Borislav Petkov <bp@alien8.de>
+To: Ryan Chen <ryan_chen@aspeedtech.com>
+Cc: Stefan Schaeckeler <sschaeck@cisco.com>, Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Joel Stanley <joel@jms.id.au>,
+	Conor Dooley <conor+dt@kernel.org>, Joel Stanley <joel@jms.id.au>,
 	Andrew Jeffery <andrew@codeconstruct.com.au>,
-	Ryan Chen <ryan_chen@aspeedtech.com>,
-	Billy Tsai <billy_tsai@aspeedtech.com>,
-	Shuah Khan <shuah@kernel.org>,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-aspeed@lists.ozlabs.org,
-	linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: [RFC PATCH v1 6/6] ARM: dts: aspeed: Add opt-in B650D4U SSP lab DTB
-Date: Sun,  6 Dec 2026 23:53:04 +0530
-Message-ID: <20261206182304.105150-7-prasanth.padarthi10@gmail.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261206182304.105150-1-prasanth.padarthi10@gmail.com>
-References: <20261206182304.105150-1-prasanth.padarthi10@gmail.com>
+	Tony Luck <tony.luck@intel.com>,
+	Billy Tsai <billy_tsai@aspeedtech.com>, devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, linux-aspeed@lists.ozlabs.org,
+	linux-kernel@vger.kernel.org, linux-edac@vger.kernel.org
+Subject: Re: [PATCH v8 06/10] EDAC/aspeed: Allow reporting an error without
+ an address
+Message-ID: <20261206200701.GCaxXAZcRS625bMHbj@fat_crate.local>
+References: <20261205-edac-v8-0-8a27981a6053@aspeedtech.com>
+ <20261205-edac-v8-6-8a27981a6053@aspeedtech.com>
 X-Mailing-List: linux-aspeed@lists.ozlabs.org
 List-Id: <linux-aspeed.lists.ozlabs.org>
 List-Help: <mailto:linux-aspeed+help@lists.ozlabs.org>
@@ -109,58 +87,130 @@ List-Subscribe: <mailto:linux-aspeed+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261205-edac-v8-6-8a27981a6053@aspeedtech.com>
 X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add an explicitly built lab DTB with a dynamic, no-map SSP DDR
-reservation. Keep the search window below the CMA ranges observed on
-the B650D4U and let memblock select an available base.
+On Sat, Dec 05, 2026 at 08:53:38AM +0800, Ryan Chen wrote:
+> Prepare for the AST2700, which has only one failure address register
+> for both corrected and uncorrected errors. When both happen at once,
+> one of them has to be reported without an address.
+> 
+> Signed-off-by: Ryan Chen <ryan_chen@aspeedtech.com>
+> ---
+>  drivers/edac/aspeed_edac.c | 38 +++++++++++++++++++++++---------------
+>  1 file changed, 23 insertions(+), 15 deletions(-)
 
-Signed-off-by: Prasanth Kumar Padarthi <prasanth.padarthi10@gmail.com>
----
- .../aspeed-bmc-asrock-b650d4u-ssp-lab.dts     | 26 +++++++++++++++++++
- 1 file changed, 26 insertions(+)
- create mode 100644 arch/arm/boot/dts/aspeed/aspeed-bmc-asrock-b650d4u-ssp-lab.dts
+Does that work too?
 
-diff --git a/arch/arm/boot/dts/aspeed/aspeed-bmc-asrock-b650d4u-ssp-lab.dts b/arch/arm/boot/dts/aspeed/aspeed-bmc-asrock-b650d4u-ssp-lab.dts
-new file mode 100644
-index 000000000000..c4f96953fa3f
---- /dev/null
-+++ b/arch/arm/boot/dts/aspeed/aspeed-bmc-asrock-b650d4u-ssp-lab.dts
-@@ -0,0 +1,26 @@
-+// SPDX-License-Identifier: GPL-2.0
+diff --git a/drivers/edac/aspeed_edac.c b/drivers/edac/aspeed_edac.c
+index bc5f4b22f2fd..257d9d50cdf6 100644
+--- a/drivers/edac/aspeed_edac.c
++++ b/drivers/edac/aspeed_edac.c
+@@ -39,6 +39,12 @@ struct aspeed_mc {
+ 	enum mem_type dram_type[2];
+ 	unsigned long mtype_cap;
+ 	bool unlock_needed;
 +
-+#include "aspeed-bmc-asrock-b650d4u.dts"
++	/*
++	 * Chip has a single error address register so on multiple-error
++	 * reports only one address can be reported.
++	 */
++	bool single_addr_reg;
+ 	irqreturn_t (*irq_handler)(int irq, void *arg);
+ 	void (*set_irq)(struct driver_priv *priv, bool enable);
+ };
+@@ -78,6 +84,8 @@ static void mcr_update_bits(struct driver_priv *priv, u32 reg, u32 mask,
+ static void count_rec(struct mem_ctl_info *mci, u8 rec_cnt, u32 rec_addr)
+ {
+ 	struct csrow_info *csrow = mci->csrows[0];
++	struct driver_priv *priv = mci->pvt_info;
++	const struct aspeed_mc *mc = priv->mc;
+ 	u32 page, offset, syndrome;
+ 
+ 	if (!rec_cnt)
+@@ -85,16 +93,20 @@ static void count_rec(struct mem_ctl_info *mci, u8 rec_cnt, u32 rec_addr)
+ 
+ 	/* report first few errors (if there are) */
+ 	/* note: no addresses are recorded */
+-	if (rec_cnt > 1) {
++	if (rec_cnt > 1 || mc->single_addr_reg) {
+ 		/* page, offset and syndrome are not available */
+ 		page = 0;
+ 		offset = 0;
+ 		syndrome = 0;
+-		edac_mc_handle_error(HW_EVENT_ERR_CORRECTED, mci, rec_cnt-1,
++		edac_mc_handle_error(HW_EVENT_ERR_CORRECTED, mci,
++				     !mc->single_addr_reg ? rec_cnt - 1 : rec_cnt,
+ 				     page, offset, syndrome, 0, 0, -1,
+ 				     "address(es) not available", "");
+ 	}
+ 
++	if (mc->single_addr_reg)
++		return;
 +
-+/ {
-+	model = "ASRock Rack B650D4U BMC (SSP lab)";
-+
-+	reserved-memory {
-+		ssp_memory: ssp-memory {
-+			/*
-+			 * SDK window size and alignment. Keep the allocation
-+			 * below the live board's video and graphics CMA pools.
-+			 */
-+			size = <0x02000000>;
-+			alignment = <0x01000000>;
-+			alloc-ranges = <0x80000000 0x1c000000>;
-+			no-map;
-+		};
-+	};
-+
-+	secondary-service-processor {
-+		compatible = "aspeed,ast2600-ssp";
-+		aspeed,scu = <&syscon>;
-+		memory-region = <&ssp_memory>;
-+	};
-+};
+ 	/* report last error */
+ 	/* note: rec_addr is the last recoverable error addr */
+ 	page = rec_addr >> PAGE_SHIFT;
+@@ -106,10 +118,11 @@ static void count_rec(struct mem_ctl_info *mci, u8 rec_cnt, u32 rec_addr)
+ 			     0, 0, -1, "", "");
+ }
+ 
+-static void count_un_rec(struct mem_ctl_info *mci, u8 un_rec_cnt,
+-			 u32 un_rec_addr)
++static void count_un_rec(struct mem_ctl_info *mci, u8 un_rec_cnt, u32 un_rec_addr)
+ {
+ 	struct csrow_info *csrow = mci->csrows[0];
++	struct driver_priv *priv = mci->pvt_info;
++	const struct aspeed_mc *mc = priv->mc;
+ 	u32 page, offset, syndrome;
+ 
+ 	if (!un_rec_cnt)
+@@ -117,22 +130,25 @@ static void count_un_rec(struct mem_ctl_info *mci, u8 un_rec_cnt,
+ 
+ 	/* report 1. error */
+ 	/* note: un_rec_addr is the first unrecoverable error addr */
+-	page = un_rec_addr >> PAGE_SHIFT;
+-	offset = un_rec_addr & ~PAGE_MASK;
+-	/* syndrome is not available */
+-	syndrome = 0;
+-	edac_mc_handle_error(HW_EVENT_ERR_UNCORRECTED, mci, 1,
+-			     csrow->first_page + page, offset, syndrome,
+-			     0, 0, -1, "", "");
++	if (!mc->single_addr_reg) {
++		page = un_rec_addr >> PAGE_SHIFT;
++		offset = un_rec_addr & ~PAGE_MASK;
++		/* syndrome is not available */
++		syndrome = 0;
++		edac_mc_handle_error(HW_EVENT_ERR_UNCORRECTED, mci, 1,
++				     csrow->first_page + page, offset, syndrome,
++				     0, 0, -1, "", "");
++	}
+ 
+ 	/* report further errors (if there are) */
+ 	/* note: no addresses are recorded */
+-	if (un_rec_cnt > 1) {
++	if (un_rec_cnt > 1 || mc->single_addr_reg) {
+ 		/* page, offset and syndrome are not available */
+ 		page = 0;
+ 		offset = 0;
+ 		syndrome = 0;
+-		edac_mc_handle_error(HW_EVENT_ERR_UNCORRECTED, mci, un_rec_cnt-1,
++		edac_mc_handle_error(HW_EVENT_ERR_UNCORRECTED, mci,
++				     !mc->single_addr_reg ? un_rec_cnt - 1 : un_rec_cnt,
+ 				     page, offset, syndrome, 0, 0, -1,
+ 				     "address(es) not available", "");
+ 	}
+
 -- 
-2.47.3
+Regards/Gruss,
+    Boris.
 
+https://people.kernel.org/tglx/notes-about-netiquette
 
