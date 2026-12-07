@@ -2,52 +2,73 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E18E606A31D
-	for <linux-aspeed@archiver.kernel.org>; Mon,  7 Dec 2026 23:06:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9B01606A31D
+	for <linux-aspeed@archiver.kernel.org>; Mon,  7 Dec 2026 23:36:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CFv+Rhfw
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=iTszmovp
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jjyQn1kW8z2yCr;
-	Tue, 08 Dec 2026 10:06:41 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.234.252.31
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796661778;
-	cv=none; b=US0hZL5fmlFo/NesUCqLY/4UpnRZ9kkTafpw9AtZjMny0TwK5FTKE3JPiwB2NQQHgpEF+fRH/zXIwIAolErbgGhDIBSnixugJzic1ln2U4XTg1GI0WNcZSgziXfwFe4iBGXW7N7F4xZVwwx4rrawY6QtouSICDNEOxlkK1EXSe2tyFmoVOJDE/Qvo8moRJzjhznQrzOZAOSt43kzVcybFg8UKQRFVDzwjpwZw0WrNlhxMjwZTCkMwxEFBPJ0nSR5BXenNZnYbkj09yOYlTbO5WP106jd4SySz9M4GQb/qr/tdDNRfIehYK7G6VAMbhy6PxwTiQsSFNP0TtmzjfQ0ug==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jjz4z1rGNz2y71;
+	Tue, 08 Dec 2026 10:36:19 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=44.202.169.37
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796686579;
+	cv=none; b=e/DtvguzweozURlyk5zQnvo6WyS7QAQWhTj04PUfPPz5N96daCPzUwhy+qu2lO94C8xoJQUPiwAWlx4XmuupF/AqHrOBaVONhgQfo2SOPCQmvAe4WlmPH6JU/IYuStJ17DfPLJHk5gO6D96vh164bcwEaUWy/WAapMQYLlk5dVWHmyD1uDW2Sz28Eu9Nr7UOu8ttM4gWT7yv+eiy+/yRIJxeWgB4L7AyVvwsfOsnxZr8o7COJuJCXl7cgHuKIFF0mOUOXuMFlJetEUbnqwKDkIUR7vYvzow4XZvV8DfHHABgZUnnGB38IEba/61OKqQIfb+Lv9YB/jzceyLYjrccqA==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796661778; c=relaxed/relaxed;
-	bh=9a18Zac1ln5V5V/DmA3RXKiesBnK9IFQ9biU2BUbAgE=;
-	h=From:Date:Subject:MIME-Version:Content-Type:Message-Id:References:
-	 In-Reply-To:To:Cc; b=oD73PW6I5zcc47qw3q68TTtPb8qoX4GzpPhukKNepf4VsxRqZWNt0WII5erpOQChzsq3IFOT+pqEryomc5nSrIvqllyvxcjD+3d5ATwQELk4N+H1B9N7kaoQGvaVlIGZCDPpilMAIABwMeXW2yxMv0gVPHaf6ljpiaeIo6wv4E8EMTuCTCOHy/Jzf3TBaPUS9ubOKkw4CA1xn8Qv9OP4C9k6hJAtc1L0XbNRswT4eXm+U+B4hpv7XS0YzUih9S0chnzHQ33RO1pPZFx9iIQ4zKOHnqvkJELRaxh9qLSRcvwp0ACbA7eqytTo3sgFsyRR1+MMEz1YvxlMdZPDWBC5yw==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CFv+Rhfw; dkim-atps=neutral; spf=pass (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=konradybcio@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
+	t=1796686579; c=relaxed/relaxed;
+	bh=jpeUG+N236pv4R85CHcm438YIPBFOKZvFS7Sj7usU+g=;
+	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To; b=OqPJAyOVxvGlnlMYsP/z4Gwt0ZvjGyLGzU9lCGSczynz7eBT7HtcMqyCDpxums47vrcepH0uWO1h3MIUEmTsYsHwQdoYyfYsAnCs15ICRqmRiY/igBEGKFKYU0QicnLYrH/MVuAUf1yDqgkBem/KHeUWeADa/y4OesfADGSPrJ5JPbOnlotRbdBHQbpXy5j9iDD6h0UiDhTqCOLHNdis8qV7JwyUbMXKfznj53x+pBQH/DvDnYbyyoSTCDwN0q/2Npkr3Uicj3KZNp6RUuxlNRvXKF/QUNOlOv00JsFIg0i8viWNWjR7Vn2FnZ8ErJ9mcuv0x1Qx/TkZAkkYqBOuUA==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=none (p=none dis=none) header.from=roeck-us.net; dkim=pass (2048-bit key; unprotected) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=iTszmovp; dkim-atps=neutral; spf=softfail (client-ip=44.202.169.37; helo=omta038.useast.a.cloudfilter.net; envelope-from=linux@roeck-us.net; receiver=lists.ozlabs.org) smtp.mailfrom=roeck-us.net
+Authentication-Results: lists.ozlabs.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CFv+Rhfw;
+	dkim=pass (2048-bit key; unprotected) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=iTszmovp;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=konradybcio@kernel.org; receiver=lists.ozlabs.org)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519)
+Authentication-Results: lists.ozlabs.org; spf=softfail (domain owner discourages use of this host) smtp.mailfrom=roeck-us.net (client-ip=44.202.169.37; helo=omta038.useast.a.cloudfilter.net; envelope-from=linux@roeck-us.net; receiver=lists.ozlabs.org)
+X-Greylist: delayed 339 seconds by postgrey-1.37 at boromir; Tue, 08 Dec 2026 10:36:16 AEDT
+Received: from omta038.useast.a.cloudfilter.net (omta038.useast.a.cloudfilter.net [44.202.169.37])
+	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jjnw14QM1z2xSS
-	for <linux-aspeed@lists.ozlabs.org>; Tue, 08 Dec 2026 03:42:57 +1100 (AEDT)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 08862442BC;
-	Mon,  7 Dec 2026 16:42:56 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BCE1B1F00936;
-	Mon,  7 Dec 2026 16:42:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796661775;
-	bh=9a18Zac1ln5V5V/DmA3RXKiesBnK9IFQ9biU2BUbAgE=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=CFv+RhfwBBybFi579RJldd3XPKMxwz0ZeHJvd9idRjVmkA083xCkGRGg4eLBAYbcq
-	 Ltw+IXUSS86hqzeMupLGArnzXg+vyuhrFFHsJB44INwzc2kdO44sGQDrcGZ19AGJpN
-	 g0cJb/+MNAefxGbtafqd9oY2pNu0ExiA9HGdq/mbDWamv6rir1jEsO61tuJ4vtc5QQ
-	 AtlE4S+fqrzNHhx5j+bhWXOadiWwUp2+SYNfgg4KFzPaZSDKbDKq7PJtE2nHJq8Ogu
-	 8DQflPqApezwewOXGV0CfKsUBi02xp+Gb9SN/xa80svAK6SrhXLsqJMLYMLST0y294
-	 l0yk6yGB55prg==
-From: Konrad Dybcio <konradybcio@kernel.org>
-Date: Mon, 07 Dec 2026 17:40:43 +0100
-Subject: [PATCH RFT 06/19] clk: milbeaut: Pass struct device * in clock
- registration
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jjz4w4pYmz2xSF
+	for <linux-aspeed@lists.ozlabs.org>; Tue, 08 Dec 2026 10:36:16 +1100 (AEDT)
+Received: from eig-obgw-5002b.ext.cloudfilter.net ([10.0.29.226])
+	by cmsmtp with ESMTPS
+	id agkcx7HpHV16Iai8kxnv1O; Mon, 07 Dec 2026 23:29:02 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id ai8jxtMoS2M28ai8jxNGXn; Mon, 07 Dec 2026 23:29:01 +0000
+X-Authority-Analysis: v=2.4 cv=ff+ty1QF c=1 sm=1 tr=0 ts=6b17413d
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10
+ a=utsJVfWauTlvaXfUhzYA:9 a=CjuIK1q_8ugA:10 a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
+	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
+	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
+	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=jpeUG+N236pv4R85CHcm438YIPBFOKZvFS7Sj7usU+g=; b=iTszmovphyd51RKMeghuNAPotX
+	q6py9bFjPzBxfP28p2mP7Pc8bXvF8lQ+wBbnY3ZvCTJ7Jd6BtxSZPikOtFHh8qy8wu2rGvZVPO/Zj
+	9+0mUzezuTYUWgUR7+8ysgDyY7tXb6GCZBGNsktl91CwnH9m0isbfqtdWjTSxvqCuGiSQeJ3emC+8
+	CT0Yha7XYFmobIIIWdqH6WO9rVc+KA8RujEFjU3nTHHkqMejyB/Dvx4gLRZx93IrE5Aqllt1IcyrG
+	+KGbyPeXGDU9aoLyIQ8/tU96lViq5OAZ7wl43N2n5ZGja1ycDN0TDHGuznsvffBA8AaMC7utNh5cB
+	ZMfhRK+g==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:39952 helo=server.roeck-us.net)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xai8j-00000000PSM-01Mg;
+	Tue, 08 Dec 2026 04:59:01 +0530
+Date: Mon, 7 Dec 2026 15:29:00 -0800
+From: Guenter Roeck <linux@roeck-us.net>
+To: Weidong Wang <weidongw@illinois.edu>
+Cc: Joel Stanley <joel@jms.id.au>,
+	Andrew Jeffery <andrew@codeconstruct.com.au>,
+	Ryan Chen <ryan_chen@aspeedtech.com>,
+	Billy Tsai <billy_tsai@aspeedtech.com>, linux-hwmon@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, linux-aspeed@lists.ozlabs.org
+Subject: Re: [PATCH] hwmon: (aspeed-g6-pwm-tach) Clamp duty cycle before
+ scaling by clk_rate
+Message-ID: <0dcae927-2878-4470-86ff-be40e4ac5dbe@roeck-us.net>
+References: <20261206-kbug-l1991-v1-1-ead3dca0b25b@illinois.edu>
 X-Mailing-List: linux-aspeed@lists.ozlabs.org
 List-Id: <linux-aspeed.lists.ozlabs.org>
 List-Help: <mailto:linux-aspeed+help@lists.ozlabs.org>
@@ -61,173 +82,53 @@ List-Subscribe: <mailto:linux-aspeed+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-topic-clk_chore_nulldev-v1-6-c6e928b44ea4@oss.qualcomm.com>
-References: <20261207-topic-clk_chore_nulldev-v1-0-c6e928b44ea4@oss.qualcomm.com>
-In-Reply-To: <20261207-topic-clk_chore_nulldev-v1-0-c6e928b44ea4@oss.qualcomm.com>
-To: "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>, 
- Ryan Chen <ryan_chen@aspeedtech.com>, Joel Stanley <joel@jms.id.au>, 
- Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, 
- Andrew Jeffery <andrew@codeconstruct.com.au>, 
- Billy Tsai <billy_tsai@aspeedtech.com>, 
- Tan Siewert <tan.siewert@9elements.com>, 
- Manivannan Sadhasivam <mani@kernel.org>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- Taichi Sugaya <sugaya.taichi@socionext.com>, 
- Takao Orito <orito.takao@socionext.com>, 
- =?utf-8?q?Duje_Mihanovi=C4=87?= <duje@dujemihanovic.xyz>, 
- Andrew Lunn <andrew@lunn.ch>, Gregory Clement <gregory.clement@bootlin.com>, 
- Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>, 
- Nobuhiro Iwamatsu <nobuhiro.iwamatsu.x90@mail.toshiba>, 
- Abel Vesa <abelvesa@kernel.org>, Peng Fan <peng.fan@nxp.com>, 
- Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>, 
- Pengutronix Kernel Team <kernel@pengutronix.de>, 
- Fabio Estevam <festevam@gmail.com>, Santosh Shilimkar <ssantosh@kernel.org>, 
- Martin Tuma <martin.tuma@digiteqautomotive.com>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>, 
- Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
- Lee Jones <lee@kernel.org>, Jiawen Wu <jiawenwu@trustnetic.com>, 
- Mengyuan Lou <mengyuanlou@net-swift.com>, 
- Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Linus Walleij <linusw@kernel.org>, 
- Thierry Reding <thierry.reding@kernel.org>, 
- Jonathan Hunter <jonathanh@nvidia.com>, 
- Geert Uytterhoeven <geert+renesas@glider.be>, 
- Magnus Damm <magnus.damm@gmail.com>, Krzysztof Kozlowski <krzk@kernel.org>, 
- Sylwester Nawrocki <s.nawrocki@samsung.com>, 
- Chanwoo Choi <cw00.choi@samsung.com>, 
- Peter Griffin <peter.griffin@linaro.org>, 
- Alim Akhtar <alim.akhtar@samsung.com>, Nishanth Menon <nm@ti.com>
-Cc: linux-acpi@vger.kernel.org, linux-clk@vger.kernel.org, 
- linux-aspeed@lists.ozlabs.org, linux-arm-kernel@lists.infradead.org, 
- linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org, 
- imx@lists.linux.dev, linux-media@vger.kernel.org, mfd@lists.linux.dev, 
- netdev@vger.kernel.org, linux-gpio@vger.kernel.org, 
- linux-tegra@vger.kernel.org, linux-renesas-soc@vger.kernel.org, 
- linux-samsung-soc@vger.kernel.org, 
- Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796661650; l=3808;
- i=konrad.dybcio@oss.qualcomm.com; s=20230215; h=from:subject:message-id;
- bh=RKJiYD3AF+kVQ6PujLly028dPKITUht+fB7gYvJt9Cc=;
- b=Vh7b4C1jTjN60qTzx66YkhHAlRXpq0N05pd0kI+jEGHxB6CSx0L355NRM0053TzbyOGUBeh+w
- IqtTrYtjTukDCseP8PPVTZUei5Bt872AqtW2gB0Hz0ma9MwOKvDQbeO
-X-Developer-Key: i=konrad.dybcio@oss.qualcomm.com; a=ed25519;
- pk=iclgkYvtl2w05SSXO5EjjSYlhFKsJ+5OSZBjOkQuEms=
-X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261206-kbug-l1991-v1-1-ead3dca0b25b@illinois.edu>
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - lists.ozlabs.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xai8j-00000000PSM-01Mg
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:39952
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 49
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfLOZmJu4ny937l8QF6RSDSAZh8/xihxw2/Q+gyNNUvKMMElvBh0rTZdznzyVIwbsS5nrL3ZOnF/Ecp/qDWl5L8dsKyNELV2lPIaSaILXDb57+qVtp7zj
+ LSDVjEBtmSYkYyQZzB54wIE3P6yq121YAnKrBWxNF03sKEG6Dth6jNpKrvVj70as3ffUG8INduHbJXzTtEf6wWPH7umQ015QJ5U7H7WcqsjqvVFvvl4DWoer
+X-Spam-Status: No, score=-8.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+On Sun, Dec 06, 2026 at 07:03:42PM -0600, Weidong Wang wrote:
+> From: Weidong Wang <weidongw@illinois.edu>
+> 
+> aspeed_pwm_apply() limits the period to ULLONG_MAX / clk_rate so that
+> the multiplication by clk_rate cannot overflow, but multiplies the
+> unclamped duty cycle by clk_rate. For a very long period and duty cycle
+> the product wraps and a wrong duty point is programmed instead of 100%.
+> 
+> Clamp the duty cycle to the limited period before the multiplication.
+> 
+> Found by a static analysis tool.
+> 
+> Fixes: 7e1449cd15d1 ("hwmon: (aspeed-g6-pwm-tacho): Support for ASPEED g6 PWM/Fan tach")
+> Signed-off-by: Weidong Wang <weidongw@illinois.edu>
 
-Clock registration functions allow the clocks to be associated with
-their provider, e.g. to track their runtime PM state. Pass the nearby
-struct device ptr to enable that.
+Applied.
 
-Signed-off-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
----
- drivers/clk/clk-milbeaut.c | 27 +++++++++++++++------------
- 1 file changed, 15 insertions(+), 12 deletions(-)
-
-diff --git a/drivers/clk/clk-milbeaut.c b/drivers/clk/clk-milbeaut.c
-index 29c1e5f68c7a..d786e2f4f1be 100644
---- a/drivers/clk/clk-milbeaut.c
-+++ b/drivers/clk/clk-milbeaut.c
-@@ -496,7 +496,8 @@ static struct clk_hw *m10v_clk_hw_register_divider(struct device *dev,
- 	return hw;
- }
- 
--static void m10v_reg_div_pre(const struct m10v_clk_div_factors *factors,
-+static void m10v_reg_div_pre(struct device *dev,
-+			     const struct m10v_clk_div_factors *factors,
- 			     struct clk_hw_onecell_data *clk_data,
- 			     void __iomem *base)
- {
-@@ -512,7 +513,7 @@ static void m10v_reg_div_pre(const struct m10v_clk_div_factors *factors,
- 	else
- 		write_valid_reg = NULL;
- 
--	hw = m10v_clk_hw_register_divider(NULL, factors->name,
-+	hw = m10v_clk_hw_register_divider(dev, factors->name,
- 					  factors->parent_name,
- 					  CLK_SET_RATE_PARENT,
- 					  base + factors->offset,
-@@ -525,7 +526,8 @@ static void m10v_reg_div_pre(const struct m10v_clk_div_factors *factors,
- 		clk_data->hws[factors->onecell_idx] = hw;
- }
- 
--static void m10v_reg_fixed_pre(const struct m10v_clk_div_fixed_data *factors,
-+static void m10v_reg_fixed_pre(struct device *dev,
-+			       const struct m10v_clk_div_fixed_data *factors,
- 			       struct clk_hw_onecell_data *clk_data,
- 			       const char *parent_name)
- {
-@@ -533,20 +535,21 @@ static void m10v_reg_fixed_pre(const struct m10v_clk_div_fixed_data *factors,
- 	const char *pn = factors->parent_name ?
- 				factors->parent_name : parent_name;
- 
--	hw = clk_hw_register_fixed_factor(NULL, factors->name, pn, 0,
-+	hw = clk_hw_register_fixed_factor(dev, factors->name, pn, 0,
- 					  factors->mult, factors->div);
- 
- 	if (factors->onecell_idx >= 0)
- 		clk_data->hws[factors->onecell_idx] = hw;
- }
- 
--static void m10v_reg_mux_pre(const struct m10v_clk_mux_factors *factors,
--			       struct clk_hw_onecell_data *clk_data,
--			       void __iomem *base)
-+static void m10v_reg_mux_pre(struct device *dev,
-+			     const struct m10v_clk_mux_factors *factors,
-+			     struct clk_hw_onecell_data *clk_data,
-+			     void __iomem *base)
- {
- 	struct clk_hw *hw;
- 
--	hw = m10v_clk_hw_register_mux(NULL, factors->name,
-+	hw = m10v_clk_hw_register_mux(dev, factors->name,
- 				      factors->parent_names,
- 				      factors->num_parents,
- 				      CLK_SET_RATE_PARENT,
-@@ -573,15 +576,15 @@ static int m10v_clk_probe(struct platform_device *pdev)
- 	parent_name = of_clk_get_parent_name(np, 0);
- 
- 	for (id = 0; id < ARRAY_SIZE(m10v_div_factor_data); ++id)
--		m10v_reg_div_pre(&m10v_div_factor_data[id],
-+		m10v_reg_div_pre(dev, &m10v_div_factor_data[id],
- 				 m10v_clk_data, base);
- 
- 	for (id = 0; id < ARRAY_SIZE(m10v_div_fixed_data); ++id)
--		m10v_reg_fixed_pre(&m10v_div_fixed_data[id],
-+		m10v_reg_fixed_pre(dev, &m10v_div_fixed_data[id],
- 				   m10v_clk_data, parent_name);
- 
- 	for (id = 0; id < ARRAY_SIZE(m10v_mux_factor_data); ++id)
--		m10v_reg_mux_pre(&m10v_mux_factor_data[id],
-+		m10v_reg_mux_pre(dev, &m10v_mux_factor_data[id],
- 				 m10v_clk_data, base);
- 
- 	for (id = 0; id < M10V_NUM_CLKS; id++) {
-@@ -644,7 +647,7 @@ static void __init m10v_cc_init(struct device_node *np)
- 	 * fixed factor.
- 	 */
- 	for (id = 0; id < ARRAY_SIZE(m10v_pll_fixed_data); ++id)
--		m10v_reg_fixed_pre(&m10v_pll_fixed_data[id],
-+		m10v_reg_fixed_pre(NULL, &m10v_pll_fixed_data[id],
- 				   m10v_clk_data, parent_name);
- 
- 	/*
-
--- 
-2.56.1
-
+Thanks,
+Guenter
 
