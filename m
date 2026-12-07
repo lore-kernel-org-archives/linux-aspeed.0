@@ -2,51 +2,51 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B17D606A31D
-	for <linux-aspeed@archiver.kernel.org>; Mon,  7 Dec 2026 23:06:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1332606A31D
+	for <linux-aspeed@archiver.kernel.org>; Mon,  7 Dec 2026 23:06:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ScSxKIQQ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fq3Ql0z2
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jjyQk1t9Qz2y71;
-	Tue, 08 Dec 2026 10:06:38 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.234.252.31
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796661869;
-	cv=none; b=oRYyqlLqzg83AtlbMDFnCm/DUiHTv2x5dfF7xDsAsYL+6gDnGX+l1i6wwt3Sh7XE90XNgZpj0jftgKASlNStdwxlmBzu1+yBwJLY1EpZs8bW3cGWLSofqtoaMoPi/0abaGlL1SwuNZ1TlEJ6u0ka97v4/TZ2Q2IlclwBPbON2CUlNuuO+MDd2nq/vgz+Ct14DLudRPElDI9vOJZ6zq3PEkLM+qrTV5Pimq4DlQZzvO8yxnWe1vGwMgr2IDkq2tgI9xtEU/RBytT6hmBJkHVgSacKeBp/PTaY75pe3HvYyOBmhCOIZUCXpyPKIT39mFBjozCQK2T6tF4YVaxHoQtvmw==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jjyQl5x4pz2yHD;
+	Tue, 08 Dec 2026 10:06:39 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796661725;
+	cv=none; b=Ok17cq8DMG48WIdX5vG2+mA/oxZIdy9JrGbmYnfBW4dr51UJoHdl0kUw5o/vC/3W+U+rOET3eNRTy1v/lU8xoexG1X2PcTze4Hljpb5HkAACN6dZvoXOHWe96zoFz+br+4VYTGWlOo0qF5Zq5geaN9KYTsLKKrVR/v+ATMfkPgnQ5BnDp/JLCjTfjGVFsto3rhxBfsnp4nYvJC+k4Jws/Rs98ubRKQpMik8njqg1GkmSV9CzV8RZGio9kVPK1kdJjpGSVkdYxPjDRRz9N2KGL6Qn8eNPWqi29+oPCNKn1ufLfj9i+40vxmC6b7alWCm2ym5erHh9H1Xx1i7E8qFG8g==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796661869; c=relaxed/relaxed;
-	bh=J6N4doFvJF8jHM5PxGaA6rWI8f7Cxr34QTw2BVYZlV8=;
+	t=1796661725; c=relaxed/relaxed;
+	bh=jqcI/C3m/pT53483HKbWDXBDH9pDKUu5UMzM6Yzhiwo=;
 	h=From:Date:Subject:MIME-Version:Content-Type:Message-Id:References:
-	 In-Reply-To:To:Cc; b=al8ZZVfASD6apcq84kYVL9Rt4kciYrQGnEcZBN2A+Nzj5vdaEdNONpoyC0jXL5RoEvYURB1qXvIX3A00VpYhEel910ilfA8cuYBGhGr+ok2Ag14BZMFSSgrZLFwfqf6u0ufWXqumwWhtxQFVwybe3wFHvax5XDv2cHRMksedvn3PAjkZq4P2TEqBnF8b3XQoxyaqzvkDAItebBKbW7KDY5KGxX+FyVfGy7mTSLjY6/qQZE0YkQoQVk7T6V4gEybT2TzhzlNdDk98ODWz7ETjDkK9rP4pB0lac+oXv/RKh1U2Zkziri+JU1o/O8INbvz6PPHTGUasZjV22t69dTVY/w==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ScSxKIQQ; dkim-atps=neutral; spf=pass (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=konradybcio@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+	 In-Reply-To:To:Cc; b=jDOK6gpclw0FN3fsTSoe8nen+d0wO/iHJjpKWrRe/1sLtYlNYqJW2GGohnGTMnZhcqfv0tmNWESSpC7vmyb9i067Pb0g63C893UKlEJBjf/3zqeKifi1umvNzubKovPxN/s1CIGXXRtHN07AWDJgI6/GwB+qWjLGLXHBlAih+1Fmta+fLjbx38wxEakdGm1myBHwFTh/JndGc5A7jzc/k46ebFP/GCiNmDAt7hWWcq5TJ/xAPetTgic+mdTLMjg1Vg/QlGA+6DAJUfFIVe5/fJ1r8+HqS3vDmGOJmLX7lvaVGnIJOBjwV7kZ+OBe4nX0L53K2Fm/iFiWorPW8hR8og==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fq3Ql0z2; dkim-atps=neutral; spf=pass (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=konradybcio@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ScSxKIQQ;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fq3Ql0z2;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=konradybcio@kernel.org; receiver=lists.ozlabs.org)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=konradybcio@kernel.org; receiver=lists.ozlabs.org)
+Received: from sea.source.kernel.org (sea.source.kernel.org [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jjnxm1sCsz2xSS
-	for <linux-aspeed@lists.ozlabs.org>; Tue, 08 Dec 2026 03:44:28 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jjnv069kJz2xSS
+	for <linux-aspeed@lists.ozlabs.org>; Tue, 08 Dec 2026 03:42:04 +1100 (AEDT)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id B773645554;
-	Mon,  7 Dec 2026 16:44:26 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8EC511F00A11;
-	Mon,  7 Dec 2026 16:44:09 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 3123A40D67;
+	Mon,  7 Dec 2026 16:42:03 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 624181F00A14;
+	Mon,  7 Dec 2026 16:41:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796661866;
-	bh=J6N4doFvJF8jHM5PxGaA6rWI8f7Cxr34QTw2BVYZlV8=;
+	s=k20260515; t=1796661723;
+	bh=jqcI/C3m/pT53483HKbWDXBDH9pDKUu5UMzM6Yzhiwo=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=ScSxKIQQFUF/NV86jCA9WtadeUY/pM8FpYulvcXYivS6JvJ5xMjRkqOuc+AXkxkIV
-	 Dw7hzi3shVIxIVN5cRGOG75SZJsuCvoG57LJIx20S+hehhkGHCoNch3vXg00J90gn6
-	 BIs1siE23NI9aZMSsY9URqrdVpIZIK8EfODCG/xy6ES7XW3zLqYtUp6F/ICXNKFYdg
-	 PadTOE/YWNoCQ461PvMPWXFxQppSxr0qcoea4lCgQhVz7Evwbe2VLA31rkTizxj7I/
-	 i8h8+JscFsVVlCtHXlNVl/i+9bQ6F8eF/bS+/cZ6Hji94k2rHK/CrhAl4WXD77BjXW
-	 wJHjhGPSe3V5A==
+	b=fq3Ql0z2vr+BBBD1D4GJhFhXDXkNVj0pe3D2K5svuPA8hVmJamLrooE9TyZWlbprY
+	 lJNxNvN1ww+DEGMYdupSlFHSq7F8xfWv7i5Ia6Vf8z4uax9SoLtLzdcASql9TZvixk
+	 +ygcBvDjyotFs5it8Lkcnf2v/s066JvmRlogdUZUBAn2sUfe7pJaoUIPkiNcPWeEG1
+	 1cwWyXLDV34WfsTj/o81fzTUbbKHEdgtCWPQNakrFrM7VH4FFKTbxCQ+SbEYfC9drv
+	 fbxL+hRwATFnRZQIXr3plodDZy60KKDaUjmkrJU8shdzDi8h2pFgZwZrWBCfAIy57p
+	 OyHqD4IKUSghw==
 From: Konrad Dybcio <konradybcio@kernel.org>
-Date: Mon, 07 Dec 2026 17:40:48 +0100
-Subject: [PATCH RFT 11/19] clk: imx: Pass struct device * in clock
+Date: Mon, 07 Dec 2026 17:40:40 +0100
+Subject: [PATCH RFT 03/19] clk: bm1880: Pass struct device * in clock
  registration
 X-Mailing-List: linux-aspeed@lists.ozlabs.org
 List-Id: <linux-aspeed.lists.ozlabs.org>
@@ -63,7 +63,7 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-topic-clk_chore_nulldev-v1-11-c6e928b44ea4@oss.qualcomm.com>
+Message-Id: <20261207-topic-clk_chore_nulldev-v1-3-c6e928b44ea4@oss.qualcomm.com>
 References: <20261207-topic-clk_chore_nulldev-v1-0-c6e928b44ea4@oss.qualcomm.com>
 In-Reply-To: <20261207-topic-clk_chore_nulldev-v1-0-c6e928b44ea4@oss.qualcomm.com>
 To: "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>, 
@@ -112,11 +112,11 @@ Cc: linux-acpi@vger.kernel.org, linux-clk@vger.kernel.org,
  linux-samsung-soc@vger.kernel.org, 
  Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796661650; l=29808;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796661650; l=7939;
  i=konrad.dybcio@oss.qualcomm.com; s=20230215; h=from:subject:message-id;
- bh=CZ2gmSlRfL6xk83OkVp+fP0OiHL2SfN2cFkfj9zoDV4=;
- b=nfC+fWz/51T+/wt5wpX1CSoey9dGLeb8lg/SMSlqmwI7J8k86Ia8LOcZbdp6DGqdDtpapI4Pz
- d2Ki1g9AvgXCF2HcozXrxvJVpfNQkI3ekUc1SdBVOKfkmnCEW1aYMyf
+ bh=vbAUtR6iXvYfSyIPzbf6a+s0cEqfM9g6JdvGEDlYcDo=;
+ b=PmbLRlYJZGOmj6mTQ2gRSnsg2opbSjz7Py6FP6ZqPZr4vuzTy4mSU7xXI46tq1lllH7Rk2Ojw
+ q2K3SEg8ubYAqUONoZQgmx4qBiNH1hDFpVH+5EjDsLwnB050kweTWQE
 X-Developer-Key: i=konrad.dybcio@oss.qualcomm.com; a=ed25519;
  pk=iclgkYvtl2w05SSXO5EjjSYlhFKsJ+5OSZBjOkQuEms=
 X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
@@ -135,530 +135,214 @@ struct device ptr to enable that.
 
 Signed-off-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 ---
- drivers/clk/imx/clk-composite-93.c | 10 +++++-----
- drivers/clk/imx/clk-frac-pll.c     |  7 +++----
- drivers/clk/imx/clk-fracn-gppll.c  | 18 +++++++++---------
- drivers/clk/imx/clk-imx8mm.c       | 24 ++++++++++++++++--------
- drivers/clk/imx/clk-imx8mn.c       | 24 ++++++++++++++++--------
- drivers/clk/imx/clk-imx8mp.c       | 30 ++++++++++++++++++++----------
- drivers/clk/imx/clk-imx8mq.c       | 28 +++++++++++++++++++---------
- drivers/clk/imx/clk-imx8qxp.c      | 21 ++++++++++++++-------
- drivers/clk/imx/clk-imx93.c        | 12 +++++++-----
- drivers/clk/imx/clk-scu.c          |  8 ++++----
- drivers/clk/imx/clk-scu.h          | 27 +++++++++++++++------------
- drivers/clk/imx/clk-sscg-pll.c     |  4 ++--
- drivers/clk/imx/clk.h              | 20 ++++++++++----------
- 13 files changed, 140 insertions(+), 93 deletions(-)
+ drivers/clk/clk-bm1880.c | 72 +++++++++++++++++++++++++++---------------------
+ 1 file changed, 40 insertions(+), 32 deletions(-)
 
-diff --git a/drivers/clk/imx/clk-composite-93.c b/drivers/clk/imx/clk-composite-93.c
-index 953f67d13978..6f9423fed6b6 100644
---- a/drivers/clk/imx/clk-composite-93.c
-+++ b/drivers/clk/imx/clk-composite-93.c
-@@ -182,9 +182,9 @@ static const struct clk_ops imx93_clk_composite_mux_ops = {
- 	.determine_rate = imx93_clk_composite_mux_determine_rate,
+diff --git a/drivers/clk/clk-bm1880.c b/drivers/clk/clk-bm1880.c
+index da8ff672ee0f..128bb2673183 100644
+--- a/drivers/clk/clk-bm1880.c
++++ b/drivers/clk/clk-bm1880.c
+@@ -505,7 +505,8 @@ static const struct clk_ops bm1880_pll_ops = {
+ 	.recalc_rate	= bm1880_pll_recalc_rate,
  };
  
--struct clk_hw *imx93_clk_composite_flags(const char *name, const char * const *parent_names,
--					 int num_parents, void __iomem *reg, u32 domain_id,
--					 unsigned long flags)
-+struct clk_hw *imx93_clk_composite_flags(struct device *dev, const char *name,
-+					 const char * const *parent_names, int num_parents,
-+					 void __iomem *reg, u32 domain_id, unsigned long flags)
+-static struct clk_hw *bm1880_clk_register_pll(struct bm1880_pll_hw_clock *pll_clk,
++static struct clk_hw *bm1880_clk_register_pll(struct device *dev,
++					      struct bm1880_pll_hw_clock *pll_clk,
+ 					      void __iomem *sys_base)
  {
- 	struct clk_hw *hw = ERR_PTR(-ENOMEM), *mux_hw;
- 	struct clk_hw *div_hw, *gate_hw;
-@@ -220,7 +220,7 @@ struct clk_hw *imx93_clk_composite_flags(const char *name, const char * const *p
- 		clk_ro = true;
+ 	struct clk_hw *hw;
+@@ -514,14 +515,15 @@ static struct clk_hw *bm1880_clk_register_pll(struct bm1880_pll_hw_clock *pll_cl
+ 	pll_clk->base = sys_base;
+ 	hw = &pll_clk->hw;
  
- 	if (clk_ro) {
--		hw = clk_hw_register_composite(NULL, name, parent_names, num_parents,
-+		hw = clk_hw_register_composite(dev, name, parent_names, num_parents,
- 					       mux_hw, &clk_mux_ro_ops, div_hw,
- 					       &clk_divider_ro_ops, NULL, NULL, flags);
- 	} else {
-@@ -234,7 +234,7 @@ struct clk_hw *imx93_clk_composite_flags(const char *name, const char * const *p
- 		gate->lock = &imx_ccm_lock;
- 		gate->flags = CLK_GATE_SET_TO_DISABLE;
+-	err = clk_hw_register(NULL, hw);
++	err = devm_clk_hw_register(dev, hw);
+ 	if (err)
+ 		return ERR_PTR(err);
  
--		hw = clk_hw_register_composite(NULL, name, parent_names, num_parents,
-+		hw = clk_hw_register_composite(dev, name, parent_names, num_parents,
- 					       mux_hw, &imx93_clk_composite_mux_ops, div_hw,
- 					       &imx93_clk_composite_divider_ops, gate_hw,
- 					       &imx93_clk_composite_gate_ops,
-diff --git a/drivers/clk/imx/clk-frac-pll.c b/drivers/clk/imx/clk-frac-pll.c
-index d6c59634c0c0..ed0b2bc6cf29 100644
---- a/drivers/clk/imx/clk-frac-pll.c
-+++ b/drivers/clk/imx/clk-frac-pll.c
-@@ -204,9 +204,8 @@ static const struct clk_ops clk_frac_pll_ops = {
- 	.set_rate	= clk_pll_set_rate,
- };
- 
--struct clk_hw *imx_clk_hw_frac_pll(const char *name,
--				   const char *parent_name,
--				   void __iomem *base)
-+struct clk_hw *imx_clk_hw_frac_pll(struct device *dev, const char *name,
-+				   const char *parent_name, void __iomem *base)
- {
- 	struct clk_init_data init = {};
- 	struct clk_frac_pll *pll;
-@@ -228,7 +227,7 @@ struct clk_hw *imx_clk_hw_frac_pll(const char *name,
- 
- 	hw = &pll->hw;
- 
--	ret = clk_hw_register(NULL, hw);
-+	ret = clk_hw_register(dev, hw);
- 	if (ret) {
- 		kfree(pll);
- 		return ERR_PTR(ret);
-diff --git a/drivers/clk/imx/clk-fracn-gppll.c b/drivers/clk/imx/clk-fracn-gppll.c
-index 376ba435a747..2769a8033dd5 100644
---- a/drivers/clk/imx/clk-fracn-gppll.c
-+++ b/drivers/clk/imx/clk-fracn-gppll.c
-@@ -359,8 +359,8 @@ static const struct clk_ops clk_fracn_gppll_ops = {
- 	.set_rate	= clk_fracn_gppll_set_rate,
- };
- 
--static struct clk_hw *_imx_clk_fracn_gppll(const char *name, const char *parent_name,
--					   void __iomem *base,
-+static struct clk_hw *_imx_clk_fracn_gppll(struct device *dev, const char *name,
-+					   const char *parent_name, void __iomem *base,
- 					   const struct imx_fracn_gppll_clk *pll_clk,
- 					   u32 pll_flags)
- {
-@@ -387,7 +387,7 @@ static struct clk_hw *_imx_clk_fracn_gppll(const char *name, const char *parent_
- 
- 	hw = &pll->hw;
- 
--	ret = clk_hw_register(NULL, hw);
-+	ret = clk_hw_register(dev, hw);
- 	if (ret) {
- 		pr_err("%s: failed to register pll %s %d\n", __func__, name, ret);
- 		kfree(pll);
-@@ -397,17 +397,17 @@ static struct clk_hw *_imx_clk_fracn_gppll(const char *name, const char *parent_
  	return hw;
  }
  
--struct clk_hw *imx_clk_fracn_gppll(const char *name, const char *parent_name, void __iomem *base,
--				   const struct imx_fracn_gppll_clk *pll_clk)
-+struct clk_hw *imx_clk_fracn_gppll(struct device *dev, const char *name, const char *parent_name,
-+				   void __iomem *base, const struct imx_fracn_gppll_clk *pll_clk)
+-static int bm1880_clk_register_plls(struct bm1880_pll_hw_clock *clks,
++static int bm1880_clk_register_plls(struct device *dev,
++				    struct bm1880_pll_hw_clock *clks,
+ 				    int num_clks,
+ 				    struct bm1880_clock_data *data)
  {
--	return _imx_clk_fracn_gppll(name, parent_name, base, pll_clk, CLK_FRACN_GPPLL_FRACN);
-+	return _imx_clk_fracn_gppll(dev, name, parent_name, base, pll_clk, CLK_FRACN_GPPLL_FRACN);
- }
- EXPORT_SYMBOL_GPL(imx_clk_fracn_gppll);
+@@ -532,7 +534,7 @@ static int bm1880_clk_register_plls(struct bm1880_pll_hw_clock *clks,
+ 	for (i = 0; i < num_clks; i++) {
+ 		struct bm1880_pll_hw_clock *bm1880_clk = &clks[i];
  
--struct clk_hw *imx_clk_fracn_gppll_integer(const char *name, const char *parent_name,
--					   void __iomem *base,
-+struct clk_hw *imx_clk_fracn_gppll_integer(struct device *dev, const char *name,
-+					   const char *parent_name, void __iomem *base,
- 					   const struct imx_fracn_gppll_clk *pll_clk)
+-		hw = bm1880_clk_register_pll(bm1880_clk, pll_base);
++		hw = bm1880_clk_register_pll(dev, bm1880_clk, pll_base);
+ 		if (IS_ERR(hw)) {
+ 			pr_err("%s: failed to register clock %s\n",
+ 			       __func__, bm1880_clk->pll.name);
+@@ -551,7 +553,8 @@ static int bm1880_clk_register_plls(struct bm1880_pll_hw_clock *clks,
+ 	return PTR_ERR(hw);
+ }
+ 
+-static int bm1880_clk_register_mux(const struct bm1880_mux_clock *clks,
++static int bm1880_clk_register_mux(struct device *dev,
++				   const struct bm1880_mux_clock *clks,
+ 				   int num_clks,
+ 				   struct bm1880_clock_data *data)
  {
--	return _imx_clk_fracn_gppll(name, parent_name, base, pll_clk, CLK_FRACN_GPPLL_INTEGER);
-+	return _imx_clk_fracn_gppll(dev, name, parent_name, base, pll_clk, CLK_FRACN_GPPLL_INTEGER);
+@@ -560,13 +563,13 @@ static int bm1880_clk_register_mux(const struct bm1880_mux_clock *clks,
+ 	int i;
+ 
+ 	for (i = 0; i < num_clks; i++) {
+-		hw = clk_hw_register_mux(NULL, clks[i].name,
+-					 clks[i].parents,
+-					 clks[i].num_parents,
+-					 clks[i].flags,
+-					 sys_base + clks[i].reg,
+-					 clks[i].shift, 1, 0,
+-					 &bm1880_clk_lock);
++		hw = devm_clk_hw_register_mux(dev, clks[i].name,
++					      clks[i].parents,
++					      clks[i].num_parents,
++					      clks[i].flags,
++					      sys_base + clks[i].reg,
++					      clks[i].shift, 1, 0,
++					      &bm1880_clk_lock);
+ 		if (IS_ERR(hw)) {
+ 			pr_err("%s: failed to register clock %s\n",
+ 			       __func__, clks[i].name);
+@@ -666,7 +669,8 @@ static const struct clk_ops bm1880_clk_div_ops = {
+ 	.set_rate = bm1880_clk_div_set_rate,
+ };
+ 
+-static struct clk_hw *bm1880_clk_register_div(struct bm1880_div_hw_clock *div_clk,
++static struct clk_hw *bm1880_clk_register_div(struct device *dev,
++					      struct bm1880_div_hw_clock *div_clk,
+ 					      void __iomem *sys_base)
+ {
+ 	struct clk_hw *hw;
+@@ -677,14 +681,15 @@ static struct clk_hw *bm1880_clk_register_div(struct bm1880_div_hw_clock *div_cl
+ 	div_clk->lock = &bm1880_clk_lock;
+ 
+ 	hw = &div_clk->hw;
+-	err = clk_hw_register(NULL, hw);
++	err = devm_clk_hw_register(dev, hw);
+ 	if (err)
+ 		return ERR_PTR(err);
+ 
+ 	return hw;
  }
- EXPORT_SYMBOL_GPL(imx_clk_fracn_gppll_integer);
-diff --git a/drivers/clk/imx/clk-imx8mm.c b/drivers/clk/imx/clk-imx8mm.c
-index 89d442415a01..6b052edf919e 100644
---- a/drivers/clk/imx/clk-imx8mm.c
-+++ b/drivers/clk/imx/clk-imx8mm.c
-@@ -334,16 +334,24 @@ static int imx8mm_clocks_probe(struct platform_device *pdev)
- 	hws[IMX8MM_ARM_PLL_REF_SEL] = imx_clk_hw_mux("arm_pll_ref_sel", base + 0x84, 0, 2, pll_ref_sels, ARRAY_SIZE(pll_ref_sels));
- 	hws[IMX8MM_SYS_PLL3_REF_SEL] = imx_clk_hw_mux("sys_pll3_ref_sel", base + 0x114, 0, 2, pll_ref_sels, ARRAY_SIZE(pll_ref_sels));
  
--	hws[IMX8MM_AUDIO_PLL1] = imx_clk_hw_pll14xx("audio_pll1", "audio_pll1_ref_sel", base, &imx_1443x_pll);
--	hws[IMX8MM_AUDIO_PLL2] = imx_clk_hw_pll14xx("audio_pll2", "audio_pll2_ref_sel", base + 0x14, &imx_1443x_pll);
--	hws[IMX8MM_VIDEO_PLL1] = imx_clk_hw_pll14xx("video_pll1", "video_pll1_ref_sel", base + 0x28, &imx_1443x_pll);
--	hws[IMX8MM_DRAM_PLL] = imx_clk_hw_pll14xx("dram_pll", "dram_pll_ref_sel", base + 0x50, &imx_1443x_dram_pll);
--	hws[IMX8MM_GPU_PLL] = imx_clk_hw_pll14xx("gpu_pll", "gpu_pll_ref_sel", base + 0x64, &imx_1416x_pll);
--	hws[IMX8MM_VPU_PLL] = imx_clk_hw_pll14xx("vpu_pll", "vpu_pll_ref_sel", base + 0x74, &imx_1416x_pll);
--	hws[IMX8MM_ARM_PLL] = imx_clk_hw_pll14xx("arm_pll", "arm_pll_ref_sel", base + 0x84, &imx_1416x_pll);
-+	hws[IMX8MM_AUDIO_PLL1] = imx_dev_clk_hw_pll14xx(dev, "audio_pll1", "audio_pll1_ref_sel",
-+							base, &imx_1443x_pll);
-+	hws[IMX8MM_AUDIO_PLL2] = imx_dev_clk_hw_pll14xx(dev, "audio_pll2", "audio_pll2_ref_sel",
-+							base + 0x14, &imx_1443x_pll);
-+	hws[IMX8MM_VIDEO_PLL1] = imx_dev_clk_hw_pll14xx(dev, "video_pll1", "video_pll1_ref_sel",
-+							base + 0x28, &imx_1443x_pll);
-+	hws[IMX8MM_DRAM_PLL] = imx_dev_clk_hw_pll14xx(dev, "dram_pll", "dram_pll_ref_sel",
-+						      base + 0x50, &imx_1443x_dram_pll);
-+	hws[IMX8MM_GPU_PLL] = imx_dev_clk_hw_pll14xx(dev, "gpu_pll", "gpu_pll_ref_sel", base + 0x64,
-+						     &imx_1416x_pll);
-+	hws[IMX8MM_VPU_PLL] = imx_dev_clk_hw_pll14xx(dev, "vpu_pll", "vpu_pll_ref_sel", base + 0x74,
-+						     &imx_1416x_pll);
-+	hws[IMX8MM_ARM_PLL] = imx_dev_clk_hw_pll14xx(dev, "arm_pll", "arm_pll_ref_sel", base + 0x84,
-+						     &imx_1416x_pll);
- 	hws[IMX8MM_SYS_PLL1] = imx_clk_hw_fixed("sys_pll1", 800000000);
- 	hws[IMX8MM_SYS_PLL2] = imx_clk_hw_fixed("sys_pll2", 1000000000);
--	hws[IMX8MM_SYS_PLL3] = imx_clk_hw_pll14xx("sys_pll3", "sys_pll3_ref_sel", base + 0x114, &imx_1416x_pll);
-+	hws[IMX8MM_SYS_PLL3] = imx_dev_clk_hw_pll14xx(dev, "sys_pll3", "sys_pll3_ref_sel",
-+						      base + 0x114, &imx_1416x_pll);
+-static int bm1880_clk_register_divs(struct bm1880_div_hw_clock *clks,
++static int bm1880_clk_register_divs(struct device *dev,
++				    struct bm1880_div_hw_clock *clks,
+ 				    int num_clks,
+ 				    struct bm1880_clock_data *data)
+ {
+@@ -695,7 +700,7 @@ static int bm1880_clk_register_divs(struct bm1880_div_hw_clock *clks,
+ 	for (i = 0; i < num_clks; i++) {
+ 		struct bm1880_div_hw_clock *bm1880_clk = &clks[i];
  
- 	/* PLL bypass out */
- 	hws[IMX8MM_AUDIO_PLL1_BYPASS] = imx_clk_hw_mux_flags("audio_pll1_bypass", base, 16, 1, audio_pll1_bypass_sels, ARRAY_SIZE(audio_pll1_bypass_sels), CLK_SET_RATE_PARENT);
-diff --git a/drivers/clk/imx/clk-imx8mn.c b/drivers/clk/imx/clk-imx8mn.c
-index 9d4c3064dd2c..a7a0308fc4d2 100644
---- a/drivers/clk/imx/clk-imx8mn.c
-+++ b/drivers/clk/imx/clk-imx8mn.c
-@@ -355,16 +355,24 @@ static int imx8mn_clocks_probe(struct platform_device *pdev)
- 	hws[IMX8MN_ARM_PLL_REF_SEL] = imx_clk_hw_mux("arm_pll_ref_sel", base + 0x84, 0, 2, pll_ref_sels, ARRAY_SIZE(pll_ref_sels));
- 	hws[IMX8MN_SYS_PLL3_REF_SEL] = imx_clk_hw_mux("sys_pll3_ref_sel", base + 0x114, 0, 2, pll_ref_sels, ARRAY_SIZE(pll_ref_sels));
+-		hw = bm1880_clk_register_div(bm1880_clk, sys_base);
++		hw = bm1880_clk_register_div(dev, bm1880_clk, sys_base);
+ 		if (IS_ERR(hw)) {
+ 			pr_err("%s: failed to register clock %s\n",
+ 			       __func__, bm1880_clk->div.name);
+@@ -715,7 +720,8 @@ static int bm1880_clk_register_divs(struct bm1880_div_hw_clock *clks,
+ 	return PTR_ERR(hw);
+ }
  
--	hws[IMX8MN_AUDIO_PLL1] = imx_clk_hw_pll14xx("audio_pll1", "audio_pll1_ref_sel", base, &imx_1443x_pll);
--	hws[IMX8MN_AUDIO_PLL2] = imx_clk_hw_pll14xx("audio_pll2", "audio_pll2_ref_sel", base + 0x14, &imx_1443x_pll);
--	hws[IMX8MN_VIDEO_PLL] = imx_clk_hw_pll14xx("video_pll", "video_pll_ref_sel", base + 0x28, &imx_1443x_pll);
--	hws[IMX8MN_DRAM_PLL] = imx_clk_hw_pll14xx("dram_pll", "dram_pll_ref_sel", base + 0x50, &imx_1443x_dram_pll);
--	hws[IMX8MN_GPU_PLL] = imx_clk_hw_pll14xx("gpu_pll", "gpu_pll_ref_sel", base + 0x64, &imx_1416x_pll);
--	hws[IMX8MN_M7_ALT_PLL] = imx_clk_hw_pll14xx("m7_alt_pll", "m7_alt_pll_ref_sel", base + 0x74, &imx_1416x_pll);
--	hws[IMX8MN_ARM_PLL] = imx_clk_hw_pll14xx("arm_pll", "arm_pll_ref_sel", base + 0x84, &imx_1416x_pll);
-+	hws[IMX8MN_AUDIO_PLL1] = imx_dev_clk_hw_pll14xx(dev, "audio_pll1", "audio_pll1_ref_sel",
-+							base, &imx_1443x_pll);
-+	hws[IMX8MN_AUDIO_PLL2] = imx_dev_clk_hw_pll14xx(dev, "audio_pll2", "audio_pll2_ref_sel",
-+							base + 0x14, &imx_1443x_pll);
-+	hws[IMX8MN_VIDEO_PLL] = imx_dev_clk_hw_pll14xx(dev, "video_pll", "video_pll_ref_sel",
-+						       base + 0x28, &imx_1443x_pll);
-+	hws[IMX8MN_DRAM_PLL] = imx_dev_clk_hw_pll14xx(dev, "dram_pll", "dram_pll_ref_sel",
-+						      base + 0x50, &imx_1443x_dram_pll);
-+	hws[IMX8MN_GPU_PLL] = imx_dev_clk_hw_pll14xx(dev, "gpu_pll", "gpu_pll_ref_sel", base + 0x64,
-+						     &imx_1416x_pll);
-+	hws[IMX8MN_M7_ALT_PLL] = imx_dev_clk_hw_pll14xx(dev, "m7_alt_pll", "m7_alt_pll_ref_sel",
-+							base + 0x74, &imx_1416x_pll);
-+	hws[IMX8MN_ARM_PLL] = imx_dev_clk_hw_pll14xx(dev, "arm_pll", "arm_pll_ref_sel", base + 0x84,
-+						     &imx_1416x_pll);
- 	hws[IMX8MN_SYS_PLL1] = imx_clk_hw_fixed("sys_pll1", 800000000);
- 	hws[IMX8MN_SYS_PLL2] = imx_clk_hw_fixed("sys_pll2", 1000000000);
--	hws[IMX8MN_SYS_PLL3] = imx_clk_hw_pll14xx("sys_pll3", "sys_pll3_ref_sel", base + 0x114, &imx_1416x_pll);
-+	hws[IMX8MN_SYS_PLL3] = imx_dev_clk_hw_pll14xx(dev, "sys_pll3", "sys_pll3_ref_sel",
-+						      base + 0x114, &imx_1416x_pll);
+-static int bm1880_clk_register_gate(const struct bm1880_gate_clock *clks,
++static int bm1880_clk_register_gate(struct device *dev,
++				    const struct bm1880_gate_clock *clks,
+ 				    int num_clks,
+ 				    struct bm1880_clock_data *data)
+ {
+@@ -724,12 +730,12 @@ static int bm1880_clk_register_gate(const struct bm1880_gate_clock *clks,
+ 	int i;
  
- 	/* PLL bypass out */
- 	hws[IMX8MN_AUDIO_PLL1_BYPASS] = imx_clk_hw_mux_flags("audio_pll1_bypass", base, 16, 1, audio_pll1_bypass_sels, ARRAY_SIZE(audio_pll1_bypass_sels), CLK_SET_RATE_PARENT);
-diff --git a/drivers/clk/imx/clk-imx8mp.c b/drivers/clk/imx/clk-imx8mp.c
-index c621beb1fa0a..7532bc5037c2 100644
---- a/drivers/clk/imx/clk-imx8mp.c
-+++ b/drivers/clk/imx/clk-imx8mp.c
-@@ -591,16 +591,26 @@ static int imx8mp_clocks_probe(struct platform_device *pdev)
- 	hws[IMX8MP_SYS_PLL2_REF_SEL] = imx_clk_hw_mux("sys_pll2_ref_sel", anatop_base + 0x104, 0, 2, pll_ref_sels, ARRAY_SIZE(pll_ref_sels));
- 	hws[IMX8MP_SYS_PLL3_REF_SEL] = imx_clk_hw_mux("sys_pll3_ref_sel", anatop_base + 0x114, 0, 2, pll_ref_sels, ARRAY_SIZE(pll_ref_sels));
+ 	for (i = 0; i < num_clks; i++) {
+-		hw = clk_hw_register_gate(NULL, clks[i].name,
+-					  clks[i].parent,
+-					  clks[i].flags,
+-					  sys_base + clks[i].gate_reg,
+-					  clks[i].gate_shift, 0,
+-					  &bm1880_clk_lock);
++		hw = devm_clk_hw_register_gate(dev, clks[i].name,
++					       clks[i].parent,
++					       clks[i].flags,
++					       sys_base + clks[i].gate_reg,
++					       clks[i].gate_shift, 0,
++					       &bm1880_clk_lock);
+ 		if (IS_ERR(hw)) {
+ 			pr_err("%s: failed to register clock %s\n",
+ 			       __func__, clks[i].name);
+@@ -748,7 +754,8 @@ static int bm1880_clk_register_gate(const struct bm1880_gate_clock *clks,
+ 	return PTR_ERR(hw);
+ }
  
--	hws[IMX8MP_AUDIO_PLL1] = imx_clk_hw_pll14xx("audio_pll1", "audio_pll1_ref_sel", anatop_base, &imx_1443x_pll);
--	hws[IMX8MP_AUDIO_PLL2] = imx_clk_hw_pll14xx("audio_pll2", "audio_pll2_ref_sel", anatop_base + 0x14, &imx_1443x_pll);
--	hws[IMX8MP_VIDEO_PLL1] = imx_clk_hw_pll14xx("video_pll1", "video_pll1_ref_sel", anatop_base + 0x28, &imx_1443x_pll);
--	hws[IMX8MP_DRAM_PLL] = imx_clk_hw_pll14xx("dram_pll", "dram_pll_ref_sel", anatop_base + 0x50, &imx_1443x_dram_pll);
--	hws[IMX8MP_GPU_PLL] = imx_clk_hw_pll14xx("gpu_pll", "gpu_pll_ref_sel", anatop_base + 0x64, &imx_1416x_pll);
--	hws[IMX8MP_VPU_PLL] = imx_clk_hw_pll14xx("vpu_pll", "vpu_pll_ref_sel", anatop_base + 0x74, &imx_1416x_pll);
--	hws[IMX8MP_ARM_PLL] = imx_clk_hw_pll14xx("arm_pll", "arm_pll_ref_sel", anatop_base + 0x84, &imx_1416x_pll);
--	hws[IMX8MP_SYS_PLL1] = imx_clk_hw_pll14xx("sys_pll1", "sys_pll1_ref_sel", anatop_base + 0x94, &imx_1416x_pll);
--	hws[IMX8MP_SYS_PLL2] = imx_clk_hw_pll14xx("sys_pll2", "sys_pll2_ref_sel", anatop_base + 0x104, &imx_1416x_pll);
--	hws[IMX8MP_SYS_PLL3] = imx_clk_hw_pll14xx("sys_pll3", "sys_pll3_ref_sel", anatop_base + 0x114, &imx_1416x_pll);
-+	hws[IMX8MP_AUDIO_PLL1] = imx_dev_clk_hw_pll14xx(dev, "audio_pll1", "audio_pll1_ref_sel",
-+							anatop_base, &imx_1443x_pll);
-+	hws[IMX8MP_AUDIO_PLL2] = imx_dev_clk_hw_pll14xx(dev, "audio_pll2", "audio_pll2_ref_sel",
-+							anatop_base + 0x14, &imx_1443x_pll);
-+	hws[IMX8MP_VIDEO_PLL1] = imx_dev_clk_hw_pll14xx(dev, "video_pll1", "video_pll1_ref_sel",
-+							anatop_base + 0x28, &imx_1443x_pll);
-+	hws[IMX8MP_DRAM_PLL] = imx_dev_clk_hw_pll14xx(dev, "dram_pll", "dram_pll_ref_sel",
-+						      anatop_base + 0x50, &imx_1443x_dram_pll);
-+	hws[IMX8MP_GPU_PLL] = imx_dev_clk_hw_pll14xx(dev, "gpu_pll", "gpu_pll_ref_sel",
-+						     anatop_base + 0x64, &imx_1416x_pll);
-+	hws[IMX8MP_VPU_PLL] = imx_dev_clk_hw_pll14xx(dev, "vpu_pll", "vpu_pll_ref_sel",
-+						     anatop_base + 0x74, &imx_1416x_pll);
-+	hws[IMX8MP_ARM_PLL] = imx_dev_clk_hw_pll14xx(dev, "arm_pll", "arm_pll_ref_sel",
-+						     anatop_base + 0x84, &imx_1416x_pll);
-+	hws[IMX8MP_SYS_PLL1] = imx_dev_clk_hw_pll14xx(dev, "sys_pll1", "sys_pll1_ref_sel",
-+						      anatop_base + 0x94, &imx_1416x_pll);
-+	hws[IMX8MP_SYS_PLL2] = imx_dev_clk_hw_pll14xx(dev, "sys_pll2", "sys_pll2_ref_sel",
-+						      anatop_base + 0x104, &imx_1416x_pll);
-+	hws[IMX8MP_SYS_PLL3] = imx_dev_clk_hw_pll14xx(dev, "sys_pll3", "sys_pll3_ref_sel",
-+						      anatop_base + 0x114, &imx_1416x_pll);
- 
- 	hws[IMX8MP_AUDIO_PLL1_BYPASS] = imx_clk_hw_mux_flags("audio_pll1_bypass", anatop_base, 16, 1, audio_pll1_bypass_sels, ARRAY_SIZE(audio_pll1_bypass_sels), CLK_SET_RATE_PARENT);
- 	hws[IMX8MP_AUDIO_PLL2_BYPASS] = imx_clk_hw_mux_flags("audio_pll2_bypass", anatop_base + 0x14, 16, 1, audio_pll2_bypass_sels, ARRAY_SIZE(audio_pll2_bypass_sels), CLK_SET_RATE_PARENT);
-diff --git a/drivers/clk/imx/clk-imx8mq.c b/drivers/clk/imx/clk-imx8mq.c
-index a1f34e05ef77..50e7308d85ca 100644
---- a/drivers/clk/imx/clk-imx8mq.c
-+++ b/drivers/clk/imx/clk-imx8mq.c
-@@ -329,12 +329,15 @@ static int imx8mq_clocks_probe(struct platform_device *pdev)
- 	hws[IMX8MQ_AUDIO_PLL2_REF_DIV] = imx_clk_hw_divider("audio_pll2_ref_div", "audio_pll2_ref_sel", base + 0x8, 5, 6);
- 	hws[IMX8MQ_VIDEO_PLL1_REF_DIV] = imx_clk_hw_divider("video_pll1_ref_div", "video_pll1_ref_sel", base + 0x10, 5, 6);
- 
--	hws[IMX8MQ_ARM_PLL] = imx_clk_hw_frac_pll("arm_pll", "arm_pll_ref_div", base + 0x28);
--	hws[IMX8MQ_GPU_PLL] = imx_clk_hw_frac_pll("gpu_pll", "gpu_pll_ref_div", base + 0x18);
--	hws[IMX8MQ_VPU_PLL] = imx_clk_hw_frac_pll("vpu_pll", "vpu_pll_ref_div", base + 0x20);
--	hws[IMX8MQ_AUDIO_PLL1] = imx_clk_hw_frac_pll("audio_pll1", "audio_pll1_ref_div", base + 0x0);
--	hws[IMX8MQ_AUDIO_PLL2] = imx_clk_hw_frac_pll("audio_pll2", "audio_pll2_ref_div", base + 0x8);
--	hws[IMX8MQ_VIDEO_PLL1] = imx_clk_hw_frac_pll("video_pll1", "video_pll1_ref_div", base + 0x10);
-+	hws[IMX8MQ_ARM_PLL] = imx_clk_hw_frac_pll(dev, "arm_pll", "arm_pll_ref_div", base + 0x28);
-+	hws[IMX8MQ_GPU_PLL] = imx_clk_hw_frac_pll(dev, "gpu_pll", "gpu_pll_ref_div", base + 0x18);
-+	hws[IMX8MQ_VPU_PLL] = imx_clk_hw_frac_pll(dev, "vpu_pll", "vpu_pll_ref_div", base + 0x20);
-+	hws[IMX8MQ_AUDIO_PLL1] = imx_clk_hw_frac_pll(dev, "audio_pll1", "audio_pll1_ref_div",
-+						     base + 0x0);
-+	hws[IMX8MQ_AUDIO_PLL2] = imx_clk_hw_frac_pll(dev, "audio_pll2", "audio_pll2_ref_div",
-+						     base + 0x8);
-+	hws[IMX8MQ_VIDEO_PLL1] = imx_clk_hw_frac_pll(dev, "video_pll1", "video_pll1_ref_div",
-+						     base + 0x10);
- 
- 	/* PLL bypass out */
- 	hws[IMX8MQ_ARM_PLL_BYPASS] = imx_clk_hw_mux_flags("arm_pll_bypass", base + 0x28, 14, 1, arm_pll_bypass_sels, ARRAY_SIZE(arm_pll_bypass_sels), CLK_SET_RATE_PARENT);
-@@ -354,9 +357,16 @@ static int imx8mq_clocks_probe(struct platform_device *pdev)
- 
- 	hws[IMX8MQ_SYS1_PLL_OUT] = imx_clk_hw_fixed("sys1_pll_out", 800000000);
- 	hws[IMX8MQ_SYS2_PLL_OUT] = imx_clk_hw_fixed("sys2_pll_out", 1000000000);
--	hws[IMX8MQ_SYS3_PLL_OUT] = imx_clk_hw_sscg_pll("sys3_pll_out", sys3_pll_out_sels, ARRAY_SIZE(sys3_pll_out_sels), 0, 0, 0, base + 0x48, CLK_IS_CRITICAL);
--	hws[IMX8MQ_DRAM_PLL_OUT] = imx_clk_hw_sscg_pll("dram_pll_out", dram_pll_out_sels, ARRAY_SIZE(dram_pll_out_sels), 0, 0, 0, base + 0x60, CLK_IS_CRITICAL | CLK_GET_RATE_NOCACHE);
--	hws[IMX8MQ_VIDEO2_PLL_OUT] = imx_clk_hw_sscg_pll("video2_pll_out", video2_pll_out_sels, ARRAY_SIZE(video2_pll_out_sels), 0, 0, 0, base + 0x54, 0);
-+	hws[IMX8MQ_SYS3_PLL_OUT] = imx_clk_hw_sscg_pll(dev, "sys3_pll_out", sys3_pll_out_sels,
-+						       ARRAY_SIZE(sys3_pll_out_sels), 0, 0, 0,
-+						       base + 0x48, CLK_IS_CRITICAL);
-+	hws[IMX8MQ_DRAM_PLL_OUT] = imx_clk_hw_sscg_pll(dev, "dram_pll_out", dram_pll_out_sels,
-+						       ARRAY_SIZE(dram_pll_out_sels), 0, 0, 0,
-+						       base + 0x60,
-+						       CLK_IS_CRITICAL | CLK_GET_RATE_NOCACHE);
-+	hws[IMX8MQ_VIDEO2_PLL_OUT] = imx_clk_hw_sscg_pll(dev, "video2_pll_out", video2_pll_out_sels,
-+							 ARRAY_SIZE(video2_pll_out_sels), 0, 0, 0,
-+							 base + 0x54, 0);
- 
- 	/* SYS PLL1 fixed output */
- 	hws[IMX8MQ_SYS1_PLL_40M] = imx_clk_hw_fixed_factor("sys1_pll_40m", "sys1_pll_out", 1, 20);
-diff --git a/drivers/clk/imx/clk-imx8qxp.c b/drivers/clk/imx/clk-imx8qxp.c
-index 20a9dea5581e..7fdab1bb58c2 100644
---- a/drivers/clk/imx/clk-imx8qxp.c
-+++ b/drivers/clk/imx/clk-imx8qxp.c
-@@ -132,8 +132,9 @@ static int imx8qxp_clk_probe(struct platform_device *pdev)
- 	struct device_node *ccm_node = pdev->dev.of_node;
- 	const struct imx_clk_scu_rsrc_table *rsrc_table;
- 	int ret;
-+	struct device *dev = &pdev->dev;
- 
--	rsrc_table = of_device_get_match_data(&pdev->dev);
-+	rsrc_table = of_device_get_match_data(dev);
- 	ret = imx_clk_scu_init(ccm_node, rsrc_table);
- 	if (ret)
- 		return ret;
-@@ -202,19 +203,25 @@ static int imx8qxp_clk_probe(struct platform_device *pdev)
- 	imx_clk_scu("sdhc1_clk", IMX_SC_R_SDHC_1, IMX_SC_PM_CLK_PER);
- 	imx_clk_scu("sdhc2_clk", IMX_SC_R_SDHC_2, IMX_SC_PM_CLK_PER);
- 	imx_clk_scu("enet0_root_clk", IMX_SC_R_ENET_0, IMX_SC_PM_CLK_PER);
--	imx_clk_divider_gpr_scu("enet0_ref_div", "enet0_root_clk", IMX_SC_R_ENET_0, IMX_SC_C_CLKDIV);
--	imx_clk_mux_gpr_scu("enet0_rgmii_txc_sel", enet0_rgmii_txc_sels, ARRAY_SIZE(enet0_rgmii_txc_sels), IMX_SC_R_ENET_0, IMX_SC_C_TXCLK);
-+	imx_clk_divider_gpr_scu(dev, "enet0_ref_div", "enet0_root_clk", IMX_SC_R_ENET_0,
-+				IMX_SC_C_CLKDIV);
-+	imx_clk_mux_gpr_scu(dev, "enet0_rgmii_txc_sel", enet0_rgmii_txc_sels,
-+			    ARRAY_SIZE(enet0_rgmii_txc_sels), IMX_SC_R_ENET_0, IMX_SC_C_TXCLK);
- 	imx_clk_scu("enet0_bypass_clk", IMX_SC_R_ENET_0, IMX_SC_PM_CLK_BYPASS);
--	imx_clk_gate_gpr_scu("enet0_ref_50_clk", "clk_dummy", IMX_SC_R_ENET_0, IMX_SC_C_DISABLE_50, true);
-+	imx_clk_gate_gpr_scu(dev, "enet0_ref_50_clk", "clk_dummy", IMX_SC_R_ENET_0,
-+			     IMX_SC_C_DISABLE_50, true);
- 	if (!clk_on_imx8dxl(ccm_node)) {
- 		imx_clk_scu("enet0_rgmii_rx_clk", IMX_SC_R_ENET_0, IMX_SC_PM_CLK_MISC0);
- 		imx_clk_scu("enet1_rgmii_rx_clk", IMX_SC_R_ENET_1, IMX_SC_PM_CLK_MISC0);
- 	}
- 	imx_clk_scu("enet1_root_clk", IMX_SC_R_ENET_1, IMX_SC_PM_CLK_PER);
--	imx_clk_divider_gpr_scu("enet1_ref_div", "enet1_root_clk", IMX_SC_R_ENET_1, IMX_SC_C_CLKDIV);
--	imx_clk_mux_gpr_scu("enet1_rgmii_txc_sel", enet1_rgmii_txc_sels, ARRAY_SIZE(enet1_rgmii_txc_sels), IMX_SC_R_ENET_1, IMX_SC_C_TXCLK);
-+	imx_clk_divider_gpr_scu(dev, "enet1_ref_div", "enet1_root_clk", IMX_SC_R_ENET_1,
-+				IMX_SC_C_CLKDIV);
-+	imx_clk_mux_gpr_scu(dev, "enet1_rgmii_txc_sel", enet1_rgmii_txc_sels,
-+			    ARRAY_SIZE(enet1_rgmii_txc_sels), IMX_SC_R_ENET_1, IMX_SC_C_TXCLK);
- 	imx_clk_scu("enet1_bypass_clk", IMX_SC_R_ENET_1, IMX_SC_PM_CLK_BYPASS);
--	imx_clk_gate_gpr_scu("enet1_ref_50_clk", "clk_dummy", IMX_SC_R_ENET_1, IMX_SC_C_DISABLE_50, true);
-+	imx_clk_gate_gpr_scu(dev, "enet1_ref_50_clk", "clk_dummy", IMX_SC_R_ENET_1,
-+			     IMX_SC_C_DISABLE_50, true);
- 	imx_clk_scu("gpmi_io_clk", IMX_SC_R_NAND, IMX_SC_PM_CLK_MST_BUS);
- 	imx_clk_scu("gpmi_bch_clk", IMX_SC_R_NAND, IMX_SC_PM_CLK_PER);
- 	imx_clk_scu("usb3_aclk_div", IMX_SC_R_USB_2, IMX_SC_PM_CLK_PER);
-diff --git a/drivers/clk/imx/clk-imx93.c b/drivers/clk/imx/clk-imx93.c
-index 1f10833659df..d1fe04bcef7a 100644
---- a/drivers/clk/imx/clk-imx93.c
-+++ b/drivers/clk/imx/clk-imx93.c
-@@ -311,12 +311,14 @@ static int imx93_clocks_probe(struct platform_device *pdev)
- 		goto unregister_hws;
+-static struct clk_hw *bm1880_clk_register_composite(struct bm1880_composite_clock *clks,
++static struct clk_hw *bm1880_clk_register_composite(struct device *dev,
++						    struct bm1880_composite_clock *clks,
+ 						    void __iomem *sys_base)
+ {
+ 	struct clk_hw *hw;
+@@ -818,7 +825,7 @@ static struct clk_hw *bm1880_clk_register_composite(struct bm1880_composite_cloc
+ 		div_ops = &bm1880_clk_div_ops;
  	}
  
--	clks[IMX93_CLK_ARM_PLL] = imx_clk_fracn_gppll_integer("arm_pll", "osc_24m",
-+	clks[IMX93_CLK_ARM_PLL] = imx_clk_fracn_gppll_integer(dev, "arm_pll", "osc_24m",
- 							      anatop_base + 0x1000,
- 							      &imx_fracn_gppll_integer);
--	clks[IMX93_CLK_AUDIO_PLL] = imx_clk_fracn_gppll("audio_pll", "osc_24m", anatop_base + 0x1200,
-+	clks[IMX93_CLK_AUDIO_PLL] = imx_clk_fracn_gppll(dev, "audio_pll", "osc_24m",
-+							anatop_base + 0x1200,
- 							&imx_fracn_gppll);
--	clks[IMX93_CLK_VIDEO_PLL] = imx_clk_fracn_gppll("video_pll", "osc_24m", anatop_base + 0x1400,
-+	clks[IMX93_CLK_VIDEO_PLL] = imx_clk_fracn_gppll(dev, "video_pll", "osc_24m",
-+							anatop_base + 0x1400,
- 							&imx_fracn_gppll);
- 
- 	np = dev->of_node;
-@@ -329,7 +331,7 @@ static int imx93_clocks_probe(struct platform_device *pdev)
- 	for (i = 0; i < ARRAY_SIZE(root_array); i++) {
- 		root = &root_array[i];
- 		if (!root->plat || root->plat & plat)
--			clks[root->clk] = imx93_clk_composite_flags(root->name,
-+			clks[root->clk] = imx93_clk_composite_flags(dev, root->name,
- 								    parent_names[root->sel],
- 								    4, base + root->off, 3,
- 								    root->flags);
-@@ -338,7 +340,7 @@ static int imx93_clocks_probe(struct platform_device *pdev)
- 	for (i = 0; i < ARRAY_SIZE(ccgr_array); i++) {
- 		ccgr = &ccgr_array[i];
- 		if (!ccgr->plat || ccgr->plat & plat)
--			clks[ccgr->clk] = imx93_clk_gate(NULL,
-+			clks[ccgr->clk] = imx93_clk_gate(dev,
- 							 ccgr->name, ccgr->parent_name,
- 							 ccgr->flags, base + ccgr->off, 0, 1, 1, 3,
- 							 ccgr->shared_count);
-diff --git a/drivers/clk/imx/clk-scu.c b/drivers/clk/imx/clk-scu.c
-index 0d034e206c6b..c892bcc50cca 100644
---- a/drivers/clk/imx/clk-scu.c
-+++ b/drivers/clk/imx/clk-scu.c
-@@ -834,9 +834,9 @@ static const struct clk_ops clk_gpr_gate_scu_ops = {
- 	.is_prepared = clk_gpr_gate_scu_is_prepared,
- };
- 
--struct clk_hw *__imx_clk_gpr_scu(const char *name, const char * const *parent_name,
--				 int num_parents, u32 rsrc_id, u8 gpr_id, u8 flags,
--				 bool invert)
-+struct clk_hw *__imx_clk_gpr_scu(struct device *dev, const char *name,
-+				 const char * const *parent_name, int num_parents, u32 rsrc_id,
-+				 u8 gpr_id, u8 flags, bool invert)
- {
- 	struct imx_scu_clk_node *clk_node;
- 	struct clk_init_data init = {};
-@@ -889,7 +889,7 @@ struct clk_hw *__imx_clk_gpr_scu(const char *name, const char * const *parent_na
- 	clk->hw.init = &init;
- 
- 	hw = &clk->hw;
--	ret = clk_hw_register(NULL, hw);
-+	ret = clk_hw_register(dev, hw);
- 	if (ret) {
- 		kfree(clk);
- 		kfree(clk_node);
-diff --git a/drivers/clk/imx/clk-scu.h b/drivers/clk/imx/clk-scu.h
-index ca82f2cce897..4073ae7c4eba 100644
---- a/drivers/clk/imx/clk-scu.h
-+++ b/drivers/clk/imx/clk-scu.h
-@@ -46,9 +46,9 @@ struct clk_hw *__imx_clk_lpcg_scu(struct device *dev, const char *name,
- 				  void __iomem *reg, u8 bit_idx, bool hw_gate);
- void imx_clk_lpcg_scu_unregister(struct clk_hw *hw);
- 
--struct clk_hw *__imx_clk_gpr_scu(const char *name, const char * const *parent_name,
--				 int num_parents, u32 rsrc_id, u8 gpr_id, u8 flags,
--				 bool invert);
-+struct clk_hw *__imx_clk_gpr_scu(struct device *dev, const char *name,
-+				 const char * const *parent_name, int num_parents, u32 rsrc_id,
-+				 u8 gpr_id, u8 flags, bool invert);
- 
- static inline struct clk_hw *imx_clk_scu(const char *name, u32 rsrc_id,
- 					 u8 clk_type)
-@@ -78,24 +78,27 @@ static inline struct clk_hw *imx_clk_lpcg_scu(const char *name, const char *pare
- 				  bit_idx, hw_gate);
+-	hw = clk_hw_register_composite(NULL, clks->name, parent_names,
++	hw = clk_hw_register_composite(dev, clks->name, parent_names,
+ 				       num_parents, mux_hw, mux_ops, div_hw,
+ 				       div_ops, gate_hw, gate_ops,
+ 				       clks->flags);
+@@ -838,7 +845,8 @@ static struct clk_hw *bm1880_clk_register_composite(struct bm1880_composite_cloc
+ 	return ERR_PTR(ret);
  }
  
--static inline struct clk_hw *imx_clk_gate_gpr_scu(const char *name, const char *parent_name,
--						  u32 rsrc_id, u8 gpr_id, bool invert)
-+static inline struct clk_hw *imx_clk_gate_gpr_scu(struct device *dev, const char *name,
-+						  const char *parent_name, u32 rsrc_id, u8 gpr_id,
-+						  bool invert)
+-static int bm1880_clk_register_composites(struct bm1880_composite_clock *clks,
++static int bm1880_clk_register_composites(struct device *dev,
++					  struct bm1880_composite_clock *clks,
+ 					  int num_clks,
+ 					  struct bm1880_clock_data *data)
  {
--	return __imx_clk_gpr_scu(name, &parent_name, 1, rsrc_id, gpr_id,
-+	return __imx_clk_gpr_scu(dev, name, &parent_name, 1, rsrc_id, gpr_id,
- 				 IMX_SCU_GPR_CLK_GATE, invert);
- }
+@@ -849,7 +857,7 @@ static int bm1880_clk_register_composites(struct bm1880_composite_clock *clks,
+ 	for (i = 0; i < num_clks; i++) {
+ 		struct bm1880_composite_clock *bm1880_clk = &clks[i];
  
--static inline struct clk_hw *imx_clk_divider_gpr_scu(const char *name, const char *parent_name,
--						     u32 rsrc_id, u8 gpr_id)
-+static inline struct clk_hw *imx_clk_divider_gpr_scu(struct device *dev, const char *name,
-+						     const char *parent_name, u32 rsrc_id,
-+						     u8 gpr_id)
- {
--	return __imx_clk_gpr_scu(name, &parent_name, 1, rsrc_id, gpr_id,
-+	return __imx_clk_gpr_scu(dev, name, &parent_name, 1, rsrc_id, gpr_id,
- 				 IMX_SCU_GPR_CLK_DIV, 0);
- }
+-		hw = bm1880_clk_register_composite(bm1880_clk, sys_base);
++		hw = bm1880_clk_register_composite(dev, bm1880_clk, sys_base);
+ 		if (IS_ERR(hw)) {
+ 			pr_err("%s: failed to register clock %s\n",
+ 			       __func__, bm1880_clk->name);
+@@ -901,23 +909,23 @@ static int bm1880_clk_probe(struct platform_device *pdev)
  
--static inline struct clk_hw *imx_clk_mux_gpr_scu(const char *name, const char * const *parent_names,
--						 int num_parents, u32 rsrc_id, u8 gpr_id)
-+static inline struct clk_hw *imx_clk_mux_gpr_scu(struct device *dev, const char *name,
-+						 const char * const *parent_names, int num_parents,
-+						 u32 rsrc_id, u8 gpr_id)
- {
--	return __imx_clk_gpr_scu(name, parent_names, num_parents, rsrc_id,
-+	return __imx_clk_gpr_scu(dev, name, parent_names, num_parents, rsrc_id,
- 				 gpr_id, IMX_SCU_GPR_CLK_MUX, 0);
- }
- #endif
-diff --git a/drivers/clk/imx/clk-sscg-pll.c b/drivers/clk/imx/clk-sscg-pll.c
-index f6286ec11e0c..8f57ab7c979e 100644
---- a/drivers/clk/imx/clk-sscg-pll.c
-+++ b/drivers/clk/imx/clk-sscg-pll.c
-@@ -497,7 +497,7 @@ static const struct clk_ops clk_sscg_pll_ops = {
- 	.determine_rate	= clk_sscg_pll_determine_rate,
- };
+ 	clk_data->hw_data.num = num_clks;
  
--struct clk_hw *imx_clk_hw_sscg_pll(const char *name,
-+struct clk_hw *imx_clk_hw_sscg_pll(struct device *dev, const char *name,
- 				const char * const *parent_names,
- 				u8 num_parents,
- 				u8 parent, u8 bypass1, u8 bypass2,
-@@ -529,7 +529,7 @@ struct clk_hw *imx_clk_hw_sscg_pll(const char *name,
+-	bm1880_clk_register_plls(bm1880_pll_clks,
++	bm1880_clk_register_plls(dev, bm1880_pll_clks,
+ 				 ARRAY_SIZE(bm1880_pll_clks),
+ 				 clk_data);
  
- 	hw = &pll->hw;
+-	bm1880_clk_register_divs(bm1880_div_clks,
++	bm1880_clk_register_divs(dev, bm1880_div_clks,
+ 				 ARRAY_SIZE(bm1880_div_clks),
+ 				 clk_data);
  
--	ret = clk_hw_register(NULL, hw);
-+	ret = clk_hw_register(dev, hw);
- 	if (ret) {
- 		kfree(pll);
- 		return ERR_PTR(ret);
-diff --git a/drivers/clk/imx/clk.h b/drivers/clk/imx/clk.h
-index 40bb41e353f9..bde4f06e8be5 100644
---- a/drivers/clk/imx/clk.h
-+++ b/drivers/clk/imx/clk.h
-@@ -92,10 +92,10 @@ struct imx_fracn_gppll_clk {
- 	int flags;
- };
+-	bm1880_clk_register_mux(bm1880_mux_clks,
++	bm1880_clk_register_mux(dev, bm1880_mux_clks,
+ 				ARRAY_SIZE(bm1880_mux_clks),
+ 				clk_data);
  
--struct clk_hw *imx_clk_fracn_gppll(const char *name, const char *parent_name, void __iomem *base,
--				   const struct imx_fracn_gppll_clk *pll_clk);
--struct clk_hw *imx_clk_fracn_gppll_integer(const char *name, const char *parent_name,
--					   void __iomem *base,
-+struct clk_hw *imx_clk_fracn_gppll(struct device *dev, const char *name, const char *parent_name,
-+				   void __iomem *base, const struct imx_fracn_gppll_clk *pll_clk);
-+struct clk_hw *imx_clk_fracn_gppll_integer(struct device *dev, const char *name,
-+					   const char *parent_name, void __iomem *base,
- 					   const struct imx_fracn_gppll_clk *pll_clk);
+-	bm1880_clk_register_composites(bm1880_composite_clks,
++	bm1880_clk_register_composites(dev, bm1880_composite_clks,
+ 				       ARRAY_SIZE(bm1880_composite_clks),
+ 				       clk_data);
  
- extern struct imx_fracn_gppll_clk imx_fracn_gppll;
-@@ -234,10 +234,10 @@ struct clk_hw *imx_clk_hw_pllv1(enum imx_pllv1_type type, const char *name,
- struct clk_hw *imx_clk_hw_pllv2(const char *name, const char *parent,
- 		void __iomem *base);
+-	bm1880_clk_register_gate(bm1880_gate_clks,
++	bm1880_clk_register_gate(dev, bm1880_gate_clks,
+ 				 ARRAY_SIZE(bm1880_gate_clks),
+ 				 clk_data);
  
--struct clk_hw *imx_clk_hw_frac_pll(const char *name, const char *parent_name,
--			     void __iomem *base);
-+struct clk_hw *imx_clk_hw_frac_pll(struct device *dev, const char *name,
-+			     const char *parent_name, void __iomem *base);
- 
--struct clk_hw *imx_clk_hw_sscg_pll(const char *name,
-+struct clk_hw *imx_clk_hw_sscg_pll(struct device *dev, const char *name,
- 				const char * const *parent_names,
- 				u8 num_parents,
- 				u8 parent, u8 bypass1, u8 bypass2,
-@@ -464,14 +464,14 @@ struct clk_hw *__imx8m_clk_hw_composite(const char *name,
- 			IMX_COMPOSITE_FW_MANAGED, \
- 			IMX_COMPOSITE_CLK_FLAGS_CRITICAL_GET_RATE_NO_CACHE)
- 
--struct clk_hw *imx93_clk_composite_flags(const char *name,
-+struct clk_hw *imx93_clk_composite_flags(struct device *dev, const char *name,
- 					 const char * const *parent_names,
- 					 int num_parents,
- 					 void __iomem *reg,
- 					 u32 domain_id,
- 					 unsigned long flags);
--#define imx93_clk_composite(name, parent_names, num_parents, reg, domain_id) \
--	imx93_clk_composite_flags(name, parent_names, num_parents, reg, domain_id \
-+#define imx93_clk_composite(dev, name, parent_names, num_parents, reg, domain_id) \
-+	imx93_clk_composite_flags(dev, name, parent_names, num_parents, reg, domain_id, \
- 				  CLK_SET_RATE_NO_REPARENT | CLK_OPS_PARENT_ENABLE)
- 
- struct clk_hw *imx93_clk_gate(struct device *dev, const char *name, const char *parent_name,
 
 -- 
 2.56.1
