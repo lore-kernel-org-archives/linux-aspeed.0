@@ -2,48 +2,48 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B29E606A31D
-	for <linux-aspeed@archiver.kernel.org>; Mon,  7 Dec 2026 06:38:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C77C3606A31F
+	for <linux-aspeed@archiver.kernel.org>; Mon,  7 Dec 2026 06:39:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=Ui6C97Dx
+	dkim=pass (2048-bit key) header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=eahH1A9d
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jjXV60SHkz2xlh;
-	Mon, 07 Dec 2026 17:38:06 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jjXXB3m1nz2xlh;
+	Mon, 07 Dec 2026 17:39:54 +1100 (AEDT)
 Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=203.29.241.158
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796625485;
-	cv=none; b=mMpNbeCsioWRJiniF6jNge3gvggqKPoZiKpZwMFWIdw/36duR79V7093+ayFeTJPGn1YyzVUR7+nVmVIFKHmmjjc1aynShl4TrbU6NxIt5kzzYhPS06j0lqZdEQDqB4I8Pd7SMmHRz0QrTGtuVTz6jxACThw9r/eHDBgkPFbKNFQmNmSs22X0uSQgyRSzz2KAFMzMuvs1zs22YyNmYzvHw9+wolqY47EJBuIrl6Psl118YP0BO6fZ4IVhicFNg2ku+VtVq9mLjII38QFNIkHFJB2plWTT5TULRIJfnKmR/uecgBdv6J7IaDIYqsvK+6TmQZs0oKQPXMk8VrKqeGRdg==
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796625594;
+	cv=none; b=kRgxWg3N0lsIFO/H5IgPt+JhLlRsOBWQWzxosHYxYysvC4u7E0IDI36HOFNCvDqTD1EV95LwqaakoYD0hBQDTWUhgBnXz4aB/JylW5KjtnB3pTkwRcrK/Rz1LBYlmkn4PTxVbVXc9cdV+r0qmuZWLdIA/vQIP50XQeQVdOjU4P8NUBxXzxy9+fltdS4+8DwXqrF4W+50D9v2cgMUY4B4lohkHVIFDykw5uXy93TeyAecw3CMt8pRTnN/JMO7LmXuz4t5nGCWaKu8Go0cWz8FLT2yaBuW8/HNBkgfznKSkJeJfAkfXZRPR8gMWWSM+zrBbFD/Eo1BabtJZeVjwaLbUw==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796625485; c=relaxed/relaxed;
-	bh=qfJwCxbllJm3a9a4CoznBP2yzvjcX3ZhwMg5dZzDdoU=;
+	t=1796625594; c=relaxed/relaxed;
+	bh=s0QO2HJoKVAofbnNKl1L2dTntQH9QGoGSXyrzA8yRiI=;
 	h=Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
-	 Content-Type:MIME-Version; b=edHqKR8QXC90Z61Q0BVK4YP3r1IEoqZG6h2sTE5t4/gc7slUB+pKV4wc2l40Onuw9FqpRclHk6LOR/bzvReJ5hbzIfsFIByYp6zR5IG8K84H854J2kZjL/Thr07KiXNzpiEOdoxJbU8oVgwpqe1WZQWYfy/96wweeR3nNKXZfwKDC4vmyKpu6Do023dkcpIaXuqzaYwo5uO6u/ztXrMxzVYb2IG+Kr8uHcvfNJC69EsTb+oFoaZHn3djEsdkZHw3SaHqTntZ3HwiNmtdnIM4VwTQ1xgB48iwrnEXRT3VSFqOISZvnB3myYiIL/GidsV5qqFILBVmYlq1gNYKhcha0Q==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=codeconstruct.com.au; dkim=pass (2048-bit key; unprotected) header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=Ui6C97Dx; dkim-atps=neutral; spf=pass (client-ip=203.29.241.158; helo=codeconstruct.com.au; envelope-from=andrew@codeconstruct.com.au; receiver=lists.ozlabs.org) smtp.mailfrom=codeconstruct.com.au
+	 Content-Type:MIME-Version; b=VmDV59WVXAZxEjdttBUoEQkpdONECGKgpZRS34xxLAuUu6aDT3SoDZwdkM6/7owq3i7ZHomK+FlJBPcCdEnhnlliy8UkdgxPT3FpgU8dP6UaYBqIHFF8dFHTqp/pI7mJX0g0TyunDWJavprG6zC9P/ZFGl28hWoCmyl7W+0ncocKATrl4onDL5IY+hZaJ/vXty05gbvFdP2LGIOyV7M12DF8y33Ta6CcIaQcQ1Wybx4bfCBqUV9WyldxG2+gMbpNwt7K4lIKp9oKvbGqFEcfRHwO53dqd3tp5+bx5oH5pPB2/0dGASptdyd92C4UM79oQRJdcLYHOSBCRGKvjV4kdg==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=codeconstruct.com.au; dkim=pass (2048-bit key; unprotected) header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=eahH1A9d; dkim-atps=neutral; spf=pass (client-ip=203.29.241.158; helo=codeconstruct.com.au; envelope-from=andrew@codeconstruct.com.au; receiver=lists.ozlabs.org) smtp.mailfrom=codeconstruct.com.au
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=codeconstruct.com.au
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=Ui6C97Dx;
+	dkim=pass (2048-bit key; unprotected) header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=eahH1A9d;
 	dkim-atps=neutral
 Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=codeconstruct.com.au (client-ip=203.29.241.158; helo=codeconstruct.com.au; envelope-from=andrew@codeconstruct.com.au; receiver=lists.ozlabs.org)
 Received: from codeconstruct.com.au (pi.codeconstruct.com.au [203.29.241.158])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jjXV52HvPz2xNC
-	for <linux-aspeed@lists.ozlabs.org>; Mon, 07 Dec 2026 17:38:05 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jjXXB0FVMz2xNC
+	for <linux-aspeed@lists.ozlabs.org>; Mon, 07 Dec 2026 17:39:54 +1100 (AEDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=codeconstruct.com.au; s=2022a; t=1796625484;
-	bh=qfJwCxbllJm3a9a4CoznBP2yzvjcX3ZhwMg5dZzDdoU=;
+	d=codeconstruct.com.au; s=2022a; t=1796625593;
+	bh=s0QO2HJoKVAofbnNKl1L2dTntQH9QGoGSXyrzA8yRiI=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Ui6C97DxciT77AG/bj9wkC7NStttxM8SGpo2lJwDh29GWUwoYCegD7jaFS8IuX95P
-	 Khtmrp84gFf1B57+qUNmqwN9X7Irkga/1pmMNRllDBnQIm7TaK/hgaUIQ36WURBVsf
-	 enShl85PLuP4wqF6jUXnUQQxpzVgN7U29PYS5SgfZ3oQykoykSz8z9/gy+Gw7HSbNx
-	 uCztBHVs/ht1z/USZjrfXfDra/zgdRL9FDTPs2BxSS+9duSo0D2eeZN2CZUia6Scu8
-	 M5z0h/IHb181e7qhGkysudk9rthS3AjFO1kXzELqMRcx6ARZ3RiYDt1HNVBZIN0qlU
-	 gmOgQWJJK+U0A==
+	b=eahH1A9dpF1r/Wo+HCRFZflz6g1AeH5/krGj9gGTwh73vpvJS2nLidzjJu4TuJU9O
+	 jLg/Pd7z8VEje/1moj38AGx1588ePciRSrNa7xT/48Oc0nBoOqb7JOEJMiJjZtJsuS
+	 RZAgB7AbfkKdePKH8w2cfkgdpQrrnB8EsW1SpLrzXh6qERwJpbtV8G0BkvHvDjDGj5
+	 PXkRqMIqk1QEM1rY9eOxSiKuCER9Dmfz6AzhW9U8MHKeX722FhEf4tE1AeJ47z1lEj
+	 oqJ7oRJj+74EJF7s+phJdwKdHWosuJ+bJG4fr+QT56/Q+V0k3NlHcOyeE9vObYXf5q
+	 SIn5Qnwn/EqYg==
 Received: from [192.168.68.117] (unknown [180.150.112.139])
-	by mail.codeconstruct.com.au (Postfix) with ESMTPSA id 5ED8C60349;
-	Mon,  7 Dec 2026 14:38:04 +0800 (AWST)
-Message-ID: <06aea385832944faf0966e5f1c57185d0f46bb5e.camel@codeconstruct.com.au>
-Subject: Re: [PATCH v2 1/5] ARM: dts: aspeed: ventura2: Add LTC2305 ADCs
+	by mail.codeconstruct.com.au (Postfix) with ESMTPSA id 0027960349;
+	Mon,  7 Dec 2026 14:39:52 +0800 (AWST)
+Message-ID: <35fd977cd009eca0541c077dda6fa7414513b574.camel@codeconstruct.com.au>
+Subject: Re: [PATCH v2 2/5] ARM: dts: aspeed: ventura2: Add ADS1015 ADC
 From: Andrew Jeffery <andrew@codeconstruct.com.au>
 To: Kyle Hsieh <kylehsieh1995@gmail.com>, Rob Herring <robh@kernel.org>, 
  Krzysztof Kozlowski
@@ -52,10 +52,10 @@ To: Kyle Hsieh <kylehsieh1995@gmail.com>, Rob Herring <robh@kernel.org>,
 	 <billy_tsai@aspeedtech.com>
 Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
 	linux-aspeed@lists.ozlabs.org, linux-kernel@vger.kernel.org
-Date: Mon, 07 Dec 2026 17:08:04 +1030
-In-Reply-To: <20261111-ventura2-dts-update-v2-1-bce5b5dafc1f@gmail.com>
+Date: Mon, 07 Dec 2026 17:09:52 +1030
+In-Reply-To: <20261111-ventura2-dts-update-v2-2-bce5b5dafc1f@gmail.com>
 References: <20261111-ventura2-dts-update-v2-0-bce5b5dafc1f@gmail.com>
-	 <20261111-ventura2-dts-update-v2-1-bce5b5dafc1f@gmail.com>
+	 <20261111-ventura2-dts-update-v2-2-bce5b5dafc1f@gmail.com>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 User-Agent: Evolution 3.56.2-0+deb13u1 
@@ -79,87 +79,49 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Kyle,
-
 On Wed, 2026-11-11 at 14:14 +0800, Kyle Hsieh wrote:
-> Ventura2 has three LTC2305 2-channel 12-bit ADCs: one behind channel 2
-> of the PCA9548 mux on I2C bus 0, and two on I2C bus 3 at addresses
-> 0x08 and 0x09.=C2=A0
->=20
+> Ventura2 has a TI ADS1015 4-channel 12-bit ADC at address 0x48 on I2C
+> bus 10.
 
-In the future we could do without this detail, as that's what's
-described by the devicetree now.
-
-> The bus 3 ADCs read the valve voltages.
-
-This helps explain the motivation for the patch. Thanks.
+Please don't describe the details that are provided by the patch
+itself. The commit message is to explain why you're making the change,
+not what the change is.
 
 >=20
-> Describe the ADCs and expose the bus 3 channels through iio-hwmon so
-> the voltages are reported as hwmon sensors.
+> Describe the ADC so it is instantiated by the ti-ads1015 driver.
 
-That's a Linux-specific detail. Please keep descriptions to the
-hardware.
+Please don't discuss drivers in devicetree patches.
 
-I will remove this when applying it.
+This commit message doesn't explain why this ADC is necessary in the
+system. Please fix.
 
 Andrew
 
 >=20
-> The ADCs use their internal 4.096V reference, so no vref-supply is
-> described.
->=20
 > Signed-off-by: Kyle Hsieh <kylehsieh1995@gmail.com>
 > ---
-> =C2=A0.../dts/aspeed/aspeed-bmc-facebook-ventura2.dts=C2=A0=C2=A0=C2=A0=
-=C2=A0 | 21 ++++++++++++++++++++-
-> =C2=A01 file changed, 20 insertions(+), 1 deletion(-)
+> =C2=A0arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-ventura2.dts | 7
+> +++++++
+> =C2=A01 file changed, 7 insertions(+)
 >=20
-> diff --git a/arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-ventura2.dts b/=
-arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-ventura2.dts
-> index f3dbdece3076..50e652cc37a1 100644
+> diff --git a/arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-
+> ventura2.dts b/arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-
+> ventura2.dts
+> index 50e652cc37a1..21c40dd4bb84 100644
 > --- a/arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-ventura2.dts
 > +++ b/arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-ventura2.dts
-> @@ -190,7 +190,8 @@ iio-hwmon {
-> =C2=A0		io-channels =3D
-> =C2=A0			<&adc0 0>, <&adc0 1>, <&adc0 2>, <&adc0 3>,
-> =C2=A0			<&adc0 4>, <&adc0 5>, <&adc0 6>, <&adc0 7>,
-> -			<&adc1 2>;
-> +			<&adc1 2>,
-> +			<&adc_op_fb1 0>, <&adc_op_fb1 1>, <&adc_op_fb2 0>;
+> @@ -2405,6 +2405,13 @@ power-monitor@44 {
+> =C2=A0		shunt-resistor-micro-ohms =3D <500>;
 > =C2=A0	};
 > =C2=A0
-> =C2=A0	leds {
-> @@ -392,6 +393,12 @@ i2c0mux0ch2: i2c@2 {
-> =C2=A0			reg =3D <2>;
-> =C2=A0			#address-cells =3D <1>;
-> =C2=A0			#size-cells =3D <0>;
-> +
-> +			adc@8 {
-> +				compatible =3D "lltc,ltc2305";
-> +				reg =3D <0x08>;
-> +				#io-channel-cells =3D <1>;
-> +			};
-> =C2=A0		};
-> =C2=A0
-> =C2=A0		i2c0mux0ch3: i2c@3 {
-> @@ -583,6 +590,18 @@ &i2c3 {
-> =C2=A0
-> =C2=A0	status =3D "okay";
-> =C2=A0
-> +	adc_op_fb1: adc@8 {
-> +		compatible =3D "lltc,ltc2305";
-> +		reg =3D <0x08>;
-> +		#io-channel-cells =3D <1>;
+> +	adc@48 {
+> +		compatible =3D "ti,ads1015";
+> +		reg =3D <0x48>;
+> +		#address-cells =3D <1>;
+> +		#size-cells =3D <0>;
 > +	};
 > +
-> +	adc_op_fb2: adc@9 {
-> +		compatible =3D "lltc,ltc2305";
-> +		reg =3D <0x09>;
-> +		#io-channel-cells =3D <1>;
-> +	};
-> +
-> =C2=A0	dac@c {
-> =C2=A0		compatible =3D "adi,ad5612";
-> =C2=A0		reg =3D <0x0c>;
+> =C2=A0	gpio@64 {
+> =C2=A0		compatible =3D "nxp,pca9555";
+> =C2=A0		reg =3D <0x64>;
 
