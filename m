@@ -2,51 +2,52 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3ED99606A31D
-	for <linux-aspeed@archiver.kernel.org>; Mon,  7 Dec 2026 23:06:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69BB8606A31D
+	for <linux-aspeed@archiver.kernel.org>; Mon,  7 Dec 2026 23:06:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FGqDdnJ7
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ISDInU/P
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jjyQm60VLz2y7p;
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jjyQm5zMSz2y7W;
 	Tue, 08 Dec 2026 10:06:40 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.105.4.254
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796661674;
-	cv=none; b=ckoN6qtW8ioFhfgYUEdDwcS1sT3beFbs/HH/PdDu/EsY/h8iHA8VnDF43+SPTrWdHb19hB1bmBzEiDjkvMuGeluPzw9+LWrt1UkQxflRNDW96JnAvrUveRZyuZS77EPDn8889nJQudzF1iRw+aE1UM7k4xWZEpRjR6z4jTMSLCc/ucGLHnE7WIKNvFhW+YqwSZCQWytB4xu4pNnrgw27tPj8RhEHNG0M2yXaK/SIO4dHb9W6KSAaPEEFoNv80ClK55yLdiiT/CAsvKnqqGhIouvbKTgdsNJisnmvgfyKev13pHHdMBQmBWzrowJorkFgMugjvP4DNtdgUD0j4FuiZw==
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.234.252.31
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796661707;
+	cv=none; b=PFIemkrXNsB7t3tNsSBTl00msyaoof/HclrMv5YfZxS9ZlGSjTkoVGGHXqkfVJrOtv4KLT6wbXKDMr7TYgzV1k4KjkBwJHUMZT5K5Zg7A/QL5C/iWaKCOEZ4CxouajVjQJ6r0hvAfBzZjcwVDZc8mTeOoFQYkT43ExILuTmJPV4PcyKbhVHBx6gljtl6ifzDdXEAxr0LCtLET+9kKw3kdQi4DdG9KmC7d1CwfsQTb5Ib+XvrwO5TY02Qt4Yg9VIHDahkeglCGDkRBOCVJXCmuRcDQ/RZ6o4Frd70oy/BPEgqBTVub9/vg9OffSIn7884ulGX+cgvABOYVVmBZ4D9KQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796661674; c=relaxed/relaxed;
-	bh=2BHA4eD2mm+3xM6GRsCh2Em4Apk6oVvwq/eW2OXb5Kw=;
-	h=From:Subject:Date:Message-Id:MIME-Version:Content-Type:To:Cc; b=JcW5b58hk801eTeeYp+Oq3EtWUUK/akwPtKI9BMPxqGaqK4Sz42VIqpkpXm/1aKEDZZsTM2bre8TYkPdwUTfIYjSvzdbhHIRGA4ZUbU65nlLyvvlFZYIpq1wnfqEWzULoXtCkCzYhcPid0EIJaWbkQlNNtEBtFV2hflCd19/ZFQeW5h8vPO655sBaKXbD1RcLA0Njf90lMP9NMeMwL6dwPFvyvdcYxR0MuYXAXz5V/rl1CNOFopas25rasHiibQFmZSX7nzikc/jaNXWfTJY8fL68MbJ6aZ9N5LwlMduBl+Tek/bQ0n3XwRxQFp/LcRD8waGNN3kQJ0LJg0ZHPnfzA==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FGqDdnJ7; dkim-atps=neutral; spf=pass (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=konradybcio@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+	t=1796661707; c=relaxed/relaxed;
+	bh=ibhviajW24Um/Z1NrrehirWupl54gCj9R1GUybjnxo4=;
+	h=From:Date:Subject:MIME-Version:Content-Type:Message-Id:References:
+	 In-Reply-To:To:Cc; b=KRXisKCwPahGvX5LmdbZtb5K1JxT30m86bhiASdCVQhL2LUvLVpw0YmdynShldNhnRQIuIkJqW7l24js1pJ1q33v+Fey7mkV3qH6GNmjr9sNXIh2636eRfAnXb5HZPwTgl4goadeoentHS2TfQbnykBg0MdlW7AZLK5gLgNQ0pb8jzG6xwqjFDYhAGwHBlfrut5/PnVhFyAvtGFRvH7BbXWJ8PRvudZYv7CcaeGC8uKdo92YafNmJuW275GCvVlZ5nyYyC5IjcB6K5DDOenSTGU3oiV5xc7nAeuJIMs0vfBZTRBpEhg3TWRvZMvHdx9OoRmbeWIFJ3fhUFn3PNZdHA==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ISDInU/P; dkim-atps=neutral; spf=pass (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=konradybcio@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FGqDdnJ7;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ISDInU/P;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=konradybcio@kernel.org; receiver=lists.ozlabs.org)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=konradybcio@kernel.org; receiver=lists.ozlabs.org)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	 key-exchange x25519)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jjnt14rtBz2xSS
-	for <linux-aspeed@lists.ozlabs.org>; Tue, 08 Dec 2026 03:41:13 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jjntg0R9nz2xSS
+	for <linux-aspeed@lists.ozlabs.org>; Tue, 08 Dec 2026 03:41:47 +1100 (AEDT)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id B3360609F4;
-	Mon,  7 Dec 2026 16:41:10 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 525941F00936;
-	Mon,  7 Dec 2026 16:40:51 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id D2DA843C3C;
+	Mon,  7 Dec 2026 16:41:44 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A69C71F0093B;
+	Mon,  7 Dec 2026 16:41:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796661670;
-	bh=2BHA4eD2mm+3xM6GRsCh2Em4Apk6oVvwq/eW2OXb5Kw=;
-	h=From:Subject:Date:To:Cc;
-	b=FGqDdnJ7tboZqj/ptFuzGCqGLVfAm6gcshCFn86UrXUd5De8J5gsfNixlR7eOnH7w
-	 NTiF6SVwYdU0hsjAZr59wjbtldmIG6UDp/3ED3v6SX8pRGiXsiZ7IiMg2ECLFdKo5+
-	 qUwvx/QZDS/exuxe9pqxqHNkhPGOEKuVwY82a4sZRuynaaKk60n8K9uY3M5qpWqJ5D
-	 5A3FMR1Mos6fI5VctRG6vij26njkSCXiYU3imnah9aOCWdys+3couooKSPqdXfAJJx
-	 ymTdSN79CmU3s5CHydmBIJK6wTqEhZWFC6nXnr5AQ+9ofHjspCoyKYU49T58dRmFDo
-	 yev+iq3De4ROg==
+	s=k20260515; t=1796661704;
+	bh=ibhviajW24Um/Z1NrrehirWupl54gCj9R1GUybjnxo4=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=ISDInU/PymnDqHqvNfrtdBBMymZurFJ+jBtYsjFTd/wlUbvYPnVgCLOnHBu80DAsj
+	 zd7s34snbfNHnR90i8Bw0YvXNKDH8h8YnaSPrtJZgdlWcHWQfKWR77lAlqqLrU2S6i
+	 MjnP/39zNll30iQ9/NEA4zauwKecA+QzE41/GbAHm6NIkELHnbAV7rvVdy7p5cyVIi
+	 oeAe0JJsDquhciiFOY9TR6BH9izxF/i4kMOOZVzokOi26E9//t9ECffp9+lY/ycXcZ
+	 lY/6rh+MBgNmTdUjqjUV0F0RdQ13dYGRwPYkz2I2zRKRugs/G1ytyjb6gyM8DVIcK6
+	 JbCFvZumgBEaQ==
 From: Konrad Dybcio <konradybcio@kernel.org>
-Subject: [RFT PATCH 00/19] Associate some clocks with a device
-Date: Mon, 07 Dec 2026 17:40:37 +0100
-Message-Id: <20261207-topic-clk_chore_nulldev-v1-0-c6e928b44ea4@oss.qualcomm.com>
+Date: Mon, 07 Dec 2026 17:40:39 +0100
+Subject: [PATCH RFT 02/19] clk: aspeed: Pass struct device * in clock
+ registration
 X-Mailing-List: linux-aspeed@lists.ozlabs.org
 List-Id: <linux-aspeed.lists.ozlabs.org>
 List-Help: <mailto:linux-aspeed+help@lists.ozlabs.org>
@@ -62,10 +63,9 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqDMBBA0avIrBswY9Xaq5QidRx1akgkUSmId
- 2/U5Vv8v0FgLxzgmWzgeZUgzkboWwI0fGzPStpowBQLjWmpZjcJKTJjTYPzXNvFmJZXVXUlYpN
- lj/yuIdaT505+5/n1vhyW5ss0HzvY9z8EJH/6ewAAAA==
-X-Change-ID: 20261207-topic-clk_chore_nulldev-9f722b338541
+Message-Id: <20261207-topic-clk_chore_nulldev-v1-2-c6e928b44ea4@oss.qualcomm.com>
+References: <20261207-topic-clk_chore_nulldev-v1-0-c6e928b44ea4@oss.qualcomm.com>
+In-Reply-To: <20261207-topic-clk_chore_nulldev-v1-0-c6e928b44ea4@oss.qualcomm.com>
 To: "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>, 
  Ryan Chen <ryan_chen@aspeedtech.com>, Joel Stanley <joel@jms.id.au>, 
  Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
@@ -112,11 +112,11 @@ Cc: linux-acpi@vger.kernel.org, linux-clk@vger.kernel.org,
  linux-samsung-soc@vger.kernel.org, 
  Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796661650; l=5134;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796661650; l=4090;
  i=konrad.dybcio@oss.qualcomm.com; s=20230215; h=from:subject:message-id;
- bh=gK9z+tDwgaNFrQL0bsHjmn7ckJVX8meHspFzB8sHyuU=;
- b=eJidIXuoAdIdthauNP3X9QgcqDCcUyxN392kgWCN6UfBEImtHnZcyfjHoqKlDonhqG0QyBSFJ
- XlD2gZrzBHqDKA+Mk5oyCnDy8kYv5JgAqGj0GseIm/Xtpou9372R4Ql
+ bh=lEFI9nG0D+54+wfK3tadVRosY4is0mugUImC/jD+zTM=;
+ b=OMAdMA7uQWZsHdeu5vlY4DTvZ2xlYtsLPeI3wNhVrkY1hiJ/6yQJkP+Rkovh9Gk0GJXkYly8f
+ zbpCbIj7IEgCTHVhOcZRmuZhpM+roevpEcdMCsGknIScJ4NaBQHlbLj
 X-Developer-Key: i=konrad.dybcio@oss.qualcomm.com; a=ed25519;
  pk=iclgkYvtl2w05SSXO5EjjSYlhFKsJ+5OSZBjOkQuEms=
 X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
@@ -127,99 +127,110 @@ X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Ideally, all clocks within the CCF would be associated with a device.
-I asked an LLM to scout the tree and find any low-hanging fruits and
-massaged the output a little.
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 
-Quite obviously not tested on HW, I expect sashiko to have some
-concerns..
+Clock registration functions allow the clocks to be associated with
+their provider, e.g. to track their runtime PM state. Pass the nearby
+struct device ptr to enable that.
 
 Signed-off-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 ---
-Konrad Dybcio (19):
-      ACPI: LPSS: Pass struct device * in clock registration
-      clk: aspeed: Pass struct device * in clock registration
-      clk: bm1880: Pass struct device * in clock registration
-      clk: gemini: Pass struct device * in clock registration
-      clk: mediatek: Pass struct device * in clock registration
-      clk: milbeaut: Pass struct device * in clock registration
-      clk: mmp: Pass struct device * in clock registration
-      clk: mvebu: Pass struct device * in clock registration
-      clk: visconti: Pass struct device * in clock registration
-      clk: x86: Pass struct device * in clock registration
-      clk: imx: Pass struct device * in clock registration
-      media: mgb4: Pass struct device * in clock registration
-      mfd: intel-lpss: Pass struct device * in clock registration
-      net: txgbe: Pass struct device * in clock registration
-      pinctrl: tegra: Pass struct device * in clock registration
-      clk: renesas: Pass struct device * in clock registration
-      clk: samsung: Pass struct device * in clock registration
-      soc: tegra: Pass struct device * in clock registration
-      soc: ti: Pass struct device * in clock registration
+ drivers/clk/aspeed/clk-aspeed.c | 16 ++++++++--------
+ drivers/clk/aspeed/clk-aspeed.h |  4 ++--
+ 2 files changed, 10 insertions(+), 10 deletions(-)
 
- drivers/acpi/x86/lpss.c                        |  8 +--
- drivers/clk/aspeed/clk-aspeed.c                | 16 +++---
- drivers/clk/aspeed/clk-aspeed.h                |  4 +-
- drivers/clk/clk-bm1880.c                       | 72 ++++++++++++++------------
- drivers/clk/clk-gemini.c                       | 19 +++----
- drivers/clk/clk-milbeaut.c                     | 27 +++++-----
- drivers/clk/imx/clk-composite-93.c             | 10 ++--
- drivers/clk/imx/clk-frac-pll.c                 |  7 ++-
- drivers/clk/imx/clk-fracn-gppll.c              | 18 +++----
- drivers/clk/imx/clk-imx8mm.c                   | 24 ++++++---
- drivers/clk/imx/clk-imx8mn.c                   | 24 ++++++---
- drivers/clk/imx/clk-imx8mp.c                   | 30 +++++++----
- drivers/clk/imx/clk-imx8mq.c                   | 28 ++++++----
- drivers/clk/imx/clk-imx8qxp.c                  | 21 +++++---
- drivers/clk/imx/clk-imx93.c                    | 12 +++--
- drivers/clk/imx/clk-scu.c                      |  8 +--
- drivers/clk/imx/clk-scu.h                      | 27 +++++-----
- drivers/clk/imx/clk-sscg-pll.c                 |  4 +-
- drivers/clk/imx/clk.h                          | 20 +++----
- drivers/clk/mediatek/clk-apmixed.c             |  7 +--
- drivers/clk/mediatek/clk-mt6765.c              |  4 +-
- drivers/clk/mediatek/clk-mt6795-apmixedsys.c   |  2 +-
- drivers/clk/mediatek/clk-mt7629.c              |  4 +-
- drivers/clk/mediatek/clk-mt8173-apmixedsys.c   |  2 +-
- drivers/clk/mediatek/clk-mt8188-topckgen.c     |  4 +-
- drivers/clk/mediatek/clk-mt8195-topckgen.c     |  4 +-
- drivers/clk/mediatek/clk-mt8196-vlpckgen.c     |  2 +-
- drivers/clk/mediatek/clk-mtk.c                 | 14 ++---
- drivers/clk/mediatek/clk-mtk.h                 | 11 ++--
- drivers/clk/mmp/clk-apbc.c                     |  6 +--
- drivers/clk/mmp/clk-pxa1908-apbc.c             | 11 ++--
- drivers/clk/mmp/clk-pxa1908-apmu.c             | 11 ++--
- drivers/clk/mmp/clk.h                          |  2 +-
- drivers/clk/mvebu/ap806-system-controller.c    |  4 +-
- drivers/clk/mvebu/armada-37xx-tbg.c            |  2 +-
- drivers/clk/mvebu/armada-37xx-xtal.c           | 10 +---
- drivers/clk/mvebu/cp110-system-controller.c    | 21 ++++----
- drivers/clk/renesas/r7s9210-cpg-mssr.c         |  2 +-
- drivers/clk/renesas/r8a77970-cpg-mssr.c        |  2 +-
- drivers/clk/renesas/r9a06g032-clocks.c         | 12 +++--
- drivers/clk/renesas/rcar-gen2-cpg.c            |  4 +-
- drivers/clk/renesas/rcar-gen3-cpg.c            |  4 +-
- drivers/clk/renesas/rcar-gen4-cpg.c            |  4 +-
- drivers/clk/renesas/renesas-cpg-mssr.c         |  6 +--
- drivers/clk/samsung/clk-cpu.c                  |  2 +-
- drivers/clk/samsung/clk-exynos-clkout.c        |  2 +-
- drivers/clk/samsung/clk-s5pv210-audss.c        | 45 ++++++++--------
- drivers/clk/visconti/clkc-tmpv770x.c           | 14 ++---
- drivers/clk/x86/clk-cgu.c                      | 12 ++---
- drivers/clk/x86/clk-fch.c                      | 21 ++++----
- drivers/media/pci/mgb4/mgb4_core.c             |  2 +-
- drivers/mfd/intel-lpss.c                       | 11 ++--
- drivers/net/ethernet/wangxun/txgbe/txgbe_phy.c |  2 +-
- drivers/pinctrl/tegra/pinctrl-tegra20.c        | 13 ++---
- drivers/soc/tegra/pmc.c                        |  4 +-
- drivers/soc/ti/pruss.c                         |  2 +-
- 56 files changed, 366 insertions(+), 298 deletions(-)
----
-base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
-change-id: 20261207-topic-clk_chore_nulldev-9f722b338541
+diff --git a/drivers/clk/aspeed/clk-aspeed.c b/drivers/clk/aspeed/clk-aspeed.c
+index fe9058edd9e8..a0901da955ca 100644
+--- a/drivers/clk/aspeed/clk-aspeed.c
++++ b/drivers/clk/aspeed/clk-aspeed.c
+@@ -126,7 +126,7 @@ static const struct clk_div_table ast2500_div_table[] = {
+ 	{ 0 }
+ };
+ 
+-static struct clk_hw *aspeed_ast2400_calc_pll(const char *name, u32 val)
++static struct clk_hw *aspeed_ast2400_calc_pll(struct device *dev, const char *name, u32 val)
+ {
+ 	unsigned int mult, div;
+ 
+@@ -142,11 +142,11 @@ static struct clk_hw *aspeed_ast2400_calc_pll(const char *name, u32 val)
+ 		mult = (2 - od) * (n + 2);
+ 		div = d + 1;
+ 	}
+-	return clk_hw_register_fixed_factor(NULL, name, "clkin", 0,
++	return clk_hw_register_fixed_factor(dev, name, "clkin", 0,
+ 			mult, div);
+ };
+ 
+-static struct clk_hw *aspeed_ast2500_calc_pll(const char *name, u32 val)
++static struct clk_hw *aspeed_ast2500_calc_pll(struct device *dev, const char *name, u32 val)
+ {
+ 	unsigned int mult, div;
+ 
+@@ -163,7 +163,7 @@ static struct clk_hw *aspeed_ast2500_calc_pll(const char *name, u32 val)
+ 		div = p + 1;
+ 	}
+ 
+-	return clk_hw_register_fixed_factor(NULL, name, "clkin", 0,
++	return clk_hw_register_fixed_factor(dev, name, "clkin", 0,
+ 			mult, div);
+ }
+ 
+@@ -437,7 +437,7 @@ static int aspeed_clk_probe(struct platform_device *pdev)
+ 	 * bootloader, and is exposed to Linux as a read-only clock rate.
+ 	 */
+ 	regmap_read(map, ASPEED_MPLL_PARAM, &val);
+-	hw = soc_data->calc_pll("mpll", val);
++	hw = soc_data->calc_pll(dev, "mpll", val);
+ 	if (IS_ERR(hw))
+ 		return PTR_ERR(hw);
+ 	aspeed_clk_data->hws[ASPEED_CLK_MPLL] =	hw;
+@@ -508,7 +508,7 @@ static int aspeed_clk_probe(struct platform_device *pdev)
+ 	aspeed_clk_data->hws[ASPEED_CLK_BCLK] = hw;
+ 
+ 	/* Fixed 24MHz clock */
+-	hw = clk_hw_register_fixed_rate(NULL, "fixed-24m", "clkin",
++	hw = clk_hw_register_fixed_rate(dev, "fixed-24m", "clkin",
+ 					0, 24000000);
+ 	if (IS_ERR(hw))
+ 		return PTR_ERR(hw);
+@@ -618,7 +618,7 @@ static void __init aspeed_ast2400_cc(struct regmap *map)
+ 	 */
+ 	regmap_read(map, ASPEED_HPLL_PARAM, &val);
+ 	if (val & AST2400_HPLL_PROGRAMMED)
+-		hw = aspeed_ast2400_calc_pll("hpll", val);
++		hw = aspeed_ast2400_calc_pll(NULL, "hpll", val);
+ 	else
+ 		hw = clk_hw_register_fixed_rate(NULL, "hpll", "clkin", 0,
+ 				hpll * 1000000);
+@@ -669,7 +669,7 @@ static void __init aspeed_ast2500_cc(struct regmap *map)
+ 	 * and we assume that it is enabled
+ 	 */
+ 	regmap_read(map, ASPEED_HPLL_PARAM, &val);
+-	aspeed_clk_data->hws[ASPEED_CLK_HPLL] = aspeed_ast2500_calc_pll("hpll", val);
++	aspeed_clk_data->hws[ASPEED_CLK_HPLL] = aspeed_ast2500_calc_pll(NULL, "hpll", val);
+ 
+ 	/* Strap bits 11:9 define the AXI/AHB clock frequency ratio (aka HCLK)*/
+ 	regmap_read(map, ASPEED_STRAP, &val);
+diff --git a/drivers/clk/aspeed/clk-aspeed.h b/drivers/clk/aspeed/clk-aspeed.h
+index 5296b15b1c88..2bc17ff607da 100644
+--- a/drivers/clk/aspeed/clk-aspeed.h
++++ b/drivers/clk/aspeed/clk-aspeed.h
+@@ -72,11 +72,11 @@ struct aspeed_reset {
+  * @div_table: Common divider lookup table
+  * @eclk_div_table: Divider lookup table for ECLK
+  * @mac_div_table: Divider lookup table for MAC (Ethernet) clocks
+- * @calc_pll: Callback to maculate common PLL settings
++ * @calc_pll: Callback to calculate common PLL settings; dev is NULL on early init
+  */
+ struct aspeed_clk_soc_data {
+ 	const struct clk_div_table *div_table;
+ 	const struct clk_div_table *eclk_div_table;
+ 	const struct clk_div_table *mac_div_table;
+-	struct clk_hw *(*calc_pll)(const char *name, u32 val);
++	struct clk_hw *(*calc_pll)(struct device *dev, const char *name, u32 val);
+ };
 
-Best regards,
---  
-Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+-- 
+2.56.1
 
 
