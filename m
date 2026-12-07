@@ -2,51 +2,51 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 859CB606A31D
-	for <linux-aspeed@archiver.kernel.org>; Mon,  7 Dec 2026 23:01:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DFD5606A32D
+	for <linux-aspeed@archiver.kernel.org>; Mon,  7 Dec 2026 23:01:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EBjnnvEj
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GYhgI3ut
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jjyKB1rXTz2y7p;
-	Tue, 08 Dec 2026 10:01:50 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.234.252.31
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796661923;
-	cv=none; b=Y1/PpugtlCD9d3NAe8/7Vn5iM+3XWu+BLNHwWJfhUo9UmhZiHCiN4sLTaBsKld8DSwsrxRHt4hmnlg/IVhZMNYBHMT8h48gro9Bo6Udlis/Vn2ryMyfe/Prj/Za2GIGAxay6tn1Z6khlngaqRfACRrV/QRiPsB2PoLD7lZr5ultsubw4CiQg13pdqxT71TcE9GBE4xP3/ic4MmZtRW3jzXmdKyWTLaS9pfRmEvnYlLNXCrFyoKwAn+FgXQ4JEb4ybry5gGZpg742QPhIM6Hqu1aQXE8nztwE7uvJHHG5/m6zByIRsYifP0lMYFxEzy3RKso7UFO+cwAclnCX7Jmo1A==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jjyKC3txqz2yDm;
+	Tue, 08 Dec 2026 10:01:51 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796661691;
+	cv=none; b=k6cJ+0CZqMnfYPKswLI0zGfYPXy8hlHzkNpMIKUj/Suj8GVNJQlFj7SbR3YsXgqpQC4oxVFL1nVn6Rd+f3I+vqU8VR9AsrdXEHLD3aZ8vgWlFJ2qv8Tk/q3hnoSqZtCL1uLqZsBL8+13JfDkQOtRloge+wYrNVim6I6d+sHxu5Ue5wLU6k+2QmSVeBpr9Q5YZqWFOz4Vfibp5TZGkVCDQc7gxXBR91H2xEtTXVA/iZiARHUalbrog3ImbYfs7ojpKddc50kSyN1cKpLsSklRMYBGXUMKNFVW2f3b2V5Tf30iQCrj05j96MsFMQXfIyKwx4A0+bvFXKYyYn4uexBbvw==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796661923; c=relaxed/relaxed;
-	bh=1etGboXRQS3b8+6ENmKuN4q4ruTnCY+ewh6RkG2i5DQ=;
+	t=1796661691; c=relaxed/relaxed;
+	bh=/iObMg6p5WcQr8GjZL0kEx2Z/7dvy0hV3kKMVEhO0kc=;
 	h=From:Date:Subject:MIME-Version:Content-Type:Message-Id:References:
-	 In-Reply-To:To:Cc; b=MUB7h7VSLd7c/o0EISZ1fSLhPRQmza1FdrpqMRts8ZeuqdgvqrcDiMp3Jwn/Y3+ZOKCvPqWfDkentc9gF52kj0JgNNtcsX3hVDrX+Cqdaqt/B8EamLZCDQESSD+qVGqwwIoS0YNORfBsKoA0DPYsHrwJP1Sx/OhzNTVG4D6voyshEOrN5JqX+l5sZUEdfnnx0XlOVKeSBgCjeGbnDwJw55RAu5eJw4Tyltgcu09YgSINJYUnqJBptIkfcI6CKEisQMYPSJ4CoaFRzb97yY6HKdYqZzQTHNjN5Y4uMsrvNTTVqUuEpMwxt7sRyw+yzzyFTLSNWCGmoHk8tibyweZM8w==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EBjnnvEj; dkim-atps=neutral; spf=pass (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=konradybcio@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+	 In-Reply-To:To:Cc; b=bWUyJpLuXJgKRykHueLZ+TWJneyZu4vkqr3ExaLFCUJH6pmo9bOVlLkM0DILVGUqAm5hes8n/gC9F5szv9U7xBmi24UKLRLrd2YAdFtgIrgNRto5ZscQVTF4QRIHrdR+UmcFBSpEojQCraEb0CDzBvtzu74i9mr9LXKGRkcMjL17nCALKnuH5R722GZ1RUu84rbIGZ4jkMaO4VALK3Ch6f4hyzvO7FL0W9YU9ZBmpTBm3MyQod4bJJ5Dom9iprtSGbrli1cp0DCNwzDQOJafVz1hyOuWzISYyQVHqn6GfWqqaFmsTPcGiiI146wFT0vRuxSGcHPZxO3X3YqSNYqqFg==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GYhgI3ut; dkim-atps=neutral; spf=pass (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=konradybcio@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EBjnnvEj;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GYhgI3ut;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=konradybcio@kernel.org; receiver=lists.ozlabs.org)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=konradybcio@kernel.org; receiver=lists.ozlabs.org)
+Received: from tor.source.kernel.org (tor.source.kernel.org [IPv6:2600:3c04:e001:324:0:1991:8:25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jjnyq1q6Cz2xSS
-	for <linux-aspeed@lists.ozlabs.org>; Tue, 08 Dec 2026 03:45:23 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jjntL27d6z2xSS
+	for <linux-aspeed@lists.ozlabs.org>; Tue, 08 Dec 2026 03:41:30 +1100 (AEDT)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 8534E44721;
-	Mon,  7 Dec 2026 16:45:21 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A42111F00A12;
-	Mon,  7 Dec 2026 16:45:04 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 5DD6161285;
+	Mon,  7 Dec 2026 16:41:27 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 170171F0093B;
+	Mon,  7 Dec 2026 16:41:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796661921;
-	bh=1etGboXRQS3b8+6ENmKuN4q4ruTnCY+ewh6RkG2i5DQ=;
+	s=k20260515; t=1796661687;
+	bh=/iObMg6p5WcQr8GjZL0kEx2Z/7dvy0hV3kKMVEhO0kc=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=EBjnnvEjKbI8Hbz2fE01vzSkf4ONlaqHfKIJWRm6INH7zIrOlCCSryr8zdLnIFjs4
-	 MNtLiXuqWLKAyx7xrWTeDJBvVBEA7Ca4Oz8HSjeFkGjt5zS/HgIrUJCFWDo/tAR2AE
-	 UXQ91H+Zkl8f6YEDZr2BDMpxK+VhraHMGp6neCqk94IojZnkwvlizCeNHFR+wEDBhl
-	 vQlZL/ZUb+8SJTJ3oQm7MAqy+XJ3tvRicv++yjC9QS5/FIbAM/aTXTluAPJMYc6RAo
-	 b/RUIgWZdG1gxRe50OA/l2+LqFF0uTi0jCYdumyjyIHEsrFQfdlOretyFqTmVSb4uY
-	 E1x/IY6JRXR1A==
+	b=GYhgI3utHfiebYp5MlAogRlMUcKMD3BMsb2VMqnoOEF3oevfT76x8vbZ4YBYXCZ6k
+	 o/neEtSi79rOlNktYtC/SPK+0QnvqJGZb0OsLbb3zeE6MCavbqn0oZKOEqLJpmEkVI
+	 X5uY/VlOfFN3W8ddtKOrsWX0eXz7WGGEwHubwUevRVqT0jOPB8TJRTvDwK16Ee83d2
+	 GdXoPPGZAhjmTqLmde7sU6jptN6tjHiCABtSw/zY+cBqOwlD9sMk/Amvn9XS90FWlB
+	 EoPjnYEF5ai0O+oUkGiXWH6uBeTLVieZdtTu6HMI3lcWGwDMCXO5T3MX5UXkTIWK8U
+	 KkN2kwN8xLoPw==
 From: Konrad Dybcio <konradybcio@kernel.org>
-Date: Mon, 07 Dec 2026 17:40:51 +0100
-Subject: [PATCH RFT 14/19] net: txgbe: Pass struct device * in clock
+Date: Mon, 07 Dec 2026 17:40:38 +0100
+Subject: [PATCH RFT 01/19] ACPI: LPSS: Pass struct device * in clock
  registration
 X-Mailing-List: linux-aspeed@lists.ozlabs.org
 List-Id: <linux-aspeed.lists.ozlabs.org>
@@ -63,7 +63,7 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-topic-clk_chore_nulldev-v1-14-c6e928b44ea4@oss.qualcomm.com>
+Message-Id: <20261207-topic-clk_chore_nulldev-v1-1-c6e928b44ea4@oss.qualcomm.com>
 References: <20261207-topic-clk_chore_nulldev-v1-0-c6e928b44ea4@oss.qualcomm.com>
 In-Reply-To: <20261207-topic-clk_chore_nulldev-v1-0-c6e928b44ea4@oss.qualcomm.com>
 To: "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>, 
@@ -112,11 +112,11 @@ Cc: linux-acpi@vger.kernel.org, linux-clk@vger.kernel.org,
  linux-samsung-soc@vger.kernel.org, 
  Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796661650; l=981;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796661650; l=1849;
  i=konrad.dybcio@oss.qualcomm.com; s=20230215; h=from:subject:message-id;
- bh=gfLO0XQSlaiCa3sCSfRLbVJnrQlzkD75FD0HgcyqpIQ=;
- b=6rFwK0rwQ0RyzyKvmHXYe5LAJ6CslEZhQiRiyjZVNLe7ep58B7cidonIRFI+gP5LqfG+ap7PR
- BFtuWfghqQUB7/2RUbI3f4NHes/Uq7M4xXs67kPEqKFNBem9DkLzrwA
+ bh=yGOV5pBZKyk2JHTYo2bCXKKeABUb1VosmM72TkviGhE=;
+ b=nMl5PU7tKv/LLtXkB7SYCvncISGj3UpGOiSxgq9oWfVQyF0Lp4bGLtD/Twpu0AtTaShVaZ6pA
+ oRu9XV7n6fPBhC0eMAGKbYj48TIGGNNRdmrJml8RsqRvDeJ+CMVv5Jb
 X-Developer-Key: i=konrad.dybcio@oss.qualcomm.com; a=ed25519;
  pk=iclgkYvtl2w05SSXO5EjjSYlhFKsJ+5OSZBjOkQuEms=
 X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
@@ -135,22 +135,47 @@ struct device ptr to enable that.
 
 Signed-off-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 ---
- drivers/net/ethernet/wangxun/txgbe/txgbe_phy.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/acpi/x86/lpss.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/net/ethernet/wangxun/txgbe/txgbe_phy.c b/drivers/net/ethernet/wangxun/txgbe/txgbe_phy.c
-index f40ee2935e6b..e149a1d824a2 100644
---- a/drivers/net/ethernet/wangxun/txgbe/txgbe_phy.c
-+++ b/drivers/net/ethernet/wangxun/txgbe/txgbe_phy.c
-@@ -428,7 +428,7 @@ static int txgbe_clock_register(struct txgbe *txgbe)
- 	snprintf(clk_name, sizeof(clk_name), "i2c_designware.%d",
- 		 pci_dev_id(pdev));
+diff --git a/drivers/acpi/x86/lpss.c b/drivers/acpi/x86/lpss.c
+index fa0f1b61614d..b5cbcdeb45d7 100644
+--- a/drivers/acpi/x86/lpss.c
++++ b/drivers/acpi/x86/lpss.c
+@@ -431,13 +431,13 @@ static int register_device_clock(struct acpi_device *adev,
+ 	prv_base = pdata->mmio_base + dev_desc->prv_offset;
  
--	clk = clk_register_fixed_rate(NULL, clk_name, NULL, 0, 156250000);
-+	clk = clk_register_fixed_rate(&pdev->dev, clk_name, NULL, 0, 156250000);
- 	if (IS_ERR(clk))
- 		return PTR_ERR(clk);
+ 	if (pdata->fixed_clk_rate) {
+-		clk = clk_register_fixed_rate(NULL, devname, parent, 0,
++		clk = clk_register_fixed_rate(&adev->dev, devname, parent, 0,
+ 					      pdata->fixed_clk_rate);
+ 		goto out;
+ 	}
  
+ 	if (dev_desc->flags & LPSS_CLK_GATE) {
+-		clk = clk_register_gate(NULL, devname, parent, 0,
++		clk = clk_register_gate(&adev->dev, devname, parent, 0,
+ 					prv_base, 0, 0, NULL);
+ 		parent = devname;
+ 	}
+@@ -450,7 +450,7 @@ static int register_device_clock(struct acpi_device *adev,
+ 		clk_name = kasprintf(GFP_KERNEL, "%s-div", devname);
+ 		if (!clk_name)
+ 			return -ENOMEM;
+-		clk = clk_register_fractional_divider(NULL, clk_name, parent,
++		clk = clk_register_fractional_divider(&adev->dev, clk_name, parent,
+ 						      0, prv_base, 1, 15, 16, 15,
+ 						      CLK_FRAC_DIVIDER_POWER_OF_TWO_PS,
+ 						      NULL);
+@@ -461,7 +461,7 @@ static int register_device_clock(struct acpi_device *adev,
+ 			kfree(parent);
+ 			return -ENOMEM;
+ 		}
+-		clk = clk_register_gate(NULL, clk_name, parent,
++		clk = clk_register_gate(&adev->dev, clk_name, parent,
+ 					CLK_SET_RATE_PARENT | CLK_SET_RATE_GATE,
+ 					prv_base, 31, 0, NULL);
+ 		kfree(parent);
 
 -- 
 2.56.1
