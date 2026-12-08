@@ -2,49 +2,49 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 148B2606A31D
-	for <linux-aspeed@archiver.kernel.org>; Tue,  8 Dec 2026 06:38:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 223D2606A334
+	for <linux-aspeed@archiver.kernel.org>; Tue,  8 Dec 2026 06:39:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=dYS+GIed
+	dkim=pass (2048-bit key) header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=TI+7jNZD
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jk8Rc5SX1z2yDD;
-	Tue, 08 Dec 2026 17:38:04 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jk8TJ62Ttz2yDD;
+	Tue, 08 Dec 2026 17:39:32 +1100 (AEDT)
 Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=203.29.241.158
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796711884;
-	cv=none; b=avcMcHUS7mEQMi+RNJSaIweimZ4XXIpBqgm/x/JvhqZjmcHb+/sq8JULbKV8e2yjfLlyTd8X9BVFbSDmkc1TEJB+1dvqoHLRekbfIi5cIpCLRySnOQxIaDMk4RlAES4Zt+XxG31a1rvxKsDcJGw1CziGuRNwI5V83zWbPByL9QDyqxGiG8eUT5fmTooGVmndlcXV+3E2IVnGmxon8mlbcJ6x5+m1+C3uwOEP9xzEBiY42dq8Z0G46B8mMAkkNyqRSxpkdkxecyxxPnEhrtxAXSUHf5Ahm3T6nzZMhu8BQJeiJNcV0nUqoKFlccuyF8MGkNtucIjz9+i7ULqjWSrsDA==
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796711972;
+	cv=none; b=d7FpfCYAviQeR+dGBQHB5yyIRxy93wFHiYJln1FKHEN6laYHb5T5PBrJe7x9gE9cbPA8HySxfg8pxT/3+dbMj22DoDfQFo23wXOurobE/FYx4LNHNvoZ+fEy8ufGOLvYsAkvpYdg8w19+/MYLsFo2bQY6mYZuP+QEiwKdipR4gUPlmMj6zqC+M7qZ4BYlwg9MryLpLnFcWZINLGi5kBofEX3uPT1T+CbgaqNFSS7kXzOqJ1RwdaAhs/1AYXKcAq/N1ZiqZxvJQt7g4F34GmVFjDH7LIILtrNljuxLnvMYYAh7ilaSnWa/fiDPp8M8jBBxwT2M7qUMQ2fcGBlK6iYiQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796711884; c=relaxed/relaxed;
-	bh=vP8hd0i/YGDNj/J2S648/nhGPB04eMULWMBfw3ZQaQw=;
+	t=1796711972; c=relaxed/relaxed;
+	bh=LlsnH8TQJLCGJCY0CflembJWqRC3AHAfXDQlNjLqIJE=;
 	h=Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
-	 Content-Type:MIME-Version; b=o3Hw0DZrNtE4QU4VRSqf38OpTlWWblD54dXxS/ZrcLNakyN9ZPDosJsKUOpETrpZ8iwp3XJ6NTOKdZFfeuhRFES6SI/96++zaz/L0ZqMMc2waCwCo4YSvgm2D/RFYNAt7W0XWGf/MJ/TYBjxv19Y2Zuk993ZHX012GiTVldhRHNcz8qdayqTNP8ZWOBItOYzXaz2IV2XSRfTUSfU5QGffs3ytQ/F4azDdfW6XDgO7KIU1VsQhfAPk3JDh8nnrG6bkR8y/oQoL93wwcpPHm6IVvq4Hb1WBHOL1Gg6wXi9gVMhx2E/Y7L+nHXP/N+LlSgydKkkhLvgI+R5kSmQWyd3vA==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=codeconstruct.com.au; dkim=pass (2048-bit key; unprotected) header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=dYS+GIed; dkim-atps=neutral; spf=pass (client-ip=203.29.241.158; helo=codeconstruct.com.au; envelope-from=andrew@codeconstruct.com.au; receiver=lists.ozlabs.org) smtp.mailfrom=codeconstruct.com.au
+	 Content-Type:MIME-Version; b=ZKmBnUz7jTRHfFRW/6aux3L3cxAgSgsfziYEchoqdX2jPetlPDOBbBzwFvYMT0UFP9Y73lTd+SKgdDf7T+Cxnx/wHWnFr1e6S5OodhkioQgGyg57k28poou/tTx6xvvn3UxzH0Myf4fRqTQq/QyLd+pKKpQpvbQGTwfD8tEv7BzJGlw+NhbI/dokmMcNDDH1RzBHwX6umKi0RmG6b6homrXD3wgavxwRYlObkta1fZgOU9SmE9j+5DQ2NED+hzkfAKWgznX4wL8M1F2zPR+tUvngPHxD927GR72kruHCMn3zPLaXr3n13+FRZ5MvLN2MQPwIYzgEFZQzBJZzIF0lLQ==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=codeconstruct.com.au; dkim=pass (2048-bit key; unprotected) header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=TI+7jNZD; dkim-atps=neutral; spf=pass (client-ip=203.29.241.158; helo=codeconstruct.com.au; envelope-from=andrew@codeconstruct.com.au; receiver=lists.ozlabs.org) smtp.mailfrom=codeconstruct.com.au
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=codeconstruct.com.au
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=dYS+GIed;
+	dkim=pass (2048-bit key; unprotected) header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=TI+7jNZD;
 	dkim-atps=neutral
 Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=codeconstruct.com.au (client-ip=203.29.241.158; helo=codeconstruct.com.au; envelope-from=andrew@codeconstruct.com.au; receiver=lists.ozlabs.org)
 Received: from codeconstruct.com.au (pi.codeconstruct.com.au [203.29.241.158])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jk8Rc1x3Qz2y2B
-	for <linux-aspeed@lists.ozlabs.org>; Tue, 08 Dec 2026 17:38:04 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jk8TJ2rSfz2xqv
+	for <linux-aspeed@lists.ozlabs.org>; Tue, 08 Dec 2026 17:39:32 +1100 (AEDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=codeconstruct.com.au; s=2022a; t=1796711883;
-	bh=vP8hd0i/YGDNj/J2S648/nhGPB04eMULWMBfw3ZQaQw=;
+	d=codeconstruct.com.au; s=2022a; t=1796711971;
+	bh=LlsnH8TQJLCGJCY0CflembJWqRC3AHAfXDQlNjLqIJE=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=dYS+GIedAzVnH7hzSfHUOznb2NEDu4RM65tRP82Oe5WLIe72bQeWXrrlCbhNCemSv
-	 m6H1zKxvyAyDmvLAYPxd6VDM5NbfR/mKzicWgeE600cJHIJuRMJaTw4HRtISWpBANu
-	 kun9RJvy0UzntuVrPPtDPx4lJgkqEC3Mm9MhcapzLg0qZO+mbJkR79MEi0bugTCcLX
-	 kXxmKEch2sExUtgsVZCk++lFhJOsiVkN8n+SFk/fCqGSmQD2rV4hUzmmkPjlas5jhf
-	 G8cguYJN/PrTU5XG+cJeU5OZ+pnLzUgbUjsK1WEU6cbeMYiL6DSrOBzV3ANHsG0OKW
-	 ETJao6y+0cWAw==
+	b=TI+7jNZDbLOCp5SNSOJsAhYgCnRQp5yBqV02SnZkI8VUuqEv7j1ad1B/d9JjvVGXK
+	 iR8vCPMBxrWBzVls4qu/d9LtitjgKCbhn21/YHIKxDoJZtqTJiGPY48qKhkq9aqfjR
+	 I57w0Lr529bQ28/9Ql3+RW2dqW6RYrC815COBjGQ7HiHocz4LPHYrclqE3o5/29iCA
+	 GeQoDPFrzVU9zEzsOZhNDOM4Rvhfy8zn1wsv7ba/+m2k0Z2rrjs32TIQcBZYN0ItSP
+	 NWEv57nlWwb16jLIc/sYddlVkeHJplX8fAXNKT5bVKySGls3dYcr+dNoEUqTJb53n4
+	 9QCDErTdvsF7g==
 Received: from [192.168.68.117] (unknown [180.150.112.139])
-	by mail.codeconstruct.com.au (Postfix) with ESMTPSA id 17659601B3;
-	Tue,  8 Dec 2026 14:38:03 +0800 (AWST)
-Message-ID: <f4105f747532589cb543a34c6c7284089e745231.camel@codeconstruct.com.au>
-Subject: Re: [PATCH v10 14/16] ARM: dts: aspeed: anacapa: Update EDSFF power
- status signals
+	by mail.codeconstruct.com.au (Postfix) with ESMTPSA id 43D0B601B3;
+	Tue,  8 Dec 2026 14:39:31 +0800 (AWST)
+Message-ID: <5b169db1022efa4e93f9f299b2ec6e85ed853ccb.camel@codeconstruct.com.au>
+Subject: Re: [PATCH v10 16/16] ARM: dts: aspeed: anacapa: Rename
+ FM_CPU0_PWRGD to host0-ready
 From: Andrew Jeffery <andrew@codeconstruct.com.au>
 To: Colin Huang <u8813345@gmail.com>, Rob Herring <robh@kernel.org>, 
  Krzysztof Kozlowski
@@ -53,12 +53,12 @@ To: Colin Huang <u8813345@gmail.com>, Rob Herring <robh@kernel.org>,
 	 <billy_tsai@aspeedtech.com>
 Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
 	linux-aspeed@lists.ozlabs.org, linux-kernel@vger.kernel.org, 
-	colin.huang2@amd.com, Rex Fu <rex.fu.amd@gmail.com>
-Date: Tue, 08 Dec 2026 17:08:02 +1030
-In-Reply-To: <20261029-anacapa-devlop-phase-devicetree-v10-14-26ee3cf9d9d0@gmail.com>
+	colin.huang2@amd.com
+Date: Tue, 08 Dec 2026 17:09:30 +1030
+In-Reply-To: <20261029-anacapa-devlop-phase-devicetree-v10-16-26ee3cf9d9d0@gmail.com>
 References: 
 	<20261029-anacapa-devlop-phase-devicetree-v10-0-26ee3cf9d9d0@gmail.com>
-	 <20261029-anacapa-devlop-phase-devicetree-v10-14-26ee3cf9d9d0@gmail.com>
+	 <20261029-anacapa-devlop-phase-devicetree-v10-16-26ee3cf9d9d0@gmail.com>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 User-Agent: Evolution 3.56.2-0+deb13u1 
@@ -83,115 +83,69 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 On Thu, 2026-10-29 at 21:38 +0800, Colin Huang wrote:
-> From: Rex Fu <rex.fu.amd@gmail.com>
+> phosphor-state-manager uses the "host0-ready" GPIO line to determine
+> whether the host is running. The current "FM_CPU0_PWRGD" line name is
+> not recognized for this purpose.
 >=20
-> The CPLD definition for the EDSFF power status signals has changed
-> from PG to FLT.
+> Rename the GPIO line to "host0-ready" so that phosphor-state-manager
+> can correctly determine the host state.
 
-What do "PG" and "FLT" mean here? What consumes the line names? How
-does the migration between the CPLD definitions work there?
+Why must this be solved in the devicetree? Can software not do a
+mapping between the platform line name and the properties it provides?
 
 Andrew
 
->  Update the corresponding SGPIO line names to match
-> the CPLD definition.
 >=20
-> Signed-off-by: Rex Fu <rex.fu.amd@gmail.com>
+> Signed-off-by: Colin Huang <u8813345@gmail.com>
 > ---
 > =C2=A0arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-anacapa-dvt.dtsi=C2=A0=
- | 10
-> +++++-----
-> =C2=A0arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-anacapa-evt1.dtsi |=C2=
-=A0 6
-> +++---
-> =C2=A0arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-anacapa-evt2.dtsi | 10
-> +++++-----
-> =C2=A03 files changed, 13 insertions(+), 13 deletions(-)
+ | 2 +-
+> =C2=A0arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-anacapa-evt1.dtsi | 2 =
++-
+> =C2=A0arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-anacapa-evt2.dtsi | 2 =
++-
+> =C2=A03 files changed, 3 insertions(+), 3 deletions(-)
 >=20
-> diff --git a/arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-anacapa-
-> dvt.dtsi b/arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-anacapa-
-> dvt.dtsi
-> index 3b3967b47980..698308049c38 100644
+> diff --git a/arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-anacapa-dvt.dts=
+i b/arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-anacapa-dvt.dtsi
+> index 698308049c38..3685d47fb6f0 100644
 > --- a/arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-anacapa-dvt.dtsi
 > +++ b/arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-anacapa-dvt.dtsi
-> @@ -162,7 +162,7 @@ &sgpiom0 {
-> =C2=A0	"L_PRSNT_EDSFF1_N", "",
-> =C2=A0	"R_PRSNT_EDSFF2_N", "",
-> =C2=A0	"R_PRSNT_EDSFF3_N", "",
-> -	"HPM_EDSFF_PG", "",
-> +	"EDSFF_BOOT_FLT", "",
-> =C2=A0	"", "",
-> =C2=A0	"P12V_PWR_CABLE_PRSNT_L_R", "FM_BMC_READY_PLD",
-> =C2=A0	"PRSNT_NFC_BOARD_R", "",
-> @@ -208,10 +208,10 @@ &sgpiom0 {
-> =C2=A0	"PDB_ALERT_R_N", "",
-> =C2=A0
-> =C2=A0	/* L0-L7 line 176-191 */
-> -	"L_EDSFF0_PG", "",
-> -	"L_EDSFF1_PG", "",
-> -	"R_EDSFF2_PG", "",
-> -	"R_EDSFF3_PG", "",
-> +	"L_EDSFF0_FLT", "",
-> +	"L_EDSFF1_FLT", "",
-> +	"R_EDSFF2_FLT", "",
-> +	"R_EDSFF3_FLT", "",
-> =C2=A0	"HPM_CPLD_HEART_BIT", "",
-> =C2=A0	"RBB_CPLD_HEART_BIT", "",
-> =C2=A0	"LBB_CPLD_HEART_BIT", "",
-> diff --git a/arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-anacapa-
-> evt1.dtsi b/arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-anacapa-
-> evt1.dtsi
-> index e429f7be46db..f61cf5b3718c 100644
+> @@ -250,7 +250,7 @@ &sgpiom0 {
+> =C2=A0	/* P0-P7 line 240-255 */
+> =C2=A0	"CPU0_SLP_S5_N_R", "NFC_VEN",
+> =C2=A0	"CPU0_SLP_S3_N_R", "",
+> -	"FM_CPU0_PWRGD", "",
+> +	"host0-ready", "",
+> =C2=A0	"PWRGD_RMC", "",
+> =C2=A0	"FM_RST_CPU0_RESET_N", "RBB_CPLD_RISCV_RST",
+> =C2=A0	"FM_PWRGD_CPU0_PWROK", "LBB_CPLD_RISCV_RST",
+> diff --git a/arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-anacapa-evt1.dt=
+si b/arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-anacapa-evt1.dtsi
+> index 7745802d3640..6a526a7de2a3 100644
 > --- a/arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-anacapa-evt1.dtsi
 > +++ b/arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-anacapa-evt1.dtsi
-> @@ -968,7 +968,7 @@ &sgpiom0 {
-> =C2=A0	"L_PRSNT_EDSFF1_N", "",
-> =C2=A0	"R_PRSNT_EDSFF2_N", "",
-> =C2=A0	"R_PRSNT_EDSFF3_N", "",
-> -	"HPM_EDSFF_PG", "",
-> +	"EDSFF_BOOT_FLT", "",
-> =C2=A0	"PWRGD_CHEH_CPU0_FPGA", "",
-> =C2=A0	"PWRGD_CHAD_CPU0_FPGA", "FM_BMC_READY_PLD",
-> =C2=A0	"", "",
-> @@ -1013,8 +1013,8 @@ &sgpiom0 {
-> =C2=A0	"PDB_ALERT_R_N", "",
-> =C2=A0
-> =C2=A0	/* L0-L7 line 176-191 */
-> -	"L_EDSFF0_PG", "", "L_EDSFF1_PG", "",
-> -	"R_EDSFF2_PG", "", "R_EDSFF3_PG", "",
-> +	"L_EDSFF0_FLT", "", "L_EDSFF1_FLT", "",
-> +	"R_EDSFF2_FLT", "", "R_EDSFF3_FLT", "",
-> =C2=A0	"CPU0_CORETYPE0", "", "CPU0_CORETYPE1", "",
-> =C2=A0	"CPU0_CORETYPE2", "", "FM_BIOS_POST_CMPLT_R_N", "",
-> =C2=A0
-> diff --git a/arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-anacapa-
-> evt2.dtsi b/arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-anacapa-
-> evt2.dtsi
-> index 5c0d874fa24a..766aa26b6cea 100644
+> @@ -1084,7 +1084,7 @@ &sgpiom0 {
+> =C2=A0	/* P0-P7 line 240-255 */
+> =C2=A0	"CPU0_SLP_S5_N_R", "NFC_VEN",
+> =C2=A0	"CPU0_SLP_S3_N_R", "",
+> -	"FM_CPU0_PWRGD", "",
+> +	"host0-ready", "",
+> =C2=A0	"PWRGD_RMC", "",
+> =C2=A0	"FM_RST_CPU0_RESET_N", "",
+> =C2=A0	"FM_PWRGD_CPU0_PWROK", "",
+> diff --git a/arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-anacapa-evt2.dt=
+si b/arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-anacapa-evt2.dtsi
+> index 766aa26b6cea..f14985883291 100644
 > --- a/arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-anacapa-evt2.dtsi
 > +++ b/arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-anacapa-evt2.dtsi
-> @@ -370,7 +370,7 @@ &sgpiom0 {
-> =C2=A0	"L_PRSNT_EDSFF1_N", "",
-> =C2=A0	"R_PRSNT_EDSFF2_N", "",
-> =C2=A0	"R_PRSNT_EDSFF3_N", "",
-> -	"HPM_EDSFF_PG", "",
-> +	"EDSFF_BOOT_FLT", "",
-> =C2=A0	"", "",
-> =C2=A0	"", "FM_BMC_READY_PLD",
-> =C2=A0	"PRSNT_NFC_BOARD_R", "",
-> @@ -416,10 +416,10 @@ &sgpiom0 {
-> =C2=A0	"PDB_ALERT_R_N", "",
-> =C2=A0
-> =C2=A0	/* L0-L7 line 176-191 */
-> -	"L_EDSFF0_PG", "",
-> -	"L_EDSFF1_PG", "",
-> -	"R_EDSFF2_PG", "",
-> -	"R_EDSFF3_PG", "",
-> +	"L_EDSFF0_FLT", "",
-> +	"L_EDSFF1_FLT", "",
-> +	"R_EDSFF2_FLT", "",
-> +	"R_EDSFF3_FLT", "",
-> =C2=A0	"HPM_CPLD_HEART_BIT", "",
-> =C2=A0	"RBB_CPLD_HEART_BIT", "",
-> =C2=A0	"LBB_CPLD_HEART_BIT", "",
+> @@ -458,7 +458,7 @@ &sgpiom0 {
+> =C2=A0	/* P0-P7 line 240-255 */
+> =C2=A0	"CPU0_SLP_S5_N_R", "NFC_VEN",
+> =C2=A0	"CPU0_SLP_S3_N_R", "",
+> -	"FM_CPU0_PWRGD", "",
+> +	"host0-ready", "",
+> =C2=A0	"PWRGD_RMC", "",
+> =C2=A0	"FM_RST_CPU0_RESET_N", "RBB_CPLD_RISCV_RST",
+> =C2=A0	"FM_PWRGD_CPU0_PWROK", "LBB_CPLD_RISCV_RST",
 
