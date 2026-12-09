@@ -1,86 +1,49 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7B18606A31D
-	for <linux-aspeed@archiver.kernel.org>; Wed,  9 Dec 2026 03:34:33 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=Cg2sxPSP
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45E12606A31D
+	for <linux-aspeed@archiver.kernel.org>; Wed,  9 Dec 2026 04:04:04 +0000 (UTC)
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jkhKN3nwNz2yjV;
-	Wed, 09 Dec 2026 14:34:32 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2a01:4f9:3051:3f93::2"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796787272;
-	cv=none; b=AqPC/dDUsu8fd9zSXaI/M/T2VzpDJPUAiWU2kXeidWid3Bh96NwZTzbKv2Y54oFnG5dH9C+Csq+MusC/pCFtQSE2YHZ6isfs1Ro6UIGi93kQ/gp4QIrysj0FC0qOT/ttxwQ7BoM0DYhXAMgYSRDJD5oGJ2HaT+2Vi+MRJrgQqQx1ltND937iFphedAVc86//ahuia8hTvdDrusM9epB9tVEe1CeEAqJ0AOjbvFsN7LvW+uy0s2zwbh1c5b2SY7W+CDOshCKxQ7I6wXQHZHUV8SR+G1dD2m7kCtY+6R+9T9FLApt+ZajoQcXbt3TWii2kVWVpPtSGWtZgCKUkeNbTIg==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jkhzQ4VPKz2yjV;
+	Wed, 09 Dec 2026 15:04:02 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=211.20.114.72
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796789042;
+	cv=none; b=E0+hbZqXYQnc9CGQxre/tHvyMapgcFglALV+yvW+rFdBWC0CS1v3u6KJMr8i0rh7Gp0LaopkF5NBc2KecMbElg8i264dWviDprKYT2lGnIA8Z8JsEktOIhq+g464x023vPncrApnPwcF9ik4TaDAARyTZR1/rOTIc5TxHj7cLv51R4sqJ95I7anr5swXkRn+WSJaZ7vI8PMIBl0qpJXrEANsdAxElv5/oT8f8p0I14yZSe6tbkDc/FOFMgPlkVJ5Auvx+/tpuXCaqawL/smyzo0Yd6yNCJJUyWkjr+At7e1MB0+iv0SkJvqqKlWyDsz8I/xBQTU2WkNoxqQF+if2gw==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796787272; c=relaxed/relaxed;
-	bh=Ho+QkjHaOYlnst3sSgzUuHCSm1tGsKB4jKG36xKQ6n8=;
-	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To; b=OZP/HgZfIOjpUjZM2to9CWw/GfqyxgFmB1epMtGDzxKcCNadJUWJFOnavUaShH4wLatADT9C+Y7dR06tzB92hDH5WYdY9k6CDluc//TUz6FECGb24CubIHsyz+tXXxl1pZbfnsYJ/aq8Q8QzVpn8KicHJTHZO+MKsNnyVAmHP6O62NVXiAhQj99s7APTzcgGXvA/H1qVvevJryXU7GUrSmn9YBUYTk0S9yYCLthQt/Q79KyIgRtdiXUGQg4fuDkQadczheZ+galjPvFiQQOV4y42CbwRepDUJdluLehVCs7HWsnRxgM6CWqdavpwdAwpOlxWxuyomXgPQ8JjjYxclA==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=alien8.de; dkim=pass (4096-bit key; unprotected) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=Cg2sxPSP; dkim-atps=neutral; spf=pass (client-ip=2a01:4f9:3051:3f93::2; helo=mail.alien8.de; envelope-from=bp@alien8.de; receiver=lists.ozlabs.org) smtp.mailfrom=alien8.de
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=alien8.de
-Authentication-Results: lists.ozlabs.org;
-	dkim=pass (4096-bit key; unprotected) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=Cg2sxPSP;
-	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=alien8.de (client-ip=2a01:4f9:3051:3f93::2; helo=mail.alien8.de; envelope-from=bp@alien8.de; receiver=lists.ozlabs.org)
-Received: from mail.alien8.de (mail.alien8.de [IPv6:2a01:4f9:3051:3f93::2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	t=1796789042; c=relaxed/relaxed;
+	bh=46dlLtL7dGtVGCFycjcY3BZ+QtrUJMa46nKD5e8FBEo=;
+	h=From:To:CC:Subject:Date:Message-ID:In-Reply-To:References:
+	 MIME-Version:Content-Type; b=ZtvRejFhJ+FUUsP05c4MF45RxZKzcyXnAJ5LsYlI5xqTt0SnLvNdXUnHAlh9IxFrH5/ez+RMsOY7WRtjf7hPxHqfyluHxyh37UlyCv/mqbHtq8g+p1+uUJ0Z354OY377AjSSOhv62RnFhFJSK1nM/WaCxhy8VNJ9Lz2FxpvHWEKtSFeSxJg0ZafW1OtrOOoDFZC2Ael1/B9xue6Q9N99mAUmoXMwSFKr1rs/8cpqWKsBAmXUZfmqgIT1jCVLdMTohf45Aol7vMWy8UF1bbdVNxT0onsStPk6EXgvVMo9oOkzD79XzLrdCFuIaOGkRYAmPb84EJx9oYFSNtB/NZqeHw==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=aspeedtech.com; spf=pass (client-ip=211.20.114.72; helo=twmbx01.aspeedtech.com; envelope-from=joe_wang@aspeedtech.com; receiver=lists.ozlabs.org) smtp.mailfrom=aspeedtech.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=aspeedtech.com
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=aspeedtech.com (client-ip=211.20.114.72; helo=twmbx01.aspeedtech.com; envelope-from=joe_wang@aspeedtech.com; receiver=lists.ozlabs.org)
+Received: from twmbx01.aspeedtech.com (mail.aspeedtech.com [211.20.114.72])
+	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jkhKM5pM7z2xyj
-	for <linux-aspeed@lists.ozlabs.org>; Wed, 09 Dec 2026 14:34:31 +1100 (AEDT)
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id 051BB40E015B;
-	Wed,  9 Dec 2026 03:34:25 +0000 (UTC)
-X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
-Authentication-Results: mail.alien8.de (amavisd-new); dkim=pass (4096-bit key)
-	header.d=alien8.de
-Received: from mail.alien8.de ([127.0.0.1])
-	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
-	with ESMTP id MGC3-hwP5Cpl; Wed,  9 Dec 2026 03:34:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
-	t=1796787262; bh=Ho+QkjHaOYlnst3sSgzUuHCSm1tGsKB4jKG36xKQ6n8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=Cg2sxPSP7Vnx/+ryn5T6aFVd7Hj4es+P4FZh7u6GVq3+nIPVg/+VUeIsyjWvzgKIs
-	 XtsFSoURSYELd5GWkIfMN90lDCNPkp5hyFFQOopMhEOnTEO9nxRW2dTDKsJxQZhWLk
-	 64kCgZAGG3ETcMbk+qgCKvcAYJBMEgqFWPkdwjAXNm435jCDT2KjTWI2NebC8G6BaY
-	 RzAeACBALGzLjunci8dk7ktJZyh4gNI5iYxrk0vVqXdEAKihOwmPcr+bONlL1G5JIR
-	 TBqyKjgS0rMoX9/sa1sp7k5aGCYJsI9ECz0jd4M1Q7Qad970w/4lMN2M56Z1g+VD8/
-	 m+HDLdiOGw8CSM8mdkeNvMUsGMchaZvA9TjkM+Uits+C8oPd9z6ww8zzjjRcWY0uoL
-	 A7w7+24R23YgjmfkpHiMp0v3B/3Pdy1ex6Jep4XTKXDH0/fQMDsIDUL13w/n1VnbR+
-	 iFfUUlNhMqlYfs1CujzAsRV1OebaNp8inJx8rI8xYSSrketYUHbYUwqqNzowAijGJJ
-	 S8gyHfnbLoYRP3vMft29hH/hZ3XU0gJojVOVcMurfTtqLVAh+eyEEeTfWnfTLp5Cs/
-	 JYczzljFbidsDv3whpjdXyWxMFg2i8dvUqBUmwnv8M29LwXcgWcgjknNVfeNaJxCyK
-	 rZXQ+xDotZILbrUl71D/dko8=
-Received: from stx.tnic (108-77-136-24.lightspeed.sntcca.sbcglobal.net [108.77.136.24])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
-	(No client certificate requested)
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 49D1740E020D;
-	Wed,  9 Dec 2026 03:34:07 +0000 (UTC)
-Date: Tue, 8 Dec 2026 19:34:04 -0800
-From: Borislav Petkov <bp@alien8.de>
-To: Ryan Chen <ryan_chen@aspeedtech.com>
-Cc: Stefan Schaeckeler <sschaeck@cisco.com>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Joel Stanley <joel@jms.id.au>,
-	Andrew Jeffery <andrew@codeconstruct.com.au>,
-	Tony Luck <tony.luck@intel.com>,
-	Billy Tsai <billy_tsai@aspeedtech.com>,
-	"devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
-	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>,
-	"linux-aspeed@lists.ozlabs.org" <linux-aspeed@lists.ozlabs.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-	"linux-edac@vger.kernel.org" <linux-edac@vger.kernel.org>
-Subject: Re: [PATCH v8 06/10] EDAC/aspeed: Allow reporting an error without
- an address
-Message-ID: <20261209033404.GEaxjMLP_L8e9ufBKU@fat_crate.local>
-References: <20261205-edac-v8-0-8a27981a6053@aspeedtech.com>
- <20261205-edac-v8-6-8a27981a6053@aspeedtech.com>
- <20261206200701.GCaxXAZcRS625bMHbj@fat_crate.local>
- <TYZPR06MB792039B2F6A3AED7493B6E90F2552@TYZPR06MB7920.apcprd06.prod.outlook.com>
- <20261209023722.GCaxi-4slqb3HUxb3A@fat_crate.local>
- <TYZPR06MB792098CC108E0DF097D3C761F2552@TYZPR06MB7920.apcprd06.prod.outlook.com>
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jkhzM1fQqz2y7W
+	for <linux-aspeed@lists.ozlabs.org>; Wed, 09 Dec 2026 15:03:58 +1100 (AEDT)
+Received: from TWMBX01.aspeed.com (192.168.0.62) by TWMBX01.aspeed.com
+ (192.168.0.62) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.1748.39; Wed, 9 Dec
+ 2026 12:03:34 +0800
+Received: from mail.aspeedtech.com (192.168.10.13) by TWMBX01.aspeed.com
+ (192.168.0.62) with Microsoft SMTP Server id 15.2.1748.39 via Frontend
+ Transport; Wed, 9 Dec 2026 12:03:34 +0800
+From: Joe Wang <joe_wang@aspeedtech.com>
+To: Liu Chao <liuc63@xiaopeng.com>
+CC: <gregkh@linuxfoundation.org>, <neal_liu@aspeedtech.com>, <joel@jms.id.au>,
+	<andrew@codeconstruct.com.au>, <ryan_chen@aspeedtech.com>,
+	<billy_tsai@aspeedtech.com>, <zhugl3@xiaopeng.com>,
+	<linux-aspeed@lists.ozlabs.org>, <linux-usb@vger.kernel.org>,
+	<linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
+	<stable@vger.kernel.org>
+Subject: Re: [PATCH] usb: gadget: aspeed_udc: fix u16 truncation of descriptor lengths
+Date: Wed, 9 Dec 2026 12:03:34 +0800
+Message-ID: <20261209040334.1677933-1-joe_wang@aspeedtech.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261027024029.1310175-1-liuc63@xiaopeng.com>
+References:
 X-Mailing-List: linux-aspeed@lists.ozlabs.org
 List-Id: <linux-aspeed.lists.ozlabs.org>
 List-Help: <mailto:linux-aspeed+help@lists.ozlabs.org>
@@ -94,57 +57,44 @@ List-Subscribe: <mailto:linux-aspeed+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <TYZPR06MB792098CC108E0DF097D3C761F2552@TYZPR06MB7920.apcprd06.prod.outlook.com>
-X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=unavailable
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 09, 2026 at 02:49:39AM +0000, Ryan Chen wrote:
-> Another is that count_rec() only sees the corrected count. With one
-> corrected and one uncorrected error pending, rec_cnt and un_rec_cnt
-> are both 1, so neither check fires and both get the same address,
-> which is wrong for one of them.
+On Tue, Oct 27, 2026, Liu Chao wrote:
+> -				    u16 tx_len, struct ast_udc_request *req)
+> +				    u32 tx_len, struct ast_udc_request *req)
 
-Yes, they are but with the nested conditionals you're basically adding them
-up:
+The u16 truncation issue looks valid, and widening both tx_len and
+total_len to u32 makes sense.
 
-	if (un_rec_cnt) {
+However, as pointed out by the Sashiko review, this change exposes an
+existing DMA descriptor ring wrap-around issue.
 
-		...
+I would suggest limiting the maximum DMA stage size as follows:
 
-		if (rec_cnt) 
+    descs_max_size = ep->chunk_max * (AST_UDC_DESCS_COUNT - 1);
 
-			here un_rec_cnt + rec_cnt >= 2.
+Could you include this fix in v2?
 
-Basically what you're doing below.
+Also note that according to the AST2600 datasheet, the maximum transfer
+length per DMA descriptor is 4096 bytes, rather than 7680 bytes.
 
-> that rule works if both kinds are counted together. I'd do it in
-> one place that both interrupt handlers call:
-> 
-> 	if (mc->single_addr_reg && rec_cnt + un_rec_cnt > 1)
-> 		/* report both kinds without an address */
-> 
-> so count_rec() and count_un_rec() stay as they are, and the AST2700
-> handler has no conditionals of its own.
+This has already been fixed in our ASPEED SDK:
 
-You can have conditionals if necessary - this is not speculation-sensitive
-code to not have them. :)
+https://github.com/AspeedTech-BMC/linux/commit/09b74a8c153ce122213dd8a121a5f25fa1ec1402
 
-My point is, it should be written clean and easy to parse for everyone
-involved and for ease of maintenance.
+This should be addressed separately.
 
-But you get the idea, we are on the same page now. :)
+Could you clarify whether this issue was observed on real AST2600
+hardware or identified through static analysis? If tested on real
+hardware, please share the test scenario and results.
 
-Thx.
-
--- 
-Regards/Gruss,
-    Boris.
-
-https://people.kernel.org/tglx/notes-about-netiquette
+Thanks,
+Joe
 
