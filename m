@@ -1,63 +1,59 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFFBA606A32F
-	for <linux-aspeed@archiver.kernel.org>; Wed,  9 Dec 2026 23:18:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40E2A606A31D
+	for <linux-aspeed@archiver.kernel.org>; Wed,  9 Dec 2026 23:45:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=QAFU5g8R
+	dkim=pass (2048-bit key) header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=lzEOdGe5
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jlBbB1gzNz2xnh;
-	Thu, 10 Dec 2026 10:18:14 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jlCBV72JSz2xwN;
+	Thu, 10 Dec 2026 10:45:22 +1100 (AEDT)
 Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=203.29.241.158
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796858294;
-	cv=none; b=LIGXhgKoCQ9wr4szE2Q1fpDOypZfXTySts2U1C3Dxm9fRS+6zHs8cRGdsi/tczt8j4PXi+iM5cs2Dzx9Qh73l1pbhl+U0ijswQU0LV+BbPPE4MUNXxgH0NCxQBAYZ77rx+q7AWJr9trtx6jYcXFWiB/PXq8Mx4Xa4SmqMwC7xjf+CCZTerIdkdmGBQqPXcxATez+7knWpVfAPNXfMQbwKBJFILty5x16VZdI+UUK7tAKD2Bbe6Cd9jD3iFpGHFiZ/NAYs0yxgJUJKMa6XISOt/NR2cxOghxcMPmKpHwtA5vzqGfRYAcz/NtHpcIZtx9yQcx78+rTzMySX3bx2JslYw==
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796859922;
+	cv=none; b=ihmqkD4yyCxgsjdFpT6g/L0As9NPwCcz6hVJ8P2MnGFrJI3PnjzTeCLrmKICYMuDMUVI03SVwEKdCinIe/vdoN9MFasRpDVGFxBjItVUD/GDYM9kQX52S+o9vBo2HRFTt1HHaXrRg7jqwsW+dAkhyTNkOwWQ4fhtIVyURQNLSSMEq5gJbJSvxKAujtZn9ANsi7VjU1zp2cIoZqm58N82/WwyOlpoVFcyPRcRh84xYlN+qZsNrj3E0selh04syGU5abs35nfdHJbf0a2Y+NTYJ2RqJqAcTaMaXfaHUfXqTcGvxd3EAHAwmKB9vgrMVsURD29TOuQAMJpIWqYjZfvy2Q==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796858294; c=relaxed/relaxed;
-	bh=XQKAoXXrCVoRPYHn0my/YQpC1E0CfwusxdraTMSCSMw=;
+	t=1796859922; c=relaxed/relaxed;
+	bh=wqNSWMx59O51xpz1+8WQATjs697l3sB795bimgJF+Tw=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
-	 MIME-Version:Content-Type; b=YxNOHRq7qKxHy5PSavKrH+NIxPa1JaYLqbDE4hPVJexCuJjQHTJgbunB+jEG/4sBReDIQrlsnZleR8pGAxKoN4J58kiqUDOEeLCKdp7+kuWQbQI/H6l69Lx32nhJlCD2hlKE/c+OcVhul7uPzmmYv6Y+0zGQLB3WPa+HCHJg5lKtmUy8NlN3IdYGWMKrULlq6GpvTbAMtURInkWosg2jkUy6knjwHWW6UkvWQsczTvQCkbl/OSjNwc5g54pIE69Kni9eR+2keAsTvlPDG433kVaAS5zTF9+/OF1VPOKekbK70+kuGFBxCVz96so8u3R+W5ebB7O6/+lFSPBC24gK2g==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=codeconstruct.com.au; dkim=pass (2048-bit key; unprotected) header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=QAFU5g8R; dkim-atps=neutral; spf=pass (client-ip=203.29.241.158; helo=codeconstruct.com.au; envelope-from=andrew@codeconstruct.com.au; receiver=lists.ozlabs.org) smtp.mailfrom=codeconstruct.com.au
+	 MIME-Version:Content-Type; b=VpCDLrC5g5e8XSgyHOe3F6EqRPk+Si30H9ETHqcZ0PZ4HuUYdk+x4F1qSnPLahE02TpBHsA/Vrosntg6RZOh2SJUaLqIm6t3asZ85UzsjkIHZYZKW9ThkrCmOnTpo1h5VF/Wyp7uZAuevhzmR+aKM/uhM575EzOIv65Y+Ra3h4eUshCP0sikrLfd0v3gvs+cgLVKtd9NqYzsSkDUcubKd6NfC3HfUyvMMgz/JehdAIfXyhVhTUGScxQO90/TOhuBbL2/V742lh2AoLLDaKmvNQgbood73Cn2BQwNe4armTxmWOkhvMBCz8UmoVeRX1BxNOSKAA7SCii4+fM/LwHtuA==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=codeconstruct.com.au; dkim=pass (2048-bit key; unprotected) header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=lzEOdGe5; dkim-atps=neutral; spf=pass (client-ip=203.29.241.158; helo=codeconstruct.com.au; envelope-from=andrew@codeconstruct.com.au; receiver=lists.ozlabs.org) smtp.mailfrom=codeconstruct.com.au
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=codeconstruct.com.au
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=QAFU5g8R;
+	dkim=pass (2048-bit key; unprotected) header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=lzEOdGe5;
 	dkim-atps=neutral
 Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=codeconstruct.com.au (client-ip=203.29.241.158; helo=codeconstruct.com.au; envelope-from=andrew@codeconstruct.com.au; receiver=lists.ozlabs.org)
 Received: from codeconstruct.com.au (pi.codeconstruct.com.au [203.29.241.158])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jlBb940vsz2xnW
-	for <linux-aspeed@lists.ozlabs.org>; Thu, 10 Dec 2026 10:18:13 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jlCBV3JK4z2xqv
+	for <linux-aspeed@lists.ozlabs.org>; Thu, 10 Dec 2026 10:45:22 +1100 (AEDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=codeconstruct.com.au; s=2022a; t=1796858292;
-	bh=XQKAoXXrCVoRPYHn0my/YQpC1E0CfwusxdraTMSCSMw=;
+	d=codeconstruct.com.au; s=2022a; t=1796859921;
+	bh=wqNSWMx59O51xpz1+8WQATjs697l3sB795bimgJF+Tw=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=QAFU5g8RavjzxjN0VmV1uyUJtV5LsSAddDY7fsG854bhYP9hCz2JKPVFtmY1n2pD9
-	 BBP0kkTN/5LukSVIxJkpW7UyXR9NYg6rD/rs0BBiD0lTAop7Jbuyl+gWQK8JtuVYtm
-	 PPFyv1+4F1Yzzgv5IsMlCBggpHVsD7gLGsWMLAXNUMrw2pIVn4RExmcj5fjPhMWaBy
-	 hM5i4eVlj/8n+Zeor8IPkB/sZ7eBDSJDyNeAHht+X/xIXlegqj916/rT/XdHDNpmwN
-	 7O1LGPpBZAwZczdHLFFodbdwY20wtWVEqHF4OkybuVCe+PAXrnRUc+UV49LVYrfrxX
-	 c4iGsYMq9tbSg==
+	b=lzEOdGe5XjlD6cWq8bHWu/W4jKivtavOch98bc76v/QKVNlC1CPSL0Bbumea+tC0H
+	 t+vK5BA2KPgJ34JHdwcBBDKME/bMuC76Wx3dgzSMy+0gQ1bSYlSjAoXyScD6zeg2np
+	 9+S7hB0VAXH1iOwVXckAQsEtfI2DZ6ypOaFa2E2kEW8o/XebnPS/3EaSPao7wIndwx
+	 G0+YRsUsn2n2NyOTePp2T332GGHIw4vGBZwejdQsqgIzmVRgp/+cu+Az3r8C1hUMwx
+	 fA/1uQ4pRYtYN/J0K15FRcCo7pXAgfPCA0Kefpa1VB42D3dtwiaXymA37Dp8XNU/Ki
+	 fVGYVtK84rxyA==
 Received: from [127.0.1.1] (unknown [180.150.112.139])
-	by mail.codeconstruct.com.au (Postfix) with ESMTPSA id 42DB56017F;
-	Thu, 10 Dec 2026 07:18:11 +0800 (AWST)
+	by mail.codeconstruct.com.au (Postfix) with ESMTPSA id 5715F6017F;
+	Thu, 10 Dec 2026 07:45:21 +0800 (AWST)
 From: Andrew Jeffery <andrew@codeconstruct.com.au>
 To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, Joel Stanley <joel@jms.id.au>, 
  Ryan Chen <ryan_chen@aspeedtech.com>, 
- Billy Tsai <billy_tsai@aspeedtech.com>, 
- Cooper Huang <cooper_huang@aspeedtech.com>
-Cc: Tan Siewert <tan.siewert@9elements.com>, 
- Vince Chang <vince_chang@aspeedtech.com>, devicetree@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-aspeed@lists.ozlabs.org, 
- linux-kernel@vger.kernel.org, Chin-Ting Kuo <chin-ting_kuo@aspeedtech.com>
-In-Reply-To: <20261209-ast2700-evb-kernel-part-v2-1-b141c4948ff5@aspeedtech.com>
-References: <20261209-ast2700-evb-kernel-part-v2-1-b141c4948ff5@aspeedtech.com>
-Subject: Re: [PATCH v2] arm64: dts: aspeed: Enlarge AST2700 EVB kernel
- partition to 12 MiB
-Message-Id: <179685829121.1793243.2807748391020741892.b4-ty@b4>
-Date: Thu, 10 Dec 2026 09:48:11 +1030
+ Billy Tsai <billy_tsai@aspeedtech.com>, Carl Lee <carl.lee@amd.com>
+Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-aspeed@lists.ozlabs.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20260909-arm-dts-aspeed-anacapa-add-nct7363-fan-controllers-v1-1-f84ba4254db6@amd.com>
+References: <20260909-arm-dts-aspeed-anacapa-add-nct7363-fan-controllers-v1-1-f84ba4254db6@amd.com>
+Subject: Re: [PATCH] ARM: dts: aspeed: anacapa: add NCT7363 fan controllers
+Message-Id: <179685992130.1878432.6432824795715281873.b4-ty@b4>
+Date: Thu, 10 Dec 2026 10:15:21 +1030
 X-Mailing-List: linux-aspeed@lists.ozlabs.org
 List-Id: <linux-aspeed.lists.ozlabs.org>
 List-Help: <mailto:linux-aspeed+help@lists.ozlabs.org>
@@ -81,14 +77,13 @@ X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, 09 Dec 2026 13:50:07 +0800, Cooper Huang wrote:
-> The 128 MiB flash layout of the AST2700 EVB reserves 9 MiB for the
-> kernel FIT image, which is no longer enough. With the LZMA-compressed
-> kernel and ast2700-evb.dtb built from mainline at
-> v7.4-rc1-132-g05441d697f7f using aspeed_g7_defconfig from ASPEED's
-> SDK [1], and the phosphor initramfs from ASPEED's OpenBMC SDK, the
-> FIT ranges from 10.8 KiB under 9 MiB to 69.1 KiB over it across
-> GCC 13.2, 14.2, 15.3 and 16.2.
+On Wed, 09 Sep 2026 16:25:02 +0800, Carl Lee wrote:
+> Add two NCT7363 fan-controller nodes on Anacapa I2C mux
+> channels and define their PWM/tach channel mappings.
+> 
+> This matches the fan-control hardware layout and allows the
+> kernel to probe the correct fan-controller devices.
+> 
 > 
 > [...]
 
