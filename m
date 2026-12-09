@@ -2,98 +2,82 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D71EB606A31D
-	for <linux-aspeed@archiver.kernel.org>; Wed,  9 Dec 2026 13:12:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABA1A606A31D
+	for <linux-aspeed@archiver.kernel.org>; Wed,  9 Dec 2026 18:00:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=minyard.net header.i=@minyard.net header.a=rsa-sha256 header.s=google header.b=BEbPgV3u
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=eOz0rYV7
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jkx7l3vYxz2xwd;
-	Thu, 10 Dec 2026 00:12:03 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::c2e"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796821923;
-	cv=none; b=RTraAiCeFKuLbfrrXIdDpFOpl9/zcSy542vzw7FZfGdw82bZVg3uXqhVOOLVXZ20aQDlQKTowYkoOo5b3mxfT/+nmx1uY0AYkUBKul25QfM5KLkz3GJoXtbmrFy5ClWYHyzGHg/xBJ/tbMH317dJpTlv3rolqpjzkypY7rxoZ+2JeWEEK/dpoWwRwYdYuS51gEwYdo3VjB/z/iF4fj8DRZ82nYd/gM2CWde898Jj68ykF9wVXAJRXPYzdMCneU7QwEfhmLcgCLhSKQEIJ/93ODCiui9yZQVhFSnkiK8psZijHAWLahhQcesVNH3ko2hAA6EszMdKyIrZcGQvktVDgg==
-ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796821923; c=relaxed/relaxed;
-	bh=57Zu9zkZPiJHS3lV+TyFiWj51Op+0TmbcivYJa59mJY=;
-	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To; b=De9EDvck7uE8NQFJNxeiAYEfvQj705u5pybNjnhlLCqJx1g9AI+Anw5wVX5LYw4pZIo/dVHFr+0iWa7l7V/nnEN1JWqIoIZGbFoC51IDLXy2/dcXuvmI1Y7ezdeWrGJu7UG4G9hAtLo7Kx9XB06WK18peacgdZL1qtvF77REfVR11p+n/sCKys5q7gla7rr9nE416tiJiK14We5/g7jH/ZZzkeVU6z1p2clb/hMRrFC7Tr5oN2Z5ddqjemNteTTLZs4RI83I7/YoeaKw9jGSPR8KzQLDZ+bWnpA3qRXamC8Lr3CJYQBJXa66TTyOZJQWBU9aviSf731aTwoUnMWXAQ==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=minyard.net; dkim=pass (2048-bit key; unprotected) header.d=minyard.net header.i=@minyard.net header.a=rsa-sha256 header.s=google header.b=BEbPgV3u; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::c2e; helo=mail-oo1-xc2e.google.com; envelope-from=corey@minyard.net; receiver=lists.ozlabs.org) smtp.mailfrom=minyard.net
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=minyard.net
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jl3Xj1w0bz2ySb;
+	Thu, 10 Dec 2026 05:00:37 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=pass smtp.remote-ip="2a01:111:f403:c20a::7" arc.chain=microsoft.com
+ARC-Seal: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796839237;
+	cv=pass; b=jIw7cbB4LvayLh0wLLM0YO3Ls6V1IlIzhq35CAtuO9HaEiaELtQfzKx/2t2Xa2x/8F9jVFcGzZDEAR740/gEy1hOee4+Kxq5pLQjmKmbgH02aVQuCptqb+KN54sWeWvftifOWaK4wlYWH9l0+Nmh/EiuBHeDahDEbh/KJ5AYkL/890SHyTzoXUjrvWXBrlDgx+9qJnP+xgqGUxgBJOgcZAvv8wjrHLWtenXkp7I+2BtiD4K/ixb02VkFo/Vn3BxTCFLaU0VwXUNkntEJcNcH+v28VsEsCMBtwdO4Hgf6t8cnB4c+zHMgAyyI58Ekc5TrkN1tQ0+LLxLn01JWgz5DCQ==
+ARC-Message-Signature: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
+	t=1796839237; c=relaxed/relaxed;
+	bh=TQbf+k8w5zuQmhmKlsSCcrf1Juz+37GpbrDJ9X7s8wI=;
+	h=Date:From:To:Cc:Subject:Message-ID:References:Content-Type:
+	 Content-Disposition:In-Reply-To:MIME-Version; b=gfUPdlfrrsjpZ9mCq55YT1yo8I3yX2i/h6XyIHVwewbPBfQxgEQ6nYWVpC6BsKI4XAoKgBR0hzB7dR7V7p+rzBsP67Tvlr43P+YBLkcc8Ugpr6QT8VziifLvSUHBeMxnfVtJqVS+YIvZICHdnXbh5leRkp1OWO+Y+0sNLDN5Fcq85cBOJEua3i2Z0HzcR0HfIBDDhP3ysvVncPJuAtSWPndecSszUfIfaDgT/ERvuqt5bkrBjI28PpqZRV5avROQHUL76hyknM4v+8L2KgaA9cTecPFxYnVU8uzhAaDucpJkUmfk2M2ubs9enPq4a5B6t5nZrcu4b3teP2dqP2DKOw==
+ARC-Authentication-Results: i=2; lists.ozlabs.org; dmarc=fail (p=none dis=none) header.from=oss.nxp.com; dkim=pass (2048-bit key; unprotected) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=eOz0rYV7; dkim-atps=neutral; spf=permerror (client-ip=2a01:111:f403:c20a::7; helo=pa4pr04cu001.outbound.protection.outlook.com; envelope-from=frank.li@oss.nxp.com; receiver=lists.ozlabs.org) smtp.mailfrom=oss.nxp.com
+Authentication-Results: lists.ozlabs.org; dmarc=fail (p=none dis=none) header.from=oss.nxp.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=minyard.net header.i=@minyard.net header.a=rsa-sha256 header.s=google header.b=BEbPgV3u;
+	dkim=pass (2048-bit key; unprotected) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=eOz0rYV7;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=minyard.net (client-ip=2607:f8b0:4864:20::c2e; helo=mail-oo1-xc2e.google.com; envelope-from=corey@minyard.net; receiver=lists.ozlabs.org)
-Received: from mail-oo1-xc2e.google.com (mail-oo1-xc2e.google.com [IPv6:2607:f8b0:4864:20::c2e])
+Authentication-Results: lists.ozlabs.org; spf=permerror (SPF Permanent Error: Void lookup limit of 2 exceeded) smtp.mailfrom=oss.nxp.com (client-ip=2a01:111:f403:c20a::7; helo=pa4pr04cu001.outbound.protection.outlook.com; envelope-from=frank.li@oss.nxp.com; receiver=lists.ozlabs.org)
+Received: from PA4PR04CU001.outbound.protection.outlook.com (mail-francecentralazlp170130007.outbound.protection.outlook.com [IPv6:2a01:111:f403:c20a::7])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	 key-exchange secp256r1 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jkx7k2ntZz2xnh
-	for <linux-aspeed@lists.ozlabs.org>; Thu, 10 Dec 2026 00:12:02 +1100 (AEDT)
-Received: by mail-oo1-xc2e.google.com with SMTP id 006d021491bc7-71ac9e15640so809862eaf.3
-        for <linux-aspeed@lists.ozlabs.org>; Wed, 09 Dec 2026 05:12:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=minyard.net; s=google; t=1796821920; x=1797426720; darn=lists.ozlabs.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:reply-to:message-id:subject:cc:to:from:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=57Zu9zkZPiJHS3lV+TyFiWj51Op+0TmbcivYJa59mJY=;
-        b=BEbPgV3u/TiUPcvcaPoJlvqRJb0LTLkhtY2fIoV9yzxUEk7q5Bwydixwp7gnZHbmby
-         KOfakCJsnkwjInkmCu2zCDsJHDUrs0WJQg3FCtRkpxGl/VIBBalAaU5WyPaJprCmpWpd
-         wz55nSy+wNRJ/FKmFhdMTyxvHn+pUmqzKT5EMFryECoFV0hJl1uYJdd/cOlAxL/5GJgW
-         pDZCJ6RrT694xQM7VStDpeUuY3P7wBfwl+efhgxU37HdRtPCBncP7kU9ehiVYhA3rio2
-         vvfWzNG/3yDTHstAHs9AqUb1QvnkE+IL9CJwLIeovyV0vPRv1xTZd732KTCGLOMWkand
-         Wf5Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796821920; x=1797426720;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=57Zu9zkZPiJHS3lV+TyFiWj51Op+0TmbcivYJa59mJY=;
-        b=k0vjNL8JtipKuw8mzGwEWSUlXofkcoEhsT4U5THmePLIX2QAUT/4vX7mWW02WbjCOv
-         21AIKduN3EUK5x8qeVEXE4mJfH5pHGFcgZpLmsSO+4zEzb//BDMXLXcWwg9Lh/Q+1AUb
-         Ip3GAYutYda3GnkyP8CXn0qXCdn/RRFbPeyj+fHlw6r5D609iGNWI2O0jBjeEoWWHeyv
-         drq+5BG3j+JD+Aj83P9dN0FuRWdW8DEyZ5Kem2snbjPJOmMpywChOjihaqiWHsmtMajX
-         Q9qCb6Jf7MpDWbmzK1PRsYSY0pU3opGEcC8zKwpeOFtXH58+qpv0lynDFUStzbznM7VF
-         TLtg==
-X-Forwarded-Encrypted: i=1; AL+hErGHagGzHPGrorCMMQQPkiq+ILerB9Vu/bUiC2iTTvMcFMPw32ivZa1FPslA/6aUMHGX/jFa0jVrcRSx9Ck=@lists.ozlabs.org
-X-Gm-Message-State: APuU4Z+hv61mF3bkkRVa5SoIi3MOW6q+nVUs0in7k60retYGFd/nDoqr
-	12r4EnEvRQ6QWpaw/Bny69MsGtqVoH9j3ISIUipe87nsUdQ9nOKikLSLNgedcppLVwc=
-X-Gm-Gg: AZFdTZf8Y5HKTYkHY52Gd+WWAoDDwgFSgVqsis3fdstdY8nEkGxhdYV7wbuFzuD31dN
-	ewWpLc9AoT48A/SIM1Fj+wgHKlRMc6SvOGbf3TE08IerlPIGkbYQRRNYGlBij5BMRY5luDRQgzD
-	1Y9dv2bE6IGWHL4cyTcP9EV03WkXMeDPj2rJVAB9KqR81lajnhvRXHGH8FkC8VaGZMWMA3bayMs
-	89EHNZU6UCmGzT0k8FeytiDbapiOhoVC5GG4ra2WgdoR3VXPsNE7KoepCKzz6uD71wPftZf9FR6
-	mT8blF31NLn3uVyIswJlSIZM+KPZTK7YXW+5eMRWFxhKJNkS19ArRBecXjMHIRUxm7Hmp4lizxt
-	xi+Xq2KHXdXvDMxUJEFQEFNxCUHGkVC7zahnjCzTvxVorAVF+42GRKOWQw4FUaNLnrnxo0Xiy/s
-	CF89GVi84E/q1Kf2HncJCqa1AdIjhubF0RQLDvHQBB7PYnLbC413BssdEkDVJFa22R8qPhEwri7
-	i3FAai21T3iG1HX5ZEQ0LqUawvXmIvZgKLiLz1NETly0blbsuzCbWo1QTLs8+phrDaFVYUFHZGJ
-	zw9gSwEv7OeLpVw1jBAkN4O3GnotfpSZiZ6xwRZ8Rc/QCi5/0OpG8g29VVQOCD6t5YCioSO2kdT
-	FXXf7iUViikm3WKB/JS8WVZAH2G5FjaW2YDDnUzf6dV9l7mJvEVt7/a5+Wxk36sej9pt4Rg==
-X-Received: by 2002:a05:6820:619:b0:71a:fb0f:8148 with SMTP id 006d021491bc7-71c29b7f39amr1977502eaf.51.1796821919696;
-        Wed, 09 Dec 2026 05:11:59 -0800 (PST)
-Received: from mail.minyard.net ([2001:470:b8f6:1b:57d3:3838:9e09:fdde])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71c2ace1038sm2509765eaf.14.2026.12.09.05.11.56
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 05:11:58 -0800 (PST)
-Date: Wed, 9 Dec 2026 07:11:53 -0600
-From: Corey Minyard <corey@minyard.net>
-To: "William A. Kennington III" <william@wkennington.com>
-Cc: Joel Stanley <joel@jms.id.au>,
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jl3Xg3rglz2y2h
+	for <linux-aspeed@lists.ozlabs.org>; Thu, 10 Dec 2026 05:00:34 +1100 (AEDT)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=JVQKWJNhWv19eDjNMefdy6VaIhOEu/ncR7DDMq2X8GIJfK/VXeM9OKq+4FGcACwq6e0s0+ulQm0Hi1bSZKL3nVtjciwYq+ofEkHL58+N69AV0MUJyluHVTTMJbkMtJvENJpRp4wLo1Txz7LvLOsa0NtZpOo1jjZAPTJYFMFGbCYN8LR/FzHcrPy+jEaEZX1ny40pvFBRlZNptB1TPedKob6YgD+zykpR0LcXOxXinS5KhKoID7B9ezVZPwY15jiAwSfbAlGsCSs8MLZl7nT2i6Eo5Y0lDqAjFhcBnjxTrc3E1P1niQlaDu6T0gVVJuoPUa0O9JRkQYrTB6BAu/yO5w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=TQbf+k8w5zuQmhmKlsSCcrf1Juz+37GpbrDJ9X7s8wI=;
+ b=clF2fIDtQgu9lj7FyrYiIloam2M6nPvJxUkBl2DhtiKn8l3KoQMJfsm9fd/Nap9E2bisVlXAOzwFlnPIuCShZgK3UCp734U9ayft/UvR2vQtNqLI8Zdskb2c0oaGFDxICFh+HrasytCn+FA7HaYtHPv/NBm8/6hHAaCSjcpAHBAg3MvDDthvLUKeM8iB3yoBk44H1/J3ZixfTqLrKgr0VP3/RjzmmkESWeWu7oX1Oas7qvovYLSHnNzCBukl4D18Is/y4sfxHCxEWGTCDuHN+fz/3mmlIgQ2dRwJ1lWTXbmM5YcN0ruJ9YXIjdYuEz74yXj7PxVQtdNaaCxOfSu4tg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=TQbf+k8w5zuQmhmKlsSCcrf1Juz+37GpbrDJ9X7s8wI=;
+ b=eOz0rYV7Q631NJhPDPDfJhQS7tPNx2GUp9pq9INpdFNbxEpXReuAnXJeznmXddMLlxyAm+skC9Qa9q+1ZRK9cj7c8AotwhaoTAlIeZq+u7kx8gYBsi1dfl4pqBff9ZbqgeVWpM9FKUNOmosoiDPTxsmM4whDtzFiLW+edGSoL39MXJ5bwVC/gmLY6Q49we6Y9caInSIhUlnod82hm9ydQ38DLCaSMwFeiroOg4XWgGrN6OTsv6SD22g+0R8buSADYEdMyJZVEILuKspMhG/jBBIe6E0d+6sUCrfYPX8KEg3QCg7wDnCZPXzMV6yiDC3Ko1CpvjAFW5+tfM0uaNutgw==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+ by DB9PR04MB8480.eurprd04.prod.outlook.com with HTTP via P2P; Wed, 9 Dec 2026
+ 18:00:16 +0000
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.005; Wed, 9 Dec 2026
+ 18:00:16 +0000
+Date: Wed, 9 Dec 2026 13:00:07 -0500
+From: Frank Li <Frank.li@oss.nxp.com>
+To: Billy Tsai <billy_tsai@aspeedtech.com>
+Cc: Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Frank Li <Frank.Li@nxp.com>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Joel Stanley <joel@jms.id.au>,
 	Andrew Jeffery <andrew@codeconstruct.com.au>,
-	Ryan Chen <ryan_chen@aspeedtech.com>,
-	Billy Tsai <billy_tsai@aspeedtech.com>,
-	Avi Fishman <avifishman70@gmail.com>,
-	Tomer Maimon <tmaimon77@gmail.com>,
-	Tali Perry <tali.perry1@gmail.com>,
-	Patrick Venture <venture@google.com>, Nancy Yuen <yuenn@google.com>,
-	Benjamin Fair <benjaminfair@google.com>,
-	openipmi-developer@lists.sourceforge.net,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Miquel Raynal <miquel.raynal@bootlin.com>,
+	Ryan Chen <ryan_chen@aspeedtech.com>, tbevis@amazon.com,
+	linux-i3c@lists.infradead.org, devicetree@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org, linux-aspeed@lists.ozlabs.org,
-	openbmc@lists.ozlabs.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 0/5] ipmi: kcs_bmc: Fix probe, remove, and unbind handling
-Message-ID: <axlTmV9bRZ2UBqN2@mail.minyard.net>
-Reply-To: corey@minyard.net
-References: <cover.1796754196.git.william@wkennington.com>
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 01/10] dt-bindings: i3c: Document generic bus timing
+ properties
+Message-ID: <axmXJ3hBexNS-3Pq@lizhi-Precision-Tower-5810>
+References: <20261203-b4-i3c-hci-ast2700-v3-0-e8b9553560ed@aspeedtech.com>
+ <20261203-b4-i3c-hci-ast2700-v3-1-e8b9553560ed@aspeedtech.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261203-b4-i3c-hci-ast2700-v3-1-e8b9553560ed@aspeedtech.com>
+X-ClientProxiedBy: PH7P220CA0024.NAMP220.PROD.OUTLOOK.COM
+ (2603:10b6:510:326::11) To MI3PR04MB12438.eurprd04.prod.outlook.com
+ (2603:10a6:290:76::14)
 X-Mailing-List: linux-aspeed@lists.ozlabs.org
 List-Id: <linux-aspeed.lists.ozlabs.org>
 List-Help: <mailto:linux-aspeed+help@lists.ozlabs.org>
@@ -107,93 +91,223 @@ List-Subscribe: <mailto:linux-aspeed+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <cover.1796754196.git.william@wkennington.com>
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|DB9PR04MB8480:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 807805de-187b-4759-9f83-175bf806e348
+request-id: 8a8bb431-9179-4a34-79e9-08df561e47f1
+X-MS-Office365-Filtering-Correlation-Id: 8a8bb431-9179-4a34-79e9-08df561e47f1
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|7416014|23010399003|366016|376014|1800799024|19092799006|261022105027099003|261026140227099003|10067099003|261028144727099003|56012099006|261102123227099003|261009223027099003|261022075727099003|261026121527099003|261021121427099003|18002099003|22082099003|11063799006|4143699003|3023799007;
+X-Microsoft-Antispam-Message-Info:
+	Y874Np46Nen7PjhJHscpn4qmRf5yYvL/5mwd3OVH/n+DAJ8ESMlmHb+HdMCSJWxb3D2VZslOcymuqayU/UtBP/qYMygNfqv/tyS+a8LVAuUKS62u08ixWjA9sf8JLOT5ujHLJrp0nOJc+jfqIYoiFqnYuSRwqBoAI5EaE+yrkU/Yp24MSxCM2BKMerWBeF8fCd9cbZvAWWsnSuvqOla5rKYAN8NGHKb4/jLYnrmkeylt4REx0/v0AqUjnBymFt6sZO7JjslpvTltyaiS4kRukN728YRDPApHNVNUSDCiZmwK+vIBLmmuLCKQX/F3FP3ZsMKCBZOGpEXA5ynL5S5yW71OPY94fuwflXHy+nchOhzwBSZRhKj7Ff62l8pBsvg7dmZswLyeVqTVaNtL3lofBSkCXsqilEkZh+ziv7vAKnAm1gu66Nk9B0Hp75ckSXjU3Aj9JYhHjvKiJc2K7M7GxId/4+eJOZqsV4KAFbkhsgXBWBezRSjL3wbgfLYcKCjsp8wk5JUrSHVM5yeIDSF6ROjlDyEA8VktjfiNC+/+nQ2YdQnqskFSA/0WH+Nnwh7KD7iBZ3gbWT0a08sTAMhKL6So/wi7ZFt6D5qZKsJH1sqgD9u8h2w2bH5uJaaOdrOFoVl4YInPeaZ09+RFXNgaUYwTSmTUnxGKd+gdECMk+E8=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(7416014)(23010399003)(366016)(376014)(1800799024)(19092799006)(261022105027099003)(261026140227099003)(10067099003)(261028144727099003)(56012099006)(261102123227099003)(261009223027099003)(261022075727099003)(261026121527099003)(261021121427099003)(18002099003)(22082099003)(11063799006)(4143699003)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?KOwu5cZpBem2jgBLznsMfVV9tfDM8XKiXtkw78mZrU8dsyju0d5ITNnBRbae?=
+ =?us-ascii?Q?I6n5ANogR85cbJZBBUSxg4P+LZLhO4RIXaZ3jWN9PBIS7J/6LwKKovW8dPGz?=
+ =?us-ascii?Q?6oA66QQZhx9dgFMiB2xTS0Avw8WXXVZSYzFScJlF3aBWDgKnOASSJQwapNLo?=
+ =?us-ascii?Q?9r9GD1Omuj+uu4Mlxpi0yatJELJ78ljHfUCfUHgzs3dcYI25nLEGTot9yII6?=
+ =?us-ascii?Q?I00Y3NdBQYDQxVgNnjROcklALLhGDLcZ87ZSIFoATjqra79kkD3NLEwgk8wR?=
+ =?us-ascii?Q?WeRKlf6VTgPqH6E7h2tkQG/rHQWuhBA1Rn4o7wjZPjR2GfRYiVTtAnCqBr7b?=
+ =?us-ascii?Q?Ntzt3Roe1UFAyJIWtcNN6shQ6fEjyctwJtTLV3vU2HzOpKB5j/l6lY1+PVkp?=
+ =?us-ascii?Q?Fixw9Y7DlWfw0TcAAKLnH/gwjih2PUxnI8c0T9qBGoHMZH0LsopCc0tZiTTQ?=
+ =?us-ascii?Q?o2BQAzlv7MisaHg1nFgc4wV3hiHmfDCidhQnddeYTENjP1sKbNrrJLnWIih+?=
+ =?us-ascii?Q?l/HJzB7HBmQoiclYLm195hCFhORh+Fh3e+MvdiaCuUj5KycWotnxCWHpo2Ln?=
+ =?us-ascii?Q?o2nDqHoMy5OKJT5NGne4lKGGiKs0Pzs8+34ngPEoqZLu58M4x3ZQt6j6N9ML?=
+ =?us-ascii?Q?RgP6oU9zivG58kGUEddPYCeM/x1OFHcmkSe4XkoDqJl7xTN/3FkZ9X64mhTu?=
+ =?us-ascii?Q?8cdAEQlFDC5+WFn19ah2eEOwoNjbi8ASDKIHz/x81LJTkV5Jctcc+RPYfhzj?=
+ =?us-ascii?Q?5dAQLSTRzPwBNHxEc5XicM2PuxsVapvXX9Ck1tm+JpMPBgWX2CcUnKzP/uVc?=
+ =?us-ascii?Q?6OaHcQI2McmWTSnDE5/SZ1HwOWHFrOATMHvr7XNlpqhx90gIVBkFZDeryouv?=
+ =?us-ascii?Q?wuI7PATcLP5JZozJFzL4KII96XeaOS5lSz/P9VyWshj/puogaqMKXQ2CnWdY?=
+ =?us-ascii?Q?dIN/IdLefD40W4wuJ4UPljawOIPRYc9N/WMhrKTVlF8Ih5xGYG+HPK9ErZSx?=
+ =?us-ascii?Q?6NfmOnaY7df9R4dqhWWjma6aN9AXjYYnVp/3RoD4KROlrsDHeHDl+5mKYnKx?=
+ =?us-ascii?Q?y8nTV88gfiTUd80wbw0l1vcLz0CN6/2JbOUhe1kmWUTEwPQKxDsN1PFXvfZp?=
+ =?us-ascii?Q?R7YhP37G1hNWNDezMKxztpor4zeyHEU5N6k+SGnAbOeTYWve+5eOvUe9/028?=
+ =?us-ascii?Q?PYqAHzKeJOorw5SAPvK0qYZ680HEXn/IJkMAzolbGibZ1jDzSO0ZCU+4DCsQ?=
+ =?us-ascii?Q?J7X7b6z0t342UjhjpKhGCsZLEPrd5xRR2cXLIFPY6iRb1nZg4v5XbVaFHcae?=
+ =?us-ascii?Q?DMYMV7jNJrhXa7EjKhBdHNejLBa0JGqxm/3d0sqVGC21ZzsaIIAgS07mu+Jv?=
+ =?us-ascii?Q?gPMxL0vOYSP50FmJeYvfmZB0NMjUhGaEAF+W/yA4NvGnDqj4cjL+RWjPfIE5?=
+ =?us-ascii?Q?EAWOF1dr2+PDaNzHG0bSoqob17TuEF3L1xa9qgW1bLRxbYvwWtdZWzXNbAMc?=
+ =?us-ascii?Q?crbAb2Ls2UUMiS0x/LROKeL9ON3rRdv8uN/mvp2Y/zsZxmdVSIVYQfiJ1Rfy?=
+ =?us-ascii?Q?2e8Vs1C85gBY5YPs7uYmRUDEhBEq0MZ0Gv+r2oTXtyhiwKn5oJJ2XOya5LmI?=
+ =?us-ascii?Q?HP/E/iZ0W6u4CZKvs448Ik5ulO0lENSD61qN0nLKrSZ8AQCRTvUZCzHi2bIb?=
+ =?us-ascii?Q?Qn/+fgdio2V5Mo9vsblyFwQySzRb5SBJeOSN9w7lJ2FlRfTA3O+GE8cRelr4?=
+ =?us-ascii?Q?kkLxMkOsIhtvbqMo30yzstH3EtAYui903oNMmBs+w32C0w5Ul99T?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 8a8bb431-9179-4a34-79e9-08df561e47f1
+X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 18:00:16.6903
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: OBYOZjZF91mFDxN+xlf+spR5nsTh8rImvndUJNNAhYjp9hJHCuYWNUWYwQNBhpncGFZS7GcS12SEHRVM7IykSVqktC/xNPJi2z4jojdLSzpK0N1cEL2L/wJkaFRzb1cQ
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB9PR04MB8480
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 08, 2026 at 06:23:59PM +0000, William A. Kennington III wrote:
-> This series fixes probe, remove, and unbind handling in the BMC-side KCS
-> drivers. The problems were found while making it possible to unbind the
-> NPCM KCS device at runtime and have the hardware stay quiet afterwards.
-> 
-> Patches 1 and 2 fix the kcs_bmc core. Both device drivers request their
-> shared IRQ before kcs_bmc_add_device() initializes kcs_bmc->lock, and a
-> failed client add_device() leaves the device on kcs_bmc_devices with
-> earlier clients still registered against memory that devres then frees.
-> 
-> Patch 3 fixes the Aspeed probe ordering and adds the missing unwind when
-> kcs_bmc_add_device() fails, including the OBE polling timer.
-> 
-> Patch 4 makes the NPCM driver quiesce the whole channel (KCSnCTL, KCSnIE,
-> KCSnIC, KCSnST, and a pending KCSnDI byte) before requesting the IRQ and
-> on teardown, and frees the shared IRQ in remove() instead of leaving it
-> to devres.
-> 
-> Patch 5 fixes a use-after-free in kcs_bmc_cdev_ipmi. remove_device()
-> frees the client state right after misc_deregister(), which does not
-> wait for open file descriptors, so a process holding /dev/ipmi-kcsN open
-> across an unbind keeps operating on freed memory. The state is now
-> refcounted, and file operations return -ENODEV once the device is gone.
+On Thu, Dec 03, 2026 at 11:07:26AM +0800, Billy Tsai wrote:
+> The push-pull and open-drain SCL periods, push-pull SDA output hold
+> time, and the tCAS/tCBP periods around START and STOP conditions are
+> normally derived from i3c-scl-hz, but board-level trace length,
+> pull-up strength and capacitive loading can require different values
+> than what that derivation produces for a given board.
+>
+> Document properties to override each of these independently, naming
+> them after the MIPI I3C Basic Specification v1.1.1 timing parameters
+> they adjust:
+>
+>  - i3c-pp-scl-high-period-ns, i3c-pp-scl-low-period-ns
+>    tHIGH, tLOW: Table 87 (I3C Push-Pull Timing Parameters)
+>
+>  - i3c-od-scl-high-period-ns, i3c-od-scl-low-period-ns
+>    tHIGH, tLOW_OD: Table 86 (I3C Open Drain Timing Parameters)
+>
+>  - i3c-pp-sda-hold-ns
+>    tHD_PP: Table 87 (I3C Push-Pull Timing Parameters)
+>
+>  - i3c-cas-period-ns, i3c-cbp-period-ns
+>    tCAS, tCBP: Table 86, Figures 144/145 (I3C Open Drain Timing
+>    Parameters). These carry the protocol minima as constraints.
+>
+>  - i3c-sr-p-scl-low-period-ns
+>    The SCL low period held while a Controller stalls the clock in
+>    the T-Bit phase before a STOP or repeated START, per Section
+>    5.1.2.5 "Controller Clock Stalling" (Figures 19 and 20). The
+>    specification describes this requirement qualitatively and does
+>    not assign it a dedicated timing symbol, unlike the other
+>    properties above.
+>
+> Any property left out keeps the derived default.
+>
+> Signed-off-by: Billy Tsai <billy_tsai@aspeedtech.com>
+> ---
+>  Documentation/devicetree/bindings/i3c/i3c.yaml | 89 ++++++++++++++++++++++++++
+>  1 file changed, 89 insertions(+)
+>
+> diff --git a/Documentation/devicetree/bindings/i3c/i3c.yaml b/Documentation/devicetree/bindings/i3c/i3c.yaml
+> index 5603f2e7807d..7bbc6a66cf88 100644
+> --- a/Documentation/devicetree/bindings/i3c/i3c.yaml
+> +++ b/Documentation/devicetree/bindings/i3c/i3c.yaml
+> @@ -57,6 +57,85 @@ properties:
+>
+>        May not be supported by all controllers.
+>
+> +  i3c-pp-scl-high-period-ns:
+> +    minimum: 24
+> +    description: |
 
-These all look ok to me.  I'm not sure about patch 5.  But I want the
-users of this code to comment before I go forward with it.
+Nit: suppose use > should enough to maintaining line breaks on double line breaks
 
--corey
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
 
-> 
-> Testing: the series builds with W=1 on arm64 with both device drivers
-> and both client drivers enabled, and was booted on an arm32 NPCM730G BMC
-> (v7.4-rc6, base 36727e33dc6a) where KCS channel 1 shares its IRQ with
-> npcm7xx-lpc-bpc. On that board we verified:
-> - Normal host-to-BMC IPMI traffic over /dev/ipmi-kcs1 before and after
->   unbind/rebind.
-> - Sysfs unbind of npcm-kcs-bmc clears KCS1CTL IBF/OBE IRQ enables and
->   KCS1IE (to 0x00), preserves SMIPOL with inactive output levels in
->   KCS1IC, sets KCS1ST to ERROR_STATE with SMS_ATN cleared (tested with
->   SMS_ATN set before unbind), detaches the shared IRQ handler cleanly
->   while npcm7xx-lpc-bpc remains registered, and causes zero BMC IRQ
->   activity when the host attempts KCS transfers while unbound.
-> - kcs_bmc_cdev_ipmi (patch 5): -EBUSY on second open, -EINTR on a
->   signal-interrupted blocking read(), ioctls and close/reopen, unbind
->   while /dev/ipmi-kcs1 is held open (blocked read() wakes with -ENODEV,
->   blocked poll() wakes with POLLHUP|POLLERR, post-unbind read/write/ioctl
->   return -ENODEV, close() frees cleanly, rebind restores /dev/ipmi-kcs1),
->   and 20 concurrent close()/unbind + rebind race cycles (run both under
->   live host KCS traffic and while quiescent) with zero kernel warnings.
-> 
-> An earlier 5.15 prototype of patch 4 was also tested on an NPCM845
-> board. Patch 3 (kcs_bmc_aspeed) is build-tested only, so testing on
-> Aspeed hardware would be appreciated.
-> 
-> Not addressed here: nuvoton-common-npcm7xx.dtsi maps lpc_kcs with a
-> 0x40 byte region, which puts KCS3IE at offset 0x40 one byte past the
-> syscon regmap range. That predates this series and needs a separate
-> devicetree fix.
-> 
-> William A. Kennington III (5):
->   ipmi: kcs_bmc: Initialize device state before requesting shared IRQ
->   ipmi: kcs_bmc: Roll back registration on kcs_bmc_add_device() failure
->   ipmi: kcs_bmc_aspeed: Mask IRQs before request and unwind probe
->     failure
->   ipmi: kcs_bmc_npcm7xx: Quiesce hardware fully on probe and remove
->   ipmi: kcs_bmc_cdev_ipmi: Refcount state across open files on remove
-> 
->  drivers/char/ipmi/kcs_bmc.c           |  14 ++-
->  drivers/char/ipmi/kcs_bmc_aspeed.c    |  43 ++++---
->  drivers/char/ipmi/kcs_bmc_cdev_ipmi.c | 157 +++++++++++++++++++++-----
->  drivers/char/ipmi/kcs_bmc_device.h    |   1 +
->  drivers/char/ipmi/kcs_bmc_npcm7xx.c   |  73 ++++++++++--
->  5 files changed, 234 insertions(+), 54 deletions(-)
-> 
-> 
-> base-commit: 36727e33dc6a7655d52370afb22696a0b418d70c
-> -- 
-> 2.56.1.987.g2ec0ab4260-goog
-> 
+
+> +      Push-pull SCL high period override, in nanoseconds (tHIGH, MIPI
+> +      I3C Basic Specification v1.1.1 Table 87). When undefined, the
+> +      value is derived from i3c-scl-hz.
+> +
+> +      May not be supported by all controllers.
+> +
+> +  i3c-pp-scl-low-period-ns:
+> +    minimum: 24
+> +    description: |
+> +      Push-pull SCL low period override, in nanoseconds (tLOW, MIPI I3C
+> +      Basic Specification v1.1.1 Table 87). When undefined, the value is
+> +      derived from i3c-scl-hz.
+> +
+> +      May not be supported by all controllers.
+> +
+> +  i3c-od-scl-high-period-ns:
+> +    description: |
+> +      Open-drain SCL high period override, in nanoseconds (tHIGH, MIPI
+> +      I3C Basic Specification v1.1.1 Table 86). Open-drain timing is not
+> +      a function of i3c-scl-hz; when undefined, the controller uses its
+> +      own default.
+> +
+> +      May not be supported by all controllers.
+> +
+> +  i3c-od-scl-low-period-ns:
+> +    minimum: 200
+> +    description: |
+> +      Open-drain SCL low period override, in nanoseconds (tLOW_OD, MIPI
+> +      I3C Basic Specification v1.1.1 Table 86). Open-drain timing is not
+> +      a function of i3c-scl-hz; when undefined, the controller uses its
+> +      own default.
+> +
+> +      May not be supported by all controllers.
+> +
+> +  i3c-pp-sda-hold-ns:
+> +    description: |
+> +      Push-pull SDA output hold time override relative to the SCL edge,
+> +      in nanoseconds (tHD_PP, MIPI I3C Basic Specification v1.1.1 Table
+> +      87). When undefined, the controller uses its own default.
+> +
+> +      May not be supported by all controllers.
+> +
+> +  i3c-cas-period-ns:
+> +    minimum: 39
+> +    description: |
+> +      Clock-after-start (tCAS) period override driven after a START
+> +      condition, in nanoseconds (MIPI I3C Basic Specification v1.1.1
+> +      Table 86, Figure 144). When absent it is derived from the SCL low
+> +      period of the applicable bus context, clamped to the protocol
+> +      minimum.
+> +
+> +      May not be supported by all controllers.
+> +
+> +  i3c-cbp-period-ns:
+> +    minimum: 20
+> +    description: |
+> +      Clock-before-stop (tCBP) period override driven before a STOP
+> +      condition, in nanoseconds (MIPI I3C Basic Specification v1.1.1
+> +      Table 86, Figure 145). When absent it is derived from the SCL low
+> +      period of the applicable bus context, clamped to the protocol
+> +      minimum.
+> +
+> +      May not be supported by all controllers.
+> +
+> +  i3c-sr-p-scl-low-period-ns:
+> +    description: |
+> +      SCL low period override used while extending (stalling) the clock
+> +      in the T-Bit phase before a STOP or repeated START condition, in
+> +      nanoseconds (MIPI I3C Basic Specification v1.1.1 Section 5.1.2.5
+> +      "Controller Clock Stalling", Figures 19 and 20; no dedicated
+> +      timing symbol is defined there). Kept separate from the push-pull
+> +      SCL low period to satisfy that requirement. When undefined, the
+> +      controller uses its own default.
+> +
+> +      May not be supported by all controllers.
+> +
+>    mctp-controller:
+>      type: boolean
+>      description: |
+> @@ -67,6 +146,16 @@ required:
+>    - "#address-cells"
+>    - "#size-cells"
+>
+> +dependencies:
+> +  i3c-pp-scl-high-period-ns:
+> +    - i3c-pp-scl-low-period-ns
+> +  i3c-pp-scl-low-period-ns:
+> +    - i3c-pp-scl-high-period-ns
+> +  i3c-od-scl-high-period-ns:
+> +    - i3c-od-scl-low-period-ns
+> +  i3c-od-scl-low-period-ns:
+> +    - i3c-od-scl-high-period-ns
+> +
+>  patternProperties:
+>    "@[0-9a-f]+$":
+>      type: object
+>
+> --
+> 2.34.1
+>
 
