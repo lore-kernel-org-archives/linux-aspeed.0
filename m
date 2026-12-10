@@ -2,60 +2,61 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 627C0606A329
-	for <linux-aspeed@archiver.kernel.org>; Wed,  9 Dec 2026 23:53:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4C70606A330
+	for <linux-aspeed@archiver.kernel.org>; Thu, 10 Dec 2026 00:04:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=aUevHAQH
+	dkim=pass (2048-bit key) header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=Q+mL9DSO
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jlCMS6dNLz2xwN;
-	Thu, 10 Dec 2026 10:53:08 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jlCcq1PCnz2xwN;
+	Thu, 10 Dec 2026 11:04:43 +1100 (AEDT)
 Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=203.29.241.158
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796860388;
-	cv=none; b=mMtPQbSNky+wthL0F/iSl4OdZD1TZTEbd06Zw/B+Nh6IuAPUP89G1euKkRmrqEJRdqRdfV6UYOGIHipIGdlmxR/Fa+8BI+BP5zEYeq/QiopVr+MWoacmd3UCVwighdKS4w76ddhQ9tyyRautBzBYxLOpWBqhqfw7NG/rOFYXR7yud0A/Cu6y1XCwKtUPw4UtPRTNRGMKBY61/M1/3VrRt+dkS9Hw1i7HhyEVUNQYZewSdBT1zCOise21LEk3oXBAPVmQGqjwgiOiQdd8tweFZTOZg3+QSszzPHUdzxHLnaTbbA2yBsI5uDFlS4MSrC0naORzUwvIjw/JOXYSZI6ksw==
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796861083;
+	cv=none; b=fqtyjf4SOdCVzTYoTP4HPaffsT9zPhwFF/zKm27utQjWJ8sNzf/LVwyvZiSzWO66WJdYc/Zz0Ry/cCdBsgqV1XZYWxhmwHwRM6yElw6rwbQd/MQL5nKAqgbDGe7Oo9Z7n3EJ2DoZOHIVJWynoZgPErA58flZVMS3D5+jOlXemmj2gSkvj3GHnQYzOtZSiyDxGP7XpgEkGrfwK+jmqaQVNMSfA7KNFpXlKesR9xytRwCHhOJ9He3Yh1WAHNw6/0ya/+X/HSTfmFE0sPlgiqQX8fOqVJeVA7rkm0uz1iOwQjFIVB2JxpY4dgMjg9QNW2k58Gfmtp2u7TP+zkSWAe2WkA==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796860388; c=relaxed/relaxed;
-	bh=TLqNAaYyHpqf4trz03C2pDehMk7tOl11U49oxpniJKU=;
+	t=1796861083; c=relaxed/relaxed;
+	bh=wdC6y4/G0UfrrQopXt1mvuGPys4pV72RS40Cn64b+gU=;
 	h=Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
-	 Content-Type:MIME-Version; b=VwEO7AhYmYbU9+2uNnGxkIhHXtl7N+jRYSw+VaagjOabeN9W7po3PEG5n5YINBa0V5C84d0ZYsRCZNS5qquZTos2kdyR57y29Z7oTMd+4Py0aN2IWFGxC3rak1arGEkP2rAls92kuW3pC83tnGrGVQ1T1qHV5tANfLr2olR2oaz546g49H6kG/esmONgj5AUjPDCElsifRfPOOXsGSTp4u07E3h4z8iRv3NmBMwYQVx8arEBzAoRbZ5Tr04hzUSwHSLQPycdGFlIqx96mC7yct5LzwUgCz7oVaNr2YtWW+r3Us5M7jH4Nsz09z1V1wLFcd9YSisTrs4YFJ2i6COg8g==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=codeconstruct.com.au; dkim=pass (2048-bit key; unprotected) header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=aUevHAQH; dkim-atps=neutral; spf=pass (client-ip=203.29.241.158; helo=codeconstruct.com.au; envelope-from=andrew@codeconstruct.com.au; receiver=lists.ozlabs.org) smtp.mailfrom=codeconstruct.com.au
+	 Content-Type:MIME-Version; b=m7zkXTkJamFW0RbnC/h1RMyBiYWOCT2L9Kxtd592Gwc9e7y1iuxetgmEIWuiHnbAmlDXJelLZ8PuJ/I5ha4UKwRy36pgdtfUpkA6qwVKHAmEpnhMlKtmUxqTaXa6kH9rFxSsZebUmEMljqlWAubhb8CwNU5w46JcIGEhtOwKu3ix3PhyrKyc/U23NLvqZf4sXnc2WSAkt1eWbbDHI5/mJ6p6YgaXOZZvWIA/K8mt+I8h7Xdu6LEahFg6SAgvgYdJ6qXkFzVMxT5g/lwP16BYeA8/y84ObwQCft7sKwf6BQ5pgorJDGbNLAM8aBVy9EtqQedrLkjnRgdzmWfqji1P8g==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=codeconstruct.com.au; dkim=pass (2048-bit key; unprotected) header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=Q+mL9DSO; dkim-atps=neutral; spf=pass (client-ip=203.29.241.158; helo=codeconstruct.com.au; envelope-from=andrew@codeconstruct.com.au; receiver=lists.ozlabs.org) smtp.mailfrom=codeconstruct.com.au
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=codeconstruct.com.au
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=aUevHAQH;
+	dkim=pass (2048-bit key; unprotected) header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=Q+mL9DSO;
 	dkim-atps=neutral
 Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=codeconstruct.com.au (client-ip=203.29.241.158; helo=codeconstruct.com.au; envelope-from=andrew@codeconstruct.com.au; receiver=lists.ozlabs.org)
 Received: from codeconstruct.com.au (pi.codeconstruct.com.au [203.29.241.158])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	 key-exchange x25519)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jlCMS2GDMz2xqv
-	for <linux-aspeed@lists.ozlabs.org>; Thu, 10 Dec 2026 10:53:08 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jlCcp1fCzz2xqv
+	for <linux-aspeed@lists.ozlabs.org>; Thu, 10 Dec 2026 11:04:42 +1100 (AEDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=codeconstruct.com.au; s=2022a; t=1796860387;
-	bh=TLqNAaYyHpqf4trz03C2pDehMk7tOl11U49oxpniJKU=;
+	d=codeconstruct.com.au; s=2022a; t=1796861080;
+	bh=wdC6y4/G0UfrrQopXt1mvuGPys4pV72RS40Cn64b+gU=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=aUevHAQHprNbf3u7DjmE/i/BPGu/lTVFcvvfnh4Z7lu21qG56QlNl9CLh4BeYnqDY
-	 FocQ11fot6C8kZLGlu0OWEEempShIUv0a1z0PeOaHuwKiK0DAwGneXuk2Wi26bj7cS
-	 doNVGhvaOx2Yn3pU5S1Cx25VXUt9wvUEjCGJ8/lHFVTPg9QM4Beco8RSgXSpYZQvIM
-	 wrs09rNVfv5Gsy1JNLeY3g9jDxtxmpPPcBLemBTGq6FNVZDN7jOfBckvnYyc2CBlGw
-	 6ziCdQpO8aba7gtJ2QHdGhJ72MQfWIo38Ly5FQakBCghEsGmxGadKGbw+P+sFXi7tr
-	 9ejfxtTjP0GCA==
+	b=Q+mL9DSO1EbNUDzhauP74UZKAV677mioqy8cjKuwH0qQbEA2zSZVDpr7m5/tWOiJR
+	 gck3ZNpntgGa+LUP2U9papZ8R6gMx/kbF3Sv5JriOXH/vr37UkFumQ9H9qltpvHica
+	 SJpbxT40LeimR/rpP7nZaowMldPfZDqy6IE5aey3t266s5R/qu426wdZiWb9cFluzn
+	 H8D19KWHtq2XZwZ3PD2G54/WUhM14Sbf/wPpZBi4sc8llWTS/CCzsqCE5Y/QOhKj0y
+	 XI4qckkzPyOODMIqHSP+8Gkyeg4Ikg52BvCi38qqsbNhrh24LKi8bSWEj0K/BmEVLR
+	 IbT4y86hSxn3g==
 Received: from [192.168.68.117] (unknown [180.150.112.139])
-	by mail.codeconstruct.com.au (Postfix) with ESMTPSA id 162C16017F;
-	Thu, 10 Dec 2026 07:53:07 +0800 (AWST)
-Message-ID: <ca14fd8f6d98f609f61e155aaf4b9fb944bdf3db.camel@codeconstruct.com.au>
-Subject: Re: [PATCH v2] ARM: dts: aspeed: msx4: describe the I2C5 mux tree
+	by mail.codeconstruct.com.au (Postfix) with ESMTPSA id E637D6017F;
+	Thu, 10 Dec 2026 08:04:39 +0800 (AWST)
+Message-ID: <9ba4a2dd1e070230927eab0b18b9361364fff02b.camel@codeconstruct.com.au>
+Subject: Re: [PATCH] ARM: dts: aspeed: clemente: Remove nct3018y rtc node
 From: Andrew Jeffery <andrew@codeconstruct.com.au>
-To: Ender Hsieh <andhsieh@nvidia.com>, Rob Herring <robh@kernel.org>, 
+To: Mike Hsieh <mike.quanta.115@gmail.com>, Rob Herring <robh@kernel.org>, 
  Krzysztof Kozlowski
 	 <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Joel Stanley
-	 <joel@jms.id.au>
-Cc: Ryan Chen <ryan_chen@aspeedtech.com>, Billy Tsai
- <billy_tsai@aspeedtech.com>,  Marc Olberding <molberding@nvidia.com>,
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-aspeed@lists.ozlabs.org, linux-kernel@vger.kernel.org
-Date: Thu, 10 Dec 2026 10:23:06 +1030
-In-Reply-To: <20260904093412.2188620-1-andhsieh@nvidia.com>
-References: <20260904093412.2188620-1-andhsieh@nvidia.com>
+	 <joel@jms.id.au>, Ryan Chen <ryan_chen@aspeedtech.com>, Billy Tsai
+	 <billy_tsai@aspeedtech.com>
+Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-aspeed@lists.ozlabs.org, linux-kernel@vger.kernel.org, Cosmo Chou
+	 <cosmo.chou@quantatw.com>, Potin Lai <potin.lai@quantatw.com>, Mik Lin
+	 <mik.lin@quantatw.com>, Mike Hsieh <Mike_Hsieh@quantatw.com>
+Date: Thu, 10 Dec 2026 10:34:39 +1030
+In-Reply-To: <20260831-clemente-remove-rtc-v1-1-84fc5787a6bb@quantatw.com>
+References: <20260831-clemente-remove-rtc-v1-1-84fc5787a6bb@quantatw.com>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 User-Agent: Evolution 3.56.2-0+deb13u1 
@@ -74,51 +75,26 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
 	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, 2026-09-04 at 18:34 +0900, Ender Hsieh wrote:
-> The MSX4 carries four PCA9548 8-channel muxes on I2C5, and a PCA9546
-> 4-channel mux behind channels 1 and 5 of the mux at 0x70 and channels 3
-> and 7 of the mux at 0x73. None of that is described here, so the muxes
-> are created from userspace and their channels are numbered in the order
-> userspace happens to create them.
+Hi Mike,
+
+On Mon, 2026-08-31 at 21:47 +0800, Mike Hsieh wrote:
+> The Clemente platform has a second source RTC chip (PCF85053A) that
+> shares the same I2C address (0x6f) with the existing NCT3018Y.
 >=20
-> That makes a channel's bus number a function of discovery order rather
-> than of where the channel sits in the topology, so anything that wants
-> to identify a device by its position has nothing stable to key on.
+> Remove the statically defined nct3018y RTC node from the device tree.
+> The correct RTC driver will be dynamically detected and instantiated
+> from userspace/early-init script at runtime.
 >=20
-> Describe the tree and give every channel an alias so the numbering comes
-> from the description instead. The aliases reproduce the numbers the
-> current userspace instantiation produces, so existing configuration
-> keeps working.
+> Signed-off-by: Mike Hsieh <mike_hsieh@quantatw.com>
 
-What happened to that being unstable?
+Your S-o-B tag needs to match the address you sent the patch from.
 
->=20
-> The four PCA9546 all answer at 0x72, and two of them sit behind
-> different PCA9548 on the same parent bus, so both can be exposed at once
-> if their parents are left selected. i2c-mux-idle-disconnect prevents
-> that.
->=20
-> I2C5 is shared with the host, which configures the voltage regulators
-> on it during POST, and a mux inside the CPLD decides which side reaches
-> the segment. The BMC is handed the bus once POST completes, so the muxes
-> described here do not necessarily answer when the kernel first probes
-> them, and the platform binds them once the CPLD reports the buses ready.
-
-This should rather be done with new_device. See the related concerns
-around drier binding:
-
-https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?=
-id=3Dfcbfaffee51a452cc8efcbaa3b88ec4595678424
-
-That has been reverted for now, but I expect the concerns to stand:
-
-https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?=
-id=3Da287f97d4256b5f5527f5b5a54f8ada55e1482c7
+Please fix.
 
 Andrew
 
