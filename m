@@ -2,51 +2,57 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CCAE606A31A
-	for <linux-aspeed@archiver.kernel.org>; Thu, 10 Dec 2026 13:08:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38B33606A31D
+	for <linux-aspeed@archiver.kernel.org>; Thu, 10 Dec 2026 21:14:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=G7RVYIaj
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E5E7qEZO
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jlY1J0y1sz30VM;
-	Fri, 11 Dec 2026 00:08:36 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=45.254.49.197
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796908116;
-	cv=none; b=ODzTh7z72TO9uwc42MW5Z6hoNeVqkaiyAKDX9i3LflSGLqi4UodE/rJyDa1L3wXm3VH/9P8utBRzHHD8xa8yaSEHr7SL5ZlCqg5wWoVkBilMq0zVunG+SGz5qTUVY4ZRntDA5oEdYYIb3J5egwFKDsLizKyrHuHS6XgEQngafJaASJ/dkpYIeEd+3b90cPR5yTv3xYMLJqPT9VgYPzOal92viipK83YgYFMZ03VtD0RNih/lLcd/lpSBU0KRbKOYd0/fPBEO864aDgwgLV2hJbCG387K2oScHYZVTKY1Yd6haHiP9oW0bwc47Y9jKX7sqohxcyHr58zokJyA/NWFgA==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jllpK6f1Mz2xgv;
+	Fri, 11 Dec 2026 08:14:49 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.234.252.31
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796937289;
+	cv=none; b=FrFSO3M55BZ8kmPmQwgwT4rlm2Nzm5mwSLgW6nMrIkZfzcEwlqH6Fb/YAMvBlwZ47K0OAEAEjRxcSdCqqzYHIclwDFlyPTkRg8TnKygOvEtjJiRGR1mam9sNM+QdZ16195pP+dIX0IggZUCnRT40fKpPpR8POdJ1leZEBRsskPaq3nZy2Y1GeKo8YZh3PXrHDGzw7qFh+EivNvc/YoyG5BppVeg+NnFMxvgW5/ssQVY9LLlV/9Uw7kGl7+8UIcFlldmbmSrChA5fUAyYmA2UY7DCDIpJeD9u0c9bKFx8NBW3rfxWRvD/WRu1kZ4T3B0QSG0UhV3ORoctvzN6nHJIrA==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796908116; c=relaxed/relaxed;
-	bh=+tpL1Wdo13nOuX3lvl4sn6gsffxn6a+f/kgKuham5bE=;
-	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version; b=JLDOo41aN9G0ITPoRLB3ZspEXepZEF2Pwwz7CjEWQtyJBQYJh+kRbc9vzk+AXA3XNBMp5WZF+s0bgYFCZ3qWZApoKgs2dDYmc9yIjptHBMSdnJVAH/f/Q1f8ZymQklUXptkhou9UP7PMH3MTVdyN86UAqiBrScVzSK9oW8RPWWrkxBGwQzx8t2jDyk21h7EEqgVW2gr6BO7aXV+LBJUBda42CZxBtdVCftmlN8kyNYR81GEXJpfpmhh56wXwyHeY8RZ117ZM17q29m6agj0Hcw/ToxjZup2BjyA0M5hrdEuqhfZAcY7QCOEbht+eRLZSjaeCO2H+ZhPxV4wEzYAgaQ==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn; dkim=pass (1024-bit key; unprotected) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=G7RVYIaj; dkim-atps=neutral; spf=pass (client-ip=45.254.49.197; helo=mail-m49197.qiye.163.com; envelope-from=liguangshuo@mail.sdu.edu.cn; receiver=lists.ozlabs.org) smtp.mailfrom=mail.sdu.edu.cn
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
+	t=1796937289; c=relaxed/relaxed;
+	bh=K1Govr0e/gsJxmXml7XjKJpf/ZDBiMD2ZJO1/d+MSiw=;
+	h=MIME-Version:References:In-Reply-To:From:Date:Message-ID:Subject:
+	 To:Cc:Content-Type; b=F/z7TxKQtBqL9WNut5FMPS1XXtOU9btkMo1ohthd1EhyzdPeoUESeQiow31f42qN7kG4K73kGjDvULbi8IGupVJ1jNI0PczdIjMTmZ9TJWv5/8bFOGxHQdT1fXM1bUTeP3m+EBBsT6nzWiRMNArA1hynXbxKIoab++TgvltXZ3A714ByFXqYOuJMG/DzdRhW18Df8JHgyEinqUkiPrUJdGG+34G36CG62KEivSsZpE/gySce7XPIjtkUcelUboFgAmbxfpiDmCSYBOihbX62hfEsHLuItpiVzf8f48SIaiGa+Wthbdc5ee3K8zu86MhlqoTxquTvI0hBR3vh/jofHg==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E5E7qEZO; dkim-atps=neutral; spf=pass (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=linusw@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (1024-bit key; unprotected) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=G7RVYIaj;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E5E7qEZO;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=mail.sdu.edu.cn (client-ip=45.254.49.197; helo=mail-m49197.qiye.163.com; envelope-from=liguangshuo@mail.sdu.edu.cn; receiver=lists.ozlabs.org)
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=linusw@kernel.org; receiver=lists.ozlabs.org)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jlY1D2q55z2yXj
-	for <linux-aspeed@lists.ozlabs.org>; Fri, 11 Dec 2026 00:08:29 +1100 (AEDT)
-Received: from lgs.. (unknown [101.76.249.61])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 7077226a0;
-	Thu, 10 Dec 2026 21:08:21 +0800 (GMT+08:00)
-From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-To: ryan_chen@aspeedtech.com,
-	sboyd@kernel.org,
-	bmasney+clk@redhat.com,
-	jbrunet+clk@baylibre.com,
-	joel@jms.id.au,
-	andrew@codeconstruct.com.au
-Cc: billy_tsai@aspeedtech.com,
-	linux-clk@vger.kernel.org,
-	linux-aspeed@lists.ozlabs.org,
-	linux-arm-kernel@lists.infradead.org,
-	masneyb@kernel.org
-Subject: [PATCH v2 0/2] clk: aspeed: Manage AST2700 gate and divider clocks
-Date: Thu, 10 Dec 2026 21:08:18 +0800
-Message-ID: <20261210130820.210112-1-liguangshuo@mail.sdu.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jllpK0PxRz2xfK
+	for <linux-aspeed@lists.ozlabs.org>; Fri, 11 Dec 2026 08:14:49 +1100 (AEDT)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 8665245F5B
+	for <linux-aspeed@lists.ozlabs.org>; Thu, 10 Dec 2026 21:14:46 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6DB451F00A13
+	for <linux-aspeed@lists.ozlabs.org>; Thu, 10 Dec 2026 21:14:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796937286;
+	bh=K1Govr0e/gsJxmXml7XjKJpf/ZDBiMD2ZJO1/d+MSiw=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=E5E7qEZOmtErzi9ESmRT+8BMcJV/OM1venfaAH9Qo2ia2xex5NLcErixtRrmeBr/U
+	 epxESYqHbWG6J0ur6Z7poPXPTWhXj9bak+cr70lX4o32NguO0ZQWQiDbmSzelkXuKg
+	 0fZL2ymnKkdClxwRPuuyw59y5dr1bzqSjTRxTEYUS2taT/SGxYKyt0ZwKOOl3odEWe
+	 sDCqM7nyleXm55WGpbV43F4ayUaKpWmTDYGd6c85qBAJT/s+D+YydwLsvrZJLuGHFH
+	 OT+1nMhXtMYhiLe/xIIN6Wg+six3NceVwh1xVk5m7az8HOtX6bk4F4QVA69LYlZAQJ
+	 LvL4PSmvogc5A==
+Received: by mail-lf1-f49.google.com with SMTP id 2adb3069b0e04-5c3a86bdcc4so129412e87.0
+        for <linux-aspeed@lists.ozlabs.org>; Thu, 10 Dec 2026 13:14:46 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFtoACirr2BRMNUFKje6VPS3H1V/bum8MCVcTVx8safaVkPxzu9QJMVjoIvDQe1lNhYB7fkwzb2mQt2Ew0=@lists.ozlabs.org
+X-Gm-Message-State: AB4q+uEICceQ506ZL5KtyT0nj01Qnd4jfGcIcrRDLQHjzglDrm+PZKDY
+	S1e8LZa/LZdZ/8L5Z70iEs0b039vdEFRkYEUxHpD8mlxfulk6nZO48A8jPxdTxNeZlTUyASuSar
+	r7FhuzGhqaenfrG4vQioJBybp/mpRFOc=
+X-Received: by 2002:a05:6512:138f:b0:5c3:a764:15e8 with SMTP id
+ 2adb3069b0e04-5c50551af2amr104419e87.40.1796937284452; Thu, 10 Dec 2026
+ 13:14:44 -0800 (PST)
 X-Mailing-List: linux-aspeed@lists.ozlabs.org
 List-Id: <linux-aspeed.lists.ozlabs.org>
 List-Help: <mailto:linux-aspeed+help@lists.ozlabs.org>
@@ -60,40 +66,71 @@ List-Subscribe: <mailto:linux-aspeed+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa26011ade103a1kunm81d65da99476e
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDTR1IVk1CHk9CH0NLTE5IQ1YeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKS0pVTE1VSU9CVU1KWVdZFhoPEhUdFFlBWU9LSFVKS0lITk
-	NDVUpLS1VLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=G7RVYIaj9hm8pjuiNxLhKCdHS0509MDS5/xCBy9068KRteFqRI4YZmJhDse18ow9l0kLcABW24pckRjUi/YGwHC6iDS2yMYud3WrepVmJdSNBxncseF09k4J2aaTiUYZTJJwLyQn/JWVU+IGn1lD0PfoVwjoU0S+AGHR3Ju2F9o=; s=default; c=relaxed/relaxed; d=mail.sdu.edu.cn; v=1;
-	bh=+tpL1Wdo13nOuX3lvl4sn6gsffxn6a+f/kgKuham5bE=;
-	h=date:mime-version:subject:message-id:from;
-X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+References: <20261207-topic-clk_chore_nulldev-v1-0-c6e928b44ea4@oss.qualcomm.com>
+ <20261207-topic-clk_chore_nulldev-v1-4-c6e928b44ea4@oss.qualcomm.com>
+In-Reply-To: <20261207-topic-clk_chore_nulldev-v1-4-c6e928b44ea4@oss.qualcomm.com>
+From: Linus Walleij <linusw@kernel.org>
+Date: Thu, 10 Dec 2026 22:14:31 +0100
+X-Gmail-Original-Message-ID: <CAD++jLmyFMq+2Y+dWqe8ArOP=UVTGLDFkq2EMaJPuqGOtrGWUA@mail.gmail.com>
+X-Gm-Features: Aa3M54pwEluI035EztL5eV2cx03L0ORbzJjnXDo5mAMTZLGOKgDn5v5vLfpNON8
+Message-ID: <CAD++jLmyFMq+2Y+dWqe8ArOP=UVTGLDFkq2EMaJPuqGOtrGWUA@mail.gmail.com>
+Subject: Re: [PATCH RFT 04/19] clk: gemini: Pass struct device * in clock registration
+To: Konrad Dybcio <konradybcio@kernel.org>
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>, 
+	Ryan Chen <ryan_chen@aspeedtech.com>, Joel Stanley <joel@jms.id.au>, 
+	Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+	Jerome Brunet <jbrunet+clk@baylibre.com>, Andrew Jeffery <andrew@codeconstruct.com.au>, 
+	Billy Tsai <billy_tsai@aspeedtech.com>, Tan Siewert <tan.siewert@9elements.com>, 
+	Manivannan Sadhasivam <mani@kernel.org>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+	Matthias Brugger <matthias.bgg@gmail.com>, Taichi Sugaya <sugaya.taichi@socionext.com>, 
+	Takao Orito <orito.takao@socionext.com>, =?UTF-8?Q?Duje_Mihanovi=C4=87?= <duje@dujemihanovic.xyz>, 
+	Andrew Lunn <andrew@lunn.ch>, Gregory Clement <gregory.clement@bootlin.com>, 
+	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>, 
+	Nobuhiro Iwamatsu <nobuhiro.iwamatsu.x90@mail.toshiba>, Abel Vesa <abelvesa@kernel.org>, 
+	Peng Fan <peng.fan@nxp.com>, Frank Li <Frank.Li@nxp.com>, 
+	Sascha Hauer <s.hauer@pengutronix.de>, Pengutronix Kernel Team <kernel@pengutronix.de>, 
+	Fabio Estevam <festevam@gmail.com>, Santosh Shilimkar <ssantosh@kernel.org>, 
+	Martin Tuma <martin.tuma@digiteqautomotive.com>, 
+	Mauro Carvalho Chehab <mchehab@kernel.org>, Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
+	Lee Jones <lee@kernel.org>, Jiawen Wu <jiawenwu@trustnetic.com>, 
+	Mengyuan Lou <mengyuanlou@net-swift.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Thierry Reding <thierry.reding@kernel.org>, Jonathan Hunter <jonathanh@nvidia.com>, 
+	Geert Uytterhoeven <geert+renesas@glider.be>, Magnus Damm <magnus.damm@gmail.com>, 
+	Krzysztof Kozlowski <krzk@kernel.org>, Sylwester Nawrocki <s.nawrocki@samsung.com>, 
+	Chanwoo Choi <cw00.choi@samsung.com>, Peter Griffin <peter.griffin@linaro.org>, 
+	Alim Akhtar <alim.akhtar@samsung.com>, Nishanth Menon <nm@ti.com>, linux-acpi@vger.kernel.org, 
+	linux-clk@vger.kernel.org, linux-aspeed@lists.ozlabs.org, 
+	linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+	linux-kernel@vger.kernel.org, imx@lists.linux.dev, 
+	linux-media@vger.kernel.org, mfd@lists.linux.dev, netdev@vger.kernel.org, 
+	linux-gpio@vger.kernel.org, linux-tegra@vger.kernel.org, 
+	linux-renesas-soc@vger.kernel.org, linux-samsung-soc@vger.kernel.org, 
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add a managed table divider helper that accepts a parent clk_hw, then
-use it alongside managed gate registration in the AST2700 driver.
+On Mon, Dec 7, 2026 at 5:42=E2=80=AFPM Konrad Dybcio <konradybcio@kernel.or=
+g> wrote:
 
-Changes in v2:
-  - Split the new helper out of the driver patch (Brian Masney).
-  - Align the macro arguments and continuation backslashes.
-  - Link to v1: https://lore.kernel.org/r/20261130-7242f82796-u04-0@mail.sdu.edu.cn
+> From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+>
+> Clock registration functions allow the clocks to be associated with
+> their provider, e.g. to track their runtime PM state. Pass the nearby
+> struct device ptr to enable that.
+>
+> Signed-off-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 
-Guangshuo Li (2):
-  clk: Add devm_clk_hw_register_divider_table_parent_hw()
-  clk: aspeed: Manage AST2700 gate and divider clocks
+Reviewed-by: Linus Walleij <linusw@kernel.org>
 
- drivers/clk/aspeed/clk-ast2700.c | 30 +++++++++++++-----------------
- include/linux/clk-provider.h     | 22 ++++++++++++++++++++++
- 2 files changed, 35 insertions(+), 17 deletions(-)
-
-
-base-commit: 32583cd2cd3f53ce140e72e1ec33ac2d355ee83c
+Yours,
+Linus Walleij
 
