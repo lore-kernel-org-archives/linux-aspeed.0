@@ -1,64 +1,62 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F97F606A695
-	for <linux-aspeed@archiver.kernel.org>; Fri, 11 Dec 2026 12:57:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7792606A33E
+	for <linux-aspeed@archiver.kernel.org>; Fri, 11 Dec 2026 17:06:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=DSVzp3KG
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b5kgzbcw
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jm8jq5g3Jz2yYs;
-	Fri, 11 Dec 2026 23:57:19 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=180.181.231.80
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796993839;
-	cv=none; b=PdtDi1/JAHKrZ0XQP6G58NRvyT0cq42mopUymMsFdp5OaMYlJCFxVhKNNAJe4AgKJc5LkLqsfpenxPOCgm+lxL6kyEWO+iTaR/Rree5P654G3uj7gd+/nlXyNWVM4WC0HzkzlWXDoXS+lCNdkTn4BoTVv1363vqb0HqnCqnPZv3jLEiogiO8zD5DpH9nzvvjTtLonu8lmEwMaDSqhNdAtSnAQRlq9y5x0SqECuWx3StZO3SmauIW1wbqtGMi1GrskmGsENuvvZ/KBCenzyQQwGM3HX1sRKc5aCnv+9vuzpL+448tmHvIupoTik0KhJ/QKzglhJnlPe/oeVZKTWL5vw==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jmGDz58Srz2yVF;
+	Sat, 12 Dec 2026 04:06:11 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.234.252.31
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797008771;
+	cv=none; b=Whg+tMR17hWQXVeM/q4OGgLhTbDmhUEnBlrODkZxdmVUlFTgzPKY3Z1qw0FLHDaOqW47yS80IDgxWnIbenLdUYMTHxX7VW0IFNYDjyHKE6TqvvnGRRVBhKH5e5Fv7HZz9scqEp+Cv1i/wEuvWGWfi8oj9uwMMSm72hqKlp+UaRu0ptiybrWjy3vIGw8txCpR0hg6PSUtqkxde4tqibUSPO88fUHrwxZIYpGDnqasA6o1tjBAbwS+kedQcEF4JUSzJ2nWtynJLCkOG3tskp+jKp3vikhEPfpkUl+Ghb0noSwF8xwAjkrB5OvZVpYouCAaaOXumxwnAh/n+38uzecGBQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796993839; c=relaxed/relaxed;
-	bh=ZPasZtmAdPDWEwNBaOmmo0oNxHgWHJNemHlDFW6vGCE=;
-	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To; b=ZCUXAU5dkwix4TrZpsaxMwnla2mI6KSBNn6Y1e7d2cP4LhsNtIbf6aqV8ZXsQwUGs/U37xRQadIecgdcv9zE346KWi74zQ9ZyHVoMTvhumEoYUaBq4h3D6yznAoyO+lu3V+La8U49FJJZxPcikyJSM477pwQE8rUXNV8Ue3BC648R01vVVPVlEjbA8Uin0mogQQc0uFdPSLfkepDsyrmsOlNI31Mb96BcGSKA98mBTiIHOzWym925w/khrPQkOQWnIw5dzYVhMu0o7c0YaoiWW/ZVBn9uC5lOMJ37eXcFmwgTujcWLNDGLuaYlwrAO2pxt/Ula8oGQZwy7ZecuBSQQ==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=gondor.apana.org.au; dkim=pass (2048-bit key; unprotected) header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=DSVzp3KG; dkim-atps=neutral; spf=pass (client-ip=180.181.231.80; helo=abb.hmeau.com; envelope-from=herbert@gondor.apana.org.au; receiver=lists.ozlabs.org) smtp.mailfrom=gondor.apana.org.au
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=gondor.apana.org.au
+	t=1797008771; c=relaxed/relaxed;
+	bh=UdHcEWhM7z8oZ5SNJiLuxHqTV/Za+f1yPLqzHc4b83k=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
+	 MIME-Version:Content-Type; b=D3aWuAQXfFccYcxVoCJCW7eWZIHHTpabeDqj4QqVe3vXQXohwm/3QqT9cHe1qv/9gqAUyxvkwhSztCTqwpvqTZQanrvIFrU4P7eZWsRAv0FPkBxbs2d6N+DOy33OAgTcftmsonEJF1CqDUCQ8qFaYEHhIQS9uQdHzEMdGHJUTar1wHk4LhDXaPu++LSaP8tqYkWhl5LniwZH9aVhLsKG5MoZVWRjSFxtg4NkqgUVL9aPUi+m4mto7eNZbDcPonn7YukehHJgVIZ0oHSOHiOPOlaaSnOTLEkmIwZnsrKMKUJ9iiXIEfm1rfPuqytHnHncHNI2LkwwJLV4IUz6oXi2eQ==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b5kgzbcw; dkim-atps=neutral; spf=pass (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=masneyb@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=DSVzp3KG;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b5kgzbcw;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gondor.apana.org.au (client-ip=180.181.231.80; helo=abb.hmeau.com; envelope-from=herbert@gondor.apana.org.au; receiver=lists.ozlabs.org)
-X-Greylist: delayed 1952 seconds by postgrey-1.37 at boromir; Fri, 11 Dec 2026 23:57:19 AEDT
-Received: from abb.hmeau.com (abb.hmeau.com [180.181.231.80])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=masneyb@kernel.org; receiver=lists.ozlabs.org)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	 key-exchange x25519)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jm8jq1Vthz2y2f
-	for <linux-aspeed@lists.ozlabs.org>; Fri, 11 Dec 2026 23:57:19 +1100 (AEDT)
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=gondor.apana.org.au; s=h01; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:cc:to:subject:message-id:date:
-	from:content-type:reply-to; bh=ZPasZtmAdPDWEwNBaOmmo0oNxHgWHJNemHlDFW6vGCE=; 
-	b=DSVzp3KG4jPueqJOU5/pdsEzmunBVX6dAOVLmYkBUJppq3v1xloigQS1NgGTZHl6EOl84vIRr6t
-	NqSfHur34i+PzDD4gUSiHJU/J5BKez2kSfwDBLS0mv+RHfY+pPr6lg92FBZ0281kmiuYfRtehalwa
-	chglmVB2JMwXooMsepFB4PBGUN2WNOZfPAYmDwvK4A5NAVheHr/HD4xpZhNc1LcUfbUCH1w1if1jy
-	NGTbF4yISbqHF8eBEdtPMBBfIyZgrw7nHOOKwd/2s1vWhXfKJ7tQ7IbfCtbGjIWuqWs4PSI8hJetz
-	V+WTMib+rYcI2o2PXEnlA2NBrWwZPPcyU9kg==;
-Received: from loth.rohan.me.apana.org.au ([192.168.167.2])
-	by formenos.hmeau.com with smtp (Exim 4.98.2 #2 (Debian))
-	id 1xbzg1-000000082wA-1xVi;
-	Fri, 11 Dec 2026 20:24:42 +0800
-Received: by loth.rohan.me.apana.org.au (sSMTP sendmail emulation); Fri, 11 Dec 2026 20:24:41 +0800
-Date: Fri, 11 Dec 2026 20:24:41 +0800
-From: Herbert Xu <herbert@gondor.apana.org.au>
-To: Pengpeng Hou <hppiscas@163.com>
-Cc: Neal Liu <neal_liu@aspeedtech.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Joel Stanley <joel@jms.id.au>,
-	Andrew Jeffery <andrew@codeconstruct.com.au>,
-	linux-aspeed@lists.ozlabs.org, linux-crypto@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-	Ryan Chen <ryan_chen@aspeedtech.com>,
-	Billy Tsai <billy_tsai@aspeedtech.com>
-Subject: Re: [PATCH] crypto: aspeed - fix debug Kconfig guard in
- aspeed-hace-crypto.c
-Message-ID: <axvriaOIG0zhMsew@gondor.apana.org.au>
-References: <179635036578.74470.16637355587084242712@163.com>
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jmGDz077kz2xjv
+	for <linux-aspeed@lists.ozlabs.org>; Sat, 12 Dec 2026 04:06:10 +1100 (AEDT)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 55EE641FE4;
+	Fri, 11 Dec 2026 17:06:09 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 214261F01563;
+	Fri, 11 Dec 2026 17:06:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797008769;
+	bh=UdHcEWhM7z8oZ5SNJiLuxHqTV/Za+f1yPLqzHc4b83k=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=b5kgzbcw5dcrZjRiPUv/S69BdJCIYpHklIWwAzNHwTNv9zcXzpmAMPtC7zytEaNaq
+	 11y4bTCiYNHB89I2mezlEkF+VqIA7TzkiPsZEZqrTY41LkhVIl6gWrBqVyhV6odHje
+	 FtkzprznlId0Oy/eEnbg49VxhMp7N0v4K+B1cno1hRNmybsQQp9UpNkSD7b9KR3IiV
+	 ivcWLkGs/JiaG7lki4K2XPRBHoAKBgyvsPDPdbwEVWxdYZchhbg5mOfoGI7Jo6oxS9
+	 QCgQ0TSyzsiFiLMdwOBQb7LDZSPHvXv8J6FvxJL4rvG/THanN76/3UUBfTEWGPVZWP
+	 3WX6BXBhhMXEw==
+From: Brian Masney <masneyb@kernel.org>
+To: ryan_chen@aspeedtech.com, sboyd@kernel.org, bmasney+clk@redhat.com, 
+ jbrunet+clk@baylibre.com, joel@jms.id.au, andrew@codeconstruct.com.au, 
+ Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+Cc: billy_tsai@aspeedtech.com, linux-clk@vger.kernel.org, 
+ linux-aspeed@lists.ozlabs.org, linux-arm-kernel@lists.infradead.org, 
+ masneyb@kernel.org
+In-Reply-To: <20261210130820.210112-1-liguangshuo@mail.sdu.edu.cn>
+References: <20261210130820.210112-1-liguangshuo@mail.sdu.edu.cn>
+Subject: Re: [PATCH v2 0/2] clk: aspeed: Manage AST2700 gate and divider
+ clocks
+Message-Id: <179700875965.65042.14222443851235471593.b4-ty@b4>
+Date: Fri, 11 Dec 2026 12:05:59 -0500
 X-Mailing-List: linux-aspeed@lists.ozlabs.org
 List-Id: <linux-aspeed.lists.ozlabs.org>
 List-Help: <mailto:linux-aspeed+help@lists.ozlabs.org>
@@ -72,42 +70,48 @@ List-Subscribe: <mailto:linux-aspeed+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <179635036578.74470.16637355587084242712@163.com>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev-d2b70
+X-Developer-Signature: v=1; a=openpgp-sha256; l=822; i=masneyb@kernel.org;
+ s=20250903; h=from:subject:message-id;
+ bh=ONVHHxWm0KPCuQhWW3TdT9kWTddZRZffTnJIcPSF8go=;
+ b=owGbwMvMwCW2/dJd9di6A+2Mp9WSGLJldKv4eZyT4n+WvPByPhWUpLLo6B0zlx3Rz03P/E/+X
+ 8C13NG5o5SFQYyLQVZMkWVJrlFBROoq23t3NFlg5rAygQxh4OIUgIl8UmRkeOaasDQ6yU7beZpX
+ mfUz9omu8ksL+D6W7Fji9miBr+6bfob/IWcnrrSYdO3Mg9s5zy5svhol7D3r2s4ncpXvshqWye7
+ 4zQUA
+X-Developer-Key: i=masneyb@kernel.org; a=openpgp;
+ fpr=A46D32705865AA3DDEDC2904B7D2DD275D7EC087
+X-Spam-Status: No, score=-14.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 04, 2026 at 10:12:45AM +0800, Pengpeng Hou wrote:
-> The Aspeed cipher debug macro tests an option that does not exist. The
-> driver-wide CRYPTO_DEV_ASPEED_DEBUG option controls the corresponding
-> diagnostics elsewhere in HACE.
-> 
-> Use that option here too. This changes the diagnostic path, not the
-> cipher implementation.
-> 
-> The issue was found by our static-analysis tool and manually reviewed.
-> 
-> Fixes: 62f58b1637b7 ("crypto: aspeed - add HACE crypto driver")
-> Signed-off-by: Pengpeng Hou <hppiscas@163.com>
-> ---
-> The original patch was prepared with Gemini. Codex assisted with this
-> review and revision (Assisted-by: gpt 5).
-> Built aspeed-hace-crypto.o on x86-64 with GCC 11.4 and W=1
-> (CONFIG_CRYPTO_DEV_ASPEED=m, CONFIG_CRYPTO_DEV_ASPEED_DEBUG=y,
-> CONFIG_CRYPTO_DEV_ASPEED_HACE_CRYPTO=y). No runtime or hardware test was
-> performed.
-> 
->  drivers/crypto/aspeed/aspeed-hace-crypto.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
 
-Patch applied.  Thanks.
+On Thu, 10 Dec 2026 21:08:18 +0800, Guangshuo Li wrote:
+> clk: aspeed: Manage AST2700 gate and divider clocks
+> 
+> Add a managed table divider helper that accepts a parent clk_hw, then
+> use it alongside managed gate registration in the AST2700 driver.
+> 
+> Changes in v2:
+>   - Split the new helper out of the driver patch (Brian Masney).
+>   - Align the macro arguments and continuation backslashes.
+>   - Link to v1: https://lore.kernel.org/r/20261130-7242f82796-u04-0@mail.sdu.edu.cn
+> 
+> [...]
+
+Applied, thanks!
+
+[1/2] clk: Add devm_clk_hw_register_divider_table_parent_hw()
+      https://git.kernel.org/clk/linux/c/15928d56d8b6
+[2/2] clk: aspeed: Manage AST2700 gate and divider clocks
+      https://git.kernel.org/clk/linux/c/b94df43f0455
+
+Best regards,
 -- 
-Email: Herbert Xu <herbert@gondor.apana.org.au>
-Home Page: http://gondor.apana.org.au/~herbert/
-PGP Key: http://gondor.apana.org.au/~herbert/pubkey.txt
+Brian Masney <masneyb@kernel.org>
+
 
