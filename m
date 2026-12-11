@@ -1,62 +1,96 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7792606A33E
-	for <linux-aspeed@archiver.kernel.org>; Fri, 11 Dec 2026 17:06:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E424E606A31D
+	for <linux-aspeed@archiver.kernel.org>; Fri, 11 Dec 2026 17:15:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b5kgzbcw
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cIv8IeK7
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jmGDz58Srz2yVF;
-	Sat, 12 Dec 2026 04:06:11 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.234.252.31
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797008771;
-	cv=none; b=Whg+tMR17hWQXVeM/q4OGgLhTbDmhUEnBlrODkZxdmVUlFTgzPKY3Z1qw0FLHDaOqW47yS80IDgxWnIbenLdUYMTHxX7VW0IFNYDjyHKE6TqvvnGRRVBhKH5e5Fv7HZz9scqEp+Cv1i/wEuvWGWfi8oj9uwMMSm72hqKlp+UaRu0ptiybrWjy3vIGw8txCpR0hg6PSUtqkxde4tqibUSPO88fUHrwxZIYpGDnqasA6o1tjBAbwS+kedQcEF4JUSzJ2nWtynJLCkOG3tskp+jKp3vikhEPfpkUl+Ghb0noSwF8xwAjkrB5OvZVpYouCAaaOXumxwnAh/n+38uzecGBQ==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jmGRq3Yndz2yVF;
+	Sat, 12 Dec 2026 04:15:35 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797009335;
+	cv=none; b=iuZLIy4l2n/R3ClFA4Hw6ZgOl4sMBb9dXLNGzOcNdILNBZwQ3ZO3G2GRDocggzXj1ph6pWHAuSoFh211tKkezz0pspUkuLObuvRYcIi18uPAa96LOS3ylA4De0xKV1Fnl1yCxmIJiC9+AebKDVfaHRFVQMPG5jNcB8uVHh40NRtZsOg4xGcaR3a2Mb7FjKaSwxAugvlvyDCAuysg7O0TFktO44uYyXbraGqjDwf+Y4ImooWQIULyYC8rxh9XTX/YqQh9ld6XSY4i3V+jI0pyPYIAftxuW+Es36itK+tB9i/BEcty91JCaQ83UOd8/MS7ZxYgja9Ial9JAv+IW+duRw==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797008771; c=relaxed/relaxed;
-	bh=UdHcEWhM7z8oZ5SNJiLuxHqTV/Za+f1yPLqzHc4b83k=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
-	 MIME-Version:Content-Type; b=D3aWuAQXfFccYcxVoCJCW7eWZIHHTpabeDqj4QqVe3vXQXohwm/3QqT9cHe1qv/9gqAUyxvkwhSztCTqwpvqTZQanrvIFrU4P7eZWsRAv0FPkBxbs2d6N+DOy33OAgTcftmsonEJF1CqDUCQ8qFaYEHhIQS9uQdHzEMdGHJUTar1wHk4LhDXaPu++LSaP8tqYkWhl5LniwZH9aVhLsKG5MoZVWRjSFxtg4NkqgUVL9aPUi+m4mto7eNZbDcPonn7YukehHJgVIZ0oHSOHiOPOlaaSnOTLEkmIwZnsrKMKUJ9iiXIEfm1rfPuqytHnHncHNI2LkwwJLV4IUz6oXi2eQ==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b5kgzbcw; dkim-atps=neutral; spf=pass (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=masneyb@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+	t=1797009335; c=relaxed/relaxed;
+	bh=NWtxNyXyoRhkOND5DWfhfbHPprg517Pybb/6aX3LYCw=;
+	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type; b=Pymbk4o7AuzEyxgfY7lyjpluspEFYIeL//24YIx5QAuX7NhOv7kTf2ZYQCXi4UPyh/NlvonbufTkmS9NT/SwKkKD1lK3EDekHGI57O1l8z0Y2X1vkh4npKF4/XZ7MgWNnvWVTD/XE4g1wNXOPihjoZc1lh48TRI4feoKpLa5ODkj3R9wLkOK5iSMpBsumlZ24ih0fBh7N6yfOTPToHTnGB472tBAuqo7VMBVnmHdhcQz2752RAXeJliQiW3a5FPzT2qdcGiiKcMZXmx5KbHqwnNukgojsqFOiay6a93FkvrE3biW0Wr3B8jl4q9eWHq89iNpBAg9FatyQHqdm5d62Q==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cIv8IeK7; dkim-atps=neutral; spf=pass (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=lee@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b5kgzbcw;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cIv8IeK7;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=masneyb@kernel.org; receiver=lists.ozlabs.org)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=lee@kernel.org; receiver=lists.ozlabs.org)
+Received: from tor.source.kernel.org (tor.source.kernel.org [IPv6:2600:3c04:e001:324:0:1991:8:25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jmGDz077kz2xjv
-	for <linux-aspeed@lists.ozlabs.org>; Sat, 12 Dec 2026 04:06:10 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jmGRp2wCdz2xjv;
+	Sat, 12 Dec 2026 04:15:34 +1100 (AEDT)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 55EE641FE4;
-	Fri, 11 Dec 2026 17:06:09 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 214261F01563;
-	Fri, 11 Dec 2026 17:06:08 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id A390063734;
+	Fri, 11 Dec 2026 17:15:31 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F1B961F01568;
+	Fri, 11 Dec 2026 17:15:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797008769;
-	bh=UdHcEWhM7z8oZ5SNJiLuxHqTV/Za+f1yPLqzHc4b83k=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=b5kgzbcw5dcrZjRiPUv/S69BdJCIYpHklIWwAzNHwTNv9zcXzpmAMPtC7zytEaNaq
-	 11y4bTCiYNHB89I2mezlEkF+VqIA7TzkiPsZEZqrTY41LkhVIl6gWrBqVyhV6odHje
-	 FtkzprznlId0Oy/eEnbg49VxhMp7N0v4K+B1cno1hRNmybsQQp9UpNkSD7b9KR3IiV
-	 ivcWLkGs/JiaG7lki4K2XPRBHoAKBgyvsPDPdbwEVWxdYZchhbg5mOfoGI7Jo6oxS9
-	 QCgQ0TSyzsiFiLMdwOBQb7LDZSPHvXv8J6FvxJL4rvG/THanN76/3UUBfTEWGPVZWP
-	 3WX6BXBhhMXEw==
-From: Brian Masney <masneyb@kernel.org>
-To: ryan_chen@aspeedtech.com, sboyd@kernel.org, bmasney+clk@redhat.com, 
- jbrunet+clk@baylibre.com, joel@jms.id.au, andrew@codeconstruct.com.au, 
- Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-Cc: billy_tsai@aspeedtech.com, linux-clk@vger.kernel.org, 
- linux-aspeed@lists.ozlabs.org, linux-arm-kernel@lists.infradead.org, 
- masneyb@kernel.org
-In-Reply-To: <20261210130820.210112-1-liguangshuo@mail.sdu.edu.cn>
-References: <20261210130820.210112-1-liguangshuo@mail.sdu.edu.cn>
-Subject: Re: [PATCH v2 0/2] clk: aspeed: Manage AST2700 gate and divider
- clocks
-Message-Id: <179700875965.65042.14222443851235471593.b4-ty@b4>
-Date: Fri, 11 Dec 2026 12:05:59 -0500
+	s=k20260515; t=1797009331;
+	bh=NWtxNyXyoRhkOND5DWfhfbHPprg517Pybb/6aX3LYCw=;
+	h=From:To:Cc:Subject:Date;
+	b=cIv8IeK7hmmHGnEFe0sRlLwqJDU7RsvK7+VAlSQXqqzqh+yXWSNBCWeRXCjW6Hvix
+	 05tBbDZrLvtLHMGUEuOxANOsFEwPSvkfPMvbKdcQCACK2DIZeEJ2VxU9mWbprUFoX+
+	 U/J2LDnE2AQjfLOC1St4PPIDpM1GcPdvEhyXfior/BwPqK29TFLnx507FLEQZhZg3w
+	 LSRth27kUDqRk27J4HijI/kENXjoC2huto6vXai+BOIbSkOMfWGeYncLJYVBuYjnYy
+	 DaD0n1zu/CNNddqw5Nh/m4HSujA5XB60zXa1AnGGXLHYHs5MJx2l/oKCz8s1/KFzhG
+	 iLBPcWhGZJNqQ==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+	"David S. Miller" <davem@davemloft.net>,
+	=?UTF-8?q?Horia=20Geant=C4=83?= <horia.geanta@nxp.com>,
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+	Andrew Jeffery <andrew@codeconstruct.com.au>,
+	Ashish Kalra <ashish.kalra@amd.com>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Billy Tsai <billy_tsai@aspeedtech.com>,
+	Brijesh Singh <brijesh.singh@amd.com>,
+	Bulent Abali <abali@us.ibm.com>,
+	Changwei Zou <changwei.zou@canonical.com>,
+	Dan Streetman <ddstreet@ieee.org>,
+	Dhananjay Phadke <dphadke@linux.microsoft.com>,
+	Evgeniy Polyakov <johnpol@2ka.mipt.ru>,
+	Gary R Hook <gary.hook@amd.com>,
+	Haren Myneni <haren@us.ibm.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	Joel Stanley <joel@jms.id.au>,
+	Johnny Huang <johnny_huang@aspeedtech.com>,
+	Kim Phillips <kim.phillips@freescale.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-aspeed@lists.ozlabs.org,
+	linux-crypto@vger.kernel.org,
+	linuxppc-dev@lists.ozlabs.org,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Michael Ellerman <mpe@ellerman.id.au>,
+	Neal Liu <neal_liu@aspeedtech.com>,
+	Nicholas Piggin <npiggin@gmail.com>,
+	Pankaj Gupta <pankaj.gupta@nxp.com>,
+	Paul Louvel <paul.louvel@bootlin.com>,
+	Robert Jennings <rcj@linux.vnet.ibm.com>,
+	Ryan Chen <ryan_chen@aspeedtech.com>,
+	Sahil Malhotra <sahil.malhotra@nxp.com>,
+	Seth Jennings <sjenning@linux.vnet.ibm.com>,
+	Shrikanth Hegde <sshegde@linux.ibm.com>,
+	Tan Siewert <tan.siewert@9elements.com>,
+	Thara Gopinath <thara.gopinath@linaro.org>,
+	Thomas Huth <thuth@redhat.com>,
+	Tom Lendacky <thomas.lendacky@amd.com>,
+	Tudor Ambarus <tudor-dan.ambarus@nxp.com>
+Subject: [PATCH 00/12] crypto: Fix DMA mapping, bounds, and error-path issues (batch 2)
+Date: Fri, 11 Dec 2026 17:14:07 +0000
+Message-ID: <20261211171522.144882-1-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 X-Mailing-List: linux-aspeed@lists.ozlabs.org
 List-Id: <linux-aspeed.lists.ozlabs.org>
 List-Help: <mailto:linux-aspeed+help@lists.ozlabs.org>
@@ -70,48 +104,91 @@ List-Subscribe: <mailto:linux-aspeed+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev-d2b70
-X-Developer-Signature: v=1; a=openpgp-sha256; l=822; i=masneyb@kernel.org;
- s=20250903; h=from:subject:message-id;
- bh=ONVHHxWm0KPCuQhWW3TdT9kWTddZRZffTnJIcPSF8go=;
- b=owGbwMvMwCW2/dJd9di6A+2Mp9WSGLJldKv4eZyT4n+WvPByPhWUpLLo6B0zlx3Rz03P/E/+X
- 8C13NG5o5SFQYyLQVZMkWVJrlFBROoq23t3NFlg5rAygQxh4OIUgIl8UmRkeOaasDQ6yU7beZpX
- mfUz9omu8ksL+D6W7Fji9miBr+6bfob/IWcnrrSYdO3Mg9s5zy5svhol7D3r2s4ncpXvshqWye7
- 4zQUA
-X-Developer-Key: i=masneyb@kernel.org; a=openpgp;
- fpr=A46D32705865AA3DDEDC2904B7D2DD275D7EC087
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-Spam-Status: No, score=-14.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
 	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+These issues were reported by Sashiko.
 
-On Thu, 10 Dec 2026 21:08:18 +0800, Guangshuo Li wrote:
-> clk: aspeed: Manage AST2700 gate and divider clocks
-> 
-> Add a managed table divider helper that accepts a parent clk_hw, then
-> use it alongside managed gate registration in the AST2700 driver.
-> 
-> Changes in v2:
->   - Split the new helper out of the driver patch (Brian Masney).
->   - Align the macro arguments and continuation backslashes.
->   - Link to v1: https://lore.kernel.org/r/20261130-7242f82796-u04-0@mail.sdu.edu.cn
-> 
-> [...]
+This second crypto batch fixes twelve DMA-mapping, bounds-checking,
+buffer-lifetime, and error-unwind bugs across crypto drivers.
 
-Applied, thanks!
+Cc: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
+Cc: "David S. Miller" <davem@davemloft.net>
+Cc: "Horia Geantă" <horia.geanta@nxp.com>
+Cc: "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>
+Cc: Andrew Jeffery <andrew@codeconstruct.com.au>
+Cc: Ashish Kalra <ashish.kalra@amd.com>
+Cc: Bartosz Golaszewski <brgl@kernel.org>
+Cc: Billy Tsai <billy_tsai@aspeedtech.com>
+Cc: Brijesh Singh <brijesh.singh@amd.com>
+Cc: Bulent Abali <abali@us.ibm.com>
+Cc: Changwei Zou <changwei.zou@canonical.com>
+Cc: Dan Streetman <ddstreet@ieee.org>
+Cc: Dhananjay Phadke <dphadke@linux.microsoft.com>
+Cc: Evgeniy Polyakov <johnpol@2ka.mipt.ru>
+Cc: Gary R Hook <gary.hook@amd.com>
+Cc: Haren Myneni <haren@us.ibm.com>
+Cc: Herbert Xu <herbert@gondor.apana.org.au>
+Cc: Joel Stanley <joel@jms.id.au>
+Cc: Johnny Huang <johnny_huang@aspeedtech.com>
+Cc: Kim Phillips <kim.phillips@freescale.com>
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: linux-arm-msm@vger.kernel.org
+Cc: linux-aspeed@lists.ozlabs.org
+Cc: linux-crypto@vger.kernel.org
+Cc: linuxppc-dev@lists.ozlabs.org
+Cc: Madhavan Srinivasan <maddy@linux.ibm.com>
+Cc: Michael Ellerman <mpe@ellerman.id.au>
+Cc: Neal Liu <neal_liu@aspeedtech.com>
+Cc: Nicholas Piggin <npiggin@gmail.com>
+Cc: Pankaj Gupta <pankaj.gupta@nxp.com>
+Cc: Paul Louvel <paul.louvel@bootlin.com>
+Cc: Robert Jennings <rcj@linux.vnet.ibm.com>
+Cc: Ryan Chen <ryan_chen@aspeedtech.com>
+Cc: Sahil Malhotra <sahil.malhotra@nxp.com>
+Cc: Seth Jennings <sjenning@linux.vnet.ibm.com>
+Cc: Shrikanth Hegde <sshegde@linux.ibm.com>
+Cc: Tan Siewert <tan.siewert@9elements.com>
+Cc: Thara Gopinath <thara.gopinath@linaro.org>
+Cc: Thomas Huth <thuth@redhat.com>
+Cc: Tom Lendacky <thomas.lendacky@amd.com>
+Cc: Tudor Ambarus <tudor-dan.ambarus@nxp.com>
 
-[1/2] clk: Add devm_clk_hw_register_divider_table_parent_hw()
-      https://git.kernel.org/clk/linux/c/15928d56d8b6
-[2/2] clk: aspeed: Manage AST2700 gate and divider clocks
-      https://git.kernel.org/clk/linux/c/b94df43f0455
+Lee Jones (12):
+  crypto: caam - Check sg_nents_for_len() errors in rsa_edesc_alloc()
+  crypto: aspeed - Use software fallback when cryptlen exceeds DMA
+    buffer size
+  crypto: qce - Do not free unallocated dst_tbl on CCM decrypt error
+    path
+  crypto: nx - Account for hdrsize when sizing compress() bounce output
+  crypto: nx - Avoid 32-bit unsigned overflow in decompress() input
+    check
+  crypto: ccp - Validate firmware-returned blob lengths before
+    copy_to_user()
+  crypto: talitos - Include eptr upper bits in
+    unmap_single_talitos_ptr()
+  crypto: talitos - Check dma_mapping_error() in talitos_edesc_alloc()
+  crypto: talitos - Check dma_mapping_error() in AEAD setkey handlers
+  crypto: talitos - Check dma_map_sg() return values in ipsec_esp()
+  crypto: talitos - Check dma_map_sg() return values in
+    common_nonsnoop()
+  crypto: talitos - Sync SEC1 bounce buffer for CPU before reading
 
-Best regards,
+ drivers/crypto/aspeed/aspeed-hace-crypto.c |   3 +-
+ drivers/crypto/caam/caampkc.c              |   5 +
+ drivers/crypto/ccp/sev-dev.c               |  30 +++++-
+ drivers/crypto/nx/nx-842.c                 |   5 +-
+ drivers/crypto/qce/aead.c                  |   2 +-
+ drivers/crypto/talitos.c                   | 101 ++++++++++++++++++---
+ 6 files changed, 124 insertions(+), 22 deletions(-)
+
 -- 
-Brian Masney <masneyb@kernel.org>
+2.56.1.987.g2ec0ab4260-goog
 
 
