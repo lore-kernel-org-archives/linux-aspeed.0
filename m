@@ -1,103 +1,38 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AD55606A338
-	for <linux-aspeed@archiver.kernel.org>; Fri, 11 Dec 2026 02:24:18 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TiJWdcmW
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC3BD606A685
+	for <linux-aspeed@archiver.kernel.org>; Fri, 11 Dec 2026 03:06:33 +0000 (UTC)
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jltgP13JHz2xf8;
-	Fri, 11 Dec 2026 13:24:17 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::1229"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796955857;
-	cv=none; b=DxEVCf9H6Ool1o8prG/iRZXJ3DCVV0W7uqCCh498qt70QmUafmHvU0U/iaqizRn46T24bKdZWDhbnR35soDmG/9e0V0tKjVfzkfCkVqifUvENMJh2vRpAREiPESRyxisl/6f35oPaeKPAejqkFazGZVWhwqh2B+NqFdgu61sXryiGt8nf/qT+i5gAB/uROeR8rbidATyrs4D0A7+Addnbr8k6DygbfgW0zDZ9N5AOGFLtLNeXa+HyM8e0DW9Hgyx5sOVxtIjv8YMNFdhxVC7Kj3NklIS68N5cwoi/gM7KPmYPllvnepLakefm6eRb72guAbEPTzKk5McKGYdat3jmg==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jlvc818j2z2yVF;
+	Fri, 11 Dec 2026 14:06:32 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=211.20.114.72
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796958392;
+	cv=none; b=RkyZbUHTqAH3IDNMs1N4wxgq+jXUSNXuy/8SYF5mS/oL4KLkzwejPerE6bhljH/p4rynVxETlrz5E3PPB5ISBanoep9Rz78nBYluyHTfQx6fYyuBlxjMJWjKHgKs9+0MG95MP/sUoOL1+4s9J6inlOVXw02rGfHhybepn0lSI2U3CHDqPa2yy/7fr4QsMQ1euTXwTb3Ao1Y9c/bkxcJDZ3zWxHA/fz0KccOD8ktUIX03a3VRfk6w/16f/2E4qC8oOTI18Mo+EDNZ3+v5GL1SgNJvThFN7fAYCC8tqVDuxxPditUM5mNpbydyLYOMzhFPCDrOcLwzbuMErtMJAxvcSw==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796955857; c=relaxed/relaxed;
-	bh=ALfu+9nsM/PJIadcSu6OrNl4CytNU/ZEUqDOvjCjGzc=;
-	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version; b=c4kXC235q3x5mVOOyWGMkrM7dxSsvsKdcH8S+A8GRm5zCxZKLaZBNDJmXC5eIMNKYp15l5cYMRjxm0yJaBVFzvEsZW1XJCI476CDzVl0s94rLN5mZtMKGFzEYjlqN9vt6r4Vv8RK/rAs0OBeYD+AyRTnvFAWN0Ta90aNKMVffFXqMUu7+V/U80idW6QP/vGNyyrt0rtjeQ9TsyifNQTFaYlpDY7jMZAZE18Ykt+zwlasGZiq9b+PqQjICkfOiClx7xyfESU49D9EnJRVXU/JWcH6iqbd7F/DSSmaw6OiYz2hR4ce4keqRORAyGyNAuQoc21H+07r9VgzJRa1+tduwA==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TiJWdcmW; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::1229; helo=mail-dl1-x1229.google.com; envelope-from=prasanth.padarthi10@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TiJWdcmW;
-	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2607:f8b0:4864:20::1229; helo=mail-dl1-x1229.google.com; envelope-from=prasanth.padarthi10@gmail.com; receiver=lists.ozlabs.org)
-Received: from mail-dl1-x1229.google.com (mail-dl1-x1229.google.com [IPv6:2607:f8b0:4864:20::1229])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	t=1796958392; c=relaxed/relaxed;
+	bh=SYXY9fxIiZKynCWDEjVPdnIn/IdK00orqTZBzx4xC1o=;
+	h=From:Subject:Date:Message-ID:MIME-Version:Content-Type:To:CC; b=YiR7ynShc0yIMTokgV7ZiPcBxO/1yzkftd7uGSpJ3PBuZ/s5wqq7+f2lpwRBG46XOGaja/fNmX4O9vFhbr4awPGG+94JO052k7azE+59fHV1fy/tNKklsf5DDzcdk+s4WwdTeit2rcXsqBL9lXsUsc87jJw1RaSlab3xT2NUUej4etKRiHEs48dwk297p+m67NmeiO4xehBgeRZOYLZNtgX65bEZ/O/yLyY2EbOASfx0S6e2NtYU0DsJD4Ov90KWsSyB1gckyABfAxMGrciKxnfd66d4XTpL8QGgqrq1RZWbqRlpDbgtCyl1L7AjqohXiBjLcC5ZZAVjgyktzlVc7Q==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=aspeedtech.com; spf=pass (client-ip=211.20.114.72; helo=twmbx01.aspeedtech.com; envelope-from=ryan_chen@aspeedtech.com; receiver=lists.ozlabs.org) smtp.mailfrom=aspeedtech.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=aspeedtech.com
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=aspeedtech.com (client-ip=211.20.114.72; helo=twmbx01.aspeedtech.com; envelope-from=ryan_chen@aspeedtech.com; receiver=lists.ozlabs.org)
+Received: from twmbx01.aspeedtech.com (mail.aspeedtech.com [211.20.114.72])
+	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jltgN0zVgz2xcB
-	for <linux-aspeed@lists.ozlabs.org>; Fri, 11 Dec 2026 13:24:16 +1100 (AEDT)
-Received: by mail-dl1-x1229.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so1059759c88.1
-        for <linux-aspeed@lists.ozlabs.org>; Thu, 10 Dec 2026 18:24:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796955854; x=1797560654; darn=lists.ozlabs.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ALfu+9nsM/PJIadcSu6OrNl4CytNU/ZEUqDOvjCjGzc=;
-        b=TiJWdcmWVjxhmy/42tCmEn0g66mq2waFtJ8fZp1rSeco1btNa8u87DioPF9zzy1OSh
-         PfNA2b5hZqmbryqaWr1Z6afJGhPbvJ/fJ6Kq5gXkigRW5GIqDPWCcFpAIh00g0gwy49x
-         Q7B8hY2YzIgjr0IHKhWUGPupeCqKh8uHpMTqCkAorrzRRPdxyTxSQ8cP516SCsYlYyHA
-         oK3vkcVV/xbxOYWwqDZ6A59lpvzwPZDolh5qHGbcih2bd2wO5+xRxY6U4ChcNw83aHWN
-         J5Tc0Xka/UsnPcKYkG+2BU+0alt8iA279XWFQBw86RO7H9e5RufSKJHI06eqaLdwzSpn
-         0Bvw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796955854; x=1797560654;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ALfu+9nsM/PJIadcSu6OrNl4CytNU/ZEUqDOvjCjGzc=;
-        b=HSYAueUIdael5JplQ1Gt1rRguGWtws4mXXyGFF+kIhS9bnxjwLUUQQFVFu3gq0vLeu
-         BzpXwjAOume/7bSUKTL2bzthQr+HlFLjKDECrqIhNXeQzlnRvJ8w6/t1ahmcG5kzOFJz
-         LnqJ6hgzU0cRUpuB8DMuVXvmEhipE6Wl5mOqqSkouvdmgMBC0wXV8vg53qy8G/H6CuYT
-         688pfWbC+EcMksZWN95YaIhKwZY0L9rZv2OThiHPuPfmLK6cmejHX8QZ1slZV0dyRO9v
-         NFYnytR0g7d2ASFOTA8Z55bhbdcPx8jqjJVow00p9xrC+B72LvnsYBuAI///7I52sO8t
-         ldKg==
-X-Forwarded-Encrypted: i=1; AL+hErE0jgoDXQbAnDFRfXeSSJDJ8BtnTiiIK6pRIP1UE8BxZheu45wcirRJdxpyq+KvRouSe4j9ClpHoAo7rgs=@lists.ozlabs.org
-X-Gm-Message-State: APuU4Z/vW3O5LPO/cUsdidng0BQSnv7032sPhncNmWrEZkaEm8isJHCP
-	LeQ4YIHM4Mj6rr+xszEf0GOVBl7lley0D0feJFm2Ex/Y5YtYO3IXotBf
-X-Gm-Gg: AZFdTZdGCMs9OPniLZjKU5D5hA7gbe7SH9m29o+ixxBuEUbO3L05T159Jx6ns8s0fXY
-	R4TNMv/0HUvVT/evWr/V4bOprZbuXzfJJZGlCoTYYbisO00hCfJjZL0Afc7u5i+z6A4iEg5kU88
-	4FQw0NkadKq18ry3v1trucx3xxq2KpRSpOJ66oUGLPKehPS9EbPUK2jY6Xte4qT7xVDQNuvN/ar
-	B+ehy3/g5tvmpJbycwF1+JqNUzWNvMjD/O03SZM/z4VxgfGPT/2KWY6lln17H514c9YCXLPVmUR
-	052wxDc1eAyd+JtvWuGpPgTpUD4JvBmVABe0oLBYncod5VVN44l4V8NyTeDf79weATR1odX54yN
-	TyqObtBpSzEt9cEOVcF4u1vFTzVeWvUVf0NpsC9mSyPtat3qfOSGb3HRQQBunLNXnze5Lomuju1
-	Tnx3uRBMTOfioALXAR/LNZ948Wm88mKvcitEBB3GHM+P0xPCbeglSn4CVC2ILRVFSwcA0S3aYlr
-	KRoozLcaWRRkk6hp69TajahdnDrP9TBNsoCcwvvo4INjEOP1AKsVKh6cynS0wVwNqqh2Mx+qn33
-	3p3kAapZ2GQujtmpfP/s0c52BerPNJ4ivfO6pBgLkX43fGg=
-X-Received: by 2002:a05:701b:418a:10b0:1b5:c353:7f00 with SMTP id a92af1059eb24-1b614dc9af9mr1196735c88.20.1796955853976;
-        Thu, 10 Dec 2026 18:24:13 -0800 (PST)
-Received: from debian.prasanth ([103.183.205.154])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b618bef356sm655142c88.4.2026.12.10.18.24.08
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 18:24:13 -0800 (PST)
-From: Prasanth Kumar Padarthi <prasanth.padarthi10@gmail.com>
-To: andrew@codeconstruct.com.au,
-	neal_liu@aspeedtech.com,
-	srini@kernel.org,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org
-Cc: joel@jms.id.au,
-	ryan_chen@aspeedtech.com,
-	billy_tsai@aspeedtech.com,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-aspeed@lists.ozlabs.org,
-	linux-kernel@vger.kernel.org,
-	llvm@lists.linux.dev,
-	nathan@kernel.org,
-	ndesaulniers@google.com,
-	morbo@google.com,
-	justinstitt@google.com
-Subject: [PATCH v5 2/2] nvmem: aspeed: Add read-only AST2600 OTP support
-Date: Fri, 11 Dec 2026 07:52:27 +0530
-Message-ID: <20261211022228.124778-3-prasanth.padarthi10@gmail.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261211022228.124778-1-prasanth.padarthi10@gmail.com>
-References: <20261211022228.124778-1-prasanth.padarthi10@gmail.com>
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jlvc66VTQz2ySk
+	for <linux-aspeed@lists.ozlabs.org>; Fri, 11 Dec 2026 14:06:30 +1100 (AEDT)
+Received: from TWMBX01.aspeed.com (192.168.0.62) by TWMBX01.aspeed.com
+ (192.168.0.62) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.1748.39; Fri, 11 Dec
+ 2026 11:06:14 +0800
+Received: from [127.0.1.1] (192.168.10.13) by TWMBX01.aspeed.com
+ (192.168.0.62) with Microsoft SMTP Server id 15.2.1748.39 via Frontend
+ Transport; Fri, 11 Dec 2026 11:06:14 +0800
+From: Ryan Chen <ryan_chen@aspeedtech.com>
+Subject: [PATCH v9 00/10] Add Aspeed AST2700 SDRAM EDAC support
+Date: Fri, 11 Dec 2026 11:06:12 +0800
+Message-ID: <20261211-edac-v9-0-c8fa9101bb42@aspeedtech.com>
 X-Mailing-List: linux-aspeed@lists.ozlabs.org
 List-Id: <linux-aspeed.lists.ozlabs.org>
 List-Help: <mailto:linux-aspeed+help@lists.ozlabs.org>
@@ -111,419 +46,193 @@ List-Subscribe: <mailto:linux-aspeed+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Spam-Status: No, score=-21.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAKRoG2sC/23RS27DIBCA4atErOtqGN5Z9R5RFxiGmkXjyI6sR
+ pHvXpy4saWyHMT3g+DORhoyjex4uLOBpjzm/lwG93ZgofPnL2pyLDNDQA0aVUPRh8aS00CAZJJ
+ hZetloJR/HpnTZ5m7PF774faoTnxZfQYsx2dg4g00IJxDiuTRmQ8/XojilUL3HvpvtlQm3EmUq
+ 8Qig422bbUTyuqqFJt0XK9SFImCHEVMbUyuKuVOClilXM5EUqiToGjqUr0kBzCrVEWqIHgKKiY
+ ZUlXqTXL+J3WRHr2RpnWlUJdmJ1+3NUUK75OOKEWC+tvaTSKs3zrZIq1H4yz3GpT4J+d5/gU/Q
+ mPEMwIAAA==
+X-Change-ID: 20260625-edac-8e960e02e7f7
+To: Stefan Schaeckeler <sschaeck@cisco.com>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+	Joel Stanley <joel@jms.id.au>, Andrew Jeffery <andrew@codeconstruct.com.au>,
+	Borislav Petkov <bp@alien8.de>, Tony Luck <tony.luck@intel.com>, Billy Tsai
+	<billy_tsai@aspeedtech.com>
+CC: <devicetree@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
+	<linux-aspeed@lists.ozlabs.org>, <linux-kernel@vger.kernel.org>,
+	<linux-edac@vger.kernel.org>, Ryan Chen <ryan_chen@aspeedtech.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796958374; l=7892;
+ i=ryan_chen@aspeedtech.com; s=20251126; h=from:subject:message-id;
+ bh=RSftzTiqstno3+pSJZ6Ge0urlwbgVy2u/3vjzKihbaA=;
+ b=gih6GuyY7m9FkgqwQJYwNuhUKFLKCJY5a1ETg5ZMKGv6Mkfat0AGr+jRRv436lN/b+/ptnmGK
+ 1gPY7NaSqE7DchWjuSVTI+rgUdC4/7/rxkrNPs9wTPOGRzGg1I51nIZ
+X-Developer-Key: i=ryan_chen@aspeedtech.com; a=ed25519;
+ pk=Xe73xY6tcnkuRjjbVAB/oU30KdB3FvG4nuJuILj7ZVc=
+X-Spam-Status: No, score=-22.0 required=3.0 tests=BAYES_00,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-AST2600's secure boot controller provides an 8-KiB OTP data region through
-paired-word commands rather than memory-mapped storage. Expose permitted
-words through NVMEM for privileged userspace bring-up diagnostics, which
-compare raw OTP offsets with reference reads; no named cells are required
-by this consumer.
+Add ECC error reporting for the Aspeed AST2700 to the aspeed_edac
+driver.
 
-Earlier firmware may leave the OTP macro in programming mode, so Linux
-must establish read mode before using it. Programming protection does not
-prevent reads, but the configured secure prefix and SEC54 restrict the
-readable region. Snapshot the larger of the CONF0 and SEC54 prefixes at
-probe and register it as a zero-filled NVMEM keepout. This includes read
-restrictions already established by firmware without checking SEC54 on
-every read. The driver never changes SEC54 and assumes its value remains
-unchanged while the provider is registered.
+The AST2700 memory controller reports ECC errors much like the older
+Aspeed chips, but its registers are laid out differently, it has
+separate registers to read, clear and mask its interrupts, and it uses
+DDR4 or DDR5 memory.
 
-SEC00 relocking does not cancel a running command. Since there is no
-documented safe retry after a timeout, stop issuing commands rather than
-risk overlapping an outstanding operation. Normal reads take less than
-1 us; the 100-ms bound is deliberately generous, not a specified maximum.
+This series is based on the edac-drivers-aspeed branch of
+git://git.kernel.org/pub/scm/linux/kernel/git/bp/bp.git, which already
+has v5 patches 1-5.
 
-The read sequence is adapted from ASPEED's downstream driver.
+Patches 1-3 prepare the driver: they drop the global variables and the
+regmap, and put the differences between chips in a table. Patch 4 stops
+unlocking the interrupt control register on the AST2600, which doesn't
+need it. Patches 5-8 prepare for the way the AST2700 handles interrupts
+and reports error addresses. Patch 9 adds the AST2700. Patch 10 is
+Stefan's step-down patch, changed to keep the entry with me as its
+reviewer.
 
-Link: https://github.com/AspeedTech-BMC/linux/blob/769f62b7baa84d6998723b0ea60280e380183553/drivers/soc/aspeed/ast2600-otp.c
-Link: https://lore.kernel.org/linux-aspeed/KL1PR0601MB3986A356BD06F98D0FF9AD5E80792@KL1PR0601MB3986.apcprd06.prod.outlook.com/
+Claude, an AI coding assistant, was used in developing patches 1-9. It
+drafted parts of the code and of the commit messages. I reviewed every
+change and tested the series on AST2600 and AST2700 hardware; the
+results are below the --- line in patches 4 and 9.
 
-Co-developed-by: Neal Liu <neal_liu@aspeedtech.com>
-Signed-off-by: Neal Liu <neal_liu@aspeedtech.com>
-Signed-off-by: Prasanth Kumar Padarthi <prasanth.padarthi10@gmail.com>
+Signed-off-by: Ryan Chen <ryan_chen@aspeedtech.com>
 ---
-Changes since v4:
-- Use readl_poll_timeout(), delaying the first sample only after commands.
-- Reject odd hardware pair addresses and validate spans in read_data().
-- Serialize initialization with the mutex, release it before registration,
-  annotate the helper locking contracts and enable context analysis.
-- Inline the initialization helper and guard against latched failures.
-- Use devm_kzalloc_obj() and remove the runtime SEC00 relock readback.
-- Snapshot max(CONF0, SEC54) at probe for the NVMEM keepout, replacing
-  the per-read SEC54 check. External changes after probe are not tracked.
+Changes in v9:
+- Patch 6: replace the per-call address flag with a per-chip one. On a
+  chip with a single address register, report all errors without an
+  address when more than one is pending, as suggested by the reviewer.
+- Patch 9: report errors through the new helper, and also clear the
+  interrupt of every error whose counter is non-zero, so that an error
+  counted after the status was read isn't reported twice, as reported
+  by Sashiko.
+- Patches 4 and 9: retest on hardware with this version and update the
+  test logs.
+- Link to v8: https://lore.kernel.org/r/20261205-edac-v8-0-8a27981a6053@aspeedtech.com
 
-Host tests execute the driver helpers and the NVMEM keepout splitter with
-simulated MMIO: 8192 probe-range cases, filler and boundary splitting,
-permitted reads, invalid spans, and timeout latching/cleanup passed under
-UBSan. These do not establish the hardware response to protected reads.
-The v5 ARM W=1 zImage build and FIT packaging completed. On B650D4U,
-the submitter reported exit status 0 for repeated reads, cross-pair and
-final-pair comparisons, 40 concurrent reads and a saved vendor-reference
-fingerprint comparison of bytes 8172..8183. The running kernel suffix was
--otp-v5-a30f2ecf4825, matching the driver source hash.
-Nonzero SEC54 and protected-read hardware cases, induced stalls and
-Clang context analysis remain untested.
+Changes in v8:
+- Patch 1: refine the commit message as suggested by the reviewer.
+- Rename struct aspeed_edac to struct driver_priv and struct
+  aspeed_edac_chip to struct aspeed_mc, together with the variables
+  and tables that go with them.
+- Name the interrupt handlers and the enable functions after the SoC
+  (ast2400_irq_handler, ast2400_set_irq, ast2700_irq_handler) and
+  rename the unlock flag to unlock_needed.
+- Link to v7: https://lore.kernel.org/r/20261130-edac-v7-0-3aaf6d243f07@aspeedtech.com
 
-diff --git a/drivers/nvmem/Kconfig b/drivers/nvmem/Kconfig
-index d2f5bb2..65f6a88 100644
---- a/drivers/nvmem/Kconfig
-+++ b/drivers/nvmem/Kconfig
-@@ -164,6 +164,19 @@ config NVMEM_APPLE_SPMI
- 	  This driver can also be built as a module. If so, the module
- 	  will be called apple-nvmem-spmi.
- 
-+config NVMEM_ASPEED_OTP
-+	tristate "ASPEED OTP support"
-+	depends on ARCH_ASPEED || COMPILE_TEST
-+	depends on HAS_IOMEM
-+	help
-+	  Say Y here to enable read-only access to the OTP data region
-+	  on ASPEED AST2600 BMCs through the NVMEM interface.
-+
-+	  This driver can also be built as a module. If so, the module
-+	  will be called nvmem-aspeed-otp.
-+
-+	  If unsure, say N.
-+
- config NVMEM_BCM_OCOTP
- 	tristate "Broadcom On-Chip OTP Controller support"
- 	depends on ARCH_BCM_IPROC || COMPILE_TEST
-diff --git a/drivers/nvmem/Makefile b/drivers/nvmem/Makefile
-index 5e70bad..ca62940 100644
---- a/drivers/nvmem/Makefile
-+++ b/drivers/nvmem/Makefile
-@@ -23,6 +23,8 @@ obj-$(CONFIG_NVMEM_APPLE_EFUSES)	+= nvmem-apple-efuses.o
- nvmem-apple-efuses-y 			:= apple-efuses.o
- obj-$(CONFIG_NVMEM_APPLE_SPMI)		+= apple_nvmem_spmi.o
- apple_nvmem_spmi-y			:= apple-spmi-nvmem.o
-+obj-$(CONFIG_NVMEM_ASPEED_OTP)	+= nvmem-aspeed-otp.o
-+CONTEXT_ANALYSIS_nvmem-aspeed-otp.o := y
- obj-$(CONFIG_NVMEM_BCM_OCOTP)		+= nvmem-bcm-ocotp.o
- nvmem-bcm-ocotp-y			:= bcm-ocotp.o
- obj-$(CONFIG_NVMEM_BRCM_NVRAM)		+= nvmem_brcm_nvram.o
-diff --git a/drivers/nvmem/nvmem-aspeed-otp.c b/drivers/nvmem/nvmem-aspeed-otp.c
-new file mode 100644
-index 0000000..64acb8af6fc1
---- /dev/null
-+++ b/drivers/nvmem/nvmem-aspeed-otp.c
-@@ -0,0 +1,310 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Copyright (C) ASPEED Technology Inc.
-+ *
-+ * ASPEED AST2600 OTP Controller driver
-+ */
-+
-+#include <linux/bitfield.h>
-+#include <linux/cleanup.h>
-+#include <linux/delay.h>
-+#include <linux/io.h>
-+#include <linux/iopoll.h>
-+#include <linux/module.h>
-+#include <linux/mutex.h>
-+#include <linux/nvmem-provider.h>
-+#include <linux/platform_device.h>
-+#include <linux/unaligned.h>
-+
-+#define AST2600_OTP_PROTECT_KEY		0x00
-+#define  AST2600_OTP_UNLOCK_KEY		0x349fe38a
-+#define AST2600_OTP_CMD			0x04
-+#define  AST2600_OTP_CMD_READ		0x23b1e361
-+#define  AST2600_OTP_CMD_WRITE_MODE	0x23b1e362
-+#define AST2600_OTP_ADDR			0x10
-+#define AST2600_OTP_STATUS		0x14
-+#define  AST2600_OTP_STATUS_DONE		GENMASK(2, 1)
-+#define AST2600_OTP_COMPARE_1		0x20
-+#define AST2600_OTP_COMPARE_2		0x24
-+#define AST2600_OTP_EXTRA_READ_PROTECT	0x54
-+#define  AST2600_OTP_EXTRA_READ_RANGE	GENMASK(5, 0)
-+
-+/* OTP macro addresses selected through AST2600_OTP_ADDR, not MMIO offsets. */
-+#define AST2600_OTP_CONF0_ADDR		0x800
-+#define  AST2600_OTP_CONF0_SEC_SIZE	GENMASK(21, 16)
-+#define AST2600_OTP_MR			0x1000
-+#define AST2600_OTP_MRA			0x3000
-+#define AST2600_OTP_MRB			0x5000
-+
-+/* Normal reads take less than 1 us; allow a generous bounded wait. */
-+#define AST2600_OTP_TIMEOUT_US		100000
-+#define AST2600_OTP_DATA_WORDS		0x800
-+#define AST2600_OTP_SIZE			(AST2600_OTP_DATA_WORDS * sizeof(u32))
-+#define AST2600_OTP_SEC_SIZE_UNIT		(32 * sizeof(u32))
-+
-+struct aspeed_otp {
-+	struct device *dev;
-+	void __iomem *base;
-+	/* Serialize the complete unlock, read and relock sequence. */
-+	struct mutex lock;
-+	struct nvmem_keepout secure_keepout;
-+	bool failed __guarded_by(&lock);
-+};
-+
-+static int aspeed_otp_unlock(struct aspeed_otp *priv)
-+	__must_hold(&priv->lock)
-+{
-+	writel(AST2600_OTP_UNLOCK_KEY, priv->base + AST2600_OTP_PROTECT_KEY);
-+	if (readl(priv->base + AST2600_OTP_PROTECT_KEY) != 1)
-+		return -EIO;
-+
-+	return 0;
-+}
-+
-+static void aspeed_otp_lock(struct aspeed_otp *priv)
-+	__must_hold(&priv->lock)
-+{
-+	writel(0, priv->base + AST2600_OTP_PROTECT_KEY);
-+}
-+
-+static int aspeed_otp_wait_complete(struct aspeed_otp *priv,
-+				    bool command_issued)
-+	__must_hold(&priv->lock)
-+{
-+	u32 status;
-+	int ret;
-+
-+	/* ASPEED requires at least 1 us after issuing a command. */
-+	if (command_issued)
-+		udelay(1);
-+
-+	ret = readl_poll_timeout(priv->base + AST2600_OTP_STATUS, status,
-+				 (status & AST2600_OTP_STATUS_DONE) ==
-+				 AST2600_OTP_STATUS_DONE,
-+				 1, AST2600_OTP_TIMEOUT_US);
-+	if (ret) {
-+		/* Relocking SEC00 does not abort an outstanding command. */
-+		priv->failed = true;
-+		dev_err(priv->dev,
-+			"OTP completion timed out (status=%#x); further reads blocked\n",
-+			status);
-+	}
-+
-+	return ret;
-+}
-+
-+static int aspeed_otp_init_read_mode(struct aspeed_otp *priv)
-+	__must_hold(&priv->lock)
-+{
-+	static const u32 mode_addresses[] = {
-+		AST2600_OTP_MRA, AST2600_OTP_MRB, AST2600_OTP_MR,
-+	};
-+	int i, ret;
-+
-+	if (priv->failed)
-+		return -EIO;
-+
-+	ret = aspeed_otp_wait_complete(priv, false);
-+	if (ret)
-+		return ret;
-+
-+	/* Earlier firmware may leave the macro in program mode; restore read mode. */
-+	for (i = 0; i < ARRAY_SIZE(mode_addresses); i++) {
-+		writel(mode_addresses[i], priv->base + AST2600_OTP_ADDR);
-+		writel(0, priv->base + AST2600_OTP_COMPARE_1);
-+		writel(AST2600_OTP_CMD_WRITE_MODE, priv->base + AST2600_OTP_CMD);
-+		ret = aspeed_otp_wait_complete(priv, true);
-+		if (ret)
-+			return ret;
-+	}
-+
-+	return 0;
-+}
-+
-+static int aspeed_otp_read_pair(struct aspeed_otp *priv,
-+				unsigned int aligned_word, u32 data[2])
-+	__must_hold(&priv->lock)
-+{
-+	int ret;
-+
-+	/* The hardware reads two words starting at an even word index. */
-+	if (aligned_word & 1)
-+		return -EINVAL;
-+	if (priv->failed)
-+		return -EIO;
-+
-+	writel(aligned_word, priv->base + AST2600_OTP_ADDR);
-+	writel(AST2600_OTP_CMD_READ, priv->base + AST2600_OTP_CMD);
-+
-+	ret = aspeed_otp_wait_complete(priv, true);
-+	if (ret)
-+		return ret;
-+
-+	data[0] = readl(priv->base + AST2600_OTP_COMPARE_1);
-+	data[1] = readl(priv->base + AST2600_OTP_COMPARE_2);
-+
-+	return 0;
-+}
-+
-+static int aspeed_otp_init(struct aspeed_otp *priv)
-+{
-+	u32 secure_units, extra_read;
-+	u32 data[2];
-+	int ret;
-+
-+	guard(mutex)(&priv->lock);
-+
-+	if (priv->failed)
-+		return -EIO;
-+
-+	ret = aspeed_otp_unlock(priv);
-+	if (ret)
-+		goto out_lock;
-+
-+	ret = aspeed_otp_init_read_mode(priv);
-+	if (ret)
-+		goto out_lock;
-+
-+	ret = aspeed_otp_read_pair(priv, AST2600_OTP_CONF0_ADDR, data);
-+	if (ret)
-+		goto out_lock;
-+
-+	/* Snapshot firmware's read restrictions before registering NVMEM. */
-+	extra_read = readl(priv->base + AST2600_OTP_EXTRA_READ_PROTECT);
-+	secure_units = max_t(u32, FIELD_GET(AST2600_OTP_CONF0_SEC_SIZE, data[0]),
-+			     FIELD_GET(AST2600_OTP_EXTRA_READ_RANGE, extra_read));
-+	priv->secure_keepout.end = secure_units * AST2600_OTP_SEC_SIZE_UNIT;
-+
-+out_lock:
-+	aspeed_otp_lock(priv);
-+
-+	return ret;
-+}
-+
-+static int aspeed_otp_read_data(struct aspeed_otp *priv, unsigned int offset,
-+				void *val, size_t bytes)
-+	__must_hold(&priv->lock)
-+{
-+	unsigned int word_index;
-+	u8 *buf = val;
-+	u32 data[2];
-+	int i, ret;
-+
-+	if (priv->failed)
-+		return -EIO;
-+
-+	if (offset % sizeof(u32) || bytes % sizeof(u32))
-+		return -EINVAL;
-+
-+	if (offset >= AST2600_OTP_SIZE || bytes > AST2600_OTP_SIZE - offset)
-+		return -EINVAL;
-+
-+	word_index = offset / sizeof(u32);
-+
-+	ret = aspeed_otp_wait_complete(priv, false);
-+	if (ret)
-+		return ret;
-+
-+	while (bytes) {
-+		ret = aspeed_otp_read_pair(priv, word_index & ~1U, data);
-+		if (ret)
-+			return ret;
-+
-+		for (i = word_index & 1; i < ARRAY_SIZE(data) && bytes; i++) {
-+			put_unaligned_le32(data[i], buf);
-+			buf += sizeof(u32);
-+			bytes -= sizeof(u32);
-+			word_index++;
-+		}
-+	}
-+
-+	return 0;
-+}
-+
-+static int aspeed_otp_read(void *context, unsigned int offset,
-+			   void *val, size_t bytes)
-+{
-+	struct aspeed_otp *priv = context;
-+	int ret;
-+
-+	if (!bytes)
-+		return 0;
-+
-+	guard(mutex)(&priv->lock);
-+
-+	if (priv->failed)
-+		return -EIO;
-+
-+	ret = aspeed_otp_unlock(priv);
-+	if (!ret)
-+		ret = aspeed_otp_read_data(priv, offset, val, bytes);
-+	aspeed_otp_lock(priv);
-+
-+	return ret;
-+}
-+
-+static int aspeed_otp_probe(struct platform_device *pdev)
-+{
-+	struct nvmem_config config = {
-+		.name = "aspeed-otp",
-+		.id = NVMEM_DEVID_AUTO,
-+		.owner = THIS_MODULE,
-+		.type = NVMEM_TYPE_OTP,
-+		.read_only = true,
-+		.root_only = true,
-+		.word_size = sizeof(u32),
-+		.stride = sizeof(u32),
-+		.size = AST2600_OTP_SIZE,
-+		.reg_read = aspeed_otp_read,
-+	};
-+	struct aspeed_otp *priv;
-+	struct device *dev = &pdev->dev;
-+	int ret;
-+
-+	priv = devm_kzalloc_obj(dev, *priv);
-+	if (!priv)
-+		return -ENOMEM;
-+
-+	priv->dev = dev;
-+	priv->base = devm_platform_ioremap_resource(pdev, 0);
-+	if (IS_ERR(priv->base))
-+		return PTR_ERR(priv->base);
-+
-+	ret = devm_mutex_init(dev, &priv->lock);
-+	if (ret)
-+		return ret;
-+
-+	ret = aspeed_otp_init(priv);
-+	if (ret)
-+		return dev_err_probe(dev, ret,
-+				     "Failed to initialize OTP read mode and secure prefix\n");
-+
-+	config.dev = dev;
-+	config.priv = priv;
-+	if (priv->secure_keepout.end) {
-+		config.keepout = &priv->secure_keepout;
-+		config.nkeepout = 1;
-+	}
-+
-+	return PTR_ERR_OR_ZERO(devm_nvmem_register(dev, &config));
-+}
-+
-+static const struct of_device_id aspeed_otp_of_match[] = {
-+	{ .compatible = "aspeed,ast2600-sbc" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(of, aspeed_otp_of_match);
-+
-+static struct platform_driver aspeed_otp_driver = {
-+	.probe = aspeed_otp_probe,
-+	.driver = {
-+		.name = "aspeed-otp",
-+		.of_match_table = aspeed_otp_of_match,
-+	},
-+};
-+module_platform_driver(aspeed_otp_driver);
-+
-+MODULE_AUTHOR("Neal Liu <neal_liu@aspeedtech.com>");
-+MODULE_AUTHOR("Prasanth Kumar Padarthi <prasanth.padarthi10@gmail.com>");
-+MODULE_DESCRIPTION("ASPEED AST2600 read-only OTP NVMEM driver");
-+MODULE_LICENSE("GPL");
---
-2.47.3
+Changes in v7:
+- Split the three driver patches of v6 into nine, one change each.
+- Patch 4 is new: v6 changed the AST2600 unlock as part of the chip
+  table patch.
+- Patch 8 is new: v6 disabled the interrupts before requesting the
+  line as part of the chip table and AST2700 patches.
+- Rewrite the commit messages in plain English and give only the
+  reason for each change.
+- Move test results out of the commit messages to below the --- line.
+- Drop the aspeed_ prefix from the static functions. aspeed_probe() and
+  aspeed_remove() keep theirs, like the probe and remove functions of
+  the other EDAC drivers.
+- Link to v6: https://lore.kernel.org/r/20261117-edac-v6-0-a2a747b95c3f@aspeedtech.com
+
+Changes in v6:
+- Rebase onto the edac-drivers-aspeed branch of bp.git and drop the five
+  v5 patches applied there (v5 patches 1-5). v5 patches 6-9 are now
+  patches 1-4.
+- Patch 1: use a spinlock_t rather than a raw_spinlock_t for the
+  register lock, as regmap did; the interrupt handler is not
+  IRQF_NO_THREAD. Patches 2 and 3 follow.
+- Patch 1: drop the __guarded_by() annotations and the context analysis
+  opt-in, and assign the register base in probe without taking the
+  lock, so aspeed_probe() no longer mixes scoped_guard() with goto
+  unwinding.
+- Link to v5: https://lore.kernel.org/r/20261007-edac-v5-0-5c31fc5df4cf@aspeedtech.com
+
+Changes in v5:
+- v5 patch 2: register the ECC interrupt with request_irq() instead of
+  devm_request_irq() followed by an explicit free, and keep the
+  interrupt number alongside the driver's other state so
+  aspeed_remove() does not have to call platform_get_irq() again.
+- Link to v4: https://lore.kernel.org/r/20260930-edac-v4-0-c2e526f3ed79@aspeedtech.com
+
+Changes in v4:
+- Put the bug fixes first: the two fixes became v4 patches 1 and 2, the
+  cleanups v4 patches 3 and 4, and the bindings patch moved to v4
+  patch 5 ahead of the AST2700 work.
+- Explain in v4 patch 1 where the grain value comes from, rather than
+  the warning it silences.
+- Drop the Cc: stable tags from the two fixes. Neither meets the bar in
+  Documentation/process/stable-kernel-rules.rst; the Fixes: tags stay.
+- Merge Stefan's step-down patch into v4 patch 9 (now patch 4),
+  keeping the MAINTAINERS entry alive with a reviewer instead of
+  removing it.
+- Link to v3: https://lore.kernel.org/r/20260916-edac-v3-0-23e9ed2fbdf9@aspeedtech.com
+
+Changes in v3:
+- Establish the AST2700 interrupt mask in the driver rather than
+  deriving it from the register's contents: ast2700_set_irq() now
+  writes the mask outright, masking every source and unmasking only
+  the ECC ones, and the mask is established before the interrupt is
+  requested.
+- New patch: add myself as a reviewer for the driver in MAINTAINERS.
+- Tested on an AST2600 with CONFIG_PROVE_LOCKING=y; injected correctable
+  errors are reported from the interrupt handler with no lockdep reports.
+- Link to v2: https://lore.kernel.org/r/20260824-edac-v2-0-c8d8bb693586@aspeedtech.com
+
+Changes in v2:
+- New patch (v5 patch 2, now applied): free the ECC interrupt before
+  the mem_ctl_info in aspeed_remove(). The interrupt is requested with
+  devm_request_irq() and is only released after .remove() has returned,
+  so edac_mc_free() could free the handler's context while the handler
+  was still running on another CPU.
+- Acquire the register lock with the irqsave variant in init_csrows() and
+  in aspeed_probe(). The interrupt handler takes the same lock in hardirq
+  context.
+- Move the dev_dbg() of the interrupt status register out of the
+  raw_spinlock critical section in the interrupt handler.
+- Opt aspeed_edac.o into context analysis in drivers/edac/Makefile. The
+  check is opt-in per object, so without it the __guarded_by() annotation
+  added by the same patch was never actually verified.
+- Return IRQ_NONE from ast2700_dramc_isr() when no ECC interrupt status
+  bit is set; the handler clears only the ECC bits, so unconditionally
+  claiming the interrupt could livelock the level-triggered line.
+- Tested v2 on both AST2600 and AST2700 by injecting a correctable
+  error with the memory controller's ECC error injection; each is
+  reported as a CE with the expected failure address.
+- Link to v1: https://lore.kernel.org/r/20260812-edac-v1-0-03992edea297@aspeedtech.com
+
+---
+Ryan Chen (9):
+      EDAC/aspeed: Add a driver private struct
+      EDAC/aspeed: Replace regmap with direct register access
+      EDAC/aspeed: Put the differences between chips in a table
+      EDAC/aspeed: Don't unlock the interrupt control register on AST2600
+      EDAC/aspeed: Let each chip provide its own interrupt handling
+      EDAC/aspeed: Support chips with a single error address register
+      EDAC/aspeed: Allow error addresses above 4 GiB
+      EDAC/aspeed: Disable interrupts before requesting the interrupt line
+      EDAC/aspeed: Add AST2700 support
+
+Stefan M Schaeckeler (1):
+      MAINTAINERS: Step down as Aspeed AST2500 EDAC driver maintainer
+
+ CREDITS                                            |   8 +
+ .../bindings/edac/aspeed,ast2400-sdram-edac.yaml   |   2 +-
+ MAINTAINERS                                        |   2 +-
+ drivers/edac/aspeed_edac.c                         | 300 +++++++++++++++------
+ 4 files changed, 226 insertions(+), 86 deletions(-)
+---
+base-commit: 65d0a904696bae7e99a2c6eef61d4df03bac025f
+change-id: 20260625-edac-8e960e02e7f7
+
+Best regards,
+-- 
+Ryan Chen <ryan_chen@aspeedtech.com>
+
 
