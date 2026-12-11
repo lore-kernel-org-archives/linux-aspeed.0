@@ -2,65 +2,96 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B08D606A338
-	for <linux-aspeed@archiver.kernel.org>; Fri, 11 Dec 2026 09:44:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9C2B606A684
+	for <linux-aspeed@archiver.kernel.org>; Fri, 11 Dec 2026 10:30:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HwheDca0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Jwc0mtqm
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jm4RB2XMWz30M6;
-	Fri, 11 Dec 2026 20:44:22 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=192.198.163.12
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796982262;
-	cv=none; b=F5iwk3ATOSkuggBkyLiwTJuFLBj4sI+UcME6dii2gOjG+2Ewg6fajdY86Ciwt7fdKNLg8BVrdLcY9BZxcUR5Im5ppte7y2mHhZwF439zkTgDyaOgbO+d8D32HSn+aKhKc1wExGXxBTqU4Vsg6zxK04Mx5do//IlEwZal0vY/g5OD3y1iE///M0DIDwapnF9Vvq8ofxE0vYlDFbait/FhCYepKRq4/zJgENr25OfT6f6bk36Rt3miZmCIO4GaY/g2yjUIiwbzG6vApCKWnSBLh9JkO66PZvt5cUILGBi7fyi7t3CD61KQ1fn+lFdwnR9tIt5h+u1J5pnJdaIZS/yXEw==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jm5SR4lTMz2yYY;
+	Fri, 11 Dec 2026 21:30:31 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::1029"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796985031;
+	cv=none; b=Oa6HiYxfj1lfJiGCuzpMDfCAeFStITpTJVDv9KEshgH3PU4bOrLDupMbJxxZQm5lkAjoQt9yuD3g3A3KpX4UH+nfaF/n2bLQf6CD5W0nvktrgWXrJdLF5gQT/1vj7K/0+gkb3Kbd7wXG2/sZJzKw1956VJngF/ONfZanqYAiqRzPYNYckJBgnRADbIJ/8nLiuq+Ph6kgEIj7duZ10nc2F19nS4VlBtTU8Z/WP2VFbYGvA7gKvwRYXY7HewTs/1cPL4v2DkGBbdl5l6L4L0YhVri3Q97MsDd5QyHEO0eUShdtEAHmUmtHKRWa6/zgmuqWa7AMM4P1FRGfhyGf0kZhVQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796982262; c=relaxed/relaxed;
-	bh=8WGEZtMjVSGQyYuIxjK8Pnd9YN1IOJbdPexo4pqn2D8=;
-	h=Message-ID:Date:MIME-Version:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type; b=mFe9zcKnLHSmWJwkEX1HMQ8TP20EIR0qEpM+psJLAB+P0XSjLZ4EXc4YtJGjOYi1Z+b2Niv1c/Wqg6UlLhJ4hFOg6/3h9XO4e3SbaSIn1I0Z4/LuNNT/Ul74ZYg80ehYjYoFKqFMERC4facrrHVun8XKo1RSodoPi7iUx0A7fY40GYoyUQswMgXbcvl9i8SsquQC5Ow/C8Gd3fF5TqL7I6Slfm2I9sya25FTLktdZk1A8aUxAaFDiDoCYkmk53GF8OamRRi5SvCMqveS0qbX4UmUDdgGyxkgB8ueHHqxyDOYIwp/yeDpIws1GjedTybtJGOKsTB5Zu+zOk1oNypbig==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com; dkim=pass (2048-bit key; unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HwheDca0; dkim-atps=neutral; spf=pass (client-ip=192.198.163.12; helo=mgamail.intel.com; envelope-from=oleksandr.shulzhenko@linux.intel.com; receiver=lists.ozlabs.org) smtp.mailfrom=linux.intel.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+	t=1796985031; c=relaxed/relaxed;
+	bh=L6QynAhwPm/ehpLhj7VQkdz7m9cvcrtkubdZZGH+Gvs=;
+	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version; b=dhfIeEtjl99bieVc9FvMKsblVtIDA0UxNR5JyjJw0V/xxzPuGze8fI0TLBxJ7/mnOE2f1WF3mqDSusW85tU4l3a7dGaYJvzjkD4JktwDPPWmtLPzScLkVJMHlggO5FGhDVeJMaP8FyZH5Sf2qgvrl+Ess9rKtZqflZCPowYdOd7idgGwIsC9upU0YS8+4DCFYkgXJ1cKoWeGMEahyrLpiX+9r4aQjFggDyZoJEPa01aQoKR0hV2d2O3x5X77oslJ3z0Pgk8L/0NJsrTIXV4T0eWGonNMoG+g0Tr1dOsZtjHSktKzCyCamloquKyZhT/O04GJ+NfX5avI00O98Tvodg==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Jwc0mtqm; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::1029; helo=mail-pj1-x1029.google.com; envelope-from=peteryin.openbmc@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HwheDca0;
+	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Jwc0mtqm;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linux.intel.com (client-ip=192.198.163.12; helo=mgamail.intel.com; envelope-from=oleksandr.shulzhenko@linux.intel.com; receiver=lists.ozlabs.org)
-X-Greylist: delayed 64 seconds by postgrey-1.37 at boromir; Fri, 11 Dec 2026 20:44:19 AEDT
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
-	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2607:f8b0:4864:20::1029; helo=mail-pj1-x1029.google.com; envelope-from=peteryin.openbmc@gmail.com; receiver=lists.ozlabs.org)
+Received: from mail-pj1-x1029.google.com (mail-pj1-x1029.google.com [IPv6:2607:f8b0:4864:20::1029])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jm4R763J1z30Lw
-	for <linux-aspeed@lists.ozlabs.org>; Fri, 11 Dec 2026 20:44:19 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jm5SQ0lthz2yVF
+	for <linux-aspeed@lists.ozlabs.org>; Fri, 11 Dec 2026 21:30:29 +1100 (AEDT)
+Received: by mail-pj1-x1029.google.com with SMTP id 98e67ed59e1d1-3b41188c8b9so530079a91.0
+        for <linux-aspeed@lists.ozlabs.org>; Fri, 11 Dec 2026 02:30:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796982260; x=1828518260;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=8WGEZtMjVSGQyYuIxjK8Pnd9YN1IOJbdPexo4pqn2D8=;
-  b=HwheDca0e7c9qG16IqwQK4jWi2Ro1BwYl+RHUPsWM28mPeO8S9zb4Z0T
-   4bNW59IuXtSDx430Mhep4Ah5VxSbfGbk43AFzoHupTjHaH+oRYOcHLvOu
-   Tvpbq0fVs4K3Is6gOirJWg4y4OKuvMFELITlGJrSmQ3lmZldlLQZArY9J
-   3bEwoLTvkJ0S17b8p54P0//EOQSNp30nvmEBZHU15J2qiAF9Yj3G4Rmz7
-   vAch25E/DXQOAWmhY4cKhBfO8Zdn5xoVTXKC9lwvYiAML4SVh3ecc8xYW
-   tfavdoWmHc6qd5w+KTXEaMGDlYn3P+TxfVTa/c5+tkWHvIX9bN+/8fLVr
-   Q==;
-X-CSE-ConnectionGUID: WxowTfIqRiumRFZOYVVuEw==
-X-CSE-MsgGUID: Bd7b80V9RAevOk8+Js30gA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5902329"
-X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="5902329"
-Received: from fmviesa012.fm.intel.com ([10.60.135.152])
-  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 01:43:11 -0800
-X-CSE-ConnectionGUID: boB8XSEhS3awSJE921u3sg==
-X-CSE-MsgGUID: YmL6KvS2QSiIgLBI3bWyyg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="17468449"
-Received: from linux.intel.com ([10.54.29.200])
-  by fmviesa012.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 01:43:11 -0800
-Received: from [10.94.251.118] (unknown [10.94.251.118])
-	by linux.intel.com (Postfix) with ESMTP id 4EDFB20B8CD1;
-	Fri, 11 Dec 2026 01:43:07 -0800 (PST)
-Message-ID: <c8c02595-f61b-419d-8f71-3f540e3299ee@linux.intel.com>
-Date: Fri, 11 Dec 2026 10:43:05 +0100
+        d=gmail.com; s=20260707; t=1796985027; x=1797589827; darn=lists.ozlabs.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=L6QynAhwPm/ehpLhj7VQkdz7m9cvcrtkubdZZGH+Gvs=;
+        b=Jwc0mtqmEzH6KwjdbTcgzNdK9RyejzT2087X/Y5c1NZS0dIEKcZZZOnfyRppDWBDWk
+         c5pxz4Wl/bdBpBFI7E11oZ/YWh+4EostEYNwzyQfRUu7pxv8egJOUXikZX2xpOTaVuFl
+         qlbLVQzPz7LV99wKVr2k6e9OV3qALki2zeSOIIblFL7qy0GYpZq54IhGBKZvMZ/ZXk+d
+         nuE+QwXSDRkJts7rqa0hpwOy+EVVMuU++Ph+R6AlEPE2dpWhdnqw1uFYlU7gx0GH2d31
+         i0f69HvdcJV0AAaSIFb0ri103loSSRUxn5385+D8xtOHkcXE/UVY/jYpgIgmzu2+72qG
+         k8Jw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796985027; x=1797589827;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=L6QynAhwPm/ehpLhj7VQkdz7m9cvcrtkubdZZGH+Gvs=;
+        b=UW/cbPA110MmIEAllddjDslN5qwuEyJJPV6kxDr64V2QKVqLPnBEXGbohUst/7Bi9n
+         D5WyuT0raU6vkLZ6q6yjgwMuP47zFOjR3eKim3RKC+HG/7UGiZN9RpvxuwvNRvLTMQLE
+         XjE3adnXVeKWsq8BHlBlf8hBFfRo45bLdiAzp8V8GIp+JJHD7P87qKfGytO7Dmyk1X86
+         sBzRJI7o5+op2T8TO1guPl4fNfjQHNnWj8V1qViXcDONuVZ6uF/GqPiqv0wCPTk3HruE
+         GLHJRYPIKp9Ve0WEoKPD8Hy7y2NtxiSUlF6Sfg0e9jHkCQ1iShetuDyQtyaHrWvQb8zy
+         Amkg==
+X-Forwarded-Encrypted: i=1; AL+hErEwHqOAo2xkZwjL1Vx25TnkRoSpzWwDSaKJmyh2oGQLSx6qO08FOXXstGnRwjZp3DhgVON684L00SpWVEw=@lists.ozlabs.org
+X-Gm-Message-State: AB4q+uHoDPEd6WdOMDQQumH9BJbFERE2IGBAcfaD7N9a+sOo8+7/U3FH
+	vU/ndr1g5klXONP+4eBXcI1D4wHsKOv9THtFuDQpSxBWYM5N+AMI6Jhn
+X-Gm-Gg: AZFdTZdYN7rGWDRDfTe8gpkVs0qnnVIYWKU9HYn7XcvLWKTmK8crX+yjqZ7LszZsrHc
+	1tPF4hWMFZ3MSZs17e3JWg9kp2kw1NwXAzm1iC3toPyfw2ImcEThbnlu+a8USrMt05xp70YDzGq
+	a0vhgsnep7p7zKeEJAqxnUrcTVPZnPlM1/nYf+DYnRI5V6UM/Kn/sjWK11WGMOhPKyAO9W7mH3j
+	av826kw0pL4+icn8wPx1Li3zqZeuocK0CX/UBlq4lTJNVaV/XBFehTXu6auc7z5y2ZeAhEH8y/4
+	haerFk8iO81VgRdCLt8t9+878Btmc4mJnrw5GyIFZh0Jr2pqSrrcX9N0QAj5mHwRojgb0OzfIN2
+	DIxV7TxTfsSmA42FlwzDHNkjLJI6mM5DxXPMouEJGtZivvv9c0mmSs+d5dZsyf1337tf8M99b+K
+	H+c6HQGPpC4lB2JmIzii/E7l4vtaw4Z1vqEf89sAVSU5gF4gtVA21TNU5maSOV0BaYb0rxVEtBT
+	BjoTN4ykTjt1Fvlq7CHBzQTdPACHc8mQHvPujqR21DQmXCwdBnb/bwRsYORk3UeNErqny/ArWai
+	LenVZVFRDBB6Dxh80t64FfWUI2vaZ1HAsZi9fhqmaBvcUUoAGh/TZDhs6Iv+hCnTuRZHupFeL6A
+	5kKK3EkZvjTXE6KGmRZ7b7aBbcTxgGoXxTDH9mZo9A9JyhQ==
+X-Received: by 2002:a17:90b:4ad2:b0:3b3:fe22:2745 with SMTP id 98e67ed59e1d1-3b8ba80dcecmr1890612a91.45.1796985027345;
+        Fri, 11 Dec 2026 02:30:27 -0800 (PST)
+Received: from peterbmc.dhcpserver.bu9bmc.local (61-220-246-151.hinet-ip.hinet.net. [61.220.246.151])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bc3f2333sm1953004a91.3.2026.12.11.02.30.24
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 02:30:26 -0800 (PST)
+From: Peter Yin <peteryin.openbmc@gmail.com>
+To: Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Joel Stanley <joel@jms.id.au>,
+	Andrew Jeffery <andrew@codeconstruct.com.au>,
+	Ryan Chen <ryan_chen@aspeedtech.com>,
+	Billy Tsai <billy_tsai@aspeedtech.com>,
+	Kees Cook <kees@kernel.org>,
+	Tony Luck <tony.luck@intel.com>,
+	"Guilherme G. Piccoli" <gpiccoli@igalia.com>
+Cc: devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-aspeed@lists.ozlabs.org,
+	linux-kernel@vger.kernel.org,
+	Peter Yin <peteryin.openbmc@gmail.com>
+Subject: [PATCH 0/2] ARM: dts: aspeed: add Facebook Baliisland BMC
+Date: Fri, 11 Dec 2026 18:28:19 +0800
+Message-ID: <20261211102821.1874867-1-peteryin.openbmc@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-aspeed@lists.ozlabs.org
 List-Id: <linux-aspeed.lists.ozlabs.org>
 List-Help: <mailto:linux-aspeed+help@lists.ozlabs.org>
@@ -74,185 +105,31 @@ List-Subscribe: <mailto:linux-aspeed+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 01/10] dt-bindings: i3c: Document generic bus timing
- properties
-To: Billy Tsai <billy_tsai@aspeedtech.com>,
- Alexandre Belloni <alexandre.belloni@bootlin.com>,
- Frank Li <Frank.Li@nxp.com>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Joel Stanley <joel@jms.id.au>,
- Andrew Jeffery <andrew@codeconstruct.com.au>,
- Philipp Zabel <p.zabel@pengutronix.de>,
- Miquel Raynal <miquel.raynal@bootlin.com>,
- Ryan Chen <ryan_chen@aspeedtech.com>
-Cc: tbevis@amazon.com, linux-i3c@lists.infradead.org,
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-aspeed@lists.ozlabs.org, linux-kernel@vger.kernel.org
-References: <20261203-b4-i3c-hci-ast2700-v3-0-e8b9553560ed@aspeedtech.com>
- <20261203-b4-i3c-hci-ast2700-v3-1-e8b9553560ed@aspeedtech.com>
-Content-Language: en-US
-From: "Shulzhenko, Oleksandr" <oleksandr.shulzhenko@linux.intel.com>
-In-Reply-To: <20261203-b4-i3c-hci-ast2700-v3-1-e8b9553560ed@aspeedtech.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Spam-Status: No, score=-16.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
-	version=4.0.1
+Content-Transfer-Encoding: 8bit
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/3/2026 4:07 AM, Billy Tsai wrote:
-> The push-pull and open-drain SCL periods, push-pull SDA output hold
-> time, and the tCAS/tCBP periods around START and STOP conditions are
-> normally derived from i3c-scl-hz, but board-level trace length,
-> pull-up strength and capacitive loading can require different values
-> than what that derivation produces for a given board.
->
-> Document properties to override each of these independently, naming
-> them after the MIPI I3C Basic Specification v1.1.1 timing parameters
-> they adjust:
->
->   - i3c-pp-scl-high-period-ns, i3c-pp-scl-low-period-ns
->     tHIGH, tLOW: Table 87 (I3C Push-Pull Timing Parameters)
->
->   - i3c-od-scl-high-period-ns, i3c-od-scl-low-period-ns
->     tHIGH, tLOW_OD: Table 86 (I3C Open Drain Timing Parameters)
->
->   - i3c-pp-sda-hold-ns
->     tHD_PP: Table 87 (I3C Push-Pull Timing Parameters)
->
->   - i3c-cas-period-ns, i3c-cbp-period-ns
->     tCAS, tCBP: Table 86, Figures 144/145 (I3C Open Drain Timing
->     Parameters). These carry the protocol minima as constraints.
->
->   - i3c-sr-p-scl-low-period-ns
->     The SCL low period held while a Controller stalls the clock in
->     the T-Bit phase before a STOP or repeated START, per Section
->     5.1.2.5 "Controller Clock Stalling" (Figures 19 and 20). The
->     specification describes this requirement qualitatively and does
->     not assign it a dedicated timing symbol, unlike the other
->     properties above.
->
-> Any property left out keeps the derived default.
->
-> Signed-off-by: Billy Tsai <billy_tsai@aspeedtech.com>
-> ---
->   Documentation/devicetree/bindings/i3c/i3c.yaml | 89 ++++++++++++++++++++++++++
->   1 file changed, 89 insertions(+)
-Hi, would you mind submitting this binding separately? It seems to have 
-no objections from the community, so we may expect it appearing in the 
-tree and I want to re-use it to configure the properties in the another 
-I3C master driver (i.e. DW).
-> diff --git a/Documentation/devicetree/bindings/i3c/i3c.yaml b/Documentation/devicetree/bindings/i3c/i3c.yaml
-> index 5603f2e7807d..7bbc6a66cf88 100644
-> --- a/Documentation/devicetree/bindings/i3c/i3c.yaml
-> +++ b/Documentation/devicetree/bindings/i3c/i3c.yaml
-> @@ -57,6 +57,85 @@ properties:
->   
->         May not be supported by all controllers.
->   
-> +  i3c-pp-scl-high-period-ns:
-> +    minimum: 24
-> +    description: |
-> +      Push-pull SCL high period override, in nanoseconds (tHIGH, MIPI
-> +      I3C Basic Specification v1.1.1 Table 87). When undefined, the
-> +      value is derived from i3c-scl-hz.
-> +
-> +      May not be supported by all controllers.
-> +
-> +  i3c-pp-scl-low-period-ns:
-> +    minimum: 24
-> +    description: |
-> +      Push-pull SCL low period override, in nanoseconds (tLOW, MIPI I3C
-> +      Basic Specification v1.1.1 Table 87). When undefined, the value is
-> +      derived from i3c-scl-hz.
-> +
-> +      May not be supported by all controllers.
-> +
-> +  i3c-od-scl-high-period-ns:
-> +    description: |
-> +      Open-drain SCL high period override, in nanoseconds (tHIGH, MIPI
-> +      I3C Basic Specification v1.1.1 Table 86). Open-drain timing is not
-> +      a function of i3c-scl-hz; when undefined, the controller uses its
-> +      own default.
-> +
-> +      May not be supported by all controllers.
-> +
-> +  i3c-od-scl-low-period-ns:
-> +    minimum: 200
-> +    description: |
-> +      Open-drain SCL low period override, in nanoseconds (tLOW_OD, MIPI
-> +      I3C Basic Specification v1.1.1 Table 86). Open-drain timing is not
-> +      a function of i3c-scl-hz; when undefined, the controller uses its
-> +      own default.
-> +
-> +      May not be supported by all controllers.
-> +
-> +  i3c-pp-sda-hold-ns:
-> +    description: |
-> +      Push-pull SDA output hold time override relative to the SCL edge,
-> +      in nanoseconds (tHD_PP, MIPI I3C Basic Specification v1.1.1 Table
-> +      87). When undefined, the controller uses its own default.
-> +
-> +      May not be supported by all controllers.
-> +
-> +  i3c-cas-period-ns:
-> +    minimum: 39
-> +    description: |
-> +      Clock-after-start (tCAS) period override driven after a START
-> +      condition, in nanoseconds (MIPI I3C Basic Specification v1.1.1
-> +      Table 86, Figure 144). When absent it is derived from the SCL low
-> +      period of the applicable bus context, clamped to the protocol
-> +      minimum.
-> +
-> +      May not be supported by all controllers.
-> +
-> +  i3c-cbp-period-ns:
-> +    minimum: 20
-> +    description: |
-> +      Clock-before-stop (tCBP) period override driven before a STOP
-> +      condition, in nanoseconds (MIPI I3C Basic Specification v1.1.1
-> +      Table 86, Figure 145). When absent it is derived from the SCL low
-> +      period of the applicable bus context, clamped to the protocol
-> +      minimum.
-> +
-> +      May not be supported by all controllers.
-> +
-> +  i3c-sr-p-scl-low-period-ns:
-> +    description: |
-> +      SCL low period override used while extending (stalling) the clock
-> +      in the T-Bit phase before a STOP or repeated START condition, in
-> +      nanoseconds (MIPI I3C Basic Specification v1.1.1 Section 5.1.2.5
-> +      "Controller Clock Stalling", Figures 19 and 20; no dedicated
-> +      timing symbol is defined there). Kept separate from the push-pull
-> +      SCL low period to satisfy that requirement. When undefined, the
-> +      controller uses its own default.
-> +
-> +      May not be supported by all controllers.
-> +
->     mctp-controller:
->       type: boolean
->       description: |
-> @@ -67,6 +146,16 @@ required:
->     - "#address-cells"
->     - "#size-cells"
->   
-> +dependencies:
-> +  i3c-pp-scl-high-period-ns:
-> +    - i3c-pp-scl-low-period-ns
-> +  i3c-pp-scl-low-period-ns:
-> +    - i3c-pp-scl-high-period-ns
-> +  i3c-od-scl-high-period-ns:
-> +    - i3c-od-scl-low-period-ns
-> +  i3c-od-scl-low-period-ns:
-> +    - i3c-od-scl-high-period-ns
-> +
->   patternProperties:
->     "@[0-9a-f]+$":
->       type: object
->
+This series adds device tree bindings and initial device tree support
+for the Facebook Baliisland BMC platform based on the ASPEED AST2600 SoC.
+
+Signed-off-by: Peter Yin <peteryin.openbmc@gmail.com>
+
+Peter Yin (2):
+  dt-bindings: arm: aspeed: add Facebook Baliisland BMC
+  ARM: dts: aspeed: baliisland: add Facebook Baliisland BMC
+
+ .../bindings/arm/aspeed/aspeed.yaml           |    1 +
+ arch/arm/boot/dts/aspeed/Makefile             |    1 +
+ .../aspeed/aspeed-bmc-facebook-baliisland.dts | 1232 +++++++++++++++++
+ 3 files changed, 1234 insertions(+)
+ create mode 100644 arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-baliisland.dts
+
+-- 
+2.43.0
 
 
