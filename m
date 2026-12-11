@@ -2,77 +2,80 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7518606A31A
-	for <linux-aspeed@archiver.kernel.org>; Fri, 11 Dec 2026 06:52:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0856D606A680
+	for <linux-aspeed@archiver.kernel.org>; Fri, 11 Dec 2026 09:05:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=T3RM6HSU
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pjYX3DXH
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jm0ck3XWgz2yVF;
-	Fri, 11 Dec 2026 17:52:22 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2a01:4f9:3051:3f93::2"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796971942;
-	cv=none; b=jG25/73ERMrQKWz+XiAz4Xo6AKyQBaYpPAQMnrdZkTIm6JkVk187jmcP8upDBTNUOxoMCnRouJLWx94wikvc4/A4Klw12G7DmJmO385rj95ZrPTDXM0yLvvmx0ZRc6rCtblZH3KuGl4u1XixWt4Vmq4y5p+mF/KxlyVxtA6Sk2cyLaqfJEDWyjnKqd0Lcy6o1/+hLzRMV/p7HehNCw8Bo9giVPv7GLHxLxJ+K5t59t88YK5R/E06P2y9m7iSOrNgUYYNwNkp2th4A7hQxVuFmiLSvV3b1c92m3zBEO6UJ5y+XrHlxpXL+8ObYSIOHfaYwxqy12BJ53/lFpZzYMIwdA==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jm3ZY1TqFz30T9;
+	Fri, 11 Dec 2026 20:05:41 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::633"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1796973086;
+	cv=none; b=H+0P7+gzUeYrkeWtvJFDyp/NPRTdyFPQPITtRveyTN8Ag6KWQLekhoXlrlJH4Ew774EFtPwj8k7EcZ17RYBp28z7/872mRh0+DCyOU6PZ3o3bmvCQMD/x/YD914w45Rx8BUPxPhfk54T3ib5nD9WEYMn2tTHWg4Ps2sOs/dY46r1YP1NUNP+u2KjWsDtAbCq+Es8LAYBKFFP25dlnj+EFqjOe5q3b2lDXIst0Z5/Smr40U7w8UgiWbOSQZVASjuu4rxbZLs0A2Ae+l8N/T3XpImPTxBLbEWgtplBFYMbfkpkPvtpcvqmsSBFjKvEG50KKUXZjh7ZLqWfc2LSZrWX3g==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1796971942; c=relaxed/relaxed;
-	bh=DqoCnPUmDWq+1ekrEBjZniLIg8I7D0PjPAkBXBE++Xk=;
-	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To; b=RIK/S1jT9tYJaADeHg+NRClU9K+h4TEmzq2FhCz75rFZzCLd8y6iu7F/zLw36h1GueNjucqBXdQBXKAlPkzqneFfI/b3VVpYz28Np9FAIw9BXK2xfeUS68DAcF6Y2Jak0RtrDhl2IP5KKP6rgZCpwHiFHM1g2yVGHOH59FQPgzBXaoZyM/eEewsAcFY2L6rDhw7O5WMQIBKAnMH6CHrBTkit3sXF4gCpICt76cMWfRbK36XK1T4GdHEe1KZpxPbmZIOVGgWpAMGqXvEs8UZLA7UsM+qiwfsCTJyRVtxDH4X5gW97qw2sUWJoP7OA6CQj6tZ/pl6fccO3OHhj6LjIGQ==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=alien8.de; dkim=pass (4096-bit key; unprotected) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=T3RM6HSU; dkim-atps=neutral; spf=pass (client-ip=2a01:4f9:3051:3f93::2; helo=mail.alien8.de; envelope-from=bp@alien8.de; receiver=lists.ozlabs.org) smtp.mailfrom=alien8.de
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=alien8.de
+	t=1796973086; c=relaxed/relaxed;
+	bh=AHxu9FxnZ2KdY1WrFQLeEBJkLKsHGjfV4wAgkBunnSE=;
+	h=From:Date:Subject:MIME-Version:Content-Type:Message-Id:To:Cc; b=Gl8X8Lt05/iTVpZ8CBIsr+EnLC4k3hhjVObyWHzkCBI7y9wUI+ZnKzHXlv5QZyEzL8ZOieACXzDRL4ZDnh/dd/et4oDp8yXCTAikMuf375midqW0Pj5Vpmk/Gczy5VZMPDpM8lpagUTlPdFiHRrUHaBGB+g7w/2Dc4XcAvlllCjG0wCdwsQ91QylU0e7TanL9olWMkN8K3TaWjxsZsEdX5isyuovqnm5G1RRcdmzoZK9YfS1UUcxsYG4zkE7yNn1s73YfX/HpSFkPt8u91WKyqi6ZFZjKeIgRyQfEhXlq2gceyNe1p32/SaWi6uNF792FCHwxV8VJk1UJEEEE07itA==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pjYX3DXH; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::633; helo=mail-pl1-x633.google.com; envelope-from=mike.quanta.115@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (4096-bit key; unprotected) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=T3RM6HSU;
+	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pjYX3DXH;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=alien8.de (client-ip=2a01:4f9:3051:3f93::2; helo=mail.alien8.de; envelope-from=bp@alien8.de; receiver=lists.ozlabs.org)
-Received: from mail.alien8.de (mail.alien8.de [IPv6:2a01:4f9:3051:3f93::2])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2607:f8b0:4864:20::633; helo=mail-pl1-x633.google.com; envelope-from=mike.quanta.115@gmail.com; receiver=lists.ozlabs.org)
+Received: from mail-pl1-x633.google.com (mail-pl1-x633.google.com [IPv6:2607:f8b0:4864:20::633])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jm0cg4ngBz2y2f
-	for <linux-aspeed@lists.ozlabs.org>; Fri, 11 Dec 2026 17:52:18 +1100 (AEDT)
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id 1814240E0225;
-	Fri, 11 Dec 2026 06:52:13 +0000 (UTC)
-X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
-Authentication-Results: mail.alien8.de (amavisd-new); dkim=pass (4096-bit key)
-	header.d=alien8.de
-Received: from mail.alien8.de ([127.0.0.1])
-	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
-	with ESMTP id vfHEehf7MqzN; Fri, 11 Dec 2026 06:52:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
-	t=1796971929; bh=DqoCnPUmDWq+1ekrEBjZniLIg8I7D0PjPAkBXBE++Xk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=T3RM6HSUZq6PtUmy6jg0QiqyFfbb2RxEUNkNf8IBt+n/W01ahQFXm3Psr0QdMDI/4
-	 jdiBwXdduI4sup30bbWeZPGfLUztebBUHey74Q7XkPJUE5eZZTKYgIV2A6Jp/iNQTS
-	 Z0cEidesseZIDljH5gM9Q6SFpTtpjGbEe6YXw8KihdrXBTkmCtKXP+lGqE/URZA/AH
-	 ZBXtwWXhSjQ9mCLZ9WUVElzl5LnwxlrguNZc7YkeFeSHUoZ30LAed3xxag7HVDXIhm
-	 kUNYgl6wQdLFxRhnuKcWBQVuqLvKpOlrrUqcNFaUuWqIK7h9yJeOOm3BRG/lFNcj6A
-	 2t7BaJ4lPZgTcJhRFJ0eyUaz6CRYFqtlTyzNoG6jbO0J53qznDayfYKGsa/PUzFRJ9
-	 /zimnay8Mg1q5zvIT5XJ2XqJQEmsH9k5qUaOVXGn9KO+XqgZudHqllZ11IH58FN3Kq
-	 9FKXgyG+OS+mur3F9+8LWn06QeEitVW5O4Iu6BVLNxIyVtNxuwqQH8GBsWMagSxNF/
-	 meIPmx6CdHlQdziLlf/6jzkfaC0puLDIfnIul+Iz63PTGwQNxaeKIDkxyHa2UaKrre
-	 MZ5D+NwyXsXT1TroW2huHQ/kp5G7NEFyBreZqiWzL+MgtomThNS78JhLv6TpMpgR0O
-	 /or1MOoqx22+gC/2WlkMgjA8=
-Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::2b])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
-	(No client certificate requested)
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id C675540E01D2;
-	Fri, 11 Dec 2026 06:51:54 +0000 (UTC)
-Date: Thu, 10 Dec 2026 22:51:51 -0800
-From: Borislav Petkov <bp@alien8.de>
-To: Ryan Chen <ryan_chen@aspeedtech.com>
-Cc: Stefan Schaeckeler <sschaeck@cisco.com>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Joel Stanley <joel@jms.id.au>,
-	Andrew Jeffery <andrew@codeconstruct.com.au>,
-	Tony Luck <tony.luck@intel.com>,
-	Billy Tsai <billy_tsai@aspeedtech.com>, devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, linux-aspeed@lists.ozlabs.org,
-	linux-kernel@vger.kernel.org, linux-edac@vger.kernel.org
-Subject: Re: [PATCH v9 09/10] EDAC/aspeed: Add AST2700 support
-Message-ID: <20261211065151.GGaxudh9xevJw45GNX@fat_crate.local>
-References: <20261211-edac-v9-0-c8fa9101bb42@aspeedtech.com>
- <20261211-edac-v9-9-c8fa9101bb42@aspeedtech.com>
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jm12h5F0Pz2xfX
+	for <linux-aspeed@lists.ozlabs.org>; Fri, 11 Dec 2026 18:11:24 +1100 (AEDT)
+Received: by mail-pl1-x633.google.com with SMTP id d9443c01a7336-2f11330e550so3269765ad.0
+        for <linux-aspeed@lists.ozlabs.org>; Thu, 10 Dec 2026 23:11:24 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796973081; x=1797577881; darn=lists.ozlabs.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=AHxu9FxnZ2KdY1WrFQLeEBJkLKsHGjfV4wAgkBunnSE=;
+        b=pjYX3DXHGYHhmexWVcGvrj4maIDY2h8zastnPMaQeFpPQ7jNCQoIn/ALvz75K/y2FM
+         VXSohh3I3fnQJck3gJsFQBTlpGSPJmVChcaokLJN96bFUPG9fCuDXeFWU64oOnt4kwzZ
+         Qar8efjx83aLhVVxBvIsBRLyV+bVRw9KC1cPLknZNhW2HVNk5B27PD0AbsVmMIHzAL1z
+         SSUG9stS9mVP/XWetkgJFkFzBlKJqp7mgaShTVGK4e5mKMZUb7EL1GYRyyukmGmWRUCh
+         uCaYwdip/iOnQrrIxyV6QLesqz9srVu7YaZowmOI9cSEPjkaFOpIw68Zvw4P+vFM2ZDK
+         KdxA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796973081; x=1797577881;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=AHxu9FxnZ2KdY1WrFQLeEBJkLKsHGjfV4wAgkBunnSE=;
+        b=Z8t/KjLap6l1AHazu9O4vtl0loDseLjWIuWpq441kM6qkG6GdBHR934EHl8+1IWvM1
+         7y8KYprPlNaW5Fw6oW7U518bQNIKUgB832wLK88K2WJCXYP8WKMf6ThhlNmEy+s1fxTX
+         3Gqw4K31czFRQmlmyFunqmubhmwHURvbm8WvXs8xSSWiBol2SlZ6ikBggtgN+TX4BBe1
+         rzuev86UHZPWA4Ek4uskFB7HA7ODMXMFgZNWH5BJJC4y/CJD0hYlxb0qo7PCt4492fGS
+         u2rzuorsA2amB6jx+bie6y+EXOp9ViPcffNxrEwbFcNqhTx27cwpWLNh0N+YAfEGns6X
+         q4BA==
+X-Forwarded-Encrypted: i=1; AL+hErEY/3QJz9iIPA5o+eEEvlZnj/LFh5TEMMb0TRH9/IinkY8m9hrAYsVfCT6THl4VoiftVAUfS5u+9cVHyLM=@lists.ozlabs.org
+X-Gm-Message-State: AB4q+uGLEipaGJkCmlcVQhJLJr+OKIamlhK+DP1aZKMW9eEVZvyPehQ7
+	mgBRAAtSND0YNq7xLFEshurZV6FYGVC7nyoA6AMTbxs2VpFdBwc5TAwt
+X-Gm-Gg: AZFdTZfz633GXvqGKQ+QlePbicKTRF06b4+3VaCK1v9tm+RrAB/FpWU4iwQI8neNanm
+	iulsI2ELj4ycJxfyl4hYQvbWIP/Rwhj1XWyW3DkCwJSfFfh8mQPRhiCKK80Gfuoni7X8rjj8OPC
+	+IXsYtg2uLcYKybk7AS4jy3ByKfHVcvydmxNInZnOJkIyt1aKtx2jvY2kCZgaLhwk4A1TTSu5UI
+	nKsza4qEXowxYf8pw6cTZy9vCjtIwGQ4Cive+gEpnuf8kYnzUBQL99/KygVCRvk4fmBUYs4L8/u
+	i/CMjupSuqylgzt2K17rlV2CG+kEq9THe2f3iDQiigCi62Jfn7I9iEBhrJapEoYPrnRK7SFvSkS
+	JcYCPTyfAFG4qKmGl8XtGQLMPp8ztBzQBfrS4jEx/4wMQrzzPaIc1FC9E1xoLTjtABUEVyQWy8y
+	4YPJT9qUyD5Nidy+jy7JTL++q3sB4//Wrf4hWkZVFraUGuXkb7CaBmIW+nmdLSfIrJxbPWCFYnR
+	ij8DmY8jZHudWKG9LSzQ/JBlyyN5PHm5ufjRpgIYKTgYmIMi81QNCDnDQo2l2Ggjw6IYyILDUYA
+	Mux1xF5f1Wj6x6RnPeDgwSHFVzjTFVMCGpYnPqpKXVFnLciqK896U5abUrIQ8prly1aokQ==
+X-Received: by 2002:a17:902:cf0a:b0:2df:90d4:7847 with SMTP id d9443c01a7336-2f47bc637c2mr17625415ad.35.1796973081330;
+        Thu, 10 Dec 2026 23:11:21 -0800 (PST)
+Received: from [127.0.1.1] (61-220-246-151.hinet-ip.hinet.net. [61.220.246.151])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f47d990f5dsm9959485ad.36.2026.12.10.23.11.17
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 23:11:21 -0800 (PST)
+From: Mike Hsieh <mike.quanta.115@gmail.com>
+X-Google-Original-From: Mike Hsieh <mike_hsieh@quantatw.com>
+Date: Fri, 11 Dec 2026 15:12:39 +0800
+Subject: [PATCH v2] ARM: dts: aspeed: clemente: Remove nct3018y rtc node
 X-Mailing-List: linux-aspeed@lists.ozlabs.org
 List-Id: <linux-aspeed.lists.ozlabs.org>
 List-Help: <mailto:linux-aspeed+help@lists.ozlabs.org>
@@ -86,52 +89,80 @@ List-Subscribe: <mailto:linux-aspeed+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261211-edac-v9-9-c8fa9101bb42@aspeedtech.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261211-clemente-remove-rtc-v2-1-9c344714582b@quantatw.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/23MQQ7CIBCF4as0s3YMUKHoynsYF3ScWhIBpVhNm
+ t5d4sKVq5dv8f4FJs6eJzg0C2Se/eRTrFCbBmh08croL9WghDJSSYl048CxMGYOaa5TCLXujBD
+ U7skQ1Oc98+Df3+rpXD3kFLCMmd2vJWz7vzVLlGh3A+nOds70/fHxdLG48tpSCrCuH9OULASzA
+ AAA
+X-Change-ID: 20261211-clemente-remove-rtc-557600c39c6c
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Joel Stanley <joel@jms.id.au>, 
+ Andrew Jeffery <andrew@codeconstruct.com.au>, 
+ Ryan Chen <ryan_chen@aspeedtech.com>, 
+ Billy Tsai <billy_tsai@aspeedtech.com>
+Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-aspeed@lists.ozlabs.org, Cosmo Chou <cosmo.chou@quantatw.com>, 
+ Potin Lai <potin.lai@quantatw.com>, Mike Hsieh <Mike_Hsieh@quantatw.com>, 
+ Mike Hsieh <mike.quanta.115@gmail.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796973163; l=1303;
+ i=mike_hsieh@quantatw.com; s=20260522; h=from:subject:message-id;
+ bh=gji1JtQGfzrDyk+1mVGBcoWAqlkuoZQMZPG3Bmhe958=;
+ b=qTe5nNHDywOkdbLfN4JGazhoDfLkJ9SF/bNUKrbl+x93Yk+5vtVG1xkMSg6NCXfOxOAkvrrk3
+ jxpidL9voN4B2rcVneIcyRKOqPlQBLftj8Qa1ZyZkf0mq9ESb8LS+gG
+X-Developer-Key: i=mike_hsieh@quantatw.com; a=ed25519;
+ pk=DRIErV0xX0KMBlR/irAsbuN4L3egitHbC8FHruUH4HE=
 X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 11, 2026 at 11:06:21AM +0800, Ryan Chen wrote:
-> Add support for the memory controller in the Aspeed AST2700.
-> 
-> Unmask only the ECC interrupts and mask everything else, rather than
-> trust whatever mask was left set, since the driver doesn't handle the
-> other events on that line.
-> 
-> Signed-off-by: Ryan Chen <ryan_chen@aspeedtech.com>
-> ---
-> Changes in v9:
-> - Report errors through count_errors() and mark the AST2700 as having a
->   single address register.
-> - Also clear the interrupt of every error whose counter is non-zero, so
->   that an error counted after the status was read isn't reported twice,
->   as reported by Sashiko.
-> - Retest and update the log below.
-> 
-> Tested on an AST2700 by injecting a correctable error with the memory
-> controller's error injection; the failure address is above 4 GiB:
-> 
->   # mw 12c00000 1688a8a8; mw 12c00080 31
->   EDAC MC0: 1 CE on mc#0csrow#0channel#0 (csrow:0 channel:0 page:0x406043 offset:0x510 grain:16 syndrome:0x0)
-> 
-> Each injected error raised one interrupt and was reported once, and
-> the interrupt status and error counters read back as zero afterwards.
-> ---
->  drivers/edac/aspeed_edac.c | 76 ++++++++++++++++++++++++++++++++++++++++++++++
->  1 file changed, 76 insertions(+)
+From: Mike Hsieh <mike.quanta.115@gmail.com>
 
-Sashiko has a question here:
+The Clemente platform has a second source RTC chip (PCF85053A) that
+shares the same I2C address (0x6f) with the existing NCT3018Y.
 
-https://sashiko.dev/#/message/sashiko-outbox-262515%40kernel.org
+Remove the statically defined nct3018y RTC node from the device tree.
+The correct RTC driver will be dynamically detected and instantiated
+from userspace/early-init script at runtime.
 
+Signed-off-by: Mike Hsieh <mike.quanta.115@gmail.com>
+---
+Changes in v2:
+- Fix Signed-off-by to match the sender address
+- Link to v1: https://lore.kernel.org/r/20260831-clemente-remove-rtc-v1-1-84fc5787a6bb@quantatw.com
+---
+ arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-clemente.dts | 5 -----
+ 1 file changed, 5 deletions(-)
+
+diff --git a/arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-clemente.dts b/arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-clemente.dts
+index 820d39a92974..51e90a4fba0e 100644
+--- a/arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-clemente.dts
++++ b/arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-clemente.dts
+@@ -958,11 +958,6 @@ io_expander3: gpio@21 {
+ 			"",
+ 			"";
+ 	};
+-
+-	rtc@6f {
+-		compatible = "nuvoton,nct3018y";
+-		reg = <0x6f>;
+-	};
+ };
+ 
+ &i2c7 {
+
+---
+base-commit: b3b75d4f18c4fe2f2be3cb718095483d46330808
+change-id: 20261211-clemente-remove-rtc-557600c39c6c
+
+Best regards,
 -- 
-Regards/Gruss,
-    Boris.
+Mike Hsieh <mike_hsieh@quantatw.com>
 
-https://people.kernel.org/tglx/notes-about-netiquette
 
