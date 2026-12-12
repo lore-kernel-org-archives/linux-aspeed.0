@@ -1,79 +1,56 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E639606A32C
-	for <linux-aspeed@archiver.kernel.org>; Sat, 12 Dec 2026 04:24:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28F4F606A31A
+	for <linux-aspeed@archiver.kernel.org>; Sat, 12 Dec 2026 06:09:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=KbHA6wrf
+	dkim=pass (2048-bit key, unprotected) header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=gcXlaoDu
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jmYHd527Hz3bY7;
-	Sat, 12 Dec 2026 15:24:29 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2a01:4f9:3051:3f93::2"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797049469;
-	cv=none; b=N7RUdHkY3E789ILaWKs9f3Kf6Mp/U1jGaLUikmYhoAGsStpBGDNXxLQ4EOj7vAamdmoq/fIpsb2fe8jtHcz8rTit1vfozStrj01XcWxQG396eACDUv6yFkF7XO4ixWrgAp/n7LUctGRLZS+5jYJGnvOrMwvCfc/1g9RR3dNMveMfRtkf/bXAw9RWqf5gOmMjChxElBGE1hJn3OrvxsT88IG3HxZYPnDSoYkqNu0rjoaTeVqwnT05inUKJrBZnMJpqrgTFwsmrjQlZY5SIZtzS2wg5wa8D6KPPWb3U8XRApZZf49BEQtdEkH/FUXfdV4ry3YFMIWI3n4kONl6YPoTyg==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jmbck3nvPz3bY7;
+	Sat, 12 Dec 2026 17:09:26 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=203.29.241.158
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797055766;
+	cv=none; b=aAGa0MSO0fV/Z63F0YpH7uT5lCG8OP0VTwo01O4sAxZZnE4vjF6mpm/6OwGxhL7Wh/xA7fwtdQJAVJ76+GkCu7xVOJC6PfhEjpeZemYs1DxONh+DJJ2OAJTnteCV8TO5FH/wLej9MFzUV57s//4vgj30+sNpmoIQ3e3T/oiL5MoYncpi+OKxEqhCtfKfOWPNGqh1MB+5jpQQKItCPbub72KkVbd7hhEzrW0saEnggeFp/+3nwVLIzOC+lzVqG3i2Zpt9VYDgK121iynzZUdD5PJpItXnMh/Zt25W1NkG4pMooqq9WuiN96T9Geh/tArJeNJnxH9kmdhUV6idT3T3Yw==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797049469; c=relaxed/relaxed;
-	bh=so5L26jaUUtljAK6uFP/DF1DEa5mFJkMMs6gfjJw2ng=;
-	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To; b=CJN+7PPLRjEK+eUFd2+6KcwKxT7bPvZtP5Bl+zZUYClFk6n0r5f5zIqTgbc6Ucx0kQb89pklBPtc3C9d6auoEQv0AMljD9ZG0rwAXBwowFJlHqUfeWMv7Luzf3171TFf2PkbXgXtYC4eVdWZqgCp2db4LYzfZaICyWzgk73FKi23Z9n68eaGn5vqBAQZAyoIxfmuOrt9lYaYRvtRxqwv6d+fMOJsmiImdljGxok0+Y/ffxdXYzRDld4xZGhZTj3fbhUaV2D4e+hpyqdVvfsjDWJssFsQPwDsddB2eWhj9BXuOI1JP8Bk0IpN6RXCvMJhfVgrWWZK9XxdwJq74HoRUw==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=alien8.de; dkim=pass (4096-bit key; unprotected) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=KbHA6wrf; dkim-atps=neutral; spf=pass (client-ip=2a01:4f9:3051:3f93::2; helo=mail.alien8.de; envelope-from=bp@alien8.de; receiver=lists.ozlabs.org) smtp.mailfrom=alien8.de
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=alien8.de
+	t=1797055766; c=relaxed/relaxed;
+	bh=ZnXU4JDiXrWq9EtT52DJKEsoUYnIUWXfWEEXZ8H9xDs=;
+	h=Message-ID:Subject:From:To:Cc:Date:Content-Type:MIME-Version; b=aFF41GC2XPYSzTclVJM0/PIByam1U49e8aJbvG7MXFs0EuMQa8btcPI4YyQT7sAWlzhn8ajQNXi+OflINwOZX1PWDkEZcEvZFQ+A8x09JAMfu13m6P2OlpSRzwzchSVr3MrguWn2GY7ewPK4ueDjwTvoXCDf/WPdA/zHfcJqSmVhkSO3Fgy+AmqnI/+23LQ5KCtL1P6TyLXhHSaBSifkuRq8g4fE1COxVQpIZW6Z+V00d266q7ZozLAFu9q9t4Tjx17xDoevIPzkecdDVnqRhxyJPOD0btHZ3/BlDIgDunAm0bmbtlwLnkbFpAoH24O+scxExdqWVbONp6TWX9rm4w==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=codeconstruct.com.au; dkim=pass (2048-bit key; unprotected) header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=gcXlaoDu; dkim-atps=neutral; spf=pass (client-ip=203.29.241.158; helo=codeconstruct.com.au; envelope-from=andrew@codeconstruct.com.au; receiver=lists.ozlabs.org) smtp.mailfrom=codeconstruct.com.au
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=codeconstruct.com.au
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (4096-bit key; unprotected) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=KbHA6wrf;
+	dkim=pass (2048-bit key; unprotected) header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=gcXlaoDu;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=alien8.de (client-ip=2a01:4f9:3051:3f93::2; helo=mail.alien8.de; envelope-from=bp@alien8.de; receiver=lists.ozlabs.org)
-Received: from mail.alien8.de (mail.alien8.de [IPv6:2a01:4f9:3051:3f93::2])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=codeconstruct.com.au (client-ip=203.29.241.158; helo=codeconstruct.com.au; envelope-from=andrew@codeconstruct.com.au; receiver=lists.ozlabs.org)
+Received: from codeconstruct.com.au (pi.codeconstruct.com.au [203.29.241.158])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jmYHc5q8Bz3bTR
-	for <linux-aspeed@lists.ozlabs.org>; Sat, 12 Dec 2026 15:24:28 +1100 (AEDT)
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id 6194440E0225;
-	Sat, 12 Dec 2026 04:24:16 +0000 (UTC)
-X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
-Authentication-Results: mail.alien8.de (amavisd-new); dkim=pass (4096-bit key)
-	header.d=alien8.de
-Received: from mail.alien8.de ([127.0.0.1])
-	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
-	with ESMTP id I_CKRSeyeSzX; Sat, 12 Dec 2026 04:24:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
-	t=1797049452; bh=so5L26jaUUtljAK6uFP/DF1DEa5mFJkMMs6gfjJw2ng=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=KbHA6wrfZfi0mSaDEuo/PpjWwMveiEln3x+AXblqL7RCIvepoYNQsF73m9I+nqGF8
-	 yfCLAhtIDF/qOgyHatdxQh/rG0xEpDj4W6Rx60vdIey5CiiLoVRRC4Oq2EUhkUgi3O
-	 1V/xHE+nHdtEjW59K0Q1BgJn3kcoONeYkf8vmUKGktp3VPSeAQzFAfEjyPSi4FH9OT
-	 qpDxTDMezLl2M06qaU/cHOf5eFNk/XdXF30ojVKLz/elCXE0JPJpi3yDLNXMphaRU2
-	 TdGOABFeWiIjRoZhw7C0wTvfsri2uWJAn2RVdD6ZmsOwjhaAWL8iWk9gmCtcwZILYL
-	 owd+tIbA2P6JwKFMIPImqDFgIDb5CzgDlDFTCYVGTqoDS/3qjWF4pRiZG9kUlcH46t
-	 7Rj1Xp/n7AOyEiR8XlZNC21S4+nKWPoqUqcBBxPCPny50/pATo6XL32DfQ+Ch33ny6
-	 mdICNi3fHLhRlMILGnY56W3WXwSWffLYG2zF2H8WXp3TUsES1kNQbDwd6sJSDd9YmK
-	 dKxzaUDMJ1O3hVPwpVbXHHP0f3GdZpGq72+yk8NAt34I9YBr5Bj1F2cY5Vkiy1VyGC
-	 T07L7eUhGrzdnmhb89FXwdBVg+Wvc+yUKMJopTdhERAtK8UDi+5GT/MHedh0KvzBX6
-	 sZ8x+Hqvu+VUfXqlGb67Ilpg=
-Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::1b])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
-	(No client certificate requested)
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id DF88D40E00DC;
-	Sat, 12 Dec 2026 04:23:57 +0000 (UTC)
-Date: Fri, 11 Dec 2026 20:23:54 -0800
-From: Borislav Petkov <bp@alien8.de>
-To: Ryan Chen <ryan_chen@aspeedtech.com>
-Cc: Stefan Schaeckeler <sschaeck@cisco.com>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Joel Stanley <joel@jms.id.au>,
-	Andrew Jeffery <andrew@codeconstruct.com.au>,
-	Tony Luck <tony.luck@intel.com>,
-	Billy Tsai <billy_tsai@aspeedtech.com>, devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, linux-aspeed@lists.ozlabs.org,
-	linux-kernel@vger.kernel.org, linux-edac@vger.kernel.org
-Subject: Re: [PATCH v9 09/10] EDAC/aspeed: Add AST2700 support
-Message-ID: <20261212042354.GFaxzMWjErptOmzAZx@fat_crate.local>
-References: <20261211-edac-v9-0-c8fa9101bb42@aspeedtech.com>
- <20261211-edac-v9-9-c8fa9101bb42@aspeedtech.com>
- <20261211065151.GGaxudh9xevJw45GNX@fat_crate.local>
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jmbch5GLMz2ySk
+	for <linux-aspeed@lists.ozlabs.org>; Sat, 12 Dec 2026 17:09:24 +1100 (AEDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=codeconstruct.com.au; s=2022a; t=1797055762;
+	bh=ZnXU4JDiXrWq9EtT52DJKEsoUYnIUWXfWEEXZ8H9xDs=;
+	h=Subject:From:To:Cc:Date;
+	b=gcXlaoDuz+hqZUneWqh4SwlH7mEPhIXza5ZD466S0MAfDxya+maFm8uG+g3qhq8Ac
+	 2sIuI1cv5HowvmrfIPXHz7pggxIpqQ6jMYj6QmP4RoV5O8+vuieSfvBYdjP4p8jtqZ
+	 a4LdfsdBSjYPwwHcI4oXdV3raGcP4IB3YLyNenjmhCRFkdEI/jlxRkYT0g5dhc1Bt3
+	 HzkFtyWnbGXOOc/qsyT5NXT5y6ASBLkOvl/ohthH0IB1i7e3DnG0UuMBDfJs/3hF9f
+	 3X6MbR+Y39G2X0HuzHxRCrInpIBsA3afA45Y7Sakym5/QF2aaVc+M9IZVML4LP09G8
+	 SK2lxE2JuGybA==
+Received: from [192.168.68.117] (unknown [180.150.112.139])
+	by mail.codeconstruct.com.au (Postfix) with ESMTPSA id 856DA60866;
+	Sat, 12 Dec 2026 14:09:20 +0800 (AWST)
+Message-ID: <e82fd43655a30b4136d5513bf93c1e475207fad8.camel@codeconstruct.com.au>
+Subject: [GIT PULL] aspeed: First batch of arm devicetree changes for v7.5
+From: Andrew Jeffery <andrew@codeconstruct.com.au>
+To: soc@lists.linux.dev
+Cc: linux-arm-kernel@lists.infradead.org, linux-aspeed@lists.ozlabs.org, 
+	linux-kernel@vger.kernel.org, Joel Stanley <joel@jms.id.au>
+Date: Sat, 12 Dec 2026 16:39:18 +1030
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-0+deb13u1 
 X-Mailing-List: linux-aspeed@lists.ozlabs.org
 List-Id: <linux-aspeed.lists.ozlabs.org>
 List-Help: <mailto:linux-aspeed+help@lists.ozlabs.org>
@@ -87,57 +64,213 @@ List-Subscribe: <mailto:linux-aspeed+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261211065151.GGaxudh9xevJw45GNX@fat_crate.local>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-21.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	INCLUDES_PULL_REQUEST,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_PASS,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 10, 2026 at 10:51:51PM -0800, Borislav Petkov wrote:
-> On Fri, Dec 11, 2026 at 11:06:21AM +0800, Ryan Chen wrote:
-> > Add support for the memory controller in the Aspeed AST2700.
-> > 
-> > Unmask only the ECC interrupts and mask everything else, rather than
-> > trust whatever mask was left set, since the driver doesn't handle the
-> > other events on that line.
-> > 
-> > Signed-off-by: Ryan Chen <ryan_chen@aspeedtech.com>
-> > ---
-> > Changes in v9:
-> > - Report errors through count_errors() and mark the AST2700 as having a
-> >   single address register.
-> > - Also clear the interrupt of every error whose counter is non-zero, so
-> >   that an error counted after the status was read isn't reported twice,
-> >   as reported by Sashiko.
-> > - Retest and update the log below.
-> > 
-> > Tested on an AST2700 by injecting a correctable error with the memory
-> > controller's error injection; the failure address is above 4 GiB:
-> > 
-> >   # mw 12c00000 1688a8a8; mw 12c00080 31
-> >   EDAC MC0: 1 CE on mc#0csrow#0channel#0 (csrow:0 channel:0 page:0x406043 offset:0x510 grain:16 syndrome:0x0)
-> > 
-> > Each injected error raised one interrupt and was reported once, and
-> > the interrupt status and error counters read back as zero afterwards.
-> > ---
-> >  drivers/edac/aspeed_edac.c | 76 ++++++++++++++++++++++++++++++++++++++++++++++
-> >  1 file changed, 76 insertions(+)
-> 
-> Sashiko has a question here:
-> 
-> https://sashiko.dev/#/message/sashiko-outbox-262515%40kernel.org
+Hello SoC maintainers,
 
-In any case, all but this one enabling AST2700, queued.
+A bit of activity on the ASPEED front this time around, having not had
+much time to dedicate to merging patches last cycle.
 
-Thx.
+Please pull!
 
--- 
-Regards/Gruss,
-    Boris.
+Andrew
 
-https://people.kernel.org/tglx/notes-about-netiquette
+The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4=
+:
+
+  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
+
+are available in the Git repository at:
+
+  https://git.kernel.org/pub/scm/linux/kernel/git/bmc/linux.git tags/aspeed=
+-7.5-devicetree-0
+
+for you to fetch changes up to 5b5aef54019395591f2dd98b2fd60c947b8840b1:
+
+  ARM: dts: aspeed: g6: Add missing uart nodes (2026-12-10 10:54:02 +1030)
+
+----------------------------------------------------------------
+aspeed: First batch of ARM devicetree for v7.5
+
+Significant changes:
+
+- Migrate SPI NOR nodes out of aspeed-g6.dtsi
+
+  Historically the flash nodes were declared in the DTSI as a matter of
+  convenience. However, that was not a choice of reasonable modelling. Most
+  platforms overrode properties in the flash nodes, so Jacky pushed the
+  remaining properties into the platform devicetrees and removed the flash =
+nodes
+  from the DTSI.
+
+New platforms:
+
+- NVIDIA MGX Vera C2 BMC
+
+  NVIDIA MGX Vera C2 is a dual-socket, air-cooled 2U server reference platf=
+orm
+  based on NVIDIA Vera CPUs.
+
+  - https://www.nvidia.com/en-us/data-center/products/mgx/
+  - https://www.nvidia.com/en-us/data-center/vera-cpu/
+
+- Intel JNCRP BMC
+
+  JNCRP is an Intel x86 server platform with Intel Xeon host processors. It=
+s BMC
+  is an AST2600-based platform management controller on the platform's DC-S=
+CM,
+  providing out-of-band management of the host through KCS, network and MCT=
+P
+  over I3C.
+
+- Intel AVCRP BMC
+
+  AVCRP is an Intel x86 server platform based on Granite Rapids processors.=
+ Its
+  BMC is an AST2600-based RunBMC module on the platform's DC-SCM. RunBMC wa=
+s
+  chosen to enable a broader BMC ecosystem and implementation flexibility.
+
+- ASRock X470D4U BMC
+
+  The ASRock Rack X470D4U X470D4U is a single-socket X470-based microATX
+  motherboard for Ryzen processors with an AST2500 BMC and either 32MB or 6=
+4MB
+  SPI flash.
+
+- Meta Ventura2 BMC
+
+  Ventura2 is a Rack Management Controller. It is a modular device designed=
+ to
+  manage liquid cooling systems and monitor hardware states within an IT ra=
+ck.
+  The system uses an AST2600 BMC for management.
+
+Updated platforms:
+
+- AMD:
+  - Anacapa: Drop an EEPROM, add fan and I2C MCTP controllers
+
+- ASRock:
+  - X570D4U: Fix temp sensor, fan tachs, NVMEM cells, GPIO line names
+
+- ASPEED:
+  - AST2600: Add missing UART nodes
+
+- Meta:
+  - Yosemite4: Remove Floating Falls nodes
+  - Ventura2: Add ADCs, GPIO names
+  - Bletchley: Tidy style, add second-source LED and RTC controllers
+
+----------------------------------------------------------------
+Carl Lee (2):
+      ARM: dts: aspeed: anacapa: Remove unused EEPROM
+      ARM: dts: aspeed: anacapa: Add NCT7363 fan controllers
+
+Cosmo Chou (4):
+      ARM: dts: aspeed: bletchley: Sort i2c device nodes by address
+      ARM: dts: aspeed: bletchley: Fix style warnings
+      ARM: dts: aspeed: bletchley: Add second source PCA9532 LED controller=
+s
+      ARM: dts: aspeed: bletchley: Add second source ISL1208 RTC
+
+Dawid Glazik (3):
+      dt-bindings: arm: aspeed: Add Intel AVCRP and JNCRP boards
+      ARM: dts: aspeed: Add Intel AVCRP BMC
+      ARM: dts: aspeed: Add Intel JNCRP BMC
+
+Dirk Chen (1):
+      ARM: dts: aspeed: anacapa: Add MCTP I2C controller node
+
+Jacky Huang (10):
+      dt-bindings: arm: aspeed: Add NVIDIA MGX Vera C2 BMC
+      ARM: dts: aspeed: Add NVIDIA MGX Vera C2 BMC
+      ARM: dts: aspeed: facebook: Declare SPI NOR flashes on boards
+      ARM: dts: aspeed: ibm: Declare SPI NOR flashes on boards
+      ARM: dts: aspeed: nvidia: Declare SPI NOR flashes on boards
+      ARM: dts: aspeed: ampere: Declare SPI NOR flashes on boards
+      ARM: dts: aspeed: asus: Declare SPI NOR flashes on boards
+      ARM: dts: aspeed: inventec: Declare SPI NOR flashes on boards
+      ARM: dts: aspeed: Declare SPI NOR flashes on remaining boards
+      ARM: dts: aspeed: g6: Remove board-level flash stubs
+
+Jammy Huang (1):
+      ARM: dts: aspeed: g6: Add missing uart nodes
+
+Kyle Hsieh (6):
+      dt-bindings: arm: aspeed: Add Meta ventura2 board
+      ARM: dts: aspeed: ventura2: Add Meta ventura2 BMC
+      ARM: dts: aspeed: ventura2: Add LTC2305 ADCs
+      ARM: dts: aspeed: ventura2: Name the COMe presence GPIO
+      ARM: dts: aspeed: ventura2: Name the USB-UART bridge reset GPIOs
+      ARM: dts: aspeed: ventura2: Name the 88E1512 PHY reset GPIO
+
+Renze Nicolai (4):
+      ARM: dts: aspeed: x570d4u: Remove w83773g temperature sensor
+      ARM: dts: aspeed: x570d4u: Fix fan tach channel assignments
+      ARM: dts: aspeed: x570d4u: Give unique names to MAC address nvmem cel=
+ls
+      ARM: dts: aspeed: x570d4u: Add some GPIO line names
+
+Sean He (1):
+      ARM: dts: aspeed: yosemite4: Remove Floating Falls board nodes
+
+Tan Siewert (2):
+      dt-bindings: arm: aspeed: Add ASRock X470D4U BMC
+      ARM: dts: aspeed: Add ASRock X470D4U BMC
+
+ .../devicetree/bindings/arm/aspeed/aspeed.yaml     |    6 +
+ arch/arm/boot/dts/aspeed/Makefile                  |    6 +
+ arch/arm/boot/dts/aspeed/aspeed-ast2600-evb.dts    |    4 +
+ .../dts/aspeed/aspeed-bmc-ampere-mtjefferson.dts   |    9 +
+ .../dts/aspeed/aspeed-bmc-ampere-mtmitchell.dts    |    9 +
+ .../aspeed/aspeed-bmc-asrock-x470d4u-data64.dts    |   15 +
+ .../boot/dts/aspeed/aspeed-bmc-asrock-x470d4u.dts  |  381 +++
+ .../boot/dts/aspeed/aspeed-bmc-asrock-x570d4u.dts  |   25 +-
+ .../aspeed/aspeed-bmc-asus-kommando-ipmi-card.dts  |    3 +
+ arch/arm/boot/dts/aspeed/aspeed-bmc-asus-x4tf.dts  |    6 +
+ .../dts/aspeed/aspeed-bmc-facebook-anacapa.dts     |  107 +-
+ .../dts/aspeed/aspeed-bmc-facebook-bletchley.dts   | 1616 +++++++----
+ .../dts/aspeed/aspeed-bmc-facebook-catalina.dts    |    6 +
+ .../dts/aspeed/aspeed-bmc-facebook-clemente.dts    |    6 +
+ .../dts/aspeed/aspeed-bmc-facebook-greatlakes.dts  |    4 +
+ .../boot/dts/aspeed/aspeed-bmc-facebook-harma.dts  |    8 +
+ .../dts/aspeed/aspeed-bmc-facebook-minerva.dts     |    6 +
+ .../dts/aspeed/aspeed-bmc-facebook-rainiera6.dts   |    8 +
+ .../dts/aspeed/aspeed-bmc-facebook-sanmiguel.dts   |    6 +
+ .../aspeed/aspeed-bmc-facebook-santabarbara.dts    |    8 +
+ .../dts/aspeed/aspeed-bmc-facebook-ventura2.dts    | 2928 ++++++++++++++++=
+++++
+ .../dts/aspeed/aspeed-bmc-facebook-yosemite4.dts   |  100 +-
+ .../dts/aspeed/aspeed-bmc-facebook-yosemite5.dts   |    8 +
+ arch/arm/boot/dts/aspeed/aspeed-bmc-ibm-sbp1.dts   |    6 +
+ .../arm/boot/dts/aspeed/aspeed-bmc-intel-avcrp.dts |  328 +++
+ .../arm/boot/dts/aspeed/aspeed-bmc-intel-jncrp.dts |  295 ++
+ .../dts/aspeed/aspeed-bmc-inventec-starscream.dts  |    6 +
+ .../aspeed/aspeed-bmc-inventec-transformers.dts    |    6 +
+ .../dts/aspeed/aspeed-bmc-nvidia-gb200nvl-bmc.dts  |    5 +
+ .../boot/dts/aspeed/aspeed-bmc-nvidia-msx4-bmc.dts |    5 +
+ .../dts/aspeed/aspeed-bmc-nvidia-vr-c2-bmc.dts     | 1266 +++++++++
+ arch/arm/boot/dts/aspeed/aspeed-bmc-opp-tacoma.dts |    9 +
+ .../boot/dts/aspeed/aspeed-bmc-qcom-dc-scm-v1.dts  |    9 +
+ arch/arm/boot/dts/aspeed/aspeed-bmc-quanta-s6q.dts |    6 +
+ .../dts/aspeed/aspeed-bmc-ufispace-ncplite.dts     |    6 +
+ arch/arm/boot/dts/aspeed/aspeed-g6.dtsi            |  112 +-
+ .../dts/aspeed/ast2600-facebook-netbmc-common.dtsi |    8 +
+ 37 files changed, 6610 insertions(+), 732 deletions(-)
+ create mode 100644 arch/arm/boot/dts/aspeed/aspeed-bmc-asrock-x470d4u-data=
+64.dts
+ create mode 100644 arch/arm/boot/dts/aspeed/aspeed-bmc-asrock-x470d4u.dts
+ create mode 100644 arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-ventura2.d=
+ts
+ create mode 100644 arch/arm/boot/dts/aspeed/aspeed-bmc-intel-avcrp.dts
+ create mode 100644 arch/arm/boot/dts/aspeed/aspeed-bmc-intel-jncrp.dts
+ create mode 100644 arch/arm/boot/dts/aspeed/aspeed-bmc-nvidia-vr-c2-bmc.dt=
+s
 
