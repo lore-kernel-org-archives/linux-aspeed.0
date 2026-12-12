@@ -1,53 +1,53 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28F4F606A31A
-	for <linux-aspeed@archiver.kernel.org>; Sat, 12 Dec 2026 06:09:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F321C606A31A
+	for <linux-aspeed@archiver.kernel.org>; Sat, 12 Dec 2026 06:38:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=gcXlaoDu
+	dkim=pass (2048-bit key) header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=I0Jy1vdm
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jmbck3nvPz3bY7;
-	Sat, 12 Dec 2026 17:09:26 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jmcG31xGCz3bY7;
+	Sat, 12 Dec 2026 17:38:19 +1100 (AEDT)
 Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=203.29.241.158
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797055766;
-	cv=none; b=aAGa0MSO0fV/Z63F0YpH7uT5lCG8OP0VTwo01O4sAxZZnE4vjF6mpm/6OwGxhL7Wh/xA7fwtdQJAVJ76+GkCu7xVOJC6PfhEjpeZemYs1DxONh+DJJ2OAJTnteCV8TO5FH/wLej9MFzUV57s//4vgj30+sNpmoIQ3e3T/oiL5MoYncpi+OKxEqhCtfKfOWPNGqh1MB+5jpQQKItCPbub72KkVbd7hhEzrW0saEnggeFp/+3nwVLIzOC+lzVqG3i2Zpt9VYDgK121iynzZUdD5PJpItXnMh/Zt25W1NkG4pMooqq9WuiN96T9Geh/tArJeNJnxH9kmdhUV6idT3T3Yw==
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797057499;
+	cv=none; b=T3N/n7cbXfBbHvS192BVon63P4JCjQ+qFeEkXzfODgN4XK45yWQcR69BqpHYN97/BsO4qbSHwVsQLNZJ2w0nUYOcSwWn/1x7eW4GJFfFpJz0PIUEPrlRqhKEpj3P7+BjYik7e248Gt3RTZKNZWG1939zl9wQxZVcJcAFmk5fFsyvI+p5lv8JqwYWrIA/ji6CkVhPV/ykU0MjcodcMq3xae8YmJLF2n6/eqksh/CjqukH98qgA+quw9Gg10I5XIJUhxnUCyvhaeYgRYDs5AtQSgNwpvLxdkGct5DXcMueB529DpzmFLEApkor18apsise9mQ9DNgx/FNzIOPOSm3GMQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797055766; c=relaxed/relaxed;
-	bh=ZnXU4JDiXrWq9EtT52DJKEsoUYnIUWXfWEEXZ8H9xDs=;
-	h=Message-ID:Subject:From:To:Cc:Date:Content-Type:MIME-Version; b=aFF41GC2XPYSzTclVJM0/PIByam1U49e8aJbvG7MXFs0EuMQa8btcPI4YyQT7sAWlzhn8ajQNXi+OflINwOZX1PWDkEZcEvZFQ+A8x09JAMfu13m6P2OlpSRzwzchSVr3MrguWn2GY7ewPK4ueDjwTvoXCDf/WPdA/zHfcJqSmVhkSO3Fgy+AmqnI/+23LQ5KCtL1P6TyLXhHSaBSifkuRq8g4fE1COxVQpIZW6Z+V00d266q7ZozLAFu9q9t4Tjx17xDoevIPzkecdDVnqRhxyJPOD0btHZ3/BlDIgDunAm0bmbtlwLnkbFpAoH24O+scxExdqWVbONp6TWX9rm4w==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=codeconstruct.com.au; dkim=pass (2048-bit key; unprotected) header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=gcXlaoDu; dkim-atps=neutral; spf=pass (client-ip=203.29.241.158; helo=codeconstruct.com.au; envelope-from=andrew@codeconstruct.com.au; receiver=lists.ozlabs.org) smtp.mailfrom=codeconstruct.com.au
+	t=1797057499; c=relaxed/relaxed;
+	bh=RrscvMjy8YndOeEcdCZVae2MKURrneA5H3IY8RQ2XNs=;
+	h=Message-ID:Subject:From:To:Cc:Date:Content-Type:MIME-Version; b=WywbypEKR3C7tdPYqN5Y0P9jviuIpcoQOCftya9eXM9SeKbu7e6Axpt4dy7ggI7o9Kd0iOxIR2rl3Fr77lIqD3N6b5gCsBJlyMNOWM347ZiAxY6AuBQIvZeJ3Vi4Kata/d378oxVMFoqFTS6uv7v+vErO39kOoV90B1cNPHStGplafZjMzgBOz2qiWQagccchuQgXmEwmUGjF9BCIj+Y3/Eb+zB0+4JcYnb9mgbGKQpivckMO++ZXJDD7YVg5TQoSwPVp+duEa523MG7iKw74xLD5B49hbCWJoAWSqDe93zIqLZN3tg5ztE8Pfm7uN/nlUwBZ/QMfD6m+oJbSqO7kA==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=codeconstruct.com.au; dkim=pass (2048-bit key; unprotected) header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=I0Jy1vdm; dkim-atps=neutral; spf=pass (client-ip=203.29.241.158; helo=codeconstruct.com.au; envelope-from=andrew@codeconstruct.com.au; receiver=lists.ozlabs.org) smtp.mailfrom=codeconstruct.com.au
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=codeconstruct.com.au
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=gcXlaoDu;
+	dkim=pass (2048-bit key; unprotected) header.d=codeconstruct.com.au header.i=@codeconstruct.com.au header.a=rsa-sha256 header.s=2022a header.b=I0Jy1vdm;
 	dkim-atps=neutral
 Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=codeconstruct.com.au (client-ip=203.29.241.158; helo=codeconstruct.com.au; envelope-from=andrew@codeconstruct.com.au; receiver=lists.ozlabs.org)
 Received: from codeconstruct.com.au (pi.codeconstruct.com.au [203.29.241.158])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	 key-exchange x25519)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jmbch5GLMz2ySk
-	for <linux-aspeed@lists.ozlabs.org>; Sat, 12 Dec 2026 17:09:24 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jmcG218Jnz30WF
+	for <linux-aspeed@lists.ozlabs.org>; Sat, 12 Dec 2026 17:38:18 +1100 (AEDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=codeconstruct.com.au; s=2022a; t=1797055762;
-	bh=ZnXU4JDiXrWq9EtT52DJKEsoUYnIUWXfWEEXZ8H9xDs=;
+	d=codeconstruct.com.au; s=2022a; t=1797057497;
+	bh=RrscvMjy8YndOeEcdCZVae2MKURrneA5H3IY8RQ2XNs=;
 	h=Subject:From:To:Cc:Date;
-	b=gcXlaoDuz+hqZUneWqh4SwlH7mEPhIXza5ZD466S0MAfDxya+maFm8uG+g3qhq8Ac
-	 2sIuI1cv5HowvmrfIPXHz7pggxIpqQ6jMYj6QmP4RoV5O8+vuieSfvBYdjP4p8jtqZ
-	 a4LdfsdBSjYPwwHcI4oXdV3raGcP4IB3YLyNenjmhCRFkdEI/jlxRkYT0g5dhc1Bt3
-	 HzkFtyWnbGXOOc/qsyT5NXT5y6ASBLkOvl/ohthH0IB1i7e3DnG0UuMBDfJs/3hF9f
-	 3X6MbR+Y39G2X0HuzHxRCrInpIBsA3afA45Y7Sakym5/QF2aaVc+M9IZVML4LP09G8
-	 SK2lxE2JuGybA==
+	b=I0Jy1vdmKOmLQ+NZ/Qu5t2wbDnVeBBknNNLQe/LrNLAKVk5qtg6mZqN7t90zzmISj
+	 1YdamkUc2rez62JwN2nds6zAu78a1wq4TZZbEhRdZB/RV8KaZ2zZiDEc/1k5B2Aqc8
+	 fQ93bwelhRL121Fa352UtkJk9V9X0KvqmvJnkXu/GuqUSMHD3lCafNN9ANBTdeMx37
+	 b45iR24cbC/POc73azBvkgYutODHVRAmnRMQhbBS3a4bvRAi8O4H7TN8U+opP4FZ1v
+	 nBbj5vqOwUcnmHEqKaw9Bve9mIXgsp8DjQuM4o5MHhO8Vz0BqKNTbwkXX6wagnOzgS
+	 LxnEkTrBgVBZQ==
 Received: from [192.168.68.117] (unknown [180.150.112.139])
-	by mail.codeconstruct.com.au (Postfix) with ESMTPSA id 856DA60866;
-	Sat, 12 Dec 2026 14:09:20 +0800 (AWST)
-Message-ID: <e82fd43655a30b4136d5513bf93c1e475207fad8.camel@codeconstruct.com.au>
-Subject: [GIT PULL] aspeed: First batch of arm devicetree changes for v7.5
+	by mail.codeconstruct.com.au (Postfix) with ESMTPSA id 4383B60866;
+	Sat, 12 Dec 2026 14:38:17 +0800 (AWST)
+Message-ID: <16cef29f19d4844fa4817c7c05405a7b19fd34a6.camel@codeconstruct.com.au>
+Subject: [GIT PULL] aspeed: First batch of arm64 devicetree changes for v7.5
 From: Andrew Jeffery <andrew@codeconstruct.com.au>
-To: soc@lists.linux.dev
+To: soc <soc@lists.linux.dev>
 Cc: linux-arm-kernel@lists.infradead.org, linux-aspeed@lists.ozlabs.org, 
 	linux-kernel@vger.kernel.org, Joel Stanley <joel@jms.id.au>
-Date: Sat, 12 Dec 2026 16:39:18 +1030
+Date: Sat, 12 Dec 2026 17:08:16 +1030
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 User-Agent: Evolution 3.56.2-0+deb13u1 
@@ -73,8 +73,10 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Hello SoC maintainers,
 
-A bit of activity on the ASPEED front this time around, having not had
-much time to dedicate to merging patches last cycle.
+A couple of updates for the AST2700 here, chiefly the EVB flash layout
+change to accommodate larger kernel FIT images. As discussed below, I
+feel this is less drastic than it might otherwise be as it's only the
+EVB that's affected, and better to tackle it sooner than later.
 
 Please pull!
 
@@ -88,189 +90,52 @@ The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4=
 are available in the Git repository at:
 
   https://git.kernel.org/pub/scm/linux/kernel/git/bmc/linux.git tags/aspeed=
--7.5-devicetree-0
+-arm64-7.5-devicetree-0
 
-for you to fetch changes up to 5b5aef54019395591f2dd98b2fd60c947b8840b1:
+for you to fetch changes up to 5a0befde4391369359c16ea3884d55b801ff4179:
 
-  ARM: dts: aspeed: g6: Add missing uart nodes (2026-12-10 10:54:02 +1030)
+  arm64: dts: aspeed: Enlarge AST2700 EVB kernel partition to 12 MiB (2026-=
+12-10 09:39:51 +1030)
 
 ----------------------------------------------------------------
-aspeed: First batch of ARM devicetree for v7.5
+aspeed: First batch of arm64 devicetree changes for v7.5
 
 Significant changes:
 
-- Migrate SPI NOR nodes out of aspeed-g6.dtsi
+- Enlarge AST2700 EVB kernel partition to 12 MiB
 
-  Historically the flash nodes were declared in the DTSI as a matter of
-  convenience. However, that was not a choice of reasonable modelling. Most
-  platforms overrode properties in the flash nodes, so Jacky pushed the
-  remaining properties into the platform devicetrees and removed the flash =
-nodes
-  from the DTSI.
+  The 128 MiB flash layout of the AST2700 EVB reserves 9 MiB for the kernel
+  FIT image, which is no longer enough. With the LZMA-compressed kernel and
+  ast2700-evb.dtb built from mainline at v7.4-rc1-132-g05441d697f7f using
+  aspeed_g7_defconfig from ASPEED's SDK [1], and the phosphor initramfs fro=
+m
+  ASPEED's OpenBMC SDK, the FIT ranges from 10.8 KiB under 9 MiB to 69.1 Ki=
+B
+  over it across GCC 13.2, 14.2, 15.3 and 16.2.
 
-New platforms:
+  [1]: https://github.com/AspeedTech-BMC/linux/blob/76457d3afe2bd4022ca82dd=
+9eb8fc48b84f0e9ab/arch/arm64/configs/aspeed_g7_defconfig
 
-- NVIDIA MGX Vera C2 BMC
-
-  NVIDIA MGX Vera C2 is a dual-socket, air-cooled 2U server reference platf=
-orm
-  based on NVIDIA Vera CPUs.
-
-  - https://www.nvidia.com/en-us/data-center/products/mgx/
-  - https://www.nvidia.com/en-us/data-center/vera-cpu/
-
-- Intel JNCRP BMC
-
-  JNCRP is an Intel x86 server platform with Intel Xeon host processors. It=
-s BMC
-  is an AST2600-based platform management controller on the platform's DC-S=
-CM,
-  providing out-of-band management of the host through KCS, network and MCT=
-P
-  over I3C.
-
-- Intel AVCRP BMC
-
-  AVCRP is an Intel x86 server platform based on Granite Rapids processors.=
- Its
-  BMC is an AST2600-based RunBMC module on the platform's DC-SCM. RunBMC wa=
-s
-  chosen to enable a broader BMC ecosystem and implementation flexibility.
-
-- ASRock X470D4U BMC
-
-  The ASRock Rack X470D4U X470D4U is a single-socket X470-based microATX
-  motherboard for Ryzen processors with an AST2500 BMC and either 32MB or 6=
-4MB
-  SPI flash.
-
-- Meta Ventura2 BMC
-
-  Ventura2 is a Rack Management Controller. It is a modular device designed=
- to
-  manage liquid cooling systems and monitor hardware states within an IT ra=
-ck.
-  The system uses an AST2600 BMC for management.
+  The fact that it's the EVB is a mitigating circumstance for the breaking
+  change.
 
 Updated platforms:
 
-- AMD:
-  - Anacapa: Drop an EEPROM, add fan and I2C MCTP controllers
-
-- ASRock:
-  - X570D4U: Fix temp sensor, fan tachs, NVMEM cells, GPIO line names
-
-- ASPEED:
-  - AST2600: Add missing UART nodes
-
-- Meta:
-  - Yosemite4: Remove Floating Falls nodes
-  - Ventura2: Add ADCs, GPIO names
-  - Bletchley: Tidy style, add second-source LED and RTC controllers
+- AST2700: Add reserved memory regions, fix ADC trimming by specifying sysc=
+ons
 
 ----------------------------------------------------------------
-Carl Lee (2):
-      ARM: dts: aspeed: anacapa: Remove unused EEPROM
-      ARM: dts: aspeed: anacapa: Add NCT7363 fan controllers
+Billy Tsai (2):
+      arm64: dts: aspeed: ast2700-evb: Reserve coprocessor, IPC and VBIOS m=
+emory
+      arm64: dts: aspeed: Add syscon phandle to AST2700 ADC nodes
 
-Cosmo Chou (4):
-      ARM: dts: aspeed: bletchley: Sort i2c device nodes by address
-      ARM: dts: aspeed: bletchley: Fix style warnings
-      ARM: dts: aspeed: bletchley: Add second source PCA9532 LED controller=
-s
-      ARM: dts: aspeed: bletchley: Add second source ISL1208 RTC
+Chin-Ting Kuo (1):
+      arm64: dts: aspeed: Enlarge AST2700 EVB kernel partition to 12 MiB
 
-Dawid Glazik (3):
-      dt-bindings: arm: aspeed: Add Intel AVCRP and JNCRP boards
-      ARM: dts: aspeed: Add Intel AVCRP BMC
-      ARM: dts: aspeed: Add Intel JNCRP BMC
-
-Dirk Chen (1):
-      ARM: dts: aspeed: anacapa: Add MCTP I2C controller node
-
-Jacky Huang (10):
-      dt-bindings: arm: aspeed: Add NVIDIA MGX Vera C2 BMC
-      ARM: dts: aspeed: Add NVIDIA MGX Vera C2 BMC
-      ARM: dts: aspeed: facebook: Declare SPI NOR flashes on boards
-      ARM: dts: aspeed: ibm: Declare SPI NOR flashes on boards
-      ARM: dts: aspeed: nvidia: Declare SPI NOR flashes on boards
-      ARM: dts: aspeed: ampere: Declare SPI NOR flashes on boards
-      ARM: dts: aspeed: asus: Declare SPI NOR flashes on boards
-      ARM: dts: aspeed: inventec: Declare SPI NOR flashes on boards
-      ARM: dts: aspeed: Declare SPI NOR flashes on remaining boards
-      ARM: dts: aspeed: g6: Remove board-level flash stubs
-
-Jammy Huang (1):
-      ARM: dts: aspeed: g6: Add missing uart nodes
-
-Kyle Hsieh (6):
-      dt-bindings: arm: aspeed: Add Meta ventura2 board
-      ARM: dts: aspeed: ventura2: Add Meta ventura2 BMC
-      ARM: dts: aspeed: ventura2: Add LTC2305 ADCs
-      ARM: dts: aspeed: ventura2: Name the COMe presence GPIO
-      ARM: dts: aspeed: ventura2: Name the USB-UART bridge reset GPIOs
-      ARM: dts: aspeed: ventura2: Name the 88E1512 PHY reset GPIO
-
-Renze Nicolai (4):
-      ARM: dts: aspeed: x570d4u: Remove w83773g temperature sensor
-      ARM: dts: aspeed: x570d4u: Fix fan tach channel assignments
-      ARM: dts: aspeed: x570d4u: Give unique names to MAC address nvmem cel=
-ls
-      ARM: dts: aspeed: x570d4u: Add some GPIO line names
-
-Sean He (1):
-      ARM: dts: aspeed: yosemite4: Remove Floating Falls board nodes
-
-Tan Siewert (2):
-      dt-bindings: arm: aspeed: Add ASRock X470D4U BMC
-      ARM: dts: aspeed: Add ASRock X470D4U BMC
-
- .../devicetree/bindings/arm/aspeed/aspeed.yaml     |    6 +
- arch/arm/boot/dts/aspeed/Makefile                  |    6 +
- arch/arm/boot/dts/aspeed/aspeed-ast2600-evb.dts    |    4 +
- .../dts/aspeed/aspeed-bmc-ampere-mtjefferson.dts   |    9 +
- .../dts/aspeed/aspeed-bmc-ampere-mtmitchell.dts    |    9 +
- .../aspeed/aspeed-bmc-asrock-x470d4u-data64.dts    |   15 +
- .../boot/dts/aspeed/aspeed-bmc-asrock-x470d4u.dts  |  381 +++
- .../boot/dts/aspeed/aspeed-bmc-asrock-x570d4u.dts  |   25 +-
- .../aspeed/aspeed-bmc-asus-kommando-ipmi-card.dts  |    3 +
- arch/arm/boot/dts/aspeed/aspeed-bmc-asus-x4tf.dts  |    6 +
- .../dts/aspeed/aspeed-bmc-facebook-anacapa.dts     |  107 +-
- .../dts/aspeed/aspeed-bmc-facebook-bletchley.dts   | 1616 +++++++----
- .../dts/aspeed/aspeed-bmc-facebook-catalina.dts    |    6 +
- .../dts/aspeed/aspeed-bmc-facebook-clemente.dts    |    6 +
- .../dts/aspeed/aspeed-bmc-facebook-greatlakes.dts  |    4 +
- .../boot/dts/aspeed/aspeed-bmc-facebook-harma.dts  |    8 +
- .../dts/aspeed/aspeed-bmc-facebook-minerva.dts     |    6 +
- .../dts/aspeed/aspeed-bmc-facebook-rainiera6.dts   |    8 +
- .../dts/aspeed/aspeed-bmc-facebook-sanmiguel.dts   |    6 +
- .../aspeed/aspeed-bmc-facebook-santabarbara.dts    |    8 +
- .../dts/aspeed/aspeed-bmc-facebook-ventura2.dts    | 2928 ++++++++++++++++=
+ .../dts/aspeed/aspeed-evb-flash-layout-128.dtsi    |  6 ++--
+ arch/arm64/boot/dts/aspeed/aspeed-g7-soc1.dtsi     |  2 ++
+ arch/arm64/boot/dts/aspeed/ast2700-evb.dts         | 36 ++++++++++++++++++=
 ++++
- .../dts/aspeed/aspeed-bmc-facebook-yosemite4.dts   |  100 +-
- .../dts/aspeed/aspeed-bmc-facebook-yosemite5.dts   |    8 +
- arch/arm/boot/dts/aspeed/aspeed-bmc-ibm-sbp1.dts   |    6 +
- .../arm/boot/dts/aspeed/aspeed-bmc-intel-avcrp.dts |  328 +++
- .../arm/boot/dts/aspeed/aspeed-bmc-intel-jncrp.dts |  295 ++
- .../dts/aspeed/aspeed-bmc-inventec-starscream.dts  |    6 +
- .../aspeed/aspeed-bmc-inventec-transformers.dts    |    6 +
- .../dts/aspeed/aspeed-bmc-nvidia-gb200nvl-bmc.dts  |    5 +
- .../boot/dts/aspeed/aspeed-bmc-nvidia-msx4-bmc.dts |    5 +
- .../dts/aspeed/aspeed-bmc-nvidia-vr-c2-bmc.dts     | 1266 +++++++++
- arch/arm/boot/dts/aspeed/aspeed-bmc-opp-tacoma.dts |    9 +
- .../boot/dts/aspeed/aspeed-bmc-qcom-dc-scm-v1.dts  |    9 +
- arch/arm/boot/dts/aspeed/aspeed-bmc-quanta-s6q.dts |    6 +
- .../dts/aspeed/aspeed-bmc-ufispace-ncplite.dts     |    6 +
- arch/arm/boot/dts/aspeed/aspeed-g6.dtsi            |  112 +-
- .../dts/aspeed/ast2600-facebook-netbmc-common.dtsi |    8 +
- 37 files changed, 6610 insertions(+), 732 deletions(-)
- create mode 100644 arch/arm/boot/dts/aspeed/aspeed-bmc-asrock-x470d4u-data=
-64.dts
- create mode 100644 arch/arm/boot/dts/aspeed/aspeed-bmc-asrock-x470d4u.dts
- create mode 100644 arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-ventura2.d=
-ts
- create mode 100644 arch/arm/boot/dts/aspeed/aspeed-bmc-intel-avcrp.dts
- create mode 100644 arch/arm/boot/dts/aspeed/aspeed-bmc-intel-jncrp.dts
- create mode 100644 arch/arm/boot/dts/aspeed/aspeed-bmc-nvidia-vr-c2-bmc.dt=
-s
+ 3 files changed, 41 insertions(+), 3 deletions(-)
 
