@@ -2,93 +2,81 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DCF9606A31D
-	for <linux-aspeed@archiver.kernel.org>; Sun, 13 Dec 2026 17:54:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEE73606A31D
+	for <linux-aspeed@archiver.kernel.org>; Sun, 13 Dec 2026 22:47:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=BV9gyCSD
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bu7ddR8D
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jnWCG133Gz3c2H;
-	Mon, 14 Dec 2026 04:54:02 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=pass smtp.remote-ip="2a01:111:f403:c112::5" arc.chain=microsoft.com
-ARC-Seal: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797184442;
-	cv=pass; b=Vr777umohy2e/IiZNN85PS2emDdyrKL7oT8bPKfb5EvjYe1ebdtCQrjl+8Y5SjltOSlIoTas/qNTqRPSpPWeHWB6ejzb0REUvGqjlWn6ywySdx7Btx2yTrNyAZ2GIFFaPG4vmYvGEg7W5qKXqkMGyvgx/AWminN/cZNQunIW1b20SLnJMaFRurWSHPpB4WKYKfbcwnH9ntvrIG788X5qIhKrUN1nQusfkKyVHD9e8fjolyJoAIEL6yEqzgz7DEHf/nw1TBahnm3ElxSyQzzIZz9MdSCzOFHsrmRBXG8XkSVK7owtAhNWisvFj+T7Dfw/yP3AdtLRrUKyVFj5mgB4Fg==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jndjY4cCBz3c2v;
+	Mon, 14 Dec 2026 09:47:13 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=pass smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25" arc.chain=kernel.org
+ARC-Seal: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797068006;
+	cv=pass; b=mWjehY26Ak8xDpBzAcNHTEmb9daRPHGvSmvTurwWjXDdpkxyBzt4RwsabEiBjjZ4Z6Qq/geM1GxWkUvc4eNqFqKpfhY/kV17EfknEF2f9XbXU6UETpsJOi0M1AoVd+QX3L1I/dJFF07Cq3+bpGIIvmW9/Zzy9lqL+Fw/pDqRttChDWCww9H9vlclkGAmL1NhF+ltNPxdYT7CCy+zsgWnMMaQWCpXDbBZbPvOTcmBfvtjI0yeNiqqRrcq9YTOQ1AoZ9emHO4i9QnEOphBolChEEAw96UhLb/2VU5vMD6Y7dF7Mhs4B3akfcpRgIQ7bRquEnsu7PvT2ySKGUjcq4cTTQ==
 ARC-Message-Signature: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797184442; c=relaxed/relaxed;
-	bh=6lpDo5Dr+eJxeLFIu+TW7PL7XKhYdIxMAgmf7KSpT14=;
-	h=From:To:CC:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Type; b=Bde+sGkolzrGwfJJduckAHFO2nAU+R/v2eXCz9skzsFqVhs69b1jYynGjEa0jTMnrxeTnZVPjJPfVfXfY+7lR/TnFrS+rENxNhh2W/r6hZiUXCWVaTzIZGPCkey8jfNhgyUZ96Uj8AENzn16dSRO6SeWUulhXA4sTa9E6hD14YCUP1Xm+y8XbnlOWCrUaOuqUXrrzfcurADRUgYRJFmSiS/slZ3vSxiwYIXh/faYCTJvILYm7er0W6fR8nuIJjbvm7nr4wZtpybeK5o6pcM0nVAYulSO1RAWAk189FSZVZwExu+q9+JHsDPspeUEXTkTdi06INE16NA1VclyNwl3lQ==
-ARC-Authentication-Results: i=2; lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com; dkim=pass (2048-bit key; unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=BV9gyCSD; dkim-atps=neutral; spf=pass (client-ip=2a01:111:f403:c112::5; helo=cy7pr03cu001.outbound.protection.outlook.com; envelope-from=jackyhuang@nvidia.com; receiver=lists.ozlabs.org) smtp.mailfrom=nvidia.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+	t=1797068006; c=relaxed/relaxed;
+	bh=aFUyXRKMwB6njTcJl/topcUedhposJ1mU39FALBTzw8=;
+	h=From:Subject:Date:Message-Id:MIME-Version:Content-Type:To:Cc; b=DoDHXCMGKz136Ar4lZ1mPv+3bbhmi4oBprvMH3mb5+SVTYqtLrh85aG66KBsF2QaGkReXQX5rKJdUhvRpRcg+nAXSOloZn9rMZsA5OOskMM+uEXVZyD83iIya2C+fmhlRpJQ9+WDZGEj/SV3XZJrxtZtLDIo0Cw+UHIcsApD231B7Wc7EzsyuN6qHkkuTFokUN91k4Vdri9xd2gCBbgwfsBKXVXNKFelXXoaU7mbjaqwvc3dnQHFlTvV75TOqRYTq81FSqSF1hatM3+znhAn//hJ0BsYYSncMXz4bEHp0fnqZNCTTCsh3zATa5ojjVmbpLE9CjfwqiDcH1qD/FbwEQ==
+ARC-Authentication-Results: i=2; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bu7ddR8D; dkim-atps=neutral; spf=pass (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=devnull+felixmarti.microsoft.com@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=BV9gyCSD;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bu7ddR8D;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=nvidia.com (client-ip=2a01:111:f403:c112::5; helo=cy7pr03cu001.outbound.protection.outlook.com; envelope-from=jackyhuang@nvidia.com; receiver=lists.ozlabs.org)
-Received: from CY7PR03CU001.outbound.protection.outlook.com (mail-westcentralusazlp170100005.outbound.protection.outlook.com [IPv6:2a01:111:f403:c112::5])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=devnull+felixmarti.microsoft.com@kernel.org; receiver=lists.ozlabs.org)
+Received: from tor.source.kernel.org (tor.source.kernel.org [IPv6:2600:3c04:e001:324:0:1991:8:25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange secp256r1 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jnWCF3VD8z2ySJ;
-	Mon, 14 Dec 2026 04:54:01 +1100 (AEDT)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=u5NM7fJKTNGf/Fx0rgeSTIxFktwuwKXj2TXwtywVozqLq6mWiDRsYlWS2Peb8F1INnvZCPJ+BacgUFw2ptuOZHPFAr+oOURhkqA3Q1qCRQBB/Zpb5lr5jH6CBNxj4rZJxytJFsy7dChtN3w+ckwF4HADHR4X7KilpbDS/pdmb2UnjbfSsNN3m7yDNfClcVlSiGVcyb9U7IFXHZjQSOusqL6NRvj8gWBS82mLf2PlkIAaMWcSasmq0tI/wKPBDry3lHJrvLDj+cYJyDZMXHLnfjp9Vax53ywu5N97/oB25Fr2tyACFrYQvg0XE2C9VUxBrmbX6puhRc66kDgsqh85Ew==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=6lpDo5Dr+eJxeLFIu+TW7PL7XKhYdIxMAgmf7KSpT14=;
- b=uzq0NAr2cNA6EVXHQWEg6keRvxWarMf1JCM4+DbmLHcaKsIpNS0Ben+6gj2sz9i0w7L+UidT+3ANnjpBHhr4DOgzTKDrBlPriApyp6s4kKW1xEMMbfaFQYSHf2YBiR/g02WjYB/oaV9R8t1vyTIYMfMKorFR7WmK8wEHRHeTCdnKfC2Hm6Q8V8XQ+xrjtDfxn0piqKhxLLt2w7uv/3fcPE8LRyCIFgUiOzbmR5+p0s/FWHers4F+d3Q+uoRH53uMGSTEMi+azOdWC7/fbDsi/R5ww40e5rlnfhRdmAKTs0T8zWvcYzJs82OFS1Lu8K5f+EVso3tVgraW33XSLnfcAA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 216.228.117.161) smtp.rcpttodomain=codeconstruct.com.au
- smtp.mailfrom=nvidia.com; dmarc=pass (p=reject sp=reject pct=100) action=none
- header.from=nvidia.com; dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=6lpDo5Dr+eJxeLFIu+TW7PL7XKhYdIxMAgmf7KSpT14=;
- b=BV9gyCSD5KwaXv+d6v5HPVRBefzJ/e58QJjrEfq4M4h9HZkPxnfz2LfXOdxrIpHok8q2t0wzjHDdQMDsCG2uDQGQCznGIO6Bl0C8UW0syjyUGJsKJISMllhe2aMmoey0HnWBa/dvTvIx14xsTJkaCR/mwn3z2H5ZpNU0jNeVZj05QHKGJb1LqKikXIiWzzDdH51IpcBrwlhinVqt1B4wLSBE7MWCn6YMatSifilzZi0h7rCzHdcwdlqPYswtyttXrB6FeDLXEDRXgH3XbCiEojV9tBaoVhei+BOnYBoTgk2jadlIPzdUVnEpxAVl6L7SZvN+iUoueQXIUaRKlSINKQ==
-Received: from BN9PR03CA0946.namprd03.prod.outlook.com (2603:10b6:408:108::21)
- by BN7PPFD3499E3E3.namprd12.prod.outlook.com (2603:10b6:40f:fc02::6e3) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Sun, 13 Dec
- 2026 17:53:23 +0000
-Received: from BN2PEPF0000A894.namprd04.prod.outlook.com
- (2603:10b6:408:108:cafe::7d) by BN9PR03CA0946.outlook.office365.com
- (2603:10b6:408:108::21) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.10 via Frontend Transport; Sun,
- 13 Dec 2026 17:53:23 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 216.228.117.161) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=nvidia.com;
-Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
- 216.228.117.161 as permitted sender) receiver=protection.outlook.com;
- client-ip=216.228.117.161; helo=mail.nvidia.com; pr=C
-Received: from mail.nvidia.com (216.228.117.161) by
- BN2PEPF0000A894.mail.protection.outlook.com (10.167.248.186) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Sun, 13 Dec 2026 17:53:22 +0000
-Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
- (10.129.200.67) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Sun, 13 Dec
- 2026 09:53:09 -0800
-Received: from nvidia.com (10.126.231.37) by rnnvmail201.nvidia.com
- (10.129.68.8) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Sun, 13 Dec
- 2026 09:53:07 -0800
-From: Jacky Huang <jackyhuang@nvidia.com>
-To: Andrew Jeffery <andrew@codeconstruct.com.au>, Joel Stanley
-	<joel@jms.id.au>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski
-	<krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Andrew Lunn
-	<andrew@lunn.ch>
-CC: Ryan Chen <ryan_chen@aspeedtech.com>, Billy Tsai
-	<billy_tsai@aspeedtech.com>, Tan Siewert <tan.siewert@9elements.com>,
-	<devicetree@vger.kernel.org>, <linux-aspeed@lists.ozlabs.org>,
-	<linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
-	<openbmc@lists.ozlabs.org>, <jackyhuang@nvidia.com>
-Subject: [PATCH v6 1/2] dt-bindings: arm: aspeed: Add NVIDIA VR-NVL BMC
-Date: Mon, 14 Dec 2026 02:52:23 +0900
-Message-ID: <20261213175224.479259-2-jackyhuang@nvidia.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261213175224.479259-1-jackyhuang@nvidia.com>
-References: <20261213175224.479259-1-jackyhuang@nvidia.com>
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jmh852lGxz3bgw;
+	Sat, 12 Dec 2026 20:33:25 +1100 (AEDT)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 01E1861E41;
+	Sat, 12 Dec 2026 09:33:22 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797068001;
+	b=uJ3gm8kUEj5TFCCKznXx7wedmLdnmhwZ/Nk7YSkPi9lGn9ukQ0ilf4Hjbx6BX79aDk29
+	 coSAshsyIThRxCK00q2sRCvIuZwb0cRwSQPFrACBKRz/uMf/Cq+n7tUaTrSOfi2gTc00k
+	 MG0rgIvMdakn7fvqX3KGW5fUMUbgwBmnQF+pHtjGj0G5GEDLbEK7yFzzusIz0R7VzJ204
+	 UN+O8eo7gWbdDmKzfyghI9B9BNY6sCUt/KolCiZcPPMHQ50t8qY2Ry+aB6JtcPV2BV///
+	 7JP4+ZjfEWBPkbUtdRkiWOoQDTQtgLPDogp1/EObPzWmBxeFfNX3Ey0OGzdXu0HDh7Q==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797068001;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=aFUyXRKMwB6njTcJl/topcUedhposJ1mU39FALBTzw8=;
+	b=lIb0EWLytdMZJ1zoQbZDeXWcSa9juZrNj4uKncEQpBfsrYBX00dJVEStPz6odcEtnyoM
+	 Uk4kmiMz/TazMXK362gd7TVqprVqBKOSSvOQhiLnsFxPk/EKHF+jc7XsE6pZ0HMRKEK1v
+	 rPQYa7zbwKeWZ5cddsSYhjTF5cA3HU0QkTkurCiTeenYmi3vl80iRdQBDovcXbcUKnQCL
+	 egEgTX98UG1AXIO+p0m1CJrYSR4J7xciVUJBwm4Cy4YwqalUVkJ2549HH4kHfZGnA/voK
+	 myBKwNZEtnjEv7fPb9TaH6hv0y1Xq9iFHp0z4sdG3DIXTZWUV4LRdWqGHFy5zWassXQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 3B84F1F0156B;
+	Sat, 12 Dec 2026 09:33:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797068001;
+	bh=aFUyXRKMwB6njTcJl/topcUedhposJ1mU39FALBTzw8=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=bu7ddR8DimUDnITgIxNT5NJ/8Svz6lrtuZZPlVwkj9vbwYZcRA51ylY+DdJmadNW8
+	 j7VExGaJ7GSAqRuc4I1dp9fdR0xRoTMPz89hgE4z+9qAaD66/kIqX8DdkB23GkL2Vf
+	 8GiDL16e/gtL9EY0C16s4VPIjgYMQzflqYrf7ulilSaB5f+OMznb/f2NDrsGwvWKh4
+	 XfzIuk6506W7RgbXcCVsihed1OHOUfA2L0GnrZwhAuIvCh4vyxbNUDtf3VPAVaRAfa
+	 98VnJG9ztnRY7F/2E3U33KurylzQC1YmOFZUUMxZRn5Frj/wTgNll4Vvo/76SXM++A
+	 L9AAgQVCzE+Fw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id B95F052D93;
+	Sat, 12 Dec 2026 09:33:20 +0000 (UTC)
+From: Felix Marti via B4 Relay <devnull+felixmarti.microsoft.com@kernel.org>
+Subject: [PATCH 0/2] i2c: aspeed: fix transfer timeout stack UAF and remove
+ ordering
+Date: Sat, 12 Dec 2026 10:33:17 +0100
+Message-Id: <20261212-i2c-aspeed-v1-0-eb797754ee51@microsoft.com>
 X-Mailing-List: linux-aspeed@lists.ozlabs.org
 List-Id: <linux-aspeed.lists.ozlabs.org>
 List-Help: <mailto:linux-aspeed+help@lists.ozlabs.org>
@@ -102,36 +90,34 @@ List-Subscribe: <mailto:linux-aspeed+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: rnnvmail202.nvidia.com (10.129.68.7) To
- rnnvmail201.nvidia.com (10.129.68.8)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BN2PEPF0000A894:EE_|BN7PPFD3499E3E3:EE_
-X-MS-Office365-Filtering-Correlation-Id: 8731233a-f312-431d-d47c-08df5941faba
-X-LD-Processed: 43083d15-7273-40c1-b7db-39efd9ccc17a,ExtAddr
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
- BCL:0;ARA:13230040|82310400026|23010399003|376014|7416014|1800799024|36860700016|56012099006|11063799006|261009223027099003|18002099003|22082099003|261102123227099003|261026121527099003|261021121427099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
- 0WkvVWA9up1JjOF6wpRk2D+htRcLiu6e9vmTohQ00rrcvlFOckton96axCfyrqG1X3oitwTyAdq6JSE3AYip/b5tOiyztrpWH84uRFw1UZirbdCbN/uYp265gt3JYXeB7mayHPfYfYYbYP+8lSJQEMWoBPovrtGJnPcidM3yU/Ioi/U5bOyOXrwl5MSeUxwgesdYqwufUPJuuud3SfWnxXSQ6Y5Dv4R5nWXhCZugODBhkxc9btjguwTHq7yg2OWG9oXWcrwjAuzc5YpgERdzv3iGiOgO0u27UyOPcfWCfo65MxPB7IDNyTTSswBxdZqTF0grHFoB1OnQ1z/2hO3ZuUT3DU1olb6EAzOa8ct9IY0vm3U6ekOnPBu9QFInsDLttzw/oTyfyl2xGMsocN4F3swLQJNJvqsy9Y3hjoBJfqT8Z1mfNhf2qkCry+Dw1DMiIw/hO//DWysHLfzp2kdZ906JU/Vs/0Q0bY6mJ7zv1aCNRxvSqsYIYMAicXsZrjld1FSfr7ynUBb/OwY81Os5eepP3vecsxK0BRRE85gVLwgohtG4F6O1I+Yj7upMF9JsL6fy1MWktB4TAVzHDcxAiRnESx4cF1gOJgW9XK0YKCAw2bYMgYZFXB4OxwleOwDM9VsvJv5m+HEDlnZ2rbmjzaxjnlyqbz98V2dI3A5AwRjUax/WTmZcAVn4lO+M3TW4uedOEnsLJLOjXpvxTRFF7A==
-X-Forefront-Antispam-Report:
- CIP:216.228.117.161;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge2.nvidia.com;CAT:NONE;SFS:(13230040)(82310400026)(23010399003)(376014)(7416014)(1800799024)(36860700016)(56012099006)(11063799006)(261009223027099003)(18002099003)(22082099003)(261102123227099003)(261026121527099003)(261021121427099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
- iOfHrSHB7Z4cgpkyxq+GnQUfYtoQZNiDMN0oZih86zaePg9dfpl5V4/Azr0ZmnahI5HnpQ7qTiSqvuKHuW0vl2sdxt6sm5hK649xpGyNr75ZlegPx9JRv/IlITjhNBTQFTs0jJOa83vloQvFynFdmUzqjv3/1k/cPHtK9IqqmfchTQkBO8nPsMAzK5fJnCH1KSK+PWcp0jHduE/8qIZXaYSi8uLJ0izjtHvQwulg8yZ+oHWaVlApzrDhDmH9CxxyrCm3KVDYtGbFIBP/7qtB2OiFVEzraQxM/kKzHBFIiOc7K87dQysV9GNL/AvSnu6ZERqXLagq6HfEZlm8Asj59kkhOWowHDWD/8XBYrGGD2dv/UZdhmsHLtQtSg6V7TZsZhmG63M/HuZ8NDiF0WHQ7aigjvgv6MW0xKs6QQKMlG8DzTiH/b3ewegYYsDV0pO/
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 13 Dec 2026 17:53:22.2477
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 8731233a-f312-431d-d47c-08df5941faba
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.161];Helo=[mail.nvidia.com]
-X-MS-Exchange-CrossTenant-AuthSource: BN2PEPF0000A894.namprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BN7PPFD3499E3E3
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/yXMMQqDQBBG4avI1FlwBhX0KiGF7v7qWBjZSUQQ7
+ +6q5Ve8t5MhKoyabKeIVU2/cwK/MvJjOw9wGpJJcqlYWJyKd60tQHABZc19UUlZMKVgieh1u2f
+ vz2P7dxP87zrQcZxrYdZSbgAAAA==
+X-Change-ID: 20261212-i2c-aspeed-de591f462541
+To: Ryan Chen <ryan_chen@aspeedtech.com>, 
+ Benjamin Herrenschmidt <benh@kernel.crashing.org>, 
+ Joel Stanley <joel@jms.id.au>, Andi Shyti <andi.shyti@kernel.org>, 
+ Andrew Jeffery <andrew@codeconstruct.com.au>, 
+ Billy Tsai <billy_tsai@aspeedtech.com>
+Cc: Brendan Higgins <brendan.higgins@linux.dev>, 
+ Tommy Huang <tommy_huang@aspeedtech.com>, linux-i2c@vger.kernel.org, 
+ openbmc@lists.ozlabs.org, linux-arm-kernel@lists.infradead.org, 
+ linux-aspeed@lists.ozlabs.org, linux-kernel@vger.kernel.org, 
+ Felix Marti <felixmarti@microsoft.com>, stable@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797068000; l=1894;
+ i=felixmarti@microsoft.com; s=20261211; h=from:subject:message-id;
+ bh=5ObxqpwmWhgvmXzftcfsjpaLtQdHpU9i7GFWr3c9G/I=;
+ b=wQtUFdDYc7HxFPo256mEdjlnPdfquLgPwBB7oHNN0K1nD/lDzN5I2vFHfE3PHtLQry2cCpmVh
+ t2WPfjxep59CYAKHcA/m1FH4bS6EBnsA0MUVLbt7WkP2FSqTsH7dsMR
+X-Developer-Key: i=felixmarti@microsoft.com; a=ed25519;
+ pk=hM3A8+GJsEIu770/9ZWbWxHKcxd9MHxxBWFymiHoSWg=
+X-Endpoint-Received: by B4 Relay for felixmarti@microsoft.com/20261211 with
+ auth_id=1850
+X-Original-From: Felix Marti <felixmarti@microsoft.com>
+Reply-To: felixmarti@microsoft.com
 X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
@@ -140,27 +126,49 @@ X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add NVIDIA's VR-NVL BMC board compatible.
+This series fixes two bugs in drivers/i2c/busses/i2c-aspeed.c
+(targeting i2c/i2c-fixes):
 
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Signed-off-by: Jacky Huang <jackyhuang@nvidia.com>
+1. Clear bus->msgs, bus->msgs_index, bus->msgs_count, bus->master_state,
+   and armed master command bits under bus->lock when
+   wait_for_completion_timeout() expires so a racing IRQ on another CPU
+   cannot dereference stack-allocated i2c_msg buffers after
+   aspeed_i2c_master_xfer() returns -ETIMEDOUT, and allow
+   ASPEED_I2C_MASTER_STOP to complete when bus->msgs is NULL.
+2. Unregister the I2C adapter before disabling hardware, ack latched
+   interrupts, synchronize/free the IRQ before asserting reset, check
+   probe reset/IRQ errors, and quiesce controller registers on probe
+   failure paths sharing bus->rst.
+
+Tooling disclosure (Documentation/process/generated-content.rst):
+GitHub Copilot (Claude Opus 5.5) was prompted to audit Aspeed I2C
+timeout and controller unbind paths, draft fixes, and perform iterative
+cold code reviews; all changes were reviewed and validated by the
+author.
+
+Validation:
+- Compile-tested (GCC W=1 per-commit bisect and Clang W=1) on
+  i2c/i2c-fixes.
+- Regression-tested across NACK transfers, disable_irq()-induced
+  timeouts, and repeated sysfs unbind/bind cycles on 1e78a080.i2c under
+  2-SMP qemu-system-arm (-M ast2600-evb, CONFIG_PROVE_LOCKING=y; no
+  physical AST2400/AST2500/AST2600 silicon attached).
+
+Signed-off-by: Felix Marti <felixmarti@microsoft.com>
 ---
- Documentation/devicetree/bindings/arm/aspeed/aspeed.yaml | 1 +
- 1 file changed, 1 insertion(+)
+Felix Marti (2):
+      i2c: aspeed: clear bus->msgs under lock on transfer timeout
+      i2c: aspeed: unregister adapter and free IRQ before asserting reset
 
-diff --git a/Documentation/devicetree/bindings/arm/aspeed/aspeed.yaml b/Documentation/devicetree/bindings/arm/aspeed/aspeed.yaml
-index 0c53ed2bf420e..ed0d5fd5053de 100644
---- a/Documentation/devicetree/bindings/arm/aspeed/aspeed.yaml
-+++ b/Documentation/devicetree/bindings/arm/aspeed/aspeed.yaml
-@@ -120,6 +120,7 @@ properties:
-               - nvidia,gb200nvl-bmc
-               - nvidia,msx4-bmc
-               - nvidia,vr-c2-bmc
-+              - nvidia,vr-nvl-bmc
-               - qcom,dc-scm-v1-bmc
-               - quanta,s6q-bmc
-               - ufispace,ncplite-bmc
--- 
-2.43.0
+ drivers/i2c/busses/i2c-aspeed.c | 120 ++++++++++++++++++++++++++++++----------
+ 1 file changed, 92 insertions(+), 28 deletions(-)
+---
+base-commit: 05095bfe7562ed171e2b1154139dd70f3f63117f
+change-id: 20261212-i2c-aspeed-de591f462541
+
+Best regards,
+--  
+Felix Marti <felixmarti@microsoft.com>
+
 
 
