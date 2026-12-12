@@ -2,81 +2,77 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3404E606A31D
-	for <linux-aspeed@archiver.kernel.org>; Sun, 13 Dec 2026 22:48:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A676606A31D
+	for <linux-aspeed@archiver.kernel.org>; Sun, 13 Dec 2026 22:48:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fwFktuLQ
+	dkim=pass (1024-bit key, unprotected) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=dH+tZI4I
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jndjv4PcCz3bjc;
-	Mon, 14 Dec 2026 09:47:31 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=pass smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25" arc.chain=kernel.org
-ARC-Seal: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797068006;
-	cv=pass; b=OdAIy3h538KFHPBaG56z/XBnwvQA1ilYuxn5F0lBd6ZiGMK3gXnNuoeWeNh6drmUc9YOgCZaWcd2o/uZsTDrADrp0I6xvfGnTZyAedp7/uckR7dHnbun4tguugnZcAtm/grt+yAgeTZCOr2acRMYdTtotDwPxTjs0FD1VnTU8uK3TAZG89odE3Lfzh3pP+3RNScvXff+0rEeS01w0m1JxWlSZd8EahIDvDaz6Qe4LFXWDMqAPSya5/BPI7ffIf+YyOVKn8Rf6Tj4VUdtKyMGrwZnzmejzYK7f7Bniujnm5k49H3A3SCb9H6zzTeYMEG/ZIw7virb9/F2sYKEfZ0RIg==
-ARC-Message-Signature: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797068006; c=relaxed/relaxed;
-	bh=QFbJX4P4iD+Dk+YMgTQd3SlnGZGp1dhbqMANif3srEw=;
-	h=From:Date:Subject:MIME-Version:Content-Type:Message-Id:References:
-	 In-Reply-To:To:Cc; b=VdeLryOEEdvQMKZ9hRhonxYav4jQxcnk8+NCcwQE1ZRULPFVNNBHm879cbwXVwIw1eV6TqHHVH0g7JNWCPll4FULPX4OQi8RxlSnAN+vLTkTCPAaFYWvP6cPt5xprVE+SKeAQ5KF2wtkPKF3OONhxkbTt8mvpA16v3x/1LlWkK8IN78hhaUgpQxMwyGVJwspRFs1YWgwAo8DPo1LsvdhZD56o5/nIvNFGsV+DQGNesG8xKUa1v8L+xhLC4o7iX6yHKoTI6Ykkejc4hJM0GjWNWaA3p+WARVAuu6HFUfvEaeufv19rvCkYNT1QFz3BgToHLla4jt+KcGBn0woNXmc3g==
-ARC-Authentication-Results: i=2; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fwFktuLQ; dkim-atps=neutral; spf=pass (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=devnull+felixmarti.microsoft.com@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jndk02qSKz3c1L;
+	Mon, 14 Dec 2026 09:47:36 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=203.205.221.190
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797064825;
+	cv=none; b=W2a5Olwdri3R2fFx5UWUvydTfQFHOYRMR/tgLmQHkreaIoFJSVkq5BnHJFuINEFhiNnbKxw4/gYhz2dclaWMdC4RTdX37ljD5CS+J5YD0Au5UYhmyQTRR0RsWAAZ6RsEQKRoTfdKGoCOMlaUW7TdsolWtaB6b2ZRNxa+qBVdUMzZgQaUvx2+zScOy6IzZW6/ptUW+8dieiJtuhGjIQ4mKU9y4cgyZRLtTNhQp+QCDVTdinKBsNxN92iCxrkiV5gz+ff63Ia0Z9V5QvS+pwdKWvmC6Yg6Wn21Ha46VjxHNBWXIP444iwFbXkN9JfZ4wIEBYL7vsIU5KucccFjQj1wNg==
+ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
+	t=1797064825; c=relaxed/relaxed;
+	bh=W+JLi1fWLNvl71ejTuD7bt03j1gj/sp79PCiOozxUCk=;
+	h=Message-ID:From:To:Cc:Subject:Date:MIME-Version; b=j8HVQR4zlMyYpX2lxKh+8MV6H9CxEljpoPBteGmY7XVW9anZgdji7YWZOS4KWZmpBKonAVRD391PW6NsdUdLz6Efy3iVsOhGnQ1t6jqank4nTMznI3V7bYg91mq6cgGL554QqW0bdSdbOwCEQGB1W8r5vNwlryT4Dv6jgU0ryltyeTJe7zec3zyYeM1IjRsQeLV6GarVB72Eib9lL2bS5hnLt3RUXEgYAktnW3Ih546Ny8NHZ1r9UT9r5lsZMq1jxpGk8H9RrFBe5/4RzL8813yQwo9uz3MIoT7vPL7FCa8u3dEvRTIdK9ZD6wdXgwXolUf8snQNMoJmjofNUEJJSw==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=foxmail.com; dkim=pass (1024-bit key; unprotected) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=dH+tZI4I; dkim-atps=neutral; spf=pass (client-ip=203.205.221.190; helo=out203-205-221-190.mail.qq.com; envelope-from=chenglingfei@foxmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=foxmail.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fwFktuLQ;
+	dkim=pass (1024-bit key; unprotected) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=dH+tZI4I;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=devnull+felixmarti.microsoft.com@kernel.org; receiver=lists.ozlabs.org)
-Received: from tor.source.kernel.org (tor.source.kernel.org [IPv6:2600:3c04:e001:324:0:1991:8:25])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=foxmail.com (client-ip=203.205.221.190; helo=out203-205-221-190.mail.qq.com; envelope-from=chenglingfei@foxmail.com; receiver=lists.ozlabs.org)
+X-Greylist: delayed 130 seconds by postgrey-1.37 at boromir; Sat, 12 Dec 2026 19:40:19 AEDT
+Received: from out203-205-221-190.mail.qq.com (out203-205-221-190.mail.qq.com [203.205.221.190])
+	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jmh852LNtz3bfY;
-	Sat, 12 Dec 2026 20:33:25 +1100 (AEDT)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id A3F2D61E73;
-	Sat, 12 Dec 2026 09:33:22 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797068002;
-	b=mNxUcR1c5pjnWEHbx1jb9EiZXTtOBDeiuIpd7CzW5AXzHpD7BEFf5097Pt2VtVby8z3f
-	 1jmPNjeA3AqySL3d26MulhLr/bhqgJX83mL4673OQFE/Hjbpo8q283Odv4K+ML1lcZp1z
-	 xCE2bXk4VU0PJqGMZwAaFKX7TU2HLqC65FAwChE2dlWna36wxnvSc4QdoyMDEyFpzKrhV
-	 dhEGEIc45QxIi/XR+i6g+JiABIY9iDdkA286FDxHRHU6SW1lTtjd6+XA16mib9PSQoxuo
-	 3XmcdVx0NCMWCux8Faudi8C8dMY3PekN6bey9uNHB11aOfVgguW3CWWGsZyQL4ZHhsQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797068002;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=QFbJX4P4iD+Dk+YMgTQd3SlnGZGp1dhbqMANif3srEw=;
-	b=MAUDg3uGJxXGeWoEbxF/5r/zeNrx66cZu7ok9hYrDHcYOxK9riLpb5zecESnCGyENB+l
-	 P/5zWSqR7BQoVMoNT+yg8GT1x+nnnJybI4Y9slmtcmhVb8cs9Ck3PvpzaH6Z54QreTEq2
-	 pjGOveDiV+wzf5sE5JQXaAMj0slPBq9XYr2iJjnaRO2aJ4sQadto+taBZvxEQCtdlivvq
-	 wZvHByXnVkvodcuUw9fhwFp+1cl7jl5oNUTtv4DulAIYvborrqIeo5S0a+38NkvVKRU9Y
-	 f8j2Vtj2ZA8qga7JHkxCxAIA0PH3diG6SOI2vT67sAOv4ptUlayWhxWtliBq21ENxfg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 6B8E41F0156C;
-	Sat, 12 Dec 2026 09:33:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797068002;
-	bh=QFbJX4P4iD+Dk+YMgTQd3SlnGZGp1dhbqMANif3srEw=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=fwFktuLQzIaOg7Pxo3ZegizarDCL7mnyEozrJBZ+LKmqpD5IGlxHQ8rUSafASd0/i
-	 h9QaDcDQIpnrWt+lpcp0EyHykWn/b5lxRgI0I9cgfrGuTnqo2ImT+juzT24v7iezDH
-	 uq6mvTJd82TqVjZf+u4m/DID+7GiZhZpwFD6Fucg1aPCthRNaihO45kxRjp0CQhRCt
-	 KToGEr6GATSrUQr+SBaYYcKWLqM5ipM3rpe72uZ0PbmDkK0luB64+Tqif2yw1CUNeP
-	 muHeI2wDchflSC/TNzXVQhiLKFF8IBpEL8ehbaoVKeKfMQiOT1H0/PYS4VFTa3W3tm
-	 ED9TrJWvozQSw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E854952DB6;
-	Sat, 12 Dec 2026 09:33:20 +0000 (UTC)
-From: Felix Marti via B4 Relay <devnull+felixmarti.microsoft.com@kernel.org>
-Date: Sat, 12 Dec 2026 10:33:18 +0100
-Subject: [PATCH 1/2] i2c: aspeed: clear bus->msgs under lock on transfer
- timeout
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jmfyq466kz3bcr
+	for <linux-aspeed@lists.ozlabs.org>; Sat, 12 Dec 2026 19:40:18 +1100 (AEDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
+	s=s201512; t=1797064816;
+	bh=W+JLi1fWLNvl71ejTuD7bt03j1gj/sp79PCiOozxUCk=;
+	h=From:To:Cc:Subject:Date;
+	b=dH+tZI4IrzlGQRCDdRXKJbqOiEnP4Ce0QU4BAfFb0GU/u/N8t/uZzip+t6oybBJ/R
+	 WV4rWo2C0XpX9gkfMKz0ndhiHOd+rlEyxs8iGjbiTOwIYU7FvV53eZI3wnztR0ZNZC
+	 Lb7grCOj9xGlH71liHtwVqPtPBVv9D3Zz/fMGGO0=
+Received: from inspur.tailcf5bc0.ts.net ([58.206.232.74])
+	by newxmesmtplogicsvrsza63-0.qq.com (NewEsmtp) with SMTP
+	id 92521CE4; Sat, 12 Dec 2026 16:36:37 +0800
+X-QQ-mid: xmsmtpt1797064597tjc93y67g
+Message-ID: <tencent_E0C0A2744C4441B061783EE3587ED420FD09@qq.com>
+X-QQ-XMAILINFO: MZtEYADUG4AgzIvZUFpUiWrv7i2xokZQmjFmUFoIuWKbMwPU0UAj4kauvUQHur
+	 X89CQuD7SYPf3VgByoxRIxWE2KQV5rwJ341FOaEDsajHSPpeG9bMFdoninmRPvApnHUEEeKehMo3
+	 n95+vgWj5ZK/k2j+Y0c1YI8RVboKzQxHS8rdczuLYneYu9WMGDVVRYyHqoGArEVRgG8pIv7fpJJ5
+	 5Sc7vDgoOSDf+lBE1JC/7vYi6SVc8Omv+cCkQVqjiAD+psjVmSyFV8NIk691htLVxjHnbCJU5U91
+	 FMQGkUBgGIn9W8qyqTGvXK/iCNPDlPyTRZG+7CFIZdARLw9xyDeFuCaHJv8NzcMBBM3xAsEyMXi2
+	 As/7qJRiohxKm740Tw5m/hXftrWQ+vpkBmZO5w/8aZn/x7GQolJVNmUbUgDmpx6o68+P/HarfDqg
+	 X3w+ozdgl8XjuqBuNqzLfvFTdtRH/10XWV5zmw/RojYsvcoPxkpSxYJOC8zEGms/GTNGD9sc32L5
+	 zXBiCHoeZuDaHl6ck6NVxeweGeOeP0nu72lRe/C6HKbEm19LlzIpkGELRp3VPUXqbbRymNSyFS/t
+	 Xb3NW13EmsRwcP3Z6J17zJmP1SeHLfK9mnuj4ZIrEBbLYsWMF93s/ANcggDNV/uF7/tyrR9GIenm
+	 qixj1TdNv7JoLc6lP+BZ6HIvVMLbxKedpnNE0Vbw6n4BIUbM1IGBGAaZoz+Xblbo8aOub66RVOIe
+	 qve6YIMXhA6K0IA3I0hjCyPcApZZMQenBdWfQ8kgnKhYJmuOA+aNm+6gXLi6HaCqM7UTuyiT+L5v
+	 dnvaZqMkT2VexorwVB94+MzyJTc4HA8Wu8iLPtcSu96yMKN/W/0ec8XE5Pnbqabtd8xQgY0oVO27
+	 lo1u7Us0pl3aXr6HOfJbJpwDJf7oa1oPi8jVBv4RkEApHxYBuflZzvfVEG1i+7QHhUTwXYLZzFLV
+	 UX31HiBRVc436qzyrYL6M4qpZNiDkO9Nsuigd48KKZjYdPD2z+cXLq+Rxj18QB5IXUBRkerq8feY
+	 RGcxqoMMlDAeqIgQMyhtebICrf1L1DOzFdBJdnUVWpvpUgANr4yQO4mECFUMShEY4+OLuzmg==
+X-QQ-XMRINFO: NI4Ajvh11aEjEMj13RCX7UuhPEoou2bs1g==
+From: Lingfei Cheng <chenglingfei@foxmail.com>
+To: Neal Liu <neal_liu@aspeedtech.com>,
+	Neill Kapron <nkapron@google.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: stable@vger.kernel.org,
+	Joel Stanley <joel@jms.id.au>,
+	Andrew Jeffery <andrew@codeconstruct.com.au>,
+	Ryan Chen <ryan_chen@aspeedtech.com>,
+	Billy Tsai <billy_tsai@aspeedtech.com>,
+	linux-aspeed@lists.ozlabs.org,
+	linux-usb@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Subject: [PATCH] usb: gadget: aspeed_udc: free IRQ before releasing the DMA buffer
+Date: Sat, 12 Dec 2026 08:36:15 +0000
+X-OQ-MSGID: <20261212083629.1113216-1-chenglingfei@foxmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-aspeed@lists.ozlabs.org
 List-Id: <linux-aspeed.lists.ozlabs.org>
 List-Help: <mailto:linux-aspeed+help@lists.ozlabs.org>
@@ -90,182 +86,86 @@ List-Subscribe: <mailto:linux-aspeed+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261212-i2c-aspeed-v1-1-eb797754ee51@microsoft.com>
-References: <20261212-i2c-aspeed-v1-0-eb797754ee51@microsoft.com>
-In-Reply-To: <20261212-i2c-aspeed-v1-0-eb797754ee51@microsoft.com>
-To: Ryan Chen <ryan_chen@aspeedtech.com>, 
- Benjamin Herrenschmidt <benh@kernel.crashing.org>, 
- Joel Stanley <joel@jms.id.au>, Andi Shyti <andi.shyti@kernel.org>, 
- Andrew Jeffery <andrew@codeconstruct.com.au>, 
- Billy Tsai <billy_tsai@aspeedtech.com>
-Cc: Brendan Higgins <brendan.higgins@linux.dev>, 
- Tommy Huang <tommy_huang@aspeedtech.com>, linux-i2c@vger.kernel.org, 
- openbmc@lists.ozlabs.org, linux-arm-kernel@lists.infradead.org, 
- linux-aspeed@lists.ozlabs.org, linux-kernel@vger.kernel.org, 
- Felix Marti <felixmarti@microsoft.com>, stable@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797068000; l=5516;
- i=felixmarti@microsoft.com; s=20261211; h=from:subject:message-id;
- bh=QT+M6yzdZ6Bye4P/e56eY6dKR/NQuL0J46t9bUTqn8M=;
- b=RyBIpSALfcPRrocly6TwjIM5em0vQFgZJB2OgMmBIXRBfMoKwrNjHJMF//wltlArSS69zbaeK
- 2FcaoT8XPh9DTFC3dB84fLpd4PVQi/NfDpM+BWVBAd2ybz7NJX80YEs
-X-Developer-Key: i=felixmarti@microsoft.com; a=ed25519;
- pk=hM3A8+GJsEIu770/9ZWbWxHKcxd9MHxxBWFymiHoSWg=
-X-Endpoint-Received: by B4 Relay for felixmarti@microsoft.com/20261211 with
- auth_id=1850
-X-Original-From: Felix Marti <felixmarti@microsoft.com>
-Reply-To: felixmarti@microsoft.com
-Content-Transfer-Encoding: 7bit
-X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+Content-Transfer-Encoding: 8bit
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Felix Marti <felixmarti@microsoft.com>
+ast_udc_remove() calls ast_udc_cleanup() before devres releases the
+managed IRQ. As a result, an ep0 setup interrupt can cause
+ast_udc_ep0_data_tx() to write to the shared endpoint DMA buffer
+after it has been freed.
 
-Callers such as i2c_smbus_xfer_emulated() allocate their i2c_msg array
-and data buffers on the kernel stack. When wait_for_completion_timeout()
-expires in aspeed_i2c_master_xfer(), bus->msgs is left pointing at the
-caller's stack frame while bus recovery or controller reset runs
-unlocked, and bus->master_state is only cleared when it equals
-ASPEED_I2C_MASTER_PENDING. A racing interrupt on another CPU before
-recovery/reset masks interrupts can therefore dereference bus->msgs
-after aspeed_i2c_master_xfer() returns -ETIMEDOUT. In addition,
-aspeed_i2c_recover_bus() issues ASPEED_I2CD_M_STOP_CMD when bus->msgs is
-NULL (both at transfer start and after timeout), which previously hit
-the !bus->msgs error path in aspeed_i2c_master_irq() instead of
-completing bus->cmd_complete.
+  BUG: KASAN: use-after-free in ast_udc_ep0_data_tx.constprop.0+0x37/0xc0 [aspeed_udc]
+  Write of size 2
+  Call Trace:
+   <TASK>
+   ...
+   __asan_memcpy+0x3f/0x80
+   ast_udc_ep0_data_tx.constprop.0+0x37/0xc0 [aspeed_udc]
+   ast_udc_ep0_handle_setup+0x41b/0x4c0 [aspeed_udc]
+   ...
+   ast_udc_isr+0x2d9/0xa00 [aspeed_udc]
+   ...
+   __handle_irq_event_percpu+0x1a7/0x6c0
+   handle_irq_event+0x65/0x100
+   handle_edge_irq+0x235/0x4c0
+   ...
+   handle_irq_desc+0xb6/0x100
+   generic_handle_irq+0x2b/0x40
+   free_pre+0x98/0xc0 [l207_udc_env]
+   kprobe_int3_handler+0x2ab/0x340
+   ...
+   do_int3+0x28/0xc0
+   exc_int3+0x1bd/0x3c0
+   asm_exc_int3+0x3e/0x80
+  RIP: 0010:ast_udc_cleanup+0xcc/0x100 [aspeed_udc]
+   ...
+   ? ast_udc_cleanup+0xcc/0x100 [aspeed_udc]
+   ast_udc_remove+0x8b/0xc0 [aspeed_udc]
+   ...
+   </TASK>
 
-Acquire bus->lock first on timeout; if an IRQ already completed the
-transfer (bus->msgs == NULL), return bus->master_xfer_result directly.
-Otherwise clear bus->msgs, bus->msgs_index, bus->msgs_count,
-bus->master_state, and bus->cmd_err under bus->lock, mask any armed
-master command bits before running bus recovery or controller reset, and
-allow ASPEED_I2C_MASTER_STOP to complete bus->cmd_complete when
-bus->msgs is NULL.
+Call devm_free_irq() before ast_udc_cleanup() to unregister the handler
+and wait for any running instance to finish before freeing the buffer.
+Do the same if usb_add_gadget_udc() fails during probe.
 
-Discovered by an AI code review agent and drafted with assistance from
-GitHub Copilot (Claude Opus 5.5) during OpenBMC AST2600 I2C timeout
-debugging; the cross-CPU timeout-vs-IRQ race window was not triggered
-directly, and the patch was compile-tested (W=1) on i2c/i2c-fixes and
-regression-tested on 1e78a080.i2c under 2-SMP qemu-system-arm (-M
-ast2600-evb, CONFIG_PROVE_LOCKING=y; no physical AST2400/AST2500/AST2600
-silicon attached) using a loadable module inducing timeouts via
-disable_irq().
-
-Fixes: f327c686d3ba ("i2c: aspeed: added driver for Aspeed I2C")
-Fixes: fee465150b45 ("i2c: aspeed: Reset the i2c controller when timeout occurs")
+Fixes: 055276c13205 ("usb: gadget: add Aspeed ast2600 udc driver")
 Cc: stable@vger.kernel.org
-Signed-off-by: Felix Marti <felixmarti@microsoft.com>
+Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Signed-off-by: Lingfei Cheng <chenglingfei@foxmail.com>
 ---
- drivers/i2c/busses/i2c-aspeed.c | 59 +++++++++++++++++++++++++++++------------
- 1 file changed, 42 insertions(+), 17 deletions(-)
+Tested on Linux 7.4-rc6 (292ac9b693fa) under QEMU using a simulated
+device and interrupt injection. KASAN reported the use-after-free in
+all three runs with the unmodified driver.
 
-diff --git a/drivers/i2c/busses/i2c-aspeed.c b/drivers/i2c/busses/i2c-aspeed.c
-index 0ff95416fcf1..22732409c658 100644
---- a/drivers/i2c/busses/i2c-aspeed.c
-+++ b/drivers/i2c/busses/i2c-aspeed.c
-@@ -458,16 +458,14 @@ static u32 aspeed_i2c_master_irq(struct aspeed_i2c_bus *bus, u32 irq_status)
- 		goto out_no_complete;
- 
- 	/* We are in an invalid state; reset bus to a known state. */
--	if (!bus->msgs) {
-+	if (!bus->msgs && bus->master_state != ASPEED_I2C_MASTER_STOP) {
- 		dev_err(bus->dev, "bus in unknown state. irq_status: 0x%x\n",
- 			irq_status);
- 		bus->cmd_err = -EIO;
--		if (bus->master_state != ASPEED_I2C_MASTER_STOP &&
--		    bus->master_state != ASPEED_I2C_MASTER_INACTIVE)
--			aspeed_i2c_do_stop(bus);
-+		aspeed_i2c_do_stop(bus);
- 		goto out_no_complete;
- 	}
--	msg = &bus->msgs[bus->msgs_index];
-+	msg = bus->msgs ? &bus->msgs[bus->msgs_index] : NULL;
- 
- 	/*
- 	 * START is a special case because we still have to handle a subsequent
-@@ -714,27 +712,50 @@ static int aspeed_i2c_master_xfer(struct i2c_adapter *adap,
- 						bus->adap.timeout);
- 
- 	if (time_left == 0) {
-+		enum aspeed_i2c_master_state orig_state;
-+		bool do_recover;
-+		u32 cmd_reg;
-+
-+		/*
-+		 * Clear bus->msgs and reset master_state under bus->lock first
-+		 * so a racing IRQ on another CPU cannot dereference the
-+		 * caller's stack-allocated msgs[] after we return. If an IRQ
-+		 * already completed the transfer in the race window, return
-+		 * its result directly.
-+		 */
-+		spin_lock_irqsave(&bus->lock, flags);
-+		if (!bus->msgs) {
-+			int res = bus->master_xfer_result;
-+
-+			spin_unlock_irqrestore(&bus->lock, flags);
-+			return res;
-+		}
-+		orig_state = bus->master_state;
-+		bus->msgs = NULL;
-+		bus->msgs_index = 0;
-+		bus->msgs_count = 0;
-+		bus->master_state = ASPEED_I2C_MASTER_INACTIVE;
-+		bus->cmd_err = 0;
-+		cmd_reg = readl(bus->base + ASPEED_I2C_CMD_REG);
-+		if (orig_state != ASPEED_I2C_MASTER_PENDING &&
-+		    (cmd_reg & ASPEED_I2CD_MASTER_CMDS_MASK))
-+			writel(cmd_reg & ~ASPEED_I2CD_MASTER_CMDS_MASK,
-+			       bus->base + ASPEED_I2C_CMD_REG);
-+
- 		/*
- 		 * In a multi-master setup, if a timeout occurs, attempt
- 		 * recovery. But if the bus is idle, we still need to reset the
- 		 * i2c controller to clear the remaining interrupts.
- 		 */
--		if (bus->multi_master &&
--		    (readl(bus->base + ASPEED_I2C_CMD_REG) &
--		     ASPEED_I2CD_BUS_BUSY_STS))
-+		do_recover = bus->multi_master &&
-+			     (cmd_reg & ASPEED_I2CD_BUS_BUSY_STS);
-+		spin_unlock_irqrestore(&bus->lock, flags);
-+
-+		if (do_recover)
- 			aspeed_i2c_recover_bus(bus);
- 		else
- 			aspeed_i2c_reset(bus);
- 
--		/*
--		 * If timed out and the state is still pending, drop the pending
--		 * master command.
--		 */
--		spin_lock_irqsave(&bus->lock, flags);
--		if (bus->master_state == ASPEED_I2C_MASTER_PENDING)
--			bus->master_state = ASPEED_I2C_MASTER_INACTIVE;
--		spin_unlock_irqrestore(&bus->lock, flags);
--
- 		return -ETIMEDOUT;
+With the patch applied, the test completed without the use-after-free.
+
+ drivers/usb/gadget/udc/aspeed_udc.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/drivers/usb/gadget/udc/aspeed_udc.c b/drivers/usb/gadget/udc/aspeed_udc.c
+--- a/drivers/usb/gadget/udc/aspeed_udc.c
++++ b/drivers/usb/gadget/udc/aspeed_udc.c
+@@ -1472,6 +1472,7 @@
+ 		return;
  	}
  
-@@ -970,6 +991,10 @@ static int aspeed_i2c_reset(struct aspeed_i2c_bus *bus)
- 	/* Disable and ack all interrupts. */
- 	writel(0, bus->base + ASPEED_I2C_INTR_CTRL_REG);
- 	writel(0xffffffff, bus->base + ASPEED_I2C_INTR_STS_REG);
-+	bus->msgs = NULL;
-+	bus->msgs_index = 0;
-+	bus->msgs_count = 0;
-+	bus->master_state = ASPEED_I2C_MASTER_INACTIVE;
++	devm_free_irq(&pdev->dev, udc->irq, udc);
+ 	ast_udc_cleanup(pdev);
+ }
  
- 	ret = aspeed_i2c_init(bus, pdev);
+@@ -1573,6 +1574,7 @@
+ 	rc = usb_add_gadget_udc(&pdev->dev, &udc->gadget);
+ 	if (rc) {
+ 		dev_err(&pdev->dev, "Failed to add gadget udc\n");
++		devm_free_irq(&pdev->dev, udc->irq, udc);
+ 		goto err_cleanup;
+ 	}
  
-
--- 
-Git-157)
-
 
 
