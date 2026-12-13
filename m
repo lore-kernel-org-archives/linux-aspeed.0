@@ -2,78 +2,79 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A857F606A31D
-	for <linux-aspeed@archiver.kernel.org>; Sun, 13 Dec 2026 01:03:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF947606A31A
+	for <linux-aspeed@archiver.kernel.org>; Sun, 13 Dec 2026 01:03:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=ojRpSPlw
+	dkim=pass (2048-bit key) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=JwPfDbHh
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jn4mz0kfnz30DZ;
-	Sun, 13 Dec 2026 12:03:15 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::62d"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797123794;
-	cv=none; b=bnFNOppJV3hCXZNYyYnoaqQBcPAe9fb0Zf9+OLTe3q9uj08F/8ZQuEx7VbxECWfsVk5Q6cSBJj9vGaMrf48+5hmccZFu2amx5flHRkVwhPLAJMkQX95JcSI0oILEpULWV2F8Hl+NkLBOVkADaHqQFQEwESO3S734dAWndS1sBPb/UPmye4eTFMqiwPXrpmFrnKpdTFG0Ophbn1JK9apeo0iHhzN6YxTI6epoYRxP+2MEb8xHHhZen0sf3Wm2+7H1pf6fHGTMTJEiQkofizANujrkB5qznhiRPcNAG5CuvpB1Dm6tepPG6huqGaodQREQ2nosaoj8fTPJBsegglVjMw==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jn4n145Krz2ySS;
+	Sun, 13 Dec 2026 12:03:17 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::630"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797123797;
+	cv=none; b=VPH3ESxKPs2qZCe3n6eWegUv6ZsTMifce+scwLek46F6NQvFBfKFyBVEecI3OkUZmxS9MAum8rHARjuUtP7luNuVdAIdK4i9S7HhGnW0vV2wnr24/2ZMI2BJpbH19l33/CjQQuXOvg9hGRKTuVHN8ow5oBFfOuNj/9qiFzco3B5EIGowTxndxpFcrXDt/Eq8JjJchOuVHmTMUZ7jZdLkAy8RAPhun1yazsQnMJ8PoEzKPgOboOzrERvnQFEa81icDMLnFBQ7vEOhbueGsWE2e8/vWBEjThKfIGR028k38/LmOb/k2NpujmhrFkmCfynSAITgelG+A6u8+M0Te434vA==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797123794; c=relaxed/relaxed;
-	bh=o4YUdK5DuusDbH9hCMUDSA2g2QBwbYbYW6py4s66WwA=;
+	t=1797123797; c=relaxed/relaxed;
+	bh=LDnNkmY5slcOXJEvp4koZGkyrBR5U8ipb8rEZ8wHN6s=;
 	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version; b=WWj4ZPPc/c0iJmVVnVBR+Xqc+dUzuJsjulLBCfRYcXwc1hQPsDx07haWtacuvtArERFJRAMg4uawY8pdV2ZQOK+Xe6tNhyZ5/kfShRDY7CIScUGoY6jeYDQRNaHX3qeZxdrLuUjnLShWhLW7Tp21iUMrWm+zNnj9S4/h0vMRrn8LE4kqL1QGjxx10XJOc0amsIZPPKJ5gw+Q5qsMn1mpG/6RFnP1merlG72lPCWVIE3AdvP4YVrUl6vV7IuCjdcClgNAC9OTaIJvwjzeVrrpOvR62d3cY5afU7wBA8MJmZz9l7AyALbW199CMEMWHWQdWOReBA3lxLA9sybXkUWq7g==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=wkennington.com; dkim=pass (2048-bit key; unprotected) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=ojRpSPlw; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::62d; helo=mail-pl1-x62d.google.com; envelope-from=william@wkennington.com; receiver=lists.ozlabs.org) smtp.mailfrom=wkennington.com
+	 MIME-Version; b=hwrkWm7eFIVrk5ovORxFeP9pvfm7s5LXPFoHs7MS1VL+jtenI9K+QRpJi8T9VB1/XSnkbUaCBBC42m+6nWXFCRhMB0Ue3/u2x+s0hOyaen/SL4PWzl7vidu4bYPDi9iB8wxZMJ+Tcuztzsp7HwpeqoBS3Oth5qR7DAmmDMRECfmy+0+CK/cgiHUeSMMNhYa8FjwpKuG4YtWEvTXB40/Mzv0Hl0KoYzeKJSU9aqZgRnVOHs7+NM7LfsYQfRGf6N2KLCUOjtFPudB/AsAqbXQuXEjjgkx3a8xEQ0pXo/nkBjTcJ+l1fo7wvyDx+8n3YWHtSCeQD6DtvnGZJphc8BK6FA==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=wkennington.com; dkim=pass (2048-bit key; unprotected) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=JwPfDbHh; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::630; helo=mail-pl1-x630.google.com; envelope-from=william@wkennington.com; receiver=lists.ozlabs.org) smtp.mailfrom=wkennington.com
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=wkennington.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=ojRpSPlw;
+	dkim=pass (2048-bit key; unprotected) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=JwPfDbHh;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=wkennington.com (client-ip=2607:f8b0:4864:20::62d; helo=mail-pl1-x62d.google.com; envelope-from=william@wkennington.com; receiver=lists.ozlabs.org)
-Received: from mail-pl1-x62d.google.com (mail-pl1-x62d.google.com [IPv6:2607:f8b0:4864:20::62d])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=wkennington.com (client-ip=2607:f8b0:4864:20::630; helo=mail-pl1-x630.google.com; envelope-from=william@wkennington.com; receiver=lists.ozlabs.org)
+Received: from mail-pl1-x630.google.com (mail-pl1-x630.google.com [IPv6:2607:f8b0:4864:20::630])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jn4mt4WRFz2y06
-	for <linux-aspeed@lists.ozlabs.org>; Sun, 13 Dec 2026 12:03:10 +1100 (AEDT)
-Received: by mail-pl1-x62d.google.com with SMTP id d9443c01a7336-2f0621eec70so20664745ad.2
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jn4mv1ysxz2yjq
+	for <linux-aspeed@lists.ozlabs.org>; Sun, 13 Dec 2026 12:03:11 +1100 (AEDT)
+Received: by mail-pl1-x630.google.com with SMTP id d9443c01a7336-2f0481b35c9so11559295ad.0
         for <linux-aspeed@lists.ozlabs.org>; Sat, 12 Dec 2026 17:03:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=wkennington.com; s=google; t=1797123788; x=1797728588; darn=lists.ozlabs.org;
+        d=wkennington.com; s=google; t=1797123789; x=1797728589; darn=lists.ozlabs.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=o4YUdK5DuusDbH9hCMUDSA2g2QBwbYbYW6py4s66WwA=;
-        b=ojRpSPlwSEsNybbyz+atdVQCTtz2Lxqo0Tr3UFbDTkiI3DLjtP8SqVWdykKA+ylyVw
-         E0/9f1JoKgnYK+Id83l6zT491k8kAyEh8hgHLHRoVEB0CwmNc7/HUygRDWGBT85tRMum
-         II6Th6ZKWhJTQoi4C0GuMQbUUG8HTEoq1N8/9h7Z5z6feYWkAqKTNGTFuKDbwBnny8VS
-         zKnecM13+3VA6qUBZdlBz3wAkO1q+Z6hFKG6F4NVQnLRil9OL17lB1MH0wcbcQg8Jxj+
-         3rFuI/VOIp5Cs0YGF8AoZuxzKT3Z4SLN96MqHSYfgYn9lbAe3GuFCEsHK4AiXE/DNQse
-         B8ig==
+        bh=LDnNkmY5slcOXJEvp4koZGkyrBR5U8ipb8rEZ8wHN6s=;
+        b=JwPfDbHhW+J5/JOqhuAHbCVUvAFZub/MGU8trxATLVlO8wxfM2cuxZ5XeRaJgpOdCP
+         2H3DpqKtUF0yxeDhWPNnPuHM4YTs3SFrYhvfV43cuKv0xAIqxrIPuxVnHkWLMYZKDvrm
+         5EjKIcWQYYNcjQUFGVDztNnEyUesaKbIdhbkpc43jZTBF19p7mmpIfo9qOTdpp+xFr6U
+         ve09/QWW2FnI+7NhIcV7D+4JhQ82mJNeZV5GgAQH5e5UdgA7uu+gZMsGFelhgfcmAqWn
+         34JPym3MbBN4RdtXi8LLip3ibvy07j962iNg9m6bCc4V3VjW90UTf2kDke4TAfOS35nP
+         Pzqw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797123788; x=1797728588;
+        d=1e100.net; s=20260707; t=1797123789; x=1797728589;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=o4YUdK5DuusDbH9hCMUDSA2g2QBwbYbYW6py4s66WwA=;
-        b=Zzae539AWhIqUkzwFGgeFf4Po2pz7RxiBIWjxOjkmZ4Z0B94ehznA/SKUvawtgYItk
-         E3G6kMF2kKS48B3MB5q3UH+Vt0qHPk1RN8nRImuEbKyeZ0yBFfca+Uflmi2UNE41O5k2
-         0uDPBw1yfDlTKpmPU4DYeAQNC0NAbM+gmCNalGUJ5r5BQL+UjDNA1OolpN0HsHJdpsug
-         TqiWxbTl2OMythMrMSDMhv+8hlFuSJENJKBitYFg1Yh/ygCuXz/kmU85BYmJfFCP4QyE
-         4C8SKonNy4lNJ+CHmoBZG1lkzuprdz3tTU8exgd3T2MT2aHxyiE+5pUl/vgga7zvUtHL
-         WaNA==
-X-Forwarded-Encrypted: i=1; AL+hErEG6dMwcnFaAvwAKEdtDvXzw8X3pgOZxf598spZULeC+LnOGRbQUTzk4bEEExDqWALlu/j1syWZkX1/xps=@lists.ozlabs.org
-X-Gm-Message-State: AB4q+uF/jzx8BQdsd5E+VH1BMqjveirNY67CSUZ98J2OSxWLBnGAahMs
-	YdmpGN2xmIa8ym9m/jA4RPnJ77entn+ocCQgdZz+k61eN0JJlazjc62YlLrOZSDLcP0=
-X-Gm-Gg: AZFdTZcAmJ6qjZnHF2N+KQQ/IV89K3oWpVBV3WI+HSP4jVC37bpitCEijVsD2pEAas7
-	rg+n29YmkAurSRA8sTZTuzehBsdCZwKqwDF143nSy+yQ/xUIYSWxU8hq9Ik6hXRKPwHgTo40Zlh
-	o88q5UPjSKy+BLrqjOu/C8lbP7MWTCMTe1oOkxT/Q2zfbHGE7MtQv1v9P3p96rE7C/F8m8WywX7
-	kWCLpsw6X5vkBuoTe90wLYHC1uBBE3kG4e7hd6XtUHub6QRI8VGdnPG2PJ1oulfKAMa20DfMNIZ
-	+EVtgU2mCNfjyjTIln2818wbhkiXqLKG7Tnef4s4LGCHrzh354yKvPw6FG8EChHkLq7hwDVO4oc
-	GpRqxwhBwxBuvvS6Psj+eq6lz3vMky+C6KlP5eESJPP5RTXnDBLhB7KKy4u/7rFQSHhUw13OJIX
-	Uw5S24Z+k+ApCJiyTy2UXP5PVZvV2RjA562hb6tNDMF00AEr77ZEzPzP836m/lZWnRRHrtyZf2Y
-	yUA29fjbLxwXPjLJAakC94W7REz5afNbLUml3OoxsdGLphO4Az+SfSCB0Pgz5uqZrzx9AwCrjX5
-	ks16zFOaYywGaXc9aRF3cIZyL/HVgcT11zHq1mu4RiJfhrIbpTAbnkLdTqMBfgsKDxFUMgdEF76
-	WAtZe4S/a+c/K6w==
-X-Received: by 2002:a17:903:1b06:b0:2f1:3a0e:e66a with SMTP id d9443c01a7336-2f49f597afdmr23294385ad.61.1797123788381;
+        bh=LDnNkmY5slcOXJEvp4koZGkyrBR5U8ipb8rEZ8wHN6s=;
+        b=KBHcI3cq22pUKhRy+lTwe2blXKS2xcsXrwvPNVIKfX0vCOOBz4WNtmi5Qz9Vv0vdHP
+         aik8y0S5/WQA2qyBCykP8OT5fykQSyBydvPQsjpaagQpnx0t0YOdLFyS6pjtkItRigvC
+         eovdx/Eqyog88/+hG7quogPhQVNP4NSush5LmOQaHF9LTgYhghfXjniMBqWwA6n344sZ
+         OW451UJv4cxvYkrNZsIdMTyejX2mrTPXRjUgLmCxHTwLgPmP//bQS9rFE2g5wbXufSSe
+         MkFUnS/n5BEvXH/lHv/6X61lQkv7Q9a67o714rmDcBWNGhBHegKKW9CWuTNWty/w86nJ
+         vIOQ==
+X-Forwarded-Encrypted: i=1; AL+hErF6L64cZ0MiG+PCRuby3MbK8Up7K4aUbOXrPYkGMOsw5iiC5i8H3JlAAonYgqPXp2v55xInsR5x5qGRnbc=@lists.ozlabs.org
+X-Gm-Message-State: AB4q+uEIgnPdbhx3vVuFGLmixUOURQNWR+KLBZ5R4C7bgCuCVyWFuVIA
+	qu1n2Uri/CTdR8d1B0sEKyQQcCZEQnGFCpPlUSByhzNa80/UxSLbn5DVf0UjQfykS0I/k+ek1lO
+	iAFjATQr2VA==
+X-Gm-Gg: AZFdTZfaxV3MZkDcKOEn6Zx47vPYkVzoeBqVnFOoQHB3FVo5/Qkw+1MaOsoYJb3YIEh
+	gLVuia6wbXA5jdpLyMV/NsKqkCPLuQZtdjXxJUkMyUxRkmR9q4Y1D3Rhu7fp8SWjRO+H9syDZ5r
+	D0p9xR5W9a4Vg6SrcIh6TD3ZEC8qHlFgd6FWvPEjrIeGyNTfEqU+Yng62FCw60GpniEVcz0XnDP
+	QZ1Gn6VK5C+e4in+x0PKGNYwIcQ+iH8JKQMsq1RqvIZzb6BnldGU6Hkm5yJ8zgssVlOARpi/Xis
+	aoprOM51hDa/hBCX3rCaZjcOgicfzgzoewgwgDZxON9kyKWY9/DVSUMQQjfp4bfWMRwGh331Tw6
+	GSb70iV86KZGMyJY+tUbdUGUS2UWhBop7NzwJFXqIyoSFhuLaIioMjPxfXVP4Z/hC4I22S3s9e4
+	LljTDN6duAUIxvyPfS7JxcWa9hzmVZXkkUwMV22cKSrKeF8j0UgxxZv8FhW82Vi9KvytUJfN2if
+	Ldge+O7G+d/zPsSNHU4JyN9oIVKQlXNlXm7k3zY7qo9OlMHXJhSpKyZutDBpudbSAHx63DvWnCG
+	jyE7/IZbhAaRS2rozHXRaTV8saaf9mE979zUd/7dcGILiuJ+jIS0P8itbJpZtfh4IfsuHc+YCes
+	tGImePL7/BU3nug==
+X-Received: by 2002:a17:903:184c:b0:2ef:d46a:aa2b with SMTP id d9443c01a7336-2f49f545f2emr20310535ad.38.1797123788886;
         Sat, 12 Dec 2026 17:03:08 -0800 (PST)
 Received: from wak.c.googlers.com.com (115.163.82.34.bc.googleusercontent.com. [34.82.163.115])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b3079f63sm9830005ad.12.2026.12.12.17.03.07
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b3079f63sm9830005ad.12.2026.12.12.17.03.08
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 17:03:07 -0800 (PST)
+        Sat, 12 Dec 2026 17:03:08 -0800 (PST)
 From: "William A. Kennington III" <william@wkennington.com>
 To: Corey Minyard <corey@minyard.net>
 Cc: Joel Stanley <joel@jms.id.au>,
@@ -92,9 +93,9 @@ Cc: Joel Stanley <joel@jms.id.au>,
 	openbmc@lists.ozlabs.org,
 	linux-kernel@vger.kernel.org,
 	"William A. Kennington III" <william@wkennington.com>
-Subject: [PATCH v2 2/5] ipmi: kcs_bmc: Roll back registration on kcs_bmc_add_device() failure
-Date: Sun, 13 Dec 2026 01:03:01 +0000
-Message-ID: <1ce0281fd3dd370421d0d463749bec0c1f0393e4.1796936388.git.william@wkennington.com>
+Subject: [PATCH v2 3/5] ipmi: kcs_bmc_aspeed: Mask IRQs before request and unwind probe failure
+Date: Sun, 13 Dec 2026 01:03:02 +0000
+Message-ID: <9247d5537a2511f28b2b0e42d9e9fa544c6dea75.1796936388.git.william@wkennington.com>
 X-Mailer: git-send-email 2.56.0.567.gdb80ae8cd5-goog
 In-Reply-To: <cover.1796936388.git.william@wkennington.com>
 References: <cover.1796936388.git.william@wkennington.com>
@@ -120,63 +121,120 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-If a client driver's add_device() callback fails in kcs_bmc_add_device(),
-kcs_bmc remains linked on kcs_bmc_devices and any previously registered
-client drivers keep references to it. The calling platform driver then
-fails probe() and devres frees the backing kcs_bmc structure, leaving
-dangling list entries and client references.
+aspeed_kcs_probe() requests the shared downstream IRQ before configuring
+the upstream IRQ and masking IBF/OBE interrupts, so the handler can run
+while the interrupt enables are still whatever the bootloader or a
+previous kernel left behind. When kcs_bmc_add_device() fails, probe also
+returns with the channel still enabled.
 
-Unwind previously registered client drivers in reverse order, unlink
-kcs_bmc->entry, and stop iterating on the first add_device() failure.
-While here, terminate the error message with a newline.
+Configure the upstream IRQ and mask IBF/OBE before requesting the
+downstream IRQ, and share a teardown helper between the
+kcs_bmc_add_device() error path and aspeed_kcs_remove() to disable the
+channel, mask interrupts, and synchronously delete priv->obe.timer.
 
-Fixes: 7cafff991e32 ("ipmi: kcs_bmc: Decouple the IPMI chardev from the core")
+aspeed_kcs_irq_mask_update() also arms priv->obe.timer without looking
+at priv->obe.remove, so a caller that arrives after teardown can restart
+the timer that teardown just stopped. Check the flag under
+priv->obe.lock before arming the timer.
+
+Fixes: 28651e6c4237 ("ipmi: kcs_bmc: Allow clients to control KCS IRQ state")
 Signed-off-by: William A. Kennington III <william@wkennington.com>
 ---
- drivers/char/ipmi/kcs_bmc.c | 21 +++++++++++++--------
- 1 file changed, 13 insertions(+), 8 deletions(-)
+ drivers/char/ipmi/kcs_bmc_aspeed.c | 48 ++++++++++++++++++++----------
+ 1 file changed, 32 insertions(+), 16 deletions(-)
 
-diff --git a/drivers/char/ipmi/kcs_bmc.c b/drivers/char/ipmi/kcs_bmc.c
-index c821b1979..3e62e5e63 100644
---- a/drivers/char/ipmi/kcs_bmc.c
-+++ b/drivers/char/ipmi/kcs_bmc.c
-@@ -111,23 +111,28 @@ EXPORT_SYMBOL(kcs_bmc_init_device);
- int kcs_bmc_add_device(struct kcs_bmc_device *kcs_bmc)
- {
- 	struct kcs_bmc_driver *drv;
--	int error = 0;
- 	int rc;
- 
- 	mutex_lock(&kcs_bmc_lock);
- 	list_add(&kcs_bmc->entry, &kcs_bmc_devices);
- 	list_for_each_entry(drv, &kcs_bmc_drivers, entry) {
- 		rc = drv->ops->add_device(kcs_bmc);
--		if (!rc)
--			continue;
--
--		dev_err(kcs_bmc->dev, "Failed to add chardev for KCS channel %d: %d",
--			kcs_bmc->channel, rc);
--		error = rc;
-+		if (rc)
-+			goto err_remove;
- 	}
- 	mutex_unlock(&kcs_bmc_lock);
- 
--	return error;
-+	return 0;
+diff --git a/drivers/char/ipmi/kcs_bmc_aspeed.c b/drivers/char/ipmi/kcs_bmc_aspeed.c
+index 5c1ce4eec..0214cfc5f 100644
+--- a/drivers/char/ipmi/kcs_bmc_aspeed.c
++++ b/drivers/char/ipmi/kcs_bmc_aspeed.c
+@@ -425,8 +425,15 @@ static void aspeed_kcs_irq_mask_update(struct kcs_bmc_device *kcs_bmc, u8 mask,
+ 						      !(str & KCS_BMC_STR_OBF), 1, 100, false,
+ 						      &priv->kcs_bmc, priv->kcs_bmc.ioreg.str);
+ 			/* Time for the slow path? */
+-			if (rc == -ETIMEDOUT)
+-				mod_timer(&priv->obe.timer, jiffies + OBE_POLL_PERIOD);
++			if (rc == -ETIMEDOUT) {
++				unsigned long flags;
 +
-+err_remove:
-+	dev_err(kcs_bmc->dev, "Failed to add chardev for KCS channel %d: %d\n",
-+		kcs_bmc->channel, rc);
-+	list_for_each_entry_continue_reverse(drv, &kcs_bmc_drivers, entry)
-+		drv->ops->remove_device(kcs_bmc);
-+	list_del(&kcs_bmc->entry);
-+	mutex_unlock(&kcs_bmc_lock);
-+
-+	return rc;
++				/* Never re-arm the timer once teardown has stopped it */
++				spin_lock_irqsave(&priv->obe.lock, flags);
++				if (!priv->obe.remove)
++					mod_timer(&priv->obe.timer, jiffies + OBE_POLL_PERIOD);
++				spin_unlock_irqrestore(&priv->obe.lock, flags);
++			}
+ 		} else {
+ 			timer_delete(&priv->obe.timer);
+ 		}
+@@ -487,6 +494,21 @@ static int aspeed_kcs_config_downstream_irq(struct kcs_bmc_device *kcs_bmc,
+ 				dev_name(dev), kcs_bmc);
  }
- EXPORT_SYMBOL(kcs_bmc_add_device);
  
++static void aspeed_kcs_teardown(struct aspeed_kcs_bmc *priv)
++{
++	struct kcs_bmc_device *kcs_bmc = &priv->kcs_bmc;
++
++	aspeed_kcs_enable_channel(kcs_bmc, false);
++	aspeed_kcs_irq_mask_update(kcs_bmc,
++				   (KCS_BMC_EVENT_TYPE_IBF | KCS_BMC_EVENT_TYPE_OBE), 0);
++
++	/* Make sure it's proper dead */
++	spin_lock_irq(&priv->obe.lock);
++	priv->obe.remove = true;
++	spin_unlock_irq(&priv->obe.lock);
++	timer_delete_sync(&priv->obe.timer);
++}
++
+ static const struct kcs_ioreg ast_kcs_bmc_ioregs[KCS_CHANNEL_MAX] = {
+ 	{ .idr = LPC_IDR1, .odr = LPC_ODR1, .str = LPC_STR1 },
+ 	{ .idr = LPC_IDR2, .odr = LPC_ODR2, .str = LPC_STR2 },
+@@ -611,11 +633,6 @@ static int aspeed_kcs_probe(struct platform_device *pdev)
+ 	if (rc)
+ 		return rc;
+ 
+-	/* Host to BMC IRQ */
+-	rc = aspeed_kcs_config_downstream_irq(kcs_bmc, pdev);
+-	if (rc)
+-		return rc;
+-
+ 	/* BMC to Host IRQ */
+ 	if (have_upstream_irq) {
+ 		rc = aspeed_kcs_config_upstream_irq(priv, upstream_irq[0], upstream_irq[1]);
+@@ -628,11 +645,18 @@ static int aspeed_kcs_probe(struct platform_device *pdev)
+ 	platform_set_drvdata(pdev, priv);
+ 
+ 	aspeed_kcs_irq_mask_update(kcs_bmc, (KCS_BMC_EVENT_TYPE_IBF | KCS_BMC_EVENT_TYPE_OBE), 0);
++
++	/* Host to BMC IRQ */
++	rc = aspeed_kcs_config_downstream_irq(kcs_bmc, pdev);
++	if (rc)
++		return rc;
++
+ 	aspeed_kcs_enable_channel(kcs_bmc, true);
+ 
+ 	rc = kcs_bmc_add_device(&priv->kcs_bmc);
+ 	if (rc) {
+ 		dev_warn(&pdev->dev, "Failed to register channel %d: %d\n", kcs_bmc->channel, rc);
++		aspeed_kcs_teardown(priv);
+ 		return rc;
+ 	}
+ 
+@@ -648,15 +672,7 @@ static void aspeed_kcs_remove(struct platform_device *pdev)
+ 	struct kcs_bmc_device *kcs_bmc = &priv->kcs_bmc;
+ 
+ 	kcs_bmc_remove_device(kcs_bmc);
+-
+-	aspeed_kcs_enable_channel(kcs_bmc, false);
+-	aspeed_kcs_irq_mask_update(kcs_bmc, (KCS_BMC_EVENT_TYPE_IBF | KCS_BMC_EVENT_TYPE_OBE), 0);
+-
+-	/* Make sure it's proper dead */
+-	spin_lock_irq(&priv->obe.lock);
+-	priv->obe.remove = true;
+-	spin_unlock_irq(&priv->obe.lock);
+-	timer_delete_sync(&priv->obe.timer);
++	aspeed_kcs_teardown(priv);
+ }
+ 
+ static const struct of_device_id ast_kcs_bmc_match[] = {
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
