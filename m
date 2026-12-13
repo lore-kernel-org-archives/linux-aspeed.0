@@ -1,103 +1,93 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0166606A31A
-	for <linux-aspeed@archiver.kernel.org>; Sun, 13 Dec 2026 01:04:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4FC9606A329
+	for <linux-aspeed@archiver.kernel.org>; Sun, 13 Dec 2026 12:46:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=1l1IiJ9x
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sJ5PpdJf
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jn4n415bQz30Vr;
-	Sun, 13 Dec 2026 12:03:20 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=209.85.214.177
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797123800;
-	cv=none; b=OrFJoWTNQX9GZhbpOgJgrIXfE9XSZCOngCequMo3D7g0dTa0WVMxe9Du2zr9OSHWpyzS9RnHOJHKBWHdlxXEx6R4CH2lVUtQg0i0Rc+2v/+V8NRxc4g4hlnSUOK84h1nVHfrd5lG4Yz9CCDAtBvhtpkLCOHROTydMEem24iwXPJpFtXbm8QgbONwjsQI8/phbvkfZrpPDM4YCZuVgSAlGpmaS9Wbz4gilUicKE/n9I1c0yzen07VCkSK1JGAT2SFQBY3so+4Ys8hMuTbgoU8zqaUgO9x/0ke86l0JhNRjQrVCQLMA2Fho5SAcCJjI/vuikdhd4HripXAKdu+hklf4g==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jnNN66djkz2yY1;
+	Sun, 13 Dec 2026 23:46:14 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::1330"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797165974;
+	cv=none; b=Y2jDsCrSpbkwopVPLTrChuPFHMp+vi/8zFQl1Ee/bvEEzj5pDiZOeTV+hdXuHY9fowWyEm0w23BaJKPt0e3gTOE5Ms4Si+bUo1bPAiHDxMdYzQXPwCyxXaQUNoAk7rgGFFTVrAa5ogNeoLLWfNQEPE9pvkoh87mhb/U0ZcMn6WPkTvDEOoSRsAuzBNLnmolJcpwjK7PNbzqYRvq7XrvJOPKbJdKrloJqqWUQ3K1jdYdH6Y+IIjXyIMviTZTqpIx1gdvdGB7oPi5qE7F+Mtx8jlIj4tWu/3K5bcGhT0tTG80E0phcfgarCnAAFf9FibFIS4+y9Hh/XlKjTqZ/EYeTbg==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797123800; c=relaxed/relaxed;
-	bh=07lOWLTbHgMNamA0eJ/A7pjgAP7ePLc7gYht0kGtu2o=;
-	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version; b=oL2y+s8iwFA2ShWDIqn+2XhguR8fSpG0RsuxHanEy2/OvyjzkphPMfjRSmTOlRPxpLNFXqos2sMys7PaGL1avf776VJRUi9PfoAuYLNhTU6cyjTagvfbWQCZ9Zawpu4N2U6fS8XqdxY5OFaw1txrvf4YWOISmKs6dUMIzzRtLyxmLyK4/AOavgrCEv2qkmKlPI4Gan30C1QVZ4HCJkWT59GVGFCQVmrNiT2VOvwVDDRecADV1UzTufsXov8TK3DnRnfjXnWVgTw+/95CHrPe5cThjqMOcN4XMVswY+cBiwDvP1jj+BFux7VmdPmNTdOpaMku8MDZi9LdWmw/xZC+sQ==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=wkennington.com; dkim=pass (2048-bit key; unprotected) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=1l1IiJ9x; dkim-atps=neutral; spf=pass (client-ip=209.85.214.177; helo=mail-pl1-f177.google.com; envelope-from=william@wkennington.com; receiver=lists.ozlabs.org) smtp.mailfrom=wkennington.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=wkennington.com
+	t=1797165974; c=relaxed/relaxed;
+	bh=uLBRR7pa7VWC8fNrKO6UXFo21imzAW08WqrcWPZrmHo=;
+	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version; b=CtlDYDD4Uj86580ZIlDcJr+blXrc/q0HkYAjKXMV99BxLV7mDvmquebWIIPgRms/akqhFTOS2zWfyPOsduEHOuAKE/FYCn6HaHXvp3DD8Drcx8R4ZQFSYdiN8t/zNaKp5/X+FXNwDUW9HI43cBp8R+E/2zlJQp0ZE75K/uCX95MEpahXR20wQVJLhe11VVBRJHaNJHyT0tA+LFbd5p4q0zLMjHotyMLBC04ev/ycO00ierKwuWvOL9zuBcPKshAU0aZTPldUeOPKrcyI/RoMx+qFSZM7GFhM+RLG1MNulOBsztjE+6qB629ijVx1j64n3HfkMHBD22OWZF7jCMCXJg==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sJ5PpdJf; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::1330; helo=mail-dy1-x1330.google.com; envelope-from=prasanth.padarthi10@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=1l1IiJ9x;
+	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sJ5PpdJf;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=wkennington.com (client-ip=209.85.214.177; helo=mail-pl1-f177.google.com; envelope-from=william@wkennington.com; receiver=lists.ozlabs.org)
-Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com [209.85.214.177])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2607:f8b0:4864:20::1330; helo=mail-dy1-x1330.google.com; envelope-from=prasanth.padarthi10@gmail.com; receiver=lists.ozlabs.org)
+Received: from mail-dy1-x1330.google.com (mail-dy1-x1330.google.com [IPv6:2607:f8b0:4864:20::1330])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jn4my2x47z30B0
-	for <linux-aspeed@lists.ozlabs.org>; Sun, 13 Dec 2026 12:03:14 +1100 (AEDT)
-Received: by mail-pl1-f177.google.com with SMTP id d9443c01a7336-2f47a86637fso10618255ad.1
-        for <linux-aspeed@lists.ozlabs.org>; Sat, 12 Dec 2026 17:03:14 -0800 (PST)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jnNN359Djz2xfX
+	for <linux-aspeed@lists.ozlabs.org>; Sun, 13 Dec 2026 23:46:11 +1100 (AEDT)
+Received: by mail-dy1-x1330.google.com with SMTP id 5a478bee46e88-3869f03af6aso2670533eec.1
+        for <linux-aspeed@lists.ozlabs.org>; Sun, 13 Dec 2026 04:46:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=wkennington.com; s=google; t=1797123791; x=1797728591; darn=lists.ozlabs.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=07lOWLTbHgMNamA0eJ/A7pjgAP7ePLc7gYht0kGtu2o=;
-        b=1l1IiJ9xjFkHY16+jY9U2KUM2Yd4/GO/hu3uCa9B7+av0T32PiTsQX+cQBdE+Fme9E
-         A9IjMSs36+012UDSb2ic9jqS+i2XtOCN7wCmkT3m4FsWhxtTifRNo4mxmM+qdgxZkVxd
-         AoGaK7DCdCQh+ySAuC8gK/Z/tvEz+z57HqqIo+mUneO41tNu74KYI02mlPlM8G+HNi0f
-         q/4XSLQdRumveGvOZMHdpq/5EYuf5rZlj/LXTithJdYkX3KJpPsjorD+PJFC2oW4GsUt
-         nRY9ogudOcW6OOjG/piw5mcSH6QU5ito2W8onjp3fXINC2sbFjJcoMaWyc/+HGnnFfu8
-         bNeQ==
+        d=gmail.com; s=20260707; t=1797165969; x=1797770769; darn=lists.ozlabs.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=uLBRR7pa7VWC8fNrKO6UXFo21imzAW08WqrcWPZrmHo=;
+        b=sJ5PpdJf0mU+gsNr6xpV1yDKndCwoyXy8qscLKEMTM3OPEYGgtNWPYM7kWmpL/rCAn
+         0vyQHcM9OKTqrgOVOQv+azdKjj6nDXxiB+IeS0MbZ3rYfchJ2kdIp0YLGFTyYKeIFnzg
+         Ik3ZgqKtSr3U01SRl61H+Y2ITOSaXrBIrEPPPhqzDTiHCvAy4ccf8CgWXIDd4Hxo+T4D
+         sG1K54IQTgu7+rQZzF5njoyJFFmQ1YQvorniomUjkeURt5X0m1P824gRtrG+30CFPAhs
+         4agDVG1fSMPN8V3w2dHb9CoVcszhrlynFY2nSgSR7b028+ZHcUdUVjjWp3il7WDUPHTQ
+         SA2w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797123791; x=1797728591;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=07lOWLTbHgMNamA0eJ/A7pjgAP7ePLc7gYht0kGtu2o=;
-        b=sZH9xKjiSPYYorZDJQNVgshiUY4KFeDp1fzKSO/z2XM+lMBxT62OnRhQZKrCFS5HTe
-         Jybw6CEtrlePG8yc7U2iDU+EyWod5iKzzSzx2JZ2ZC0tykmKJC+hU67zSfYe0562QbIz
-         a/BgUZiORDSGTJi8lkTYRWlbU1jvmL7SzJSi5mCEeTRUPX1clYNwwCKAJLsyjLEhwLyU
-         NlbuMWHKUiE53iKfA3ov6u93MdSSEJ1Ru5w1K+0PV5aYVjFhl+zi931THX/yeyI9Jqt0
-         MAKo7VTbAvY23sqzG7hLbHl/tuhma9G3sJ5VLWaySzN4I+maEBiBLN6PzVJmTPpWJ1Vc
-         GFrg==
-X-Forwarded-Encrypted: i=1; AL+hErGw+hopBeYLJNCgvzHFs9L+LVXMDd56pRVrNYTjrgLqC9s61WNGlT1kewjf+J+zYKYVxqfXPr4EnnqqcHQ=@lists.ozlabs.org
-X-Gm-Message-State: AB4q+uEfl5ZHcMtdRVtJX41+z12cEDepd1dkbHyxFPmRfncPE+F76G7Z
-	rqyAzPBVkVD9JRBoeUPZIJIoNghmmwlFTvHRZnUpYUxk09Ixbb4LcOkApBTwndgbDQY=
-X-Gm-Gg: AZFdTZeVB0gmEqCW65pY8nW5b5k7U0Y3wOzzAujYq19bk3n3KzNxpJjveErP3bn0Xmz
-	KYx8mzj+BBjKmN+IpUD7uScI11gVN4CyxJ1bYAHz91R6hx4OIFemmvtM1N+JZ0R2dp1F2NrVT/Z
-	dzJRPFp1sf3xrUkI5vRIazaQ4Ue8Im6flsGnCGBdYx1nffY6gQ8WPAbFhqMOFT0eS2WVcRkrtAs
-	ce/PjldwKYHK2lCeu2UCYg+tGTXb1dIqFxzqAe0mHHqLJUErP5lbnVb9Vsyy4ioOn8pOukqjSQE
-	lCTyXohwjb9cEGSvsjF+1fzgY1DsT+Cmb/q9dLeOA377wo+0a1NCLF8Eqopdu2aaT4xoH+TS8E8
-	0bxI3rCWkz5v5t1ril8Z5FXd5o54OKJtXSC61GGQfGlOUd92lyUpGpn7fyL+svgCme3kzGI5Ea0
-	R+0/LQ58BKN/53llwZ/v97YASs9YHQzq48NQYw04gXNvIKKgx+uPv0aLoi5EFY+n7SUWI7hrCwk
-	jG4dXpKRQN5dxYOXGGRsFrNTo0uSdFZdySfqiCGMSUPgkcbOecHVKlPBPeqUEWF/WBUrAixrOnB
-	QvM6vkDEmnsnWxbeGJa5P9UHH4tSBtBX6LEA5GFfiYzW7stb6HDWzWIYLW94XZ1B6quo1nwckO7
-	B8PtOvV/OCHnCpfA=
-X-Received: by 2002:a17:902:f60b:b0:2f0:25ea:8fb9 with SMTP id d9443c01a7336-2f49f5797fcmr22760045ad.13.1797123791425;
-        Sat, 12 Dec 2026 17:03:11 -0800 (PST)
-Received: from wak.c.googlers.com.com (115.163.82.34.bc.googleusercontent.com. [34.82.163.115])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b3079f63sm9830005ad.12.2026.12.12.17.03.10
+        d=1e100.net; s=20260707; t=1797165969; x=1797770769;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=uLBRR7pa7VWC8fNrKO6UXFo21imzAW08WqrcWPZrmHo=;
+        b=RuWZVdjUyOm+AUk23eXn9p+ARel1Ox+VHtb52UjSXJ89dA244xyl0Tz+lflFpbPNgQ
+         mliBW6oFsKhObYrQ0yOKw5kVDKq7vvVA1AeKBAgMKg/IrGX1l6HDdQzOg61r5NOui8fB
+         FLN1a40z1f9BVYqhTIAV2kCHCF01Fxf+eVN+oYp+tXx5C3SssWfDHxkK14NmnGZFHEjf
+         47zIoVarxrxYlm5Ae3l+EOXyPWORdDHj6tokZoaFWwZ2SLgNhgYp1tkB+Qt8gBkHsq6U
+         TwOKjcnVOpP/98PcddwyLE+K3G4bFLQjt1lG6RpZKs3xL1DiZrOdBCSq+Dy5St8UPg3M
+         BI9A==
+X-Forwarded-Encrypted: i=1; AL+hErHuJkoLpMHL/tbUoqemeGNP29/WdCzZWz0kfkVEFdocRjZ/LPxzjLLHhZ24TxwJJLWCBz0lwrTxOQWV/3w=@lists.ozlabs.org
+X-Gm-Message-State: AB4q+uELp1+Vm90luoEQ0ZewEKKE37WIjUDp+w+XvEL/0IzZG8OnBTRx
+	a4wPRN5HPCHgmODZdl6uOpv7iQiZEMjyfZMqgqvkDvan+5WfpMdznuao
+X-Gm-Gg: AZFdTZeK6I5haVlEgEvH11Xw2rnRK/ae/U1zcgTyuafMFFSHeTv1q9iiZH2pZCHma8w
+	cTaHCG8n3Tx7Gd3/D4ZfjuuLwU3TS9u9dtA2+1p1jzbPIx97x8WZnth4yl2WDWV6Lud/Ihj0/MH
+	KvIwWwFkkkKQjuVbF4HOXop8DEhBGySoPQpvq/QPYyz71BTPapsZh7B4UvTSJWTCVqZVha8F3AU
+	8nfmZVptC212UK85Rq5ArpPXV3ZLl7TmwywaxA5EeA2BfyGPxndwlzvPCvl0xrAHXN8NBbjP2/D
+	Ykmj6aQGMZwzdNoPD1/TXuDdLGZ8f3Ob9LRJaRrRSOFiRacG3aJXd/5iUvE1mVtPf5eprISNXdH
+	UqDA633tn817l/X9bh3R959HcgQQALao8g6TYqFrh6L0Cmy6b7nMdKJkvDSPb3C2Ks6NkLfztxE
+	LTTjHyzSA+OjrCYNBjiw4Mxrn3gAKNZh0LIwPYcoPl/jTVG0zLMhG97HbAPxrzvvDE5vgSxHemu
+	MeEeWZh0bBAxAffLrf/DxmUGWac03oLsibhxMb0KwmlEUEwNHNBXF5B7AaCMcIHrteQ+rGDavD4
+	ybVLFvqu7rn1OFQde088zU71q03BgG0hosA8fc3Q2rnhgOI=
+X-Received: by 2002:a05:7300:7307:b0:387:632e:ab64 with SMTP id 5a478bee46e88-389f4d9d7a5mr6324183eec.13.1797165968716;
+        Sun, 13 Dec 2026 04:46:08 -0800 (PST)
+Received: from debian.prasanth ([103.183.205.154])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f770a967sm19881855eec.26.2026.12.13.04.46.04
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 17:03:10 -0800 (PST)
-From: "William A. Kennington III" <william@wkennington.com>
-To: Corey Minyard <corey@minyard.net>
-Cc: Joel Stanley <joel@jms.id.au>,
+        Sun, 13 Dec 2026 04:46:08 -0800 (PST)
+From: Prasanth Kumar Padarthi <prasanth.padarthi10@gmail.com>
+To: Rob Herring <robh@kernel.org>
+Cc: Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Joel Stanley <joel@jms.id.au>,
 	Andrew Jeffery <andrew@codeconstruct.com.au>,
 	Ryan Chen <ryan_chen@aspeedtech.com>,
 	Billy Tsai <billy_tsai@aspeedtech.com>,
-	Avi Fishman <avifishman70@gmail.com>,
-	Tomer Maimon <tmaimon77@gmail.com>,
-	Tali Perry <tali.perry1@gmail.com>,
-	Patrick Venture <venture@google.com>,
-	Nancy Yuen <yuenn@google.com>,
-	Benjamin Fair <benjaminfair@google.com>,
-	openipmi-developer@lists.sourceforge.net,
-	linux-arm-kernel@lists.infradead.org,
-	linux-aspeed@lists.ozlabs.org,
-	openbmc@lists.ozlabs.org,
-	linux-kernel@vger.kernel.org,
-	"William A. Kennington III" <william@wkennington.com>
-Subject: [PATCH v2 5/5] ipmi: kcs_bmc_cdev_ipmi: Refcount state across open files on remove
-Date: Sun, 13 Dec 2026 01:03:04 +0000
-Message-ID: <4bc57c386d2d71ad98d7d5531a0df58c8eca8701.1796936388.git.william@wkennington.com>
-X-Mailer: git-send-email 2.56.0.567.gdb80ae8cd5-goog
-In-Reply-To: <cover.1796936388.git.william@wkennington.com>
-References: <cover.1796936388.git.william@wkennington.com>
+	devicetree@vger.kernel.org (open list:OPEN FIRMWARE AND FLATTENED DEVICE TREE BINDINGS),
+	linux-arm-kernel@lists.infradead.org (moderated list:ARM/ASPEED MACHINE SUPPORT),
+	linux-aspeed@lists.ozlabs.org (moderated list:ARM/ASPEED MACHINE SUPPORT),
+	linux-kernel@vger.kernel.org (open list),
+	Prasanth Kumar Padarthi <prasanth.padarthi10@gmail.com>
+Subject: [PATCH v11 0/2] ARM: dts: aspeed: Add ASRock Rack B650D4U BMC
+Date: Sun, 13 Dec 2026 18:15:39 +0530
+Message-ID: <20261213124542.127482-1-prasanth.padarthi10@gmail.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-aspeed@lists.ozlabs.org
 List-Id: <linux-aspeed.lists.ozlabs.org>
 List-Help: <mailto:linux-aspeed+help@lists.ozlabs.org>
@@ -112,378 +102,126 @@ Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-kcs_bmc_ipmi_remove_device() calls misc_deregister() and immediately
-frees priv and its buffers via devm_kfree(), even if userspace still
-holds an open file descriptor. misc_deregister() does not wait for open
-files, so subsequent read(), write(), poll(), ioctl(), or release()
-calls use freed priv memory and a dangling kcs_bmc_device pointer.
-kcs_bmc_ipmi_release() also calls kcs_bmc_ipmi_force_abort() without
-priv->lock, racing with IRQ handling.
+The ASRock Rack B650D4U is an AMD EPYC 4004/4005 and Ryzen 7000/8000/
+9000 server motherboard with an AST2600 BMC for out-of-band management.
+This series adds upstream Linux device-tree support so Linux and OpenBMC
+can use the existing AST2600 drivers on the B650D4U.
 
-Move priv, its buffers, and miscdev.name off devres onto a struct kref
-acquired in open() (serialized against misc_deregister() by misc_mtx)
-and released in release(), add_device() error paths, and
-remove_device(). Serialize open(), release(), and remove_device()
-hardware teardown with a dedicated dev_mutex, and gate IRQ event
-processing on priv->active under priv->lock so release() aborts under
-priv->lock and remove_device() clears priv->active and priv->client.dev
-under priv->lock before kcs_bmc_disable_device() releases exclusive
-kcs_bmc->client ownership to peer clients such as kcs_bmc_serio. Mask
-the device's IBF and OBE events under priv->lock before clearing
-priv->active, so a level-triggered IBF interrupt cannot fire unserviced
-between dropping priv->lock and kcs_bmc_disable_device(). On removal,
-wake blocked readers and pollers, return -ENODEV from read(), write(),
-and ioctl(), and report EPOLLHUP | EPOLLERR from poll().
+Link: https://www.asrockrack.com/general/productdetail.asp?Model=B650D4U
 
-Fixes: d4e7ac68f771 ("ipmi: kcs_bmc: Strip private client data from struct kcs_bmc")
-Signed-off-by: William A. Kennington III <william@wkennington.com>
----
- drivers/char/ipmi/kcs_bmc_cdev_ipmi.c | 180 ++++++++++++++++++++++----
- 1 file changed, 153 insertions(+), 27 deletions(-)
+Changes in v11:
+- Rewrite the cover letter and DTS commit message to explain the platform,
+  its use cases, and the motivation for upstream support, following review.
+- Keep the v10 device-tree content unchanged.
 
-diff --git a/drivers/char/ipmi/kcs_bmc_cdev_ipmi.c b/drivers/char/ipmi/kcs_bmc_cdev_ipmi.c
-index b303d5929..2e1d3e574 100644
---- a/drivers/char/ipmi/kcs_bmc_cdev_ipmi.c
-+++ b/drivers/char/ipmi/kcs_bmc_cdev_ipmi.c
-@@ -8,6 +8,7 @@
- #include <linux/errno.h>
- #include <linux/io.h>
- #include <linux/ipmi_bmc.h>
-+#include <linux/kref.h>
- #include <linux/list.h>
- #include <linux/miscdevice.h>
- #include <linux/module.h>
-@@ -68,10 +69,12 @@ enum kcs_ipmi_errors {
- 
- struct kcs_bmc_ipmi {
- 	struct list_head entry;
-+	struct kref refcount;
- 
- 	struct kcs_bmc_client client;
- 
- 	spinlock_t lock;
-+	bool active;
- 
- 	enum kcs_ipmi_phases phase;
- 	enum kcs_ipmi_errors error;
-@@ -86,6 +89,11 @@ struct kcs_bmc_ipmi {
- 	u8  *data_out;
- 
- 	struct mutex mutex;
-+	/*
-+	 * Serializes open/release/remove ownership changes; unlike @mutex,
-+	 * never held across user copies.
-+	 */
-+	struct mutex dev_mutex;
- 	u8 *kbuffer;
- 
- 	struct miscdevice miscdev;
-@@ -268,6 +276,10 @@ static irqreturn_t kcs_bmc_ipmi_event(struct kcs_bmc_client *client)
- 		return IRQ_NONE;
- 
- 	spin_lock(&priv->lock);
-+	if (!priv->active) {
-+		spin_unlock(&priv->lock);
-+		return IRQ_NONE;
-+	}
- 
- 	status = kcs_bmc_read_status(client->dev);
- 	if (status & KCS_STATUS_IBF) {
-@@ -290,16 +302,69 @@ static const struct kcs_bmc_client_ops kcs_bmc_ipmi_client_ops = {
- 	.event = kcs_bmc_ipmi_event,
- };
- 
-+static void kcs_bmc_ipmi_free(struct kref *ref)
-+{
-+	struct kcs_bmc_ipmi *priv = container_of(ref, struct kcs_bmc_ipmi, refcount);
-+
-+	mutex_destroy(&priv->dev_mutex);
-+	mutex_destroy(&priv->mutex);
-+	kfree(priv->miscdev.name);
-+	kfree(priv->kbuffer);
-+	kfree(priv->data_out);
-+	kfree(priv->data_in);
-+	kfree(priv);
-+}
-+
- static inline struct kcs_bmc_ipmi *to_kcs_bmc(struct file *filp)
- {
- 	return container_of(filp->private_data, struct kcs_bmc_ipmi, miscdev);
- }
- 
-+/*
-+ * Stop servicing events for a device this client currently owns. Mask the
-+ * device's events before clearing priv->active: once it is clear,
-+ * kcs_bmc_ipmi_event() no longer reads IDR, so a level-triggered IBF
-+ * interrupt left enabled until kcs_bmc_disable_device() would fire
-+ * unserviced. The caller holds priv->lock.
-+ */
-+static void kcs_bmc_ipmi_deactivate(struct kcs_bmc_ipmi *priv)
-+{
-+	kcs_bmc_update_event_mask(priv->client.dev,
-+				  KCS_BMC_EVENT_TYPE_IBF | KCS_BMC_EVENT_TYPE_OBE, 0);
-+	priv->active = false;
-+}
-+
- static int kcs_bmc_ipmi_open(struct inode *inode, struct file *filp)
- {
- 	struct kcs_bmc_ipmi *priv = to_kcs_bmc(filp);
-+	int rc;
- 
--	return kcs_bmc_enable_device(priv->client.dev, &priv->client);
-+	/*
-+	 * misc_open() holds misc_mtx across ->open(), which serializes against
-+	 * misc_deregister() in kcs_bmc_ipmi_remove_device(). The base reference
-+	 * is therefore still held and priv->client.dev is still set here.
-+	 */
-+	mutex_lock(&priv->dev_mutex);
-+	if (priv->active) {
-+		mutex_unlock(&priv->dev_mutex);
-+		return -EBUSY;
-+	}
-+
-+	spin_lock_irq(&priv->lock);
-+	priv->active = true;
-+	spin_unlock_irq(&priv->lock);
-+
-+	rc = kcs_bmc_enable_device(priv->client.dev, &priv->client);
-+	if (rc) {
-+		spin_lock_irq(&priv->lock);
-+		priv->active = false;
-+		spin_unlock_irq(&priv->lock);
-+	} else {
-+		kref_get(&priv->refcount);
-+	}
-+	mutex_unlock(&priv->dev_mutex);
-+
-+	return rc;
- }
- 
- static __poll_t kcs_bmc_ipmi_poll(struct file *filp, poll_table *wait)
-@@ -310,13 +375,26 @@ static __poll_t kcs_bmc_ipmi_poll(struct file *filp, poll_table *wait)
- 	poll_wait(filp, &priv->queue, wait);
- 
- 	spin_lock_irq(&priv->lock);
--	if (priv->data_in_avail)
-+	if (!priv->client.dev)
-+		mask |= EPOLLHUP | EPOLLERR;
-+	else if (priv->data_in_avail)
- 		mask |= EPOLLIN;
- 	spin_unlock_irq(&priv->lock);
- 
- 	return mask;
- }
- 
-+static bool kcs_bmc_ipmi_read_ready(struct kcs_bmc_ipmi *priv)
-+{
-+	bool ready;
-+
-+	spin_lock_irq(&priv->lock);
-+	ready = priv->data_in_avail || !priv->client.dev;
-+	spin_unlock_irq(&priv->lock);
-+
-+	return ready;
-+}
-+
- static ssize_t kcs_bmc_ipmi_read(struct file *filp, char __user *buf,
- 			    size_t count, loff_t *ppos)
- {
-@@ -325,13 +403,21 @@ static ssize_t kcs_bmc_ipmi_read(struct file *filp, char __user *buf,
- 	size_t data_len;
- 	ssize_t ret;
- 
--	if (!(filp->f_flags & O_NONBLOCK))
--		wait_event_interruptible(priv->queue,
--					 priv->data_in_avail);
-+	if (!(filp->f_flags & O_NONBLOCK)) {
-+		ret = wait_event_interruptible(priv->queue,
-+					       kcs_bmc_ipmi_read_ready(priv));
-+		if (ret)
-+			return ret;
-+	}
- 
- 	mutex_lock(&priv->mutex);
- 
- 	spin_lock_irq(&priv->lock);
-+	if (!priv->client.dev) {
-+		spin_unlock_irq(&priv->lock);
-+		ret = -ENODEV;
-+		goto out_unlock;
-+	}
- 	data_avail = priv->data_in_avail;
- 	if (data_avail) {
- 		data_len = priv->data_in_idx;
-@@ -345,14 +431,22 @@ static ssize_t kcs_bmc_ipmi_read(struct file *filp, char __user *buf,
- 	}
- 
- 	if (count < data_len) {
--		pr_err("channel=%u with too large data : %zu\n",
--			priv->client.dev->channel, data_len);
-+		u32 channel = 0;
- 
- 		spin_lock_irq(&priv->lock);
--		kcs_bmc_ipmi_force_abort(priv);
-+		if (priv->client.dev) {
-+			channel = priv->client.dev->channel;
-+			kcs_bmc_ipmi_force_abort(priv);
-+			ret = -EOVERFLOW;
-+		} else {
-+			ret = -ENODEV;
-+		}
- 		spin_unlock_irq(&priv->lock);
- 
--		ret = -EOVERFLOW;
-+		if (ret == -EOVERFLOW)
-+			pr_err_ratelimited("channel=%u with too large data : %zu\n",
-+					   channel, data_len);
-+
- 		goto out_unlock;
- 	}
- 
-@@ -364,7 +458,9 @@ static ssize_t kcs_bmc_ipmi_read(struct file *filp, char __user *buf,
- 	ret = data_len;
- 
- 	spin_lock_irq(&priv->lock);
--	if (priv->phase == KCS_PHASE_WRITE_DONE) {
-+	if (!priv->client.dev) {
-+		ret = -ENODEV;
-+	} else if (priv->phase == KCS_PHASE_WRITE_DONE) {
- 		priv->phase = KCS_PHASE_WAIT_READ;
- 		priv->data_in_avail = false;
- 		priv->data_in_idx = 0;
-@@ -397,7 +493,9 @@ static ssize_t kcs_bmc_ipmi_write(struct file *filp, const char __user *buf,
- 	}
- 
- 	spin_lock_irq(&priv->lock);
--	if (priv->phase == KCS_PHASE_WAIT_READ) {
-+	if (!priv->client.dev) {
-+		ret = -ENODEV;
-+	} else if (priv->phase == KCS_PHASE_WAIT_READ) {
- 		priv->phase = KCS_PHASE_READ;
- 		priv->data_out_idx = 1;
- 		priv->data_out_len = count;
-@@ -422,6 +520,10 @@ static long kcs_bmc_ipmi_ioctl(struct file *filp, unsigned int cmd,
- 	long ret = 0;
- 
- 	spin_lock_irq(&priv->lock);
-+	if (!priv->client.dev) {
-+		spin_unlock_irq(&priv->lock);
-+		return -ENODEV;
-+	}
- 
- 	switch (cmd) {
- 	case IPMI_BMC_IOCTL_SET_SMS_ATN:
-@@ -450,8 +552,17 @@ static int kcs_bmc_ipmi_release(struct inode *inode, struct file *filp)
- {
- 	struct kcs_bmc_ipmi *priv = to_kcs_bmc(filp);
- 
--	kcs_bmc_ipmi_force_abort(priv);
--	kcs_bmc_disable_device(priv->client.dev, &priv->client);
-+	mutex_lock(&priv->dev_mutex);
-+	if (priv->client.dev) {
-+		spin_lock_irq(&priv->lock);
-+		kcs_bmc_ipmi_deactivate(priv);
-+		kcs_bmc_ipmi_force_abort(priv);
-+		spin_unlock_irq(&priv->lock);
-+		kcs_bmc_disable_device(priv->client.dev, &priv->client);
-+	}
-+	mutex_unlock(&priv->dev_mutex);
-+
-+	kref_put(&priv->refcount, kcs_bmc_ipmi_free);
- 
- 	return 0;
- }
-@@ -474,33 +585,37 @@ static int kcs_bmc_ipmi_add_device(struct kcs_bmc_device *kcs_bmc)
- 	struct kcs_bmc_ipmi *priv;
- 	int rc;
- 
--	priv = devm_kzalloc_obj(kcs_bmc->dev, *priv);
-+	priv = kzalloc_obj(*priv);
- 	if (!priv)
- 		return -ENOMEM;
- 
-+	kref_init(&priv->refcount);
- 	spin_lock_init(&priv->lock);
- 	mutex_init(&priv->mutex);
-+	mutex_init(&priv->dev_mutex);
- 
- 	init_waitqueue_head(&priv->queue);
- 
- 	priv->client.dev = kcs_bmc;
- 	priv->client.ops = &kcs_bmc_ipmi_client_ops;
--	priv->data_in = devm_kmalloc(kcs_bmc->dev, KCS_MSG_BUFSIZ, GFP_KERNEL);
--	priv->data_out = devm_kmalloc(kcs_bmc->dev, KCS_MSG_BUFSIZ, GFP_KERNEL);
--	priv->kbuffer = devm_kmalloc(kcs_bmc->dev, KCS_MSG_BUFSIZ, GFP_KERNEL);
-+	priv->data_in = kmalloc(KCS_MSG_BUFSIZ, GFP_KERNEL);
-+	priv->data_out = kmalloc(KCS_MSG_BUFSIZ, GFP_KERNEL);
-+	priv->kbuffer = kmalloc(KCS_MSG_BUFSIZ, GFP_KERNEL);
- 
- 	priv->miscdev.minor = MISC_DYNAMIC_MINOR;
--	priv->miscdev.name = devm_kasprintf(kcs_bmc->dev, GFP_KERNEL, "%s%u", DEVICE_NAME,
--					   kcs_bmc->channel);
--	if (!priv->data_in || !priv->data_out || !priv->kbuffer || !priv->miscdev.name)
--		return -EINVAL;
-+	priv->miscdev.name = kasprintf(GFP_KERNEL, "%s%u", DEVICE_NAME,
-+				       kcs_bmc->channel);
-+	if (!priv->data_in || !priv->data_out || !priv->kbuffer || !priv->miscdev.name) {
-+		rc = -ENOMEM;
-+		goto err_put;
-+	}
- 
- 	priv->miscdev.fops = &kcs_bmc_ipmi_fops;
- 
- 	rc = misc_register(&priv->miscdev);
- 	if (rc) {
- 		dev_err(kcs_bmc->dev, "Unable to register device: %d\n", rc);
--		return rc;
-+		goto err_put;
- 	}
- 
- 	spin_lock_irq(&kcs_bmc_ipmi_instances_lock);
-@@ -510,6 +625,10 @@ static int kcs_bmc_ipmi_add_device(struct kcs_bmc_device *kcs_bmc)
- 	dev_info(kcs_bmc->dev, "Initialised IPMI client for channel %d", kcs_bmc->channel);
- 
- 	return 0;
-+
-+err_put:
-+	kref_put(&priv->refcount, kcs_bmc_ipmi_free);
-+	return rc;
- }
- 
- static int kcs_bmc_ipmi_remove_device(struct kcs_bmc_device *kcs_bmc)
-@@ -530,11 +649,18 @@ static int kcs_bmc_ipmi_remove_device(struct kcs_bmc_device *kcs_bmc)
- 		return -ENODEV;
- 
- 	misc_deregister(&priv->miscdev);
--	kcs_bmc_disable_device(priv->client.dev, &priv->client);
--	devm_kfree(kcs_bmc->dev, priv->kbuffer);
--	devm_kfree(kcs_bmc->dev, priv->data_out);
--	devm_kfree(kcs_bmc->dev, priv->data_in);
--	devm_kfree(kcs_bmc->dev, priv);
-+
-+	mutex_lock(&priv->dev_mutex);
-+	spin_lock_irq(&priv->lock);
-+	if (priv->active)
-+		kcs_bmc_ipmi_deactivate(priv);
-+	priv->client.dev = NULL;
-+	spin_unlock_irq(&priv->lock);
-+	kcs_bmc_disable_device(kcs_bmc, &priv->client);
-+	mutex_unlock(&priv->dev_mutex);
-+
-+	wake_up_all(&priv->queue);
-+	kref_put(&priv->refcount, kcs_bmc_ipmi_free);
- 
- 	return 0;
- }
+Changes in v10:
+- Restore the binding Acked-by from Krzysztof's earlier review [R1].
+- Place asrock,b650d4u-bmc after the aspeed entries, as in v7/v8.
+- Use the inherited serial4/UART5 alias for stdout.
+- Consolidate the root node and address DTS-style feedback.
+
+Changes in v9 [9]:
+- Enable ADC0 and ADC1 with 2.5-V internal references and pin groups.
+- Add the sixteen-channel IIO-to-hwmon bridge.
+- Rebase onto the Aspeed ARM DT maintainer branch and normalize GPIO
+  comma spacing. The binding Acked-by and compatible ordering regressions
+  were corrected in v10.
+
+Changes in v8 [8]:
+- Correct the validation report to multi_v7_defconfig with ARCH_ASPEED
+  and MACH_ASPEED_G6 enabled; retain the DTS and scoped review trailer.
+
+Changes in v7 [7]:
+- Correct GPIOP reset/power/NMI button/control names and remove the
+  obsolete F5 reset name; leave the binding unchanged.
+- Subsequent review requested the validation correction and carrying
+  Andrew's review tag forward [R4].
+
+v6:
+- Prepared locally only; no public submission. The sent version number
+  moved from v5 to v7.
+
+Changes in v5 [5]:
+- Add I2C7 EEPROM/NVMEM for MAC0 and select rgmii-id.
+- Use the standard OpenBMC 64-MiB flash layout.
+- Add initial GPIO names and the reusable 16-MiB graphics pool.
+- Drop the previous RX-delay-only justification.
+- Follow-up review requested GPIO mapping/style and threading fixes
+  [R2, R3]. Andrew's Reviewed-by applies only to MAC0/MDIO.
+
+Changes in v4 [4]:
+- Correct memory size to 512 MiB and add explicit flash partitions.
+- Report RGMII traffic tests and select rgmii-rxid; that delay rationale
+  was challenged and superseded by the rgmii-id selection in v5.
+- Order peripheral nodes alphabetically by label.
+
+Earlier public submissions:
+- v3 [3]: board-compatible/DTS series. Krzysztof supplied the binding
+  Acked-by and requested preservation of review tags [R1].
+- v2 [2]: early board DTS, including UART5 via serial4. Its complete
+  per-version changelog was not recovered; the archived patch is linked
+  rather than inferring an unsupported change list.
+- Initial submission [1]: board binding/DTS, with QEMU console and
+  board-identification testing reported in the cover.
+
+Review tags:
+The binding carries Krzysztof's original Acked-by address. Andrew's
+Reviewed-by remains explicitly restricted to MAC0 and MDIO nodes;
+no complete-board review is claimed.
+
+Validation:
+- dt_binding_check passed for arm/aspeed/aspeed.yaml using dtschema 2026.12.
+- CHECK_DTBS=y built aspeed/aspeed-bmc-asrock-b650d4u.dtb successfully.
+  It reported unmatched schemas for inherited aspeed,ast2600-lhc and
+  aspeed,ast2600-i3c-global nodes; no B650D4U-specific error was reported.
+- Strict dt-check-style, whitespace, and checkpatch checks passed on v10.
+  These checks are not a complete kernel build or boot test.
+
+Both ADC engines, twelve configured voltage rails and recovery after BMC
+restart were tested in a custom Linux 6.18.24 OpenBMC image with the same
+ADC settings. That image has separate power-control changes, a different
+flash layout and ttyS0 console configuration. The complete upstream DTS,
+including v10's ttyS4 console selection, has not been boot-tested.
+Voltage scaling is userspace configuration outside this series.
+
+Base: 8db593481c8669eddb8b4e21ea44f3fa11d9f030, aspeed/arm/dt
+https://git.kernel.org/pub/scm/linux/kernel/git/bmc/linux.git
+
+Previous submissions and review discussions:
+[1] https://lore.kernel.org/all/20260512175019.47548-1-prasanth.padarthi10@gmail.com/
+[2] https://lists.infradead.org/pipermail/linux-arm-kernel/2026-May/1129461.html
+[3] https://lore.kernel.org/all/20260518033440.17569-1-prasanth.padarthi10@gmail.com/
+[4] https://lore.kernel.org/all/20260830182036.284736-1-prasanth.padarthi10@gmail.com/
+[5] https://lore.kernel.org/all/20260915013110.4780-1-prasanth.padarthi10@gmail.com/
+[7] https://lore.kernel.org/all/cover.1790079398.git.prasanth.padarthi10@gmail.com/
+[8] https://lore.kernel.org/all/20261002062933.26497-1-prasanth.padarthi10@gmail.com/
+[9] https://lore.kernel.org/all/20261027034911.99482-1-prasanth.padarthi10@gmail.com/
+[R1] https://lore.kernel.org/all/20260518-rustling-watchful-viper-b9c4b4@quoll/
+[R2] https://lkml.iu.edu/2609.2/00630.html
+[R3] https://lkml.iu.edu/2609.2/00642.html
+[R4] https://lists.openwall.net/linux-kernel/2026/09/22/1982
+
+Prasanth Kumar Padarthi (2):
+  dt-bindings: arm: aspeed: Add ASRock Rack B650D4U
+  ARM: dts: aspeed: Add ASRock Rack B650D4U BMC
+
+ .../bindings/arm/aspeed/aspeed.yaml           |   1 +
+ arch/arm/boot/dts/aspeed/Makefile             |   1 +
+ .../dts/aspeed/aspeed-bmc-asrock-b650d4u.dts  | 169 ++++++++++++++++++
+ 3 files changed, 171 insertions(+)
+ create mode 100644 arch/arm/boot/dts/aspeed/aspeed-bmc-asrock-b650d4u.dts
+
+
+base-commit: 8db593481c8669eddb8b4e21ea44f3fa11d9f030
 -- 
-2.56.1.987.g2ec0ab4260-goog
+2.47.3
 
 
