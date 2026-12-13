@@ -1,74 +1,99 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEA63606A31D
-	for <linux-aspeed@archiver.kernel.org>; Sat, 12 Dec 2026 17:24:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A62D606A681
+	for <linux-aspeed@archiver.kernel.org>; Sun, 13 Dec 2026 01:03:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=vBG4lj0h
+	dkim=pass (2048-bit key) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=K5CrJ7aq
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jmtbN73dGz2yf5;
-	Sun, 13 Dec 2026 04:24:16 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=35.89.44.33
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797096256;
-	cv=none; b=FvwnVRY6+iek1FyKxKNVK2mPMOL3xCBR9oShvqudISYyUa+dAr/8hWU3troUFmslr3aRmk3JEPd7Ga5/QYnKlf4rY13PEyixWMgjjEdm+JSsFkyjvC+iNXeTgPWQbwQS9imVvzgwJBrr8ow+P/DzNeZoKFI3d+CbtVhdgCAcoXOmhsE3m3ACBCLzVgTTZWQgsIC6dCLEAgwh1fvA0nXhlV5CA9X+uePHHfSipwfBxcvn1vmAlAKBJlycNmg/RqR8m/2yCjo4HGbAiwXpy5dmsObhzaYaJDheiz9MWtm6bfZ1m34llCwUEuX3Ef5v4PvAaaHYCIB8NJgG4p2SrJxDPw==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jn4mv5M0Pz2yks;
+	Sun, 13 Dec 2026 12:03:11 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::630"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797123791;
+	cv=none; b=FU6uoMK3wNnaXmZD0xX5x4UpjNcsdy1ypQdKxP5L7UblRxTGxhwMi1GAMtxfLF+AfLNMz0dMWTQhlaSjYATprpAVOXR4rLR/EKqSN6Sn6iWQ3LB9fteTEpm2b7BXWtEcdNoSZ+GgPR3aXNumxbQs5VXhShIVVZ0lRzjGQOfAFnbkd9/2pfAQgByVCbKHboO/rq63TszGHESErqXD9FErkgWn4n71FEZTo+zvnE9KsbQd0hmPkH6TGRSN9K7hmZpb6J0BjqB71YFlM2n6t9doLXXq+kD+kwzJFCtrfTGfyNozsyFmvfLupIiyQUOum2zWU7Gzb9m8U8+V5Qk3HYiNCQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797096256; c=relaxed/relaxed;
-	bh=QtAkpu8HlAeM/a/SZwckEh2m7h+PuXOr6rKLxXKkxY4=;
-	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To; b=F3LAHnU/qbCsIuSgn2+2/trwwTqZJDOQq5OJLwPhUQs6zDqceqR6Iu2ALVIQy3XjTRZgjRDCu7jXlSOFDMM9cKq7c0DOABY/nScGsyJT9zoHeosf/a75BefA57aR475vNGIoIQKATNce3KjpI5P+QdxpjQvUCj3Rh3g3KalT46HAgPeBuf14dHbpBqHstUfFIjdXjKHtTcZFSvgztnbGTR9X60WijLnhNfFa0dK+b2elt47dGZvXQvbEfy0UJ6bKLlDdIsXvBHIIQkZENLXBwAUuz9b7fjxMOFsLSvP1C80DJqtelkFmeaTw1kcYclU8AOpVEeHlnvwJo2/TuDWBEA==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=none (p=none dis=none) header.from=roeck-us.net; dkim=pass (2048-bit key; unprotected) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=vBG4lj0h; dkim-atps=neutral; spf=softfail (client-ip=35.89.44.33; helo=omta34.uswest2.a.cloudfilter.net; envelope-from=linux@roeck-us.net; receiver=lists.ozlabs.org) smtp.mailfrom=roeck-us.net
-Authentication-Results: lists.ozlabs.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+	t=1797123791; c=relaxed/relaxed;
+	bh=HkfLnPxcSVkk8koBgQLft/YZH9vb/uYMBiK1P1uu7BU=;
+	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version; b=eL1ObuNKWoEKz8pBxsyNfYw1/SfZlsd9m957+emhl4xB3v/lj7NT4nX9Kz+8qv5YzAJV1dlI4Xn7uIODEZvA5VsUaFCCB19T+IIVvebgH72z2tjeJlQvS5pBhkEnVjtlnbUDWAhqMUITpaxTMZwNJCFiRPzNByZ2+RqOOGSlfkWrOLY4TNn88DmuxZRodGLdXoAfm/6jINVuK75a+mE+H28W/d5TZF/KCBqY5ATC3tHeaAzCo9zOqrfj6cgiPigPOQ+Op/1FUtyJasUtFONT55It73y0uDY6K5iLiYU/3bA5aVI6P9HC5OQ2curb8aVHA3ZBmqmX3wiadauqztP5Dg==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=wkennington.com; dkim=pass (2048-bit key; unprotected) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=K5CrJ7aq; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::630; helo=mail-pl1-x630.google.com; envelope-from=william@wkennington.com; receiver=lists.ozlabs.org) smtp.mailfrom=wkennington.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=wkennington.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=vBG4lj0h;
+	dkim=pass (2048-bit key; unprotected) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=K5CrJ7aq;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=softfail (domain owner discourages use of this host) smtp.mailfrom=roeck-us.net (client-ip=35.89.44.33; helo=omta34.uswest2.a.cloudfilter.net; envelope-from=linux@roeck-us.net; receiver=lists.ozlabs.org)
-X-Greylist: delayed 339 seconds by postgrey-1.37 at boromir; Sun, 13 Dec 2026 04:24:14 AEDT
-Received: from omta34.uswest2.a.cloudfilter.net (omta34.uswest2.a.cloudfilter.net [35.89.44.33])
-	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=wkennington.com (client-ip=2607:f8b0:4864:20::630; helo=mail-pl1-x630.google.com; envelope-from=william@wkennington.com; receiver=lists.ozlabs.org)
+Received: from mail-pl1-x630.google.com (mail-pl1-x630.google.com [IPv6:2607:f8b0:4864:20::630])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jmtbL5vHSz2yFC
-	for <linux-aspeed@lists.ozlabs.org>; Sun, 13 Dec 2026 04:24:14 +1100 (AEDT)
-Received: from eig-obgw-6003b.ext.cloudfilter.net ([10.0.30.175])
-	by cmsmtp with ESMTPS
-	id cPXmxxWKPAR1icQiUxDe2L; Sat, 12 Dec 2026 17:17:02 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id cQiTx2OGFXduOcQiTxlY6w; Sat, 12 Dec 2026 17:17:01 +0000
-X-Authority-Analysis: v=2.4 cv=Xe2JzJ55 c=1 sm=1 tr=0 ts=6b1d818d
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
- a=96nURY37bDirP3XOfnoA:9 a=CjuIK1q_8ugA:10 a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
-	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
-	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
-	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=QtAkpu8HlAeM/a/SZwckEh2m7h+PuXOr6rKLxXKkxY4=; b=vBG4lj0hR+jDtugau/2+rkfIpc
-	soclzglQ3lnw0xj7QIUl4mll2H0WPMEtkdO8sf5T7c1l1GOJ2z8FRzgfTRJiyM4fbMeGmGwadxBz4
-	df5qYSqSo6O6o/rNm76IS/GD0F0FODndl18HAFrTgLo8mjE80vPYbGZ3Q/Wtv3Z3HU0+IUk/bUkcx
-	y0GE5jYjv6HzD/zQKIfcyuD6e/eiFaFvUfQFS/ZAH9h4q2lCPQPkVhwKwmBCoX1bw1SDRNw+DPI4z
-	57s9kc7xZaJ4Cz3juMY5QdeLUFnbzDZ97Cxu9G8OFiwrZfYdjkMHPSGLWHVmX0opNwudjMNvqnpNM
-	bE8c0BhQ==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:57642 helo=server.roeck-us.net)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xcQiS-00000001DyJ-2rZZ;
-	Sat, 12 Dec 2026 22:47:00 +0530
-Date: Sat, 12 Dec 2026 09:16:59 -0800
-From: Guenter Roeck <linux@roeck-us.net>
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: linux-hwmon@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-aspeed@lists.ozlabs.org, joel@jms.id.au,
-	andrew@codeconstruct.com.au, ryan_chen@aspeedtech.com,
-	billy_tsai@aspeedtech.com, c_mykolak@mellanox.com,
-	stable@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] hwmon: (aspeed-pwm-tacho) init cooling device before
- publishing
-Message-ID: <386a1f6b-ba06-4b0f-a477-00adb394e888@roeck-us.net>
-References: <20261212041915.2913945-1-yuanfuxie@stu.pku.edu.cn>
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jn4ms6hSnz2xjQ
+	for <linux-aspeed@lists.ozlabs.org>; Sun, 13 Dec 2026 12:03:08 +1100 (AEDT)
+Received: by mail-pl1-x630.google.com with SMTP id d9443c01a7336-2f05b465cd1so12540985ad.3
+        for <linux-aspeed@lists.ozlabs.org>; Sat, 12 Dec 2026 17:03:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=wkennington.com; s=google; t=1797123786; x=1797728586; darn=lists.ozlabs.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=HkfLnPxcSVkk8koBgQLft/YZH9vb/uYMBiK1P1uu7BU=;
+        b=K5CrJ7aqXC5Kfjh51s5o0qJ1Ep37yqcQQNUuhJPdgCtVBLgA1KY6D+y0wEXkyfM5ks
+         EJa1EgOhfNjMsl3x0+ma2phzZuCpKPTXjJ20L8EV7fUap56g19N0zo0+g9aEm+1sy5EA
+         k+7mtt3eVqdX5zJFPrJDed9uVTgSoCF1FwfyFlx6+/Yu5s0NXSQv34ohcCsGlPF+3SJo
+         iMBDIr8/fSYHyJOEFKR+yBOUfj5HEZ0NCo0jjtwEKpy6elzrO3VJn3b58TNbKaOhfhIx
+         CNhTsUk4b2QM4E3b5QnQBVKZLOqm3FcvQRUEEPos/4syYRO12P9nsIR17Hanpcs2JTC2
+         IY0g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797123786; x=1797728586;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=HkfLnPxcSVkk8koBgQLft/YZH9vb/uYMBiK1P1uu7BU=;
+        b=MrYQ/AShqDlCjA5YqT/AgG91+H/VeYqVppKZw7xyRj5VjQ/8zW7j7waRgB/+Cj/eye
+         Na3LiWIldIJIyZGr1bjplxEkAyppdEgsLSl/fy9EqBjj5YXKA0DLMWeiH5IcDbnp8Kx0
+         g2LoQE17Z/Mo9P3m0D70181+ch6HvZ6yWbC+zE5krY+tyxvnODvZO5mVeDebbQhQeUFn
+         VFhOrDYo41Quofnlgjr61LzWKHUFnXEFK88b2nViuHKTvzJvu6IG7ALhgbB3PRJxCrPJ
+         d7J5eE/HzNx8QemeRyUfUHcBUzd24UgxwWr+TcW1C0j9pfNr5QIlI8E1lxZqMSeSvhea
+         O4/w==
+X-Forwarded-Encrypted: i=1; AL+hErF1DqJ3uiWSZI2I0ZWJbxheMlDsG07ZH6rVg/8gPsC4epuMT4PrLkwrBUY0ptB+Dyo4ZhlS4jm40QVOeVE=@lists.ozlabs.org
+X-Gm-Message-State: AB4q+uFxtvPSSx7y8lsyyVDmOLVLXwv+IwYEjl6+n570qID+DUoslM8z
+	nXS2ZWC2p//zlckNKn/OREy95MuDMhrA0KEAAY1Faxd2dCxcraU9VDJl2hSz2GI6ScU=
+X-Gm-Gg: AZFdTZeDgwF+R8V96nyXj7atz6HoKyxaSqxY0HHGLpUwmOy/F83+gAGRdvuQoA/YjX8
+	rZP0isaGGHYdM/pwDs3QslBY5oEP4qFPsSYrQuViCUhyAfYZn5OP7mwpBxpEOVbibiWolGh78Rx
+	kch+t3Tx8I8tJbkdfhs0FUUhVPO0IgiQrfkQF2/1Bbq7nzXqDZm1rfXaQf/APkZbuA8z23EqwbO
+	TEEEsrSFK0POu4BnF7y2EaIvgBYrhIP0sZkiPqwz9QDrDFhrFiUS6IOzGLPSWkt5V5JCUr2uVgv
+	sCrdi5Hn4LydFI6T6o5E9QKCc/gC0Pvw+ZQv/EtXXbSzFowaMM3tpLxKnGPdrfjYlMBdaq5HGgL
+	TPEEJwzovqtdhEp9obYWjO8VGmkc0kyMle4j48OkqtXp/31WevLYGz9eKgoTD6gqV3Kr/A5pq2Z
+	t2QePKz86smUv6L4Jc+KmCL2OS5km7r+h8jRMIwyXfWOW6oMkKEpuWq5GsWBzafyEptJ2HQEOTy
+	a3hLS59YFyqJ7J17wQQxIEqDOWlQJz52caQDTvF+QReTLSlZovjUF7zg7IgL8UZksZT2dN+7P7S
+	h2wjA2NsQdZzgAQ7/2xEe0RwtNikMTVBB5eVzLPnMWGLX1V27yTWpiXC1w+YFEC3O9jTIrqVVXo
+	AhAwVEWH+jpxMjQ==
+X-Received: by 2002:a17:903:285:b0:2ef:cf88:25e1 with SMTP id d9443c01a7336-2f49f38b217mr20128505ad.5.1797123786359;
+        Sat, 12 Dec 2026 17:03:06 -0800 (PST)
+Received: from wak.c.googlers.com.com (115.163.82.34.bc.googleusercontent.com. [34.82.163.115])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b3079f63sm9830005ad.12.2026.12.12.17.03.05
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 12 Dec 2026 17:03:05 -0800 (PST)
+From: "William A. Kennington III" <william@wkennington.com>
+To: Corey Minyard <corey@minyard.net>
+Cc: Joel Stanley <joel@jms.id.au>,
+	Andrew Jeffery <andrew@codeconstruct.com.au>,
+	Ryan Chen <ryan_chen@aspeedtech.com>,
+	Billy Tsai <billy_tsai@aspeedtech.com>,
+	Avi Fishman <avifishman70@gmail.com>,
+	Tomer Maimon <tmaimon77@gmail.com>,
+	Tali Perry <tali.perry1@gmail.com>,
+	Patrick Venture <venture@google.com>,
+	Nancy Yuen <yuenn@google.com>,
+	Benjamin Fair <benjaminfair@google.com>,
+	openipmi-developer@lists.sourceforge.net,
+	linux-arm-kernel@lists.infradead.org,
+	linux-aspeed@lists.ozlabs.org,
+	openbmc@lists.ozlabs.org,
+	linux-kernel@vger.kernel.org,
+	"William A. Kennington III" <william@wkennington.com>
+Subject: [PATCH v2 0/5] ipmi: kcs_bmc: Fix probe, remove, and unbind handling
+Date: Sun, 13 Dec 2026 01:02:59 +0000
+Message-ID: <cover.1796936388.git.william@wkennington.com>
+X-Mailer: git-send-email 2.56.0.567.gdb80ae8cd5-goog
 X-Mailing-List: linux-aspeed@lists.ozlabs.org
 List-Id: <linux-aspeed.lists.ozlabs.org>
 List-Help: <mailto:linux-aspeed+help@lists.ozlabs.org>
@@ -82,72 +107,116 @@ List-Subscribe: <mailto:linux-aspeed+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261212041915.2913945-1-yuanfuxie@stu.pku.edu.cn>
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - lists.ozlabs.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xcQiS-00000001DyJ-2rZZ
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:57642
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 22
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfIOMlpMSiHfvQmixYU6rkAKwqk5j2i2xcKRnKBMc8ucyF6WmjxJ1Zts2MPbjZm0iFa5VFGNmV+3xz2G9unlv8ZxozZIyQ5Pc/JkwpqVuAlNpaES4ZDMD
- 9SHnzwS4KSAvAOcxoEigJYYkX9zHAfvtjou0uSIuueYtpLG3CFaKpE9LWkGR5fnZtoEhVW7sadVlx+yusX8N4j0M8+YmorPXWJN5ai0k4qpuoRARSey58bTK
-X-Spam-Status: No, score=-8.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
-	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=unavailable
+Content-Transfer-Encoding: 8bit
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sat, Dec 12, 2026 at 12:19:15PM +0800, Yuanfu Xie wrote:
-> aspeed_create_pwm_cooling() publishes the cooling device to the thermal
-> core with devm_thermal_of_child_cooling_device_register() before assigning
-> cdev->priv and cdev->pwm_port.  The registration reaches
-> thermal_cooling_device_add() and completes device_add(), so
-> /sys/class/thermal/cooling_deviceN/cur_state becomes writable while
-> cdev->priv is still NULL: cdev is a zeroed devm allocation
-> (devm_kzalloc_obj) and no other assignment writes cdev->priv.  A write
-> to cur_state in that window reaches aspeed_pwm_cz_set_cur_state(), which
-> dereferences cdev->priv to store the fan control value and crashes:
-> 
->   BUG: KASAN: null-ptr-deref in aspeed_pwm_cz_set_cur_state+0x8b/0xd0
->   Write of size 1 at addr 000000000000004e by task sh/81
-> 
->   Call Trace:
->    aspeed_pwm_cz_set_cur_state+0x8b/0xd0 [aspeed_pwm_tacho]
->    cur_state_store+0xe1/0x140
->    kernfs_fop_write_iter+0x1f3/0x2b0
->    vfs_write+0x5fd/0x7d0
->    ksys_write+0xc9/0x160
-> 
-> The 0x4e offset matches offsetof(struct aspeed_pwm_tacho_data,
-> pwm_port_fan_ctrl), i.e. NULL + offset of the array indexed through the
-> uninitialized priv pointer.
-> 
-> Move the two assignments ahead of the registration call.  They depend
-> only on the function arguments, not on the registration result, and no
-> failure path between them needs to undo them, so this only removes the
-> window without changing any other behavior.
-> 
-> Fixes: f198907d2ff6 ("hwmon: (aspeed-pwm-tacho) cooling device support.")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+This series fixes probe, remove, and unbind handling in the BMC-side KCS
+drivers. The problems were found while making it possible to unbind the
+NPCM KCS device at runtime and have the hardware stay quiet afterwards.
 
-Applied.
+Patches 1 and 2 fix the kcs_bmc core. Both device drivers request their
+shared IRQ before kcs_bmc_add_device() initializes kcs_bmc->lock, and a
+failed client add_device() leaves the device on kcs_bmc_devices with
+earlier clients still registered against memory that devres then frees.
 
-Thanks,
-Guenter
+Patch 3 fixes the Aspeed probe ordering, adds the missing unwind when
+kcs_bmc_add_device() fails, and keeps the OBE polling timer from being
+re-armed after teardown.
+
+Patch 4 makes the NPCM driver quiesce the whole channel (KCSnCTL, KCSnIE,
+KCSnIC, KCSnST, and a pending KCSnDI byte) before requesting the IRQ and
+on teardown.
+
+Patch 5 fixes a use-after-free in kcs_bmc_cdev_ipmi. remove_device()
+frees the client state right after misc_deregister(), which does not
+wait for open file descriptors, so a process holding /dev/ipmi-kcsN open
+across an unbind keeps operating on freed memory. The state is now
+refcounted, and file operations return -ENODEV once the device is gone.
+
+Changes in v2:
+- Patch 2: move the unwind out of the loop to an error label after the
+  success return, and add the missing newline to the error message.
+- Patch 3: drop the explicit devm_free_irq() from the teardown helper
+  and let devres free the IRQ. Check obe.remove under obe.lock before
+  arming the OBE timer in aspeed_kcs_irq_mask_update(), so a caller that
+  arrives after teardown cannot restart it. Reword the commit message,
+  which made the IRQ free read like a leak fix.
+- Patch 4: drop both explicit devm_free_irq() calls (Corey). Say in the
+  KCSnIC comment why SMIPOL is written as 1 instead of preserved.
+- Patch 5: mask the device's IBF and OBE events under priv->lock before
+  clearing priv->active in release() and remove_device(). In v1 a host
+  byte that arrived between dropping priv->lock and
+  kcs_bmc_disable_device() left the level-triggered IBF interrupt
+  enabled while the event handler no longer read IDR. With the host
+  writing the data port continuously and close()/unbind running on the
+  CPU that takes the interrupt, the kernel reported "nobody cared" and
+  disabled the shared IRQ line.
+- Patch 5: rate-limit the oversized read message (Corey), note in
+  open() that misc_mtx serializes it against misc_deregister(), and
+  reword the dev_mutex comment.
+- Patch 1 is unchanged.
+- v1: https://lore.kernel.org/r/cover.1796754196.git.william@wkennington.com
+
+Testing: v2 was booted on an arm32 NPCM730G BMC on v7.4-rc6 (base
+36727e33dc6a), where KCS channel 1 shares its IRQ with npcm7xx-lpc-bpc:
+- Host IPMI traffic over /dev/ipmi-kcs1 works before and after
+  unbind/rebind.
+- Sysfs unbind clears KCS1CTL IBFIE/OBEIE and KCS1IE, leaves KCS1IC at
+  SMIPOL with inactive outputs, puts KCS1ST in ERROR_STATE with SMS_ATN
+  cleared, and detaches the shared IRQ handler while npcm7xx-lpc-bpc
+  stays registered. A host request while unbound times out with no BMC
+  interrupts.
+- With the host writing the data port in a loop and the BMC side pinned
+  to the CPU that takes the interrupt, 5000 open/close cycles and 50
+  open/unbind/close/bind cycles complete with the IRQ line still
+  enabled, and host IPMI works afterwards.
+- kcs_bmc_cdev_ipmi with the host powered off: -EBUSY on second open,
+  -EINTR on a signal-interrupted read(), ioctls, unbind while the device
+  is open (blocked read() wakes with -ENODEV, blocked poll() wakes with
+  POLLHUP|POLLERR, later read/write/ioctl return -ENODEV, close() and
+  rebind work), and 20 concurrent close()/unbind + rebind cycles.
+- With a test-only hook that fails the first or the second client
+  add_device() call (kcs_bmc_cdev_ipmi and kcs_bmc_serio built in),
+  binding the device fails with -ENOMEM, the client that was already
+  added is removed again, no chardev or IRQ handler is left behind, the
+  KCS registers match their state after an unbind, and the device is no
+  longer on kcs_bmc_devices. 50 failed binds in a row report nothing
+  with CONFIG_DEBUG_LIST=y, and a normal bind works afterwards.
+
+The v1 failure that the patch 5 change fixes was reproduced on a 5.15
+backport of v1 on NPCM730G (arm32) and NPCM845 (arm64) boards. A 5.15
+backport of v2 passes the same tests on both.
+
+Patch 3 (kcs_bmc_aspeed) is build-tested only, so testing on Aspeed
+hardware would be appreciated.
+
+The lpc_kcs devicetree region problem mentioned in v1 (KCS3IE one byte
+past the syscon regmap range on NPCM7xx) was posted separately:
+https://lore.kernel.org/r/20261213005230.3679794-1-william@wkennington.com
+
+William A. Kennington III (5):
+  ipmi: kcs_bmc: Initialize device state before requesting shared IRQ
+  ipmi: kcs_bmc: Roll back registration on kcs_bmc_add_device() failure
+  ipmi: kcs_bmc_aspeed: Mask IRQs before request and unwind probe
+    failure
+  ipmi: kcs_bmc_npcm7xx: Quiesce hardware fully on probe and remove
+  ipmi: kcs_bmc_cdev_ipmi: Refcount state across open files on remove
+
+ drivers/char/ipmi/kcs_bmc.c           |  31 +++--
+ drivers/char/ipmi/kcs_bmc_aspeed.c    |  49 ++++---
+ drivers/char/ipmi/kcs_bmc_cdev_ipmi.c | 180 ++++++++++++++++++++++----
+ drivers/char/ipmi/kcs_bmc_device.h    |   1 +
+ drivers/char/ipmi/kcs_bmc_npcm7xx.c   |  70 ++++++++--
+ 5 files changed, 267 insertions(+), 64 deletions(-)
+
+
+base-commit: 36727e33dc6a7655d52370afb22696a0b418d70c
+-- 
+2.56.1.987.g2ec0ab4260-goog
+
 
