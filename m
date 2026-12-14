@@ -2,64 +2,60 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73CF3606A31D
-	for <linux-aspeed@archiver.kernel.org>; Mon, 14 Dec 2026 07:48:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB3556087819
+	for <linux-aspeed@archiver.kernel.org>; Mon, 14 Dec 2026 09:08:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SMBc3RaV
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c6dbaXaz
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jnskV17zHz2xNT;
-	Mon, 14 Dec 2026 18:48:50 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=192.198.163.18
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797234530;
-	cv=none; b=PnzK+qOD+NNYKJDaqM7nHJtaOLeqcsZ3AA2gxHS+Wsxs/WGJdvqwVxwEDvzv1gE76DcciUF6QvXMR4JtwZD2iHZxpJMdSmK2Y5JkzOtvY6VIdwYGPK3EsU7zZ/8u9h9Dcr3MoNNkygGkXRXcZhTP6AZVs+mlaObPIXhnHrGvWATR56ynLCk62hABTc0bDJYPR26L4V1m28DlynRBN7YGnzG7N8KAqYmVlA5aFnXLSDM0K2yqKep5E3uPfF85Nd5HkI6jfCpdZACmADD//6DO9eEnc2gjOX3rX2FCCtK7OqfOvmfh11VSLD+Cl8wVes095WpytRUvNOvu3qFQ0UnUNQ==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jnvTs5hNMz3c89;
+	Mon, 14 Dec 2026 20:08:01 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797239281;
+	cv=none; b=AjjRdY8DVODJLxDW7koTEeOEi+ArnJwBREXQshVWPB0+/NrCui3HEYS2szboAoRrgOl0uZfEHdRfosD2OSvEOLbNnrkI4Z1huf1cbc/94rwReIQtbqaOA07f9aRwKYfpxD6BAOqTXC1R5mSaLNNvP4GDX18RDrBoQbrn7Bq7wWKHto2wJYJLY4Ldesbes+PtKfDdlp84rminrLNepYxF2rtAJMNG3sx/EddfWZnFGm8LzCyEChlSJhU+WAmUSrSFIWhWRCLlL+kWd71u82W9iYXE/ZmOsGk54GmhRRc0lp94xHx8qPk56PtbpRT0swheaDQ0cPz61cTGhNN5W0dEag==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797234530; c=relaxed/relaxed;
-	bh=mwhGZAMx309bpVYslsu7ydKmGFyD2IvFSabV860zJTQ=;
-	h=Message-ID:Date:MIME-Version:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type; b=Sb7UAEaXK0M3rKjlfmMI/6l1lX+THqvoU90OZvA634QFVM4YzRPp4zVS+bDVCntjqO2aSiWChdJBRD5V6lj4vCAEVhHThoSSNIyWSlmT+gudSFsOr3sfqe+w2poE6mnhTv2euMg0X0zm5jG8on5Hvoi1dm/5Anku6jTrucgje8eXD844JscAmFiQPuIRy468JqAko94aCt9pPHxv3mrOU7SDFYdiLiyhNtadhwunUIk6/TJyP+IaudIMDvZ/tKNMgdEyVFbO4mFiH3DnT3T7dgXm+dkhRsvmlXdND0kz6UGM/4gh0AyDDNixGfcPqLVLhn39cy69SfrFMsIfMmkpqQ==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com; dkim=pass (2048-bit key; unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SMBc3RaV; dkim-atps=neutral; spf=pass (client-ip=192.198.163.18; helo=mgamail.intel.com; envelope-from=oleksandr.shulzhenko@linux.intel.com; receiver=lists.ozlabs.org) smtp.mailfrom=linux.intel.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+	t=1797239281; c=relaxed/relaxed;
+	bh=5I4aVrCJ3T7LmrddE1Q/SaZz6aPtwz5w6Q6bz2+U0I8=;
+	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To; b=IxzQnSJ/zysz8pBPMrn6yWPzJ6/bMKYFw+ePZB4eZ/T186MfJQAAHzDl3RJqpnyKYPV7j1unWt0tUvyr1n8GQkkkt/uU0CEU0q8sAyxV2v+0RDPdEZToaACo+BNuKouoMEW+rriu6K9FMXtPxMQ/zDWTcIs3vcrHnJ0Fa6pfG8eoRv1JUiW0sydIMliQm8ouoL6NaOdM7uw32NeSO3q+zqiyFw88tZsl+Jf/boekM2za25Djb92mcdLIn0MLaEf6AVWcBHFoCDGx814965DphjUqsB4nhFQILc+kcJk3ebQJURHikTsecQ4vOSCgqaHb2kWW6UubV4XG/C7MfHuR1w==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c6dbaXaz; dkim-atps=neutral; spf=pass (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=krzk@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SMBc3RaV;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c6dbaXaz;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=linux.intel.com (client-ip=192.198.163.18; helo=mgamail.intel.com; envelope-from=oleksandr.shulzhenko@linux.intel.com; receiver=lists.ozlabs.org)
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
-	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=krzk@kernel.org; receiver=lists.ozlabs.org)
+Received: from sea.source.kernel.org (sea.source.kernel.org [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jnskR4mWHz2xM9
-	for <linux-aspeed@lists.ozlabs.org>; Mon, 14 Dec 2026 18:48:46 +1100 (AEDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797234529; x=1828770529;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=mwhGZAMx309bpVYslsu7ydKmGFyD2IvFSabV860zJTQ=;
-  b=SMBc3RaVUEkLACwKA+ZM8vND2n02fuFlPwJZlXhlusTcsEaInSau6BU1
-   fnW/amAWfIFG2mv31hwxsnOOSeQWHOtBgAqRCUtiCYib59RPNd20Mw/2V
-   ntKH8ERSGf7EIx0gWKtZgKmTxft3PuQoaXVk1wQPkGyD2RxH8jSq52dC6
-   /2FcgMPJ5louWtjlg8Le4lmqYYCe7JH+kGxK3AOMxTeqQw6fe5ZSpgBhe
-   KmK8UDH0Ks0pfrNd5eQeoIGFjvOmTgVvaiwJdm6MjYLUI3qjwpmWZuc9g
-   BxzFsWzODkZOWSMnk5WWMD8KouEYrX7NMjvlpNR6KBoZ1v2Bcq6lzZPkH
-   Q==;
-X-CSE-ConnectionGUID: atrhIy95R+KQ9o0SjfyFnQ==
-X-CSE-MsgGUID: FCWS/P0tQVeGBOB9u54P/w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6240409"
-X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="6240409"
-Received: from fmviesa007.fm.intel.com ([10.60.135.147])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 23:48:45 -0800
-X-CSE-ConnectionGUID: TU1MH6lqRCmdQI00uk8jkQ==
-X-CSE-MsgGUID: SpYN4mjTT3220rQZb7UsPA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="16717291"
-Received: from linux.intel.com ([10.54.29.200])
-  by fmviesa007.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 13 Dec 2026 23:48:44 -0800
-Received: from [10.245.97.97] (unknown [10.245.97.97])
-	by linux.intel.com (Postfix) with ESMTP id D7F0520B8CD1;
-	Sun, 13 Dec 2026 23:48:39 -0800 (PST)
-Message-ID: <ca2801f7-7335-436d-a9e5-f3b53d8b2229@linux.intel.com>
-Date: Mon, 14 Dec 2026 08:48:38 +0100
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jnvTr4ccpz3c6n
+	for <linux-aspeed@lists.ozlabs.org>; Mon, 14 Dec 2026 20:08:00 +1100 (AEDT)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 94094431F5;
+	Mon, 14 Dec 2026 09:07:57 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CCB581F01801;
+	Mon, 14 Dec 2026 09:07:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797239277;
+	bh=5I4aVrCJ3T7LmrddE1Q/SaZz6aPtwz5w6Q6bz2+U0I8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=c6dbaXazNY7d2Fh1dAr2EHI+WkV8/e2mz8JYETIdb5IpAJrteWN9EW8EIMd3zVcQR
+	 S3rWhFC3FWhmsVSIwJCntPJNgVJQ6lx3lJQfw3SQyBdzm2dUMyqC6NKCFmfDRIhpDj
+	 1Ee+G2ReS3ACdkWWkTmhVuoUkrbxwPBvazzqzA/Hu0bxRt3HdNzk1pmlVIuBwXHfNF
+	 K5vi7bYR9wiRR2tFhWndzoHP0KrdbKJpmio9/s71kc1goYoioZyRh+VSHHTjHyfU96
+	 sCpyEYeLMWUUC8EDPE/dnCdGy9BDjkL7PPaDEArfki7wDVn2ZAovdrQV1OaYt5lBGx
+	 S1fieE+8/R9cQ==
+Date: Mon, 14 Dec 2026 10:07:54 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Cc: linux@roeck-us.net, linux-aspeed@lists.ozlabs.org, 
+	linux-hwmon@vger.kernel.org, andrew@codeconstruct.com.au, 
+	linux-arm-kernel@lists.infradead.org, c_mykolak@mellanox.com, linux-kernel@vger.kernel.org, 
+	ryan_chen@aspeedtech.com, joel@jms.id.au, stable@vger.kernel.org, 
+	billy_tsai@aspeedtech.com
+Subject: Re: [PATCH] hwmon: (aspeed-pwm-tacho) init cooling device before
+ publishing
+Message-ID: <20261214-tan-hornet-of-fragrance-f1ff4b@quoll>
+References: <20261212041915.2913945-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: linux-aspeed@lists.ozlabs.org
 List-Id: <linux-aspeed.lists.ozlabs.org>
 List-Help: <mailto:linux-aspeed+help@lists.ozlabs.org>
@@ -73,70 +69,95 @@ List-Subscribe: <mailto:linux-aspeed+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: =?UTF-8?B?UmU6IOWbnuimhjogW1BBVENIIHYzIDAxLzEwXSBkdC1iaW5kaW5nczog?=
- =?UTF-8?Q?i3c=3A_Document_generic_bus_timing_properties?=
-To: Frank Li <Frank.li@oss.nxp.com>, Billy Tsai <billy_tsai@aspeedtech.com>
-Cc: Alexandre Belloni <alexandre.belloni@bootlin.com>,
- Frank Li <Frank.Li@nxp.com>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Joel Stanley <joel@jms.id.au>,
- Andrew Jeffery <andrew@codeconstruct.com.au>,
- Philipp Zabel <p.zabel@pengutronix.de>,
- Miquel Raynal <miquel.raynal@bootlin.com>,
- Ryan Chen <ryan_chen@aspeedtech.com>, "tbevis@amazon.com"
- <tbevis@amazon.com>,
- "linux-i3c@lists.infradead.org" <linux-i3c@lists.infradead.org>,
- "devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
- "linux-arm-kernel@lists.infradead.org"
- <linux-arm-kernel@lists.infradead.org>,
- "linux-aspeed@lists.ozlabs.org" <linux-aspeed@lists.ozlabs.org>,
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-References: <20261203-b4-i3c-hci-ast2700-v3-0-e8b9553560ed@aspeedtech.com>
- <20261203-b4-i3c-hci-ast2700-v3-1-e8b9553560ed@aspeedtech.com>
- <c8c02595-f61b-419d-8f71-3f540e3299ee@linux.intel.com>
- <OSQPR06MB7252AC140445A0B26107E9DF8B532@OSQPR06MB7252.apcprd06.prod.outlook.com>
- <axxQKtm2ZI6FIpPs@lizhi-Precision-Tower-5810>
-Content-Language: en-US
-From: "Shulzhenko, Oleksandr" <oleksandr.shulzhenko@linux.intel.com>
-In-Reply-To: <axxQKtm2ZI6FIpPs@lizhi-Precision-Tower-5810>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261212041915.2913945-1-yuanfuxie@stu.pku.edu.cn>
+X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/11/2026 8:34 PM, Frank Li wrote:
-> On Fri, Dec 11, 2026 at 10:45:24AM +0000, Billy Tsai wrote:
->> On 12/11/2026, Shulzhenko, Oleksandr wrote:
->>> Hi, would you mind submitting this binding separately?
->>
->> Sure. I'll post it on its own, with Frank's Reviewed-by and the
->> description style fix he asked for, and Cc you. The AST2700 series will
->> then depend on it.
+
+On Sat, 12 Dec 2026 12:19:15 +0800, Yuanfu Xie wrote:
+> aspeed_create_pwm_cooling() publishes the cooling device to the thermal
+> core with devm_thermal_of_child_cooling_device_register() before assigning
+> cdev->priv and cdev->pwm_port.  The registration reaches
+> thermal_cooling_device_add() and completes device_add(), so
+> /sys/class/thermal/cooling_deviceN/cur_state becomes writable while
+> cdev->priv is still NULL: cdev is a zeroed devm allocation
+> (devm_kzalloc_obj) and no other assignment writes cdev->priv.  A write
+> to cur_state in that window reaches aspeed_pwm_cz_set_cur_state(), which
+> dereferences cdev->priv to store the fan control value and crashes:
 > 
-> Needn't post it single one if not other person depend on that.
+>   BUG: KASAN: null-ptr-deref in aspeed_pwm_cz_set_cur_state+0x8b/0xd0
+>   Write of size 1 at addr 000000000000004e by task sh/81
 > 
-> Frank
+>   Call Trace:
+>    aspeed_pwm_cz_set_cur_state+0x8b/0xd0 [aspeed_pwm_tacho]
+>    cur_state_store+0xe1/0x140
+>    kernfs_fop_write_iter+0x1f3/0x2b0
+>    vfs_write+0x5fd/0x7d0
+>    ksys_write+0xc9/0x160
+> 
+> The 0x4e offset matches offsetof(struct aspeed_pwm_tacho_data,
+> pwm_port_fan_ctrl), i.e. NULL + offset of the array indexed through the
+> uninitialized priv pointer.
+> 
+> Move the two assignments ahead of the registration call.  They depend
+> only on the function arguments, not on the registration result, and no
+> failure path between them needs to undo them, so this only removes the
+> window without changing any other behavior.
+> 
+> Fixes: f198907d2ff6 ("hwmon: (aspeed-pwm-tacho) cooling device support.")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+> ---
+> Tested on Linux 7.4-rc6 (292ac9b693fa, KASAN): with the unmodified
+> driver, a write to cur_state during the probe window crashed in 3/3
+> runs with the null-ptr-deref above; with this patch applied, the same
+> trigger succeeded in 2/2 runs and no splat appeared.  The window is a
+> few instructions of driver code on real hardware, so in the reproducer
+> it was widened to 1000 ms with a kretprobe module on
+> devm_thermal_of_child_cooling_device_register() and the device was
+> injected through a device tree stub; the target driver itself was
+> never modified.  The patch also applies cleanly to torvalds/master
+> b83b037f934e and to the mirror master e844957d (no runtime test
+> there).  A reproducer is available on request.
+> 
+>  drivers/hwmon/aspeed-pwm-tacho.c | 6 +++---
+>  1 file changed, 3 insertions(+), 3 deletions(-)
 > 
 
-Hi Frank,
+You sent multiple independent patches, to multiple independent
+subsystems. The amount of these patches clearly suggest this was
+AI generated and most likely not tested.
 
-I would like to submit the patchset for implementing the same properties 
-in the DW master driver. Since this particular binding was reviewed, and 
-HCI submission may take more time I asked Billy to submit the binding 
-separately.
+More importantly, you sent all this work without properly organizing
+relevant patches into patchsets. This makes reviewing difficult
+and might cause multiple reviewers to address the same issue.
+Replying to the entire set is impossible and requires handling each
+patch independently, instead of applying or discarding the set.
+Maintainers also won't see the bigger picture of your work. Quite
+worrying.
 
-Would you prefer that the binding remain part of the original HCI 
-patchset, or is submitting it separately appropriate in this case?
+Please read kernel documentation BEFORE posting more work. It will
+explain you how to identify subsystems, how to organize your work per
+subsystem (so a patchset grouping multiple patches with a short cover
+letter), how to document the issue discovery method and what was
+or was not tested.
 
-Thanks.
+It looks like you are doing the same approach as infamous last try from vulab.
+To remind: some maintainers marked everything from vulab as spam. Lesson to
+learn for you (my expectation was that you should NOT repeat known and obvious
+mistakes, but clearly doing any homework before posting thousands of emails is
+too much to ask).
 
->>
->> Thanks
->> Billy Tsai
+Best regards,
+Krzysztof
+
+
+
 
 
