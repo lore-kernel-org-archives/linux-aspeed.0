@@ -1,67 +1,95 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1296B606A31D
-	for <linux-aspeed@archiver.kernel.org>; Tue, 15 Dec 2026 22:38:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D02EA606A31D
+	for <linux-aspeed@archiver.kernel.org>; Tue, 15 Dec 2026 22:46:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=SNSOgBo4
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vjk3GniV
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jpsR4441kz3c1C;
-	Wed, 16 Dec 2026 09:38:56 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::1347"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797374336;
-	cv=none; b=erdUrbygl8XF9wurKdJpNtATvIKpMuz+fvl1R/70xcx4xbnlrja0X855wn/xnEfUi6YUSI5cAYVhmXHEeeu2DWKTqI1U6jjpKY61fAlReGWHsFMrQD97rFUaXID3Zb23Z2q7nHwvFwi+nyezf8i8DZjp4ACsxdGdXuga6hK2S2P4Wuyo7GAszBK8M0CLVWmGDlFsdF90sLRn4XLgFEIhqsTI52XAe9Ao0yNg2vfVtovtIgts5zwggsdjZxX9AopC726jsEB5YCn6nbp/Sd3U8c4jETOeKtGFisBK5z+ZEsCrkH/8GSLRLkCA/swacdUNkJpbTVwdtatBWVoiwZj5LA==
-ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797374336; c=relaxed/relaxed;
-	bh=YjnZOKK/mQ8dQuVtRG3J+7DEgErNXNVkeVNOgGRbs30=;
-	h=Date:Mime-Version:Message-ID:Subject:From:To:Cc:Content-Type; b=CXFMlaUcdHGCxc9nk+9nFZKc8sXyhRlgYDacjxJMLfwN82DY0HzRdEeo2oWPtD6akfGVktoNlhBA0r7V86MxQuba7x/Cp4DDM+7XasjU7mR+sOCM0xfmfs4510wAM1wnrEh1M83vjDGvZ0OR6eHle1xtK8wHgGBA3T2iy4Hf7TdFcprLQxiXTCwNR01trJtw4Wxop6ASHEVmp75qnJFs6txzjNEyUZfe1ApeObTCfMIGwl6BFdcRtDAwjuhFjHOq1b47+kcq/cSEmh88g7tuEXYrhC508SE7l8OltNXouokhugviLJ8WCllhV2L57xFfeHTgoIqEzxRaizJ2baucTg==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=google.com; dkim=pass (2048-bit key; unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=SNSOgBo4; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::1347; helo=mail-dy1-x1347.google.com; envelope-from=3e8ehawgkdoqkrhgjxesmuumrk.iusrotad-gyvkkjroyzy.ufrghy.uxm@flex--elbadrym.bounces.google.com; receiver=lists.ozlabs.org) smtp.mailfrom=flex--elbadrym.bounces.google.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=google.com
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jpsbr20G7z3c1C;
+	Wed, 16 Dec 2026 09:46:32 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=pass smtp.remote-ip="2607:f8b0:4864:20::b135" arc.chain=google.com
+ARC-Seal: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797374792;
+	cv=pass; b=KCgGHrY00WroT0jCXNFTraOkctrSx0lFgzj+uvrNnUjCyJqq/2cEnbAf9ZsVjWp3RQ6w19/sdCYbMLkCC25y5ux50xP4TKrKjGQnnprmJwxSsuoCW8jg3KqEeKzvWoE5zztawed3sr9HLXnVm4ITMZ3zFGLEpdMVXrJbwrfwcyxfoBQfa6lstUbVYMM6PrAp6ofTm9f6t6RpCHVEKzM0ib++BxKCb4X6xA2SPpDAqjilZ7gepnRP3Icha5oqUxzEGk9H5l+3H3Wt9h/tUhecFyAoTCVU09w9nMNtiZG2toTohKgVvACiS9H2ADBXKgy90b5+hQ98QdUr7y4Q+8xA5w==
+ARC-Message-Signature: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
+	t=1797374792; c=relaxed/relaxed;
+	bh=7YVhkCvxLZFl0Q7yt62issvZVGdgvOx8v6fv1Z8UcXw=;
+	h=MIME-Version:References:In-Reply-To:From:Date:Message-ID:Subject:
+	 To:Cc:Content-Type; b=iPi/A1jmUYur7vKbTIb0BJM7OgOrzi7xej40UpESIIWM11gU9NCvrz/5ruHkTL0LNKWlOrjkB4SNYRhhAzpBmxiP53EoSbs7irzhJoEp0gb+mcaPhufqaB81t4cpSmU7MgTYoGMN+8oqksK4ZsMmOz1I0P4z6SLPH2H22atiEhQkhY7KtXcGAt7Zm0C10MHUOU/OiOAR6sgVbt2vXi8Cm0UsvES+adi+2yogN/g3wLyaRYYRFu+3artjdqvyVlxXWaA5fxgZYzgIqPwV/LLc1aiwvNqB+RLD8f7S54G3qb7O4EQMplYKgLaOKk4qsg114EyiIZqYds91iJvm9c7wzQ==
+ARC-Authentication-Results: i=2; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vjk3GniV; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::b135; helo=mail-yx1-xb135.google.com; envelope-from=prasanth.padarthi10@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=SNSOgBo4;
+	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vjk3GniV;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=flex--elbadrym.bounces.google.com (client-ip=2607:f8b0:4864:20::1347; helo=mail-dy1-x1347.google.com; envelope-from=3e8ehawgkdoqkrhgjxesmuumrk.iusrotad-gyvkkjroyzy.ufrghy.uxm@flex--elbadrym.bounces.google.com; receiver=lists.ozlabs.org)
-Received: from mail-dy1-x1347.google.com (mail-dy1-x1347.google.com [IPv6:2607:f8b0:4864:20::1347])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2607:f8b0:4864:20::b135; helo=mail-yx1-xb135.google.com; envelope-from=prasanth.padarthi10@gmail.com; receiver=lists.ozlabs.org)
+Received: from mail-yx1-xb135.google.com (mail-yx1-xb135.google.com [IPv6:2607:f8b0:4864:20::b135])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jpsR30SLGz30hq
-	for <linux-aspeed@lists.ozlabs.org>; Wed, 16 Dec 2026 09:38:54 +1100 (AEDT)
-Received: by mail-dy1-x1347.google.com with SMTP id 5a478bee46e88-341eff9e381so2226253eec.1
-        for <linux-aspeed@lists.ozlabs.org>; Tue, 15 Dec 2026 14:38:54 -0800 (PST)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jpsbp5FDRz30hq
+	for <linux-aspeed@lists.ozlabs.org>; Wed, 16 Dec 2026 09:46:30 +1100 (AEDT)
+Received: by mail-yx1-xb135.google.com with SMTP id 956f58d0204a3-67990a45e02so1449396d50.3
+        for <linux-aspeed@lists.ozlabs.org>; Tue, 15 Dec 2026 14:46:30 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797374788; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Pb3ScumYDiV6gZXbfbL2/ulEK/1AjEgNgUta681uu2rpJ4EE7ONtEhv/nq4cZkXnBG
+         peIvqVEur6dHnI6m9bzcDdMAWFJJJi8dZKLk2msTMF58d2idxIU2X1C4s+z5jdm6hsbe
+         NCPv+5YEysqOxqJWBOx17ptE3YeW4YJ+sY5UEY5w1QYzmCUl02Ri8+0R6HiVwBkcGbGj
+         UhNQDqSSfF0YuXOCLZIv8+Cl/0INe86ZfVSfAuFjWx3Tc1yHfroWcsNqAmfzWuK1cxEH
+         Lr/dal6VmSaiCKA0UOwFQlD90vQ0imeS5ua5Tv/3YV5qqJKkMP5mvrBQHLgh4hIcdR2A
+         EX3w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=7YVhkCvxLZFl0Q7yt62issvZVGdgvOx8v6fv1Z8UcXw=;
+        fh=d1PkZPVMcB3UFvvTfNQEGomgdbjvivGU0xRZc7FNwog=;
+        b=X6QMMnQDH7PWIxuGtkk1wuSR+Da5PmmOl/8zCAPFoj9x5RA9CuEA/H7z5KaXBjYjMk
+         LUYPEXwN1NPG1F7XAZ+U2pQnVJYYCS1S2GmwduJ3ibkT82rg72pg8tk9FQKsiwBqkhBv
+         7Z+yB13UCYgbY/JK0JryOl2PnP8LN2pI8YH9SXKhQgydQoD+/OHMuZJaak5PfOeCMZYu
+         zZHAKhjDfUVvGa6x5gaDwnT/D5hPsxFVLwsETeLd6xG4R+dkNPimz/z2NHrTdTUcUhQM
+         F7wpiluG+hHRmm71SRtlkVuh3mOaJf/Kt/WlVXfwJQa23dyUQU6YuwCXfwLApKzUSsOJ
+         duOA==;
+        darn=lists.ozlabs.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797374332; x=1797979132; darn=lists.ozlabs.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=YjnZOKK/mQ8dQuVtRG3J+7DEgErNXNVkeVNOgGRbs30=;
-        b=SNSOgBo4nlzuWlPK6U7tUkY3P/jR31GpqAMlD5wzCR3BMLU6xIJFWN4xz4eKkpfxiI
-         Xs+FnwtBkLKx3Qwl7DvXrCHJXYphEgmQiPlSHlZh6V79RDOCDhQmBJEcSpWQXOycpOek
-         WYOoW1CeT+W7ohpiG7yhDKUzsN6oJMK4LQt+HW0bTkNG11/s9Q1IWzDrXs5/qmtG/kuP
-         scq6JW3nztQXhW0laBLZm09VwNzdWZSeHx8yeoaUqafND7UANJ1wrSQF7nmf3ePnHWkv
-         DgeNH3fnFGWzrRvs3/5tZT0wePpsdwrMnyQ3QyVsxVparFF1PIIzGnfUiC3vaQgoX/f7
-         lK0g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797374332; x=1797979132;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1797374788; x=1797979588; darn=lists.ozlabs.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=YjnZOKK/mQ8dQuVtRG3J+7DEgErNXNVkeVNOgGRbs30=;
-        b=fZ/7YTNjxdx4ae04SeTMcRq5YK1fwdb7i13qa5hy0JxC28GrybSLa7nDw1tYl8RNF/
-         v+3MB8F8+ZHm2n2UIokvgqc8w0JWII35aPZjtxwRucYpQNI0Pxy5tlD2Cs1PaEztEN/L
-         tppLYMB5PWH1O/q1ZfFrX8wmBn5RPMxcCdaIjUG8sZidRCe7uQ0SrGMsYFCcIvVpp0vD
-         ROhaDhoLtOhvqzZGhQ+8wFuopecbeQGFcRBJwEytTustqkyuX4HPDMHS5rIaU07UU2zr
-         xUla2/wYt5ipkcpLeI9wppG1IzGLy43z2pDt9CVZ9OTob7XD+Mxv6XiK+4E2+aCqYoAh
-         4jAA==
-X-Forwarded-Encrypted: i=1; AL+hErGVtZ8Y5V7fsQXTqBQOlxnF1RTSUhHpz1wJM+92DoSkU/sKJGAnaJlgTdtH0Sus6qexuQAsQe+fhqEI8Xk=@lists.ozlabs.org
-X-Gm-Message-State: AB4q+uHAo/9KEKzvPvtXDRPA6J/8Tb+VbAM04SLWMagqzY8OHv9NGPKN
-	qae0p3Xu/9pDxrx0ebDHj0Gzi4NI0Yo9Kn7kHSr0s8jKRldgXKEHwVjUXrgAqAvcm8mihVRF1f3
-	ys8YSXuzZ/vVwbQ==
-X-Received: from dlgn11-n1.prod.google.com ([2002:a05:7022:b18b:10b0:1b5:35b8:3a82])
- (user=elbadrym job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:7023:ce0:10b0:1b6:1e04:6f2 with SMTP id a92af1059eb24-1b8e706b3f7mr228290c88.3.1797374331062;
- Tue, 15 Dec 2026 14:38:51 -0800 (PST)
-Date: Tue, 15 Dec 2026 22:38:23 GMT
+        bh=7YVhkCvxLZFl0Q7yt62issvZVGdgvOx8v6fv1Z8UcXw=;
+        b=vjk3GniVQUE86EN6nbPQDsSTpb02UT6854n1N5YSZw9tU8kuDP3ZV+ti2FZplBARBl
+         TMp6MCbmZ31tIWDNHTbVjW1P7bpdZfEzmLBzSmsgh3It7eiQeX7lzFdyXq4TQfw7RkvN
+         F42ml/sXWz+nWsALs06rYBEgR5hSL6yWqjsKgBXuJ+db/g+vOrWjBEcCyhS0k65amODg
+         xBGoRYH8scu2lL+LGqy1S15vI0bioOjUXuypWzYtAxC2wlPD2qae0b/fIovtjIs2u6si
+         YJhvOFYwwqGMCYhQJBMqnV3KluwS6fklzamKssK4jxQe4MDncRj+NutXXdGCl7TY9nqJ
+         kZyg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797374788; x=1797979588;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=7YVhkCvxLZFl0Q7yt62issvZVGdgvOx8v6fv1Z8UcXw=;
+        b=k12RgYvzswZqjactjKEj3wnc0T1crA03fL16IyzXOwsTgXOIWNg+V/wP5FnNk/4HYl
+         G5zpGIToguH6Evj06CGyr+fDLZ1qQEOqeMhoq5S/Ler3ncsBoAbtYLEtmBhiPlxTUUOl
+         ls6Qy8MWejvQwHZmnPKkBQbKGZwB37KKFf5UOtPXwN+EJ3m+Aju9SAtYgbiXIiTxvabO
+         +mtr6WeNAoBQy5BDARqoy4Klpby6owxMRc6fD8Jju4/PVGxcx/F96/oob5qybeYPcTR0
+         LHyhlPPt7Lsp8FK2R8M5edU+UTRpo6zLwQZVq7k4wMZCyCbxsMygGTUhli5Q3n3ZdGRq
+         F5QQ==
+X-Forwarded-Encrypted: i=1; AL+hErFKMDjf/V/jUksjqfm3xNkklRuBopUelNCyhrVar/wCUI9r9qkbUb0MYfOdGcBcHSgl1COwNAkMAqaTzek=@lists.ozlabs.org
+X-Gm-Message-State: AB4q+uFsDn4AUzGSpqMO1jboKDcpPIbLR0kKScbJI57IFoUQdL/qKg6r
+	4lpqKu4nZr1TicW54geKA+3q746xygiOUaNu751cGU11qQBfRBkfB0HWKLBYR4FdVjGNp0nA6tz
+	T9/uNg2vziiJQdliCpH7FS53lX9Ud3NQ=
+X-Gm-Gg: AZFdTZfLY+SwvKyU1FFjv9meDJX6AvAOJ8/O4cvvGIp/LnjQ/05GQQYPzQJ9VEZVCy/
+	cUyhYcUOvv5OCxUWujHg4ZJVxrdfu5ylgxFuPgI9je9UsUupy69+uqUHv0x12TLYdMqvmuYTZS2
+	9uO/HbNd4C6HhamNuDgep44cIKcIGKUTGrUx2ESnaxNfSyGMMmsfADkMiX0oPgAv25qHI/y2ahP
+	+KV0f4Vh4KdtHFp6F12pTNIhVec6rBpm/AHGrRuSaI3nBGaggSFIUja5wKVZmmxoQl/iLPSIbTW
+	1ksptFBMpXMYYPO3xmJhq76uKLqPKCOKRbZh0sa9vXi4M58JMPBG2Qv4wlC8kZxG0DqLDdPxrr1
+	TRNeuj+YzPK4i4n7MNAmrxUMINqdj0Iy4o08hdEXXCRDMiMKUgMb1kbsjt4o0/L1oxpA52a4VHi
+	PngfqC9g==
+X-Received: by 2002:a05:690e:47dd:10b0:67d:eb6d:7421 with SMTP id
+ 956f58d0204a3-680a45206a4mr191869d50.88.1797374787849; Tue, 15 Dec 2026
+ 14:46:27 -0800 (PST)
 X-Mailing-List: linux-aspeed@lists.ozlabs.org
 List-Id: <linux-aspeed.lists.ozlabs.org>
 List-Help: <mailto:linux-aspeed+help@lists.ozlabs.org>
@@ -74,140 +102,51 @@ List-Subscribe: <mailto:linux-aspeed+subscribe@lists.ozlabs.org>,
   <mailto:linux-aspeed+subscribe-nomail@lists.ozlabs.org>
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Message-ID: <1797374303.series_2_clk_ast2700.v2.elbadrym@google.com>
-Subject: [PATCH v2] clk: aspeed: ast2700: Fix orphaned BCLK and MAC clock gate parents
-From: Mo Elbadry <elbadrym@google.com>
-To: Ryan Chen <ryan_chen@aspeedtech.com>, Stephen Boyd <sboyd@kernel.org>, 
-	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>
-Cc: Joel Stanley <joel@jms.id.au>, Andrew Jeffery <andrew@codeconstruct.com.au>, 
-	Billy Tsai <billy_tsai@aspeedtech.com>, Yongbing Chen <yongbingchen@google.com>, 
-	linux-clk@vger.kernel.org, linux-aspeed@lists.ozlabs.org, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+MIME-Version: 1.0
+References: <20261206182304.105150-1-prasanth.padarthi10@gmail.com>
+ <20261206182304.105150-4-prasanth.padarthi10@gmail.com> <20261207-tweed-excretion-df315bcd8634@spud>
+ <CAMFFDGi3TQcu_hVQ14oGzUjPEU4JUwvaz25jfQLXvvHeT=_2zw@mail.gmail.com> <20261215-handclap-choking-96fa99fa0ca7@spud>
+In-Reply-To: <20261215-handclap-choking-96fa99fa0ca7@spud>
+From: Prasanth <prasanth.padarthi10@gmail.com>
+Date: Wed, 16 Dec 2026 04:16:16 +0530
+X-Gm-Features: Aa3M54rF5_6tZr_XJSdDAuvhS26vbrp3uuY4ktxxk0p8tO3mKxTyHqaDUVmkJOs
+Message-ID: <CAMFFDGh-o53xgBtgikKpHm4B3NE-cB2aWcxgpqixmBpcrofcHw@mail.gmail.com>
+Subject: Re: [RFC PATCH v1 3/6] dt-bindings: remoteproc: Add ASPEED AST2600 SSP
+To: Conor Dooley <conor@kernel.org>
+Cc: linux-remoteproc@vger.kernel.org, Bjorn Andersson <andersson@kernel.org>, 
+	Mathieu Poirier <mathieu.poirier@linaro.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Joel Stanley <joel@jms.id.au>, 
+	Andrew Jeffery <andrew@codeconstruct.com.au>, Ryan Chen <ryan_chen@aspeedtech.com>, 
+	Billy Tsai <billy_tsai@aspeedtech.com>, Shuah Khan <shuah@kernel.org>, devicetree@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-aspeed@lists.ozlabs.org, 
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
-X-Spam-Status: No, score=-23.5 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-In drivers/clk/aspeed/clk-ast2700.c, SCU0_CLK_GATE_BCLK ("bclk-gate")
-and SCU1_CLK_GATE_MAC{0,1,2}CLK ("mac{0,1,2}clk-gate") are registered
-with parent_id = -1. Because parentless clock gates report a rate of
-0 Hz in the Common Clock Framework:
+> Secondly, this is fine to keep if there is a user and as required if it
+> is always present. It's actually preferred to be as complete as
+> possible.
 
-1. Consumers of bclk-gate (such as PCIe root-complex clock queries)
-   observe 0 Hz instead of the MPLL-divided P-Bus clock configured in
-   SCU0_CLK_SEL1[22:20].
-2. Ethernet MAC drivers querying mac{0,1,2}clk-gate observe 0 Hz instead
-   of SCU1_CLK_MACHCLK, forcing slow fallback MDIO clock dividers during
-   probe and PHY bring-up.
+Thanks, Conor. I'll keep aspeed,scu required in the next revision.
+The current lab driver uses the SCU phandle to control the CM3 enable
+and reset bits and to program the SSP DDR window. I'll explain that
+in the binding commit message.
 
-Register the internal SCU0 "bclk" divider clock directly via a local
-struct clk_hw pointer in ast2700_soc0_register_bclk_div() parented to
-hws[SCU0_CLK_MPLL] when registering SCU0_CLK_GATE_BCLK. This avoids
-adding an undocumented clock ID to clk_hw_onecell_data->hws[],
-preserving both the DT binding ABI and the __counted_by(num) invariant
-on struct clk_hw_onecell_data. Unregister the divider through a devm
-action so that it is torn down before clk_ctrl and its MMIO mapping on
-probe failure or unbind. Reparent mac0clk-gate, mac1clk-gate, and
-mac2clk-gate to SCU1_CLK_MACHCLK.
+> That said, if this scu controls the SSP, does that mean linux also
+> should control the clocks etc of this device?
 
-Fixes: fdc1eb624ddc ("clk: aspeed: add AST2700 clock driver")
-Signed-off-by: Mo Elbadry <elbadrym@google.com>
----
-Changes in v2:
-- Unregister the internal bclk divider via devm_add_action_or_reset()
-  so it does not outlive clk_ctrl on probe failure or unbind (reported
-  by the Sashiko AI review of v1).
-- v1: https://lore.kernel.org/r/1797372954.series_2_clk_ast2700.00.elbadrym@google.com
+The lab driver starts and stops the CM3 through SCUA00 on the
+B650D4U. Those tests used the board's existing boot-time clock
+configuration. I haven't established whether the SSP has a separate
+clock gate that Linux needs to manage. I'll check that before
+finalizing the binding. If Linux needs to manage a separate clock
+input, I'll describe it in the binding and use the clock framework.
 
-Testing: compile-tested only against mainline (ARM64, W=1 with
--Werror, CONFIG_UBSAN_BOUNDS=y). The v1 logic was boot-tested on a
-downstream 6.18 tree under QEMU; the devm unwind path and clk_summary
-on AST2700 silicon have not been exercised.
-
-An AI coding tool assisted with drafting and compile verification;
-the patch was reviewed and signed off by the author.
-
- drivers/clk/aspeed/clk-ast2700.c | 46 ++++++++++++++++++++++++++++++++++++----
- 1 file changed, 42 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/clk/aspeed/clk-ast2700.c b/drivers/clk/aspeed/clk-ast2700.c
-index 62f490d9e..f5ff59656 100644
---- a/drivers/clk/aspeed/clk-ast2700.c
-+++ b/drivers/clk/aspeed/clk-ast2700.c
-@@ -540,11 +540,11 @@ static const struct ast2700_clk_info ast2700_scu1_clk_info[] __initconst = {
- 		 SCU1_CLK_STOP, 6, CLK_IS_CRITICAL),
- 	GATE_CLK(SCU1_CLK_GATE_LPCHCLK, CLK_GATE_ASPEED, "lpchclk-gate", -1,
- 		 SCU1_CLK_STOP, 7, CLK_IS_CRITICAL),
--	GATE_CLK(SCU1_CLK_GATE_MAC0CLK, CLK_GATE_ASPEED, "mac0clk-gate", -1,
-+	GATE_CLK(SCU1_CLK_GATE_MAC0CLK, CLK_GATE_ASPEED, "mac0clk-gate", SCU1_CLK_MACHCLK,
- 		 SCU1_CLK_STOP, 8, 0),
--	GATE_CLK(SCU1_CLK_GATE_MAC1CLK, CLK_GATE_ASPEED, "mac1clk-gate", -1,
-+	GATE_CLK(SCU1_CLK_GATE_MAC1CLK, CLK_GATE_ASPEED, "mac1clk-gate", SCU1_CLK_MACHCLK,
- 		 SCU1_CLK_STOP, 9, 0),
--	GATE_CLK(SCU1_CLK_GATE_MAC2CLK, CLK_GATE_ASPEED, "mac2clk-gate", -1,
-+	GATE_CLK(SCU1_CLK_GATE_MAC2CLK, CLK_GATE_ASPEED, "mac2clk-gate", SCU1_CLK_MACHCLK,
- 		 SCU1_CLK_STOP, 10, 0),
- 	GATE_CLK(SCU1_CLK_GATE_UART0CLK, CLK_GATE_ASPEED, "uart0clk-gate", SCU1_CLK_UART0,
- 		 SCU1_CLK_STOP, 11, CLK_IS_CRITICAL),
-@@ -877,6 +877,34 @@ static inline const struct clk_hw *get_parent_hw_or_null(struct clk_hw **hws, in
- 		return hws[idx];
- }
- 
-+static void ast2700_clk_unregister_divider(void *data)
-+{
-+	clk_hw_unregister_divider(data);
-+}
-+
-+static struct clk_hw *
-+ast2700_soc0_register_bclk_div(struct device *dev,
-+			       struct ast2700_clk_ctrl *clk_ctrl,
-+			       const struct clk_hw *mpll_hw)
-+{
-+	struct clk_hw *hw;
-+	int ret;
-+
-+	hw = clk_hw_register_divider_table_parent_hw(dev, "bclk", mpll_hw, 0,
-+						     clk_ctrl->base + SCU0_CLK_SEL1,
-+						     20, 3, 0,
-+						     ast2700_clk_div_table2,
-+						     &clk_ctrl->lock);
-+	if (IS_ERR(hw))
-+		return hw;
-+
-+	ret = devm_add_action_or_reset(dev, ast2700_clk_unregister_divider, hw);
-+	if (ret)
-+		return ERR_PTR(ret);
-+
-+	return hw;
-+}
-+
- static int ast2700_soc_clk_probe(struct platform_device *pdev)
- {
- 	const struct ast2700_clk_data *clk_data;
-@@ -1004,7 +1032,17 @@ static int ast2700_soc_clk_probe(struct platform_device *pdev)
- 		} else if (clk->type == CLK_GATE_ASPEED) {
- 			const struct ast2700_clk_gate_data *gate = &clk->data.gate;
- 
--			phw = get_parent_hw_or_null(hws, gate->parent_id);
-+			if (!clk_data->scu && id == SCU0_CLK_GATE_BCLK) {
-+				struct clk_hw *bclk_hw;
-+
-+				bclk_hw = ast2700_soc0_register_bclk_div(dev, clk_ctrl,
-+									 hws[SCU0_CLK_MPLL]);
-+				if (IS_ERR(bclk_hw))
-+					return PTR_ERR(bclk_hw);
-+				phw = bclk_hw;
-+			} else {
-+				phw = get_parent_hw_or_null(hws, gate->parent_id);
-+			}
- 			reg = clk_ctrl->base + gate->reg;
- 			hws[id] = ast2700_clk_hw_register_gate(dev, clk->name, phw, reg, gate->bit,
- 							       gate->flags, &clk_ctrl->lock);
-
-base-commit: 9e74372f2d5d53703018ea93805f0f3315399193
+Thanks,
+Prasanth
 
