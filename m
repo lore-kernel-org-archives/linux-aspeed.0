@@ -2,116 +2,135 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C162E606A31D
-	for <linux-aspeed@archiver.kernel.org>; Tue, 15 Dec 2026 09:56:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5BD9606A31D
+	for <linux-aspeed@archiver.kernel.org>; Tue, 15 Dec 2026 11:39:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=CHGhAsWZ
+	dkim=pass (2048-bit key, unprotected) header.d=aspeedtech.com header.i=@aspeedtech.com header.a=rsa-sha256 header.s=selector1 header.b=qNGjtcZD
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jpXWL5gB7z3c7j;
-	Tue, 15 Dec 2026 20:56:30 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2a00:1450:4864:20::336"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797328590;
-	cv=none; b=TRbYiqySOOKLGKrfMw4pmiS4LXmKzIZffmmn5TdRVZ54/DZoOLsqoQ5wqn6QUf0YbUzWu3ewhr2RXlpictBlh6T8Tye+83uz0rYPzUgRdjZxgxRrbMELglr4HltZi/kaQ2otBXqcy2W4UAAgDQdrI3F8T5ugHZ0WhSYzvZEkw7IbEHOeh5tVFtRrmnJTZLQ1qg+0PesfXIRE/XPNLdYDND38KI/zVuwqtymlUx3A7ByL7K5GLt6A6eqe3xydRg1XqAm2Cw4Xdlac99dFyC5SD83/g/ktrtcQgjEp8mi0GqlsI48K0JPG0SaG462oAQavLOWog7eutZ33pdz4kzL8QA==
-ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797328590; c=relaxed/relaxed;
-	bh=cZtLRe86eY/AO55U+HUMNP/0wRxUkPhh8UL+SePyv/0=;
-	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To; b=VUmoI5seaXTsmxJcnrg5rLVX6fQThvsMQmI1TyPjo6JxlJ+0Jsh5MvizYmbHstV5t8aa3Jy71FxXnSAIVQ/47AphyNdijV7aZ0r6Bsc+mvOr70uk+DUjUNkAudUJSv6dJrKTaTc3IloiR2sgSO679MDImztkhUyF1pvVPloF36thyln6jdpdJNAm9MvqzLdQxMehxx1n0lWhCf1ZQbWhoFQ0dEHcW6XMNITHg+4Vyd6+WgBMrUmify4zkpsdOrJnClM+DKIkvqS411P31BwrZTGcTJLywSq2dsDz45xIq+2yAQIOW9tY2lPnKt7ReB9flsKuXqPF0p3A2b4MKsqGeQ==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=baylibre.com; dkim=pass (2048-bit key; secure) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=CHGhAsWZ; dkim-atps=neutral; spf=pass (client-ip=2a00:1450:4864:20::336; helo=mail-wm1-x336.google.com; envelope-from=ukleinek@baylibre.com; receiver=lists.ozlabs.org) smtp.mailfrom=baylibre.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jpZnz0WmJz3c6q;
+	Tue, 15 Dec 2026 22:39:19 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=pass smtp.remote-ip="2a01:111:f403:c40f::6" arc.chain=microsoft.com
+ARC-Seal: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797334758;
+	cv=pass; b=M1DK/Clhj0KyHysjW6VGet1wlfbjJkd0RvvtzmwVrndNy+BF4nkBJRcENDKs6StYPROY4NgXCqXSreAdeXBYt/LftSHLXKJPvhxR/cdByjYr/ppZ8qivOsrkVH3z9PgZU3WF5bnfLTj7AcuyjZQkyiusNQrbdUlKWMfGbEc2SA1JC275sGz1rcxdQznNF+Jf1SYTh0M7mBpogYoehzczZHtVdBt3ZzU1my/XIzkOI78anHFRbxgqeF4K0eORS/s+iau7vIAM4qt7GsUp2wtqs2sEAc2NF0LNQMO5ld8+riYEdhHAL5Wcy/pGqR/ydH5IobZbkZrjy2Zt3jLgG0zV5Q==
+ARC-Message-Signature: i=2; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
+	t=1797334758; c=relaxed/relaxed;
+	bh=wWFLKX76A6Wn1Vg1i0DfgC7XqP3QOO2O5LsEzmZpv94=;
+	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
+	 Content-Type:MIME-Version; b=Y4pJN9C5gCJ+P7FXD8yf8fHhfI9e3RPO3PXk4mXcu2T7jzTAKo8jsFKSEXx25G/fbyO8VzwR5PdhRyGBTte/lkH+daSQ0qyrPV1ge7VtlFXqt4t9B53S8Qauk2C9mcV3KQ51aE7/x6YetDNZ84Z/MeSahtWAioGnz8cP06rtWslZwE8U6B3vt/F8PlU8aLqhXKKNFutKZRi7VQRm6FWYOfG8NH/DHhVmkQs2UfWq6u2pHbDL3coHYBmmMU1fCt0FZK+Ve3o5fH7LC9jbPMQtYwmKNB2GpL2vCzla1eNTL8Z7WeV0tq1PGsLu6jv+Ny3GIu0Ac/OG5Y07sJNGaAsVgA==
+ARC-Authentication-Results: i=2; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=aspeedtech.com; dkim=pass (2048-bit key; unprotected) header.d=aspeedtech.com header.i=@aspeedtech.com header.a=rsa-sha256 header.s=selector1 header.b=qNGjtcZD; dkim-atps=neutral; spf=pass (client-ip=2a01:111:f403:c40f::6; helo=seypr02cu001.outbound.protection.outlook.com; envelope-from=tommy_huang@aspeedtech.com; receiver=lists.ozlabs.org) smtp.mailfrom=aspeedtech.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=aspeedtech.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; secure) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=CHGhAsWZ;
+	dkim=pass (2048-bit key; unprotected) header.d=aspeedtech.com header.i=@aspeedtech.com header.a=rsa-sha256 header.s=selector1 header.b=qNGjtcZD;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=baylibre.com (client-ip=2a00:1450:4864:20::336; helo=mail-wm1-x336.google.com; envelope-from=ukleinek@baylibre.com; receiver=lists.ozlabs.org)
-Received: from mail-wm1-x336.google.com (mail-wm1-x336.google.com [IPv6:2a00:1450:4864:20::336])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=aspeedtech.com (client-ip=2a01:111:f403:c40f::6; helo=seypr02cu001.outbound.protection.outlook.com; envelope-from=tommy_huang@aspeedtech.com; receiver=lists.ozlabs.org)
+Received: from SEYPR02CU001.outbound.protection.outlook.com (mail-koreacentralazlp170130006.outbound.protection.outlook.com [IPv6:2a01:111:f403:c40f::6])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	 key-exchange secp256r1 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jpXWG6xF5z3c6q
-	for <linux-aspeed@lists.ozlabs.org>; Tue, 15 Dec 2026 20:56:24 +1100 (AEDT)
-Received: by mail-wm1-x336.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a14so5647145e9.1
-        for <linux-aspeed@lists.ozlabs.org>; Tue, 15 Dec 2026 01:56:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1797328580; x=1797933380; darn=lists.ozlabs.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=cZtLRe86eY/AO55U+HUMNP/0wRxUkPhh8UL+SePyv/0=;
-        b=CHGhAsWZ70PRb8b/Xga9CP/2YbWlL+P0pC7l5m2DrO5VxZEZz+VPBgygwyfVKSAsnr
-         X3SfoG+YyvzsSP4F5ABWfAKaCHnRLxQTn2iSd/hErG+TypbUch1YfNdGrDv1X6DgVSpa
-         TtjTCYgk2ZHNKsrZKcuUNOMRErEoZyu1g2p2+/1/7q1v6+8I+aijFoRdvlD80r01u5FH
-         bO8LKj88F2DC6MJ8jnK58RLzgYJmvyRwQt7+Q6Nxg9NyxBC1rTEM2SzbberXYWd91bk3
-         96RZABPL5B+vUU3cnHimvTJzcyJ9kO1UhbLOjsHf0y2IuouXeOCOkvaMK5Jw1q2FNKhn
-         3/DQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797328580; x=1797933380;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=cZtLRe86eY/AO55U+HUMNP/0wRxUkPhh8UL+SePyv/0=;
-        b=KPT1trVbrMzeHwLRNI8OJMZghFJym7nJ2uOlhK2UpgHhh/hNLCLx579qGl29EA9sNj
-         nLz+T7VZil9sWV7WCt9xzZg2DSnaTihfoyhF5WHfmxkv2fkec68wLmh1gAG3eatfeqgW
-         BhhfbTlVuF9ajLqkPbEV3PSLlCdH8IsHn3oUqxuWSH5CyBWgLC9WBzwlIeK5CUUuyagW
-         uDEe3lUsIrwdYb8oRRGyf5msVsIKjOJHaumqzw70aySeoelHXiaD2Nhzzt+Flzsu1o0n
-         8Uw0lRh5X8X5BSWpU0ZbF/yN774pPBVqXjdFubwX8Wv0/dBNHb+VGTjhXOufiDvIZdZT
-         8vjQ==
-X-Forwarded-Encrypted: i=1; AL+hErGs3pNLaZ5xfe9WvdVOH+TrE1ORoPHfcyYuPyZ870hVt0TKpqR4PMRkzK4xx9wB59Eoz7axVjBvVbLAs5Y=@lists.ozlabs.org
-X-Gm-Message-State: APuU4Z/hCP/1IJv28Org1rqTfyPunfDSDPy28blm/8/CBlb/xvUlhNmL
-	yaNuAL+1de/6R0LoCslAoSKDbraLuY4u9NJ5cx00hsTK+jZVqasQ4MzoWWkUYL0Af+I=
-X-Gm-Gg: AZFdTZfZGO+VEY8Rz807KurH494LMayEpwKvX74eI/TbsJ6Eq0g7WYeP1QYAhfizLt0
-	GOIFq+rpzNL1mp6BWL9F2uqDUekqwF3zq4nSdpMKP/dCcKtIzu+BEnBOB3+GZQYUdvwFl7/85dT
-	9HzGynJM/yfLuqmoaRwnJYAzlkD5Ze6YRSj7yLq9rck1pS3ASGpnvXzSqSjWDp141ajlwOA5xqv
-	5AneIxtJHcsx52LmHe3V4jxcHuXPsLMnTvXXxgvCtWDsRRg+CfyabWlnNTnpOyID9hmE/hPNrro
-	T+NwjPQFNDKx5604aDXP1vthFKsz8xpMNrllfS0y6U5OX/5SANGW/4jezXu7hyE9EexsHKfzCfN
-	3md1fUquD9laiclgggQRlHp6VRTBPywKjCqjPc1qrmcshwyaEu8z+YpNixYgv+U1FixBCKvkE+R
-	cxZD3MDmAR7XjyJHpuqHYgko8JHsMG2+j7u37m7aU8D4OZRf0XQqqPhWHjakMpoVA5XHT1F+/XA
-	jc1gViBDoaRnTpSqeMJSZMQxIAdu2z2ewd9wv+cevxcyjor6M3OGxPDdqFAFr7VEo1ZXtWLAAhB
-	DWkThh3jovzkPRPQHUikeDPmSEGW9nKq/TcGIqI6yZ7M0N6rBvo0hW2siPq5luIkNrA8qu59B/E
-	sVg5yPQY+aCl92ITBS1yHLoLWttdk7zAHc3s1gQ==
-X-Received: by 2002:a05:600c:4e08:b0:4bc:2d18:a4a with SMTP id 5b1f17b1804b1-4bc368921aamr162845455e9.18.1797328580188;
-        Tue, 15 Dec 2026 01:56:20 -0800 (PST)
-Received: from localhost (p200300f65f125a087f80a665a2553fee.dip0.t-ipconnect.de. [2003:f6:5f12:5a08:7f80:a665:a255:3fee])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd897ce769sm91013855e9.15.2026.12.15.01.56.18
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 01:56:19 -0800 (PST)
-Date: Tue, 15 Dec 2026 10:56:17 +0100
-From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-To: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
-Cc: Alex Deucher <alexander.deucher@amd.com>, 
-	Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>, Lijo Lazar <lijo.lazar@amd.com>, 
-	Mario Limonciello <mario.limonciello@amd.com>, "Mario Limonciello (AMD)" <superm1@kernel.org>, 
-	"Yo-Jung Leo Lin (AMD)" <Leo.Lin@amd.com>, Hugo Sales <hugo@hsal.es>, Wentao Liang <vulab@iscas.ac.cn>, 
-	Zhigang Luo <Zhigang.Luo@amd.com>, Srinivasan Shanmugam <srinivasan.shanmugam@amd.com>, 
-	amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
-	Marcus Folkesson <marcus.folkesson@gmail.com>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
-	Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
-	Neil Armstrong <neil.armstrong@linaro.org>, Jessica Zhang <jesszhan0024@gmail.com>, 
-	David Lechner <david@lechnology.com>, Kamlesh Gurudasani <kamlesh.gurudasani@gmail.com>, 
-	Alex Lanzano <lanzano.alex@gmail.com>, LiangCheng Wang <zaq14760@gmail.com>, 
-	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, Dave Airlie <airlied@redhat.com>, 
-	Jani Nikula <jani.nikula@intel.com>, Kees Cook <kees+treewide@kernel.org>, 
-	Michael Walle <mwalle@kernel.org>, Dario Binacchi <dario.binacchi@amarulasolutions.com>, 
-	Linus Walleij <linusw@kernel.org>, Jagan Teki <jagan@amarulasolutions.com>, 
-	Iker Pedrosa <ikerpedrosam@gmail.com>, Lyude Paul <lyude@redhat.com>, 
-	Danilo Krummrich <dakr@kernel.org>, nouveau@lists.freedesktop.org, 
-	Dave Stevenson <dave.stevenson@raspberrypi.com>, =?utf-8?B?TWHDrXJh?= Canal <mcanal@igalia.com>, 
-	Raspberry Pi Kernel Maintenance <kernel-list@raspberrypi.com>, Jocelyn Falempe <jfalempe@redhat.com>, 
-	Yongbang Shi <shiyongbang@huawei.com>, Tian Tao <tiantao6@hisilicon.com>, 
-	Xinwei Kong <kong.kongxinwei@hisilicon.com>, Sasha Finkelstein <k@chaosmail.tech>, 
-	Andrzej Hajda <andrzej.hajda@intel.com>, Robert Foss <rfoss@kernel.org>, asahi@lists.linux.dev, 
-	linux-aspeed@lists.ozlabs.org, linux-arm-kernel@lists.infradead.org, imx@lists.linux.dev, 
-	linux-riscv@lists.infradead.org, etnaviv@lists.freedesktop.org, linux-samsung-soc@vger.kernel.org, 
-	intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org, 
-	imagination@lists.freedesktop.org, linux-mips@vger.kernel.org, lima@lists.freedesktop.org, 
-	linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org, linux-amlogic@lists.infradead.org, 
-	linux-arm-msm@vger.kernel.org, freedreno@lists.freedesktop.org, virtualization@lists.linux.dev, 
-	spice-devel@lists.freedesktop.org, linux-renesas-soc@vger.kernel.org, 
-	linux-rockchip@lists.infradead.org, linux-stm32@st-md-mailman.stormreply.com, 
-	linux-sunxi@lists.linux.dev, linux-tegra@vger.kernel.org
-Subject: Re: [PATCH v1 0/9] drm: Improvements around device-id arrays
-Message-ID: <ayEMMoFKaPA4fFuW@monoceros>
-References: <cover.1795002467.git.ukleinek@kernel.org>
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jpZnx4Vzlz3c2h;
+	Tue, 15 Dec 2026 22:39:17 +1100 (AEDT)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=k0woLhF38x0Jx50T7mgELoVUL7bxY583eDp+93urrHmjJk+1e1oD9z59QVZ1lbOJrNWyoNBu4bN7pTF1fOuYsEYYBS/9GhVd8DHCxlZ23vXLwB2T/lFibVYyio5roOnriTJxMvF4xjTrL7RzxXMn0R4CEndcYQvuBZDRaK7R32kQW2xtm88oe3rObSbI6oBnrBZ81hRtqiLHzLeUkiR6WYp/0ZjF7Q+mgwHiWab8tuUQIDVhY3oKeziqm/hQ/y2+WTsCLHyXWDhuMsMiO1/FFealna3Y78ynUOgLfMQ1msGGFYvH5kU8XHxlDQDY4WVZd5X9wzw8vu6C8mRfofi0bQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=wWFLKX76A6Wn1Vg1i0DfgC7XqP3QOO2O5LsEzmZpv94=;
+ b=w5KE9+Jv3LroYma+oceEU2ZFkSWtU2m8TaF7nGwlxdzHdALF0wMaLFaTB5rGJu1QHxlteHf3Evd26o7+DhiX6GhfL9FNuEa1b6cmJWsij84lY5XVMoPchV9p81Ewbt24yIDdBz87u0QRo5VarBf/XTNGATctzZ2fKXJbnK1dqpFU96kCNzTv4Zm+bbSM0c06qXlVeEwWU2XEZMpIuGGWGiE3V0Q7aaii/G9XwLG7mRfo8aahkEVKuBVpZaIilKmWrQkjGNpKV4A4682B7xfQaUelNT7C4InRPylgvCIPUPET7Gh2elYABXLvt4ZEX2Y9sCKR0uEK400ztDRogLkuog==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=aspeedtech.com; dmarc=pass action=none
+ header.from=aspeedtech.com; dkim=pass header.d=aspeedtech.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=aspeedtech.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=wWFLKX76A6Wn1Vg1i0DfgC7XqP3QOO2O5LsEzmZpv94=;
+ b=qNGjtcZDGXve8B09M+guWO1qoDcrJS7mZTX0CRzdrSl7Bww4aD78bzCCBD2DYrswYIIcBy2JQq6Xwk1MXE1bP4/WOO1+s/b+eIuim0tsIbdMaKzztc1DLaMvM1xkpaYGe/D7FzX1jg5xkGO+sSkNUHbfmGEo03eVDXk3s9f7t+Chuor2qVzfQt2lJIiAP6jhVsih8IaafG5PGBj/7HEm21NQzpdl2fmVOOEzKVx8tXx8c7JIoyIE5VlfyKeCsY5oSy1BnFgIXK5LyG7SBmaJ3Z6aXy9dBHSDYlfjVrq86rkZteydk+q/wzzhthTtv3Khjc8dssxQTv8fKVN9IkQbcA==
+Received: from PSAPR06MB4216.apcprd06.prod.outlook.com (2603:1096:301:38::13)
+ by TY0PR06MB5756.apcprd06.prod.outlook.com with HTTP via P2P; Tue, 15 Dec
+ 2026 11:38:59 +0000
+Received: from PSAPR06MB4216.apcprd06.prod.outlook.com
+ ([fe80::5531:5f0b:7cc0:f0b9]) by PSAPR06MB4216.apcprd06.prod.outlook.com
+ ([fe80::5531:5f0b:7cc0:f0b9%3]) with mapi id 15.21.0731.005; Tue, 15 Dec 2026
+ 11:38:59 +0000
+From: Tommy Huang <tommy_huang@aspeedtech.com>
+To: Felix Marti <felix.marti@microsoft.com>, Andi Shyti
+	<andi.shyti@kernel.org>
+CC: Ryan Chen <ryan_chen@aspeedtech.com>, Benjamin Herrenschmidt
+	<benh@kernel.crashing.org>, Joel Stanley <joel@jms.id.au>, Andrew Jeffery
+	<andrew@codeconstruct.com.au>, Billy Tsai <billy_tsai@aspeedtech.com>,
+	Brendan Higgins <brendan.higgins@linux.dev>, "linux-i2c@vger.kernel.org"
+	<linux-i2c@vger.kernel.org>, "openbmc@lists.ozlabs.org"
+	<openbmc@lists.ozlabs.org>, "linux-arm-kernel@lists.infradead.org"
+	<linux-arm-kernel@lists.infradead.org>, "linux-aspeed@lists.ozlabs.org"
+	<linux-aspeed@lists.ozlabs.org>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>, "stable@vger.kernel.org"
+	<stable@vger.kernel.org>
+Subject: RE: [PATCH 1/2] i2c: aspeed: clear bus->msgs under lock on transfer
+ timeout
+Thread-Topic: [PATCH 1/2] i2c: aspeed: clear bus->msgs under lock on transfer
+ timeout
+Thread-Index: AQHdihvXSCP5zpvuAEufOqqBJApzT7dcwyWAgAAKYQCAAS80gA==
+Date: Tue, 15 Dec 2026 11:38:58 +0000
+Message-ID:
+ <PSAPR06MB421674674C929F842959CEC2E15F2@PSAPR06MB4216.apcprd06.prod.outlook.com>
+References: <20261212-i2c-aspeed-v1-0-eb797754ee51@microsoft.com>
+ <20261212-i2c-aspeed-v1-1-eb797754ee51@microsoft.com>
+ <ax_1-cCbG4Oddk1A@zenone.zhora.eu>
+ <VI0PR83MB0590B936E1549AEE195C222CF2502@VI0PR83MB0590.EURPRD83.prod.outlook.com>
+In-Reply-To:
+ <VI0PR83MB0590B936E1549AEE195C222CF2502@VI0PR83MB0590.EURPRD83.prod.outlook.com>
+Accept-Language: zh-TW, en-US
+Content-Language: zh-TW
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=aspeedtech.com;
+x-ms-traffictypediagnostic: PSAPR06MB4216:EE_|TY0PR06MB5756:EE_
+x-ms-publictraffictype: Email
+client-request-id: e8250b65-a82e-4e7b-9aa8-76479264d9e7
+request-id: 99d8b664-e994-405b-ee83-08df5aa00253
+x-ms-office365-filtering-correlation-id: 99d8b664-e994-405b-ee83-08df5aa00253
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|1800799024|7416014|376014|23010399003|366016|4143699003|5023799004|56012099006|6133799003|38070700021|22082099003|18002099003|261026140227099003|261021123027099003|261022075727099003|261028144727099003|261026121527099003|261021121427099003|261022105027099003|261102123227099003|10067099003;
+x-microsoft-antispam-message-info:
+ Xq98+N+64GivnwHH60P59YHT4eQiWzHBlq38RDNey6SuIfVGKzOgKUXLsLCWnEhsAyv0ph6VmaTfe1nxDl4kGnqe4ZpSzi4yZ+fhWW/5iyGKHvvwJrhWwGWYx/NWCJNjnaskPbuUI5ktq7LbWfDxo1PyihK2IgBHGnnhWxFY1ipCG3IASM3uFcvsHX5f4hNFPKZArCbA1kUgTpY0ghecis/OGKSdb/rank/mSQ1+QLUBEvNeAAO4kAr6Z08gzesAMXjg+Xqcgpu1aWA0W2gQg9BZCLft17G1ZuHqdFR9X21Yw2TAcF/tZ52cLWrqsxweQaYjA4ojGtEFNUlh3YyltLtsKT30eAvCptmxZjLe+O54p/3Vs+0xp/kA13t67rNTG0U3BrKGtiaY7iZv9fOqn6wcq4ptlHXq/QGXWJSLYsSPCbmph6es3B0LdIgQ4jSrOqY12kM72TPT86IuUhAJQE7r/jWZhtzys6E7EDeUEe3truAyRc5tL37RczjMVxvqtpvoSYRILKl1BCTiy1jIHRIo7T9hAo3OENLniLooBZbl+R7CeDX7Cxlo3AFZVRZUQ1djsgCnIrihI7OmG/TgqA7pikex/ibgvgwQ/wTyd1M4BbRQrR9MvIZZ8duTBS22vbXl1eN1ryfT3/uYwIx3CPwQgrSb08hwSMmOCcrly57OqC+m3QPEvLu2fvtbRJzY6n7W9O7tSsYk4n4mqRqef0T0dGKwYTHr/0h6eVsSt1k=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(7416014)(376014)(23010399003)(366016)(4143699003)(5023799004)(56012099006)(6133799003)(38070700021)(22082099003)(18002099003)(261026140227099003)(261021123027099003)(261022075727099003)(261028144727099003)(261026121527099003)(261021121427099003)(261022105027099003)(261102123227099003)(10067099003);DIR:OUT;SFP:1102;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?us-ascii?Q?hylzEVqsj2SoIXhCa8t0Ajl5I0Wi1FDixUuXiypo/4S6btUOm0ZHo3AwswKr?=
+ =?us-ascii?Q?U5X9DUkW4bgjoDLmidg8AFoe5zDMAZEchujIViOL7l6FdRzAWmPLqRGtOKnf?=
+ =?us-ascii?Q?Y6rhNXgcVmcrFO2/1uOwDROWOrPwW8OxlOo9rD+j2hmCSmXohF46tzE/Q4HO?=
+ =?us-ascii?Q?vmFGZOWK+icKMfOi7vaN/Eou0MHRdcuPVSizf9tcL8gWxYbsbj0tkRwe1TEd?=
+ =?us-ascii?Q?Enoq8RTMGujwp7qAx3B8hKEAy388jnAEWdYDaylT/CoCiXDZun5zF4thQcpj?=
+ =?us-ascii?Q?icIt/fYv+/mva+j3iyAwK0iIwX+MHDrhYRWU/tcXvI1tEpW+85QUlMzvZljM?=
+ =?us-ascii?Q?b28qi2KzUfAf1bWtyeSe1t2Q0sXFjAqfsdPtLnXD2wwlgZCaZuvtncSpLt6X?=
+ =?us-ascii?Q?Z1btIxgVQl6J5cY8KvRXcaeBXXzYFiEykJn73bio0HPRFi1bB43Nn8X2tpns?=
+ =?us-ascii?Q?BUzgLrhHhgW3wYVc6UXXChLiRZdA5Wjr1lIQLntR4i/49akfThaY7xWQoZs6?=
+ =?us-ascii?Q?dKkGJbFK+yKo2JgB9s2D5GxDKh5toBEd3jvik1AytpI3UKVbWDcKJ5QoDdLh?=
+ =?us-ascii?Q?7qw3AQ/QSKYZcnmHZxdYubvVqMtl5ySNCJSWgxmLfUNJfq00GUpsiGUlsf8r?=
+ =?us-ascii?Q?sU/BIZ4VvQUnujvd+KGR0kmEZn1O6uad0McOtSyTMzUuSvZ8CBOtAd2WYVin?=
+ =?us-ascii?Q?mbnANBGiQRt3yQT+dsSneyTUkEeEt+ZtNwGmYBQeGkc/JaE6/e6YJKtNjvzA?=
+ =?us-ascii?Q?NHbnHgOJdrEZL0WzmP5FH9AdakCw8sclQH2B3jMTVq61pMJ424UiK/wMxhhN?=
+ =?us-ascii?Q?lrmXISy3vEguVpqZiEghW2R8qqr5WOyvArZAua1PNLZfopz0bYwaMZpnS/aG?=
+ =?us-ascii?Q?ZDLolXrEP0UGbIlYM0oLJFwSzskQH3pVwZzHkNUJuiQCkoJZLJ2h9LrwzZm5?=
+ =?us-ascii?Q?SbFgWaeezjDNly8c7pCZI2Gmt4raph9tk1SvUox6hE8jMWRldVbNodr1vpIv?=
+ =?us-ascii?Q?kcHYq7KzDZH1qRjLfT46ztoXdrl3gLRX76X3fPmOhho/Fi9ZwE9yowdIy8UJ?=
+ =?us-ascii?Q?XgWxE8o77VzelguAH8PlURxaf8CRpBwe5Ff1SQ+YO6D6EpACYrooG5uq6p+e?=
+ =?us-ascii?Q?2/5wh+H3pH1tgXjv6qa81xcbHzU/sX08YxejYIVN1GeHywiuSGLSE7JrFziU?=
+ =?us-ascii?Q?h02bAgnV02YDcF1BSlNcw4QjmV26JsQTpNpW1adpVqgu0bNGjgNUds0p1380?=
+ =?us-ascii?Q?EmLBmGAXYAyR3l/+mtgQpz3t/8YVGRpNdUeCXq2FZVE5R3X/NEGrblONx/XF?=
+ =?us-ascii?Q?6NEJS3gbIfKH0ieoeH5AXrVoraCU80LDtCO7g5UFzZyos6zy64OQcVikRXhX?=
+ =?us-ascii?Q?hKSsMO6vVLHWVmwgg3llt+alNliZdEyzNnmmVl7ukbd8vSDg+kJ1p49qJBek?=
+ =?us-ascii?Q?GR8WaRVg103uwfU/579e7KYMxypfTRnLvc+NtCevZJui5XiD226pzQFVtJzL?=
+ =?us-ascii?Q?E1EG+4nqKNB8dZBAWgkte81gLNXTNniwdgcT0NEDINTg0JArFflSbqfadbiR?=
+ =?us-ascii?Q?xqtcscyjoga/OUPBt9HSbHHzy9O5CaI0qF1iAGtNybrt5ssZzN7rtZwPlfMI?=
+ =?us-ascii?Q?uMcMHw9E8Y5rl5uoi7gN0aCgCPhZb63yGO99V77VrYfcDCXmGLxCmGOIeZPJ?=
+ =?us-ascii?Q?1i9Nst7xTm7NEydVdCHO1AMnnus/hny4LcmKgSkFMQb8Wu0LxFJBxByvK1py?=
+ =?us-ascii?Q?S6z79DEoQg=3D=3D?=
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-aspeed@lists.ozlabs.org
 List-Id: <linux-aspeed.lists.ozlabs.org>
 List-Help: <mailto:linux-aspeed+help@lists.ozlabs.org>
@@ -125,104 +144,75 @@ List-Subscribe: <mailto:linux-aspeed+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="6wmesjc76ke5t6xp"
-Content-Disposition: inline
-In-Reply-To: <cover.1795002467.git.ukleinek@kernel.org>
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=unavailable
+X-OriginatorOrg: aspeedtech.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: PSAPR06MB4216.apcprd06.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 99d8b664-e994-405b-ee83-08df5aa00253
+X-MS-Exchange-CrossTenant-originalarrivaltime: 15 Dec 2026 11:38:58.9873
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 43d4aa98-e35b-4575-8939-080e90d5a249
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: ZX1zonQ1Cp91roSE6xl+uMpqDhoeqXywPoN/j5fNHjNsUS5cFabFDlLfX4h25Mz0UzYQVmfMnRwKaR/6Kiqum0nLdLLfTscYcAbXoFVNDxA=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: TY0PR06MB5756
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Hi Felix,
 
---6wmesjc76ke5t6xp
-Content-Type: text/plain; protected-headers=v1; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH v1 0/9] drm: Improvements around device-id arrays
-MIME-Version: 1.0
+	Thanks for your patches.
+=09
+	The existing timeout path already resets the I2C controller, except when b=
+us recovery is attempted in a multi-master configuration.
+	During reset, all controller interrupts are disabled and acknowledged unde=
+r bus->lock. The ISR also acquires the same lock before reading the interru=
+pt status register.
+	Could you clarify how a pending or delayed interrupt can still access the =
+stale message buffer after the controller has been reset?
+	Is the reported race specific to the multi-master recovery path, where the=
+ controller may not be reset?
+	It would be helpful to provide the exact execution sequence that leads to =
+the use-after-free.
 
-Hello,
-
-On Wed, Nov 18, 2026 at 01:08:07PM +0100, Uwe Kleine-K=F6nig wrote:
-> the motivation for this series is the wish to replace .driver_data in
-> various *_device_id structs by an anonymous union. See
-> https://lore.kernel.org/all/cover.1780048925.git.u.kleine-koenig@baylibre=
-=2Ecom/
-> for the idea behind that and the added benefit.
+> -----Original Message-----
+> From: Felix Marti <felix.marti@microsoft.com>
+> Sent: Tuesday, December 15, 2026 1:31 AM
+> To: Andi Shyti <andi.shyti@kernel.org>
+> Cc: Ryan Chen <ryan_chen@aspeedtech.com>; Benjamin Herrenschmidt
+> <benh@kernel.crashing.org>; Joel Stanley <joel@jms.id.au>; Andrew Jeffery
+> <andrew@codeconstruct.com.au>; Billy Tsai <billy_tsai@aspeedtech.com>;
+> Brendan Higgins <brendan.higgins@linux.dev>; Tommy Huang
+> <tommy_huang@aspeedtech.com>; linux-i2c@vger.kernel.org;
+> openbmc@lists.ozlabs.org; linux-arm-kernel@lists.infradead.org;
+> linux-aspeed@lists.ozlabs.org; linux-kernel@vger.kernel.org;
+> stable@vger.kernel.org
+> Subject: Re: [PATCH 1/2] i2c: aspeed: clear bus->msgs under lock on trans=
+fer
+> timeout
 >=20
-> This bases on top of yesterday's next. (Note:
-> https://lore.kernel.org/all/cover.1794469153.git.u.kleine-koenig@baylibre=
-=2Ecom/
-> is also needed for my quest, but this is orthogonal to this series.)
+> Hi Andi,
 >=20
-> I didn't split the patches per driver or maintainer team, and I hope I
-> don't need to because that is quite some effort for very little gain.
-> I'm happy to provide a stable branch for the unsplit series if desired.
-> For that I'd rebase on top of v7.4-rc1 in the hope that there aren't too
-> many changes that were introduced after that point that need adaption
-> here.
+> > Thanks for your work here, but I'm a bit sceptical about accepting
+> > speculative patches generated with the help of AI.
 >=20
-> All but the last patch is necessary to progress with the quest pointed
-> out above. If you consider the last patch churn, that's fine for me,
-> just drop it then.
+> That's fair. This came from an AI-assisted code review while we were
+> investigating I2C timeouts on AST2600. In QEMU I forced transfer timeouts=
+ for
+> 1/2 and tested unbind/bind for 2/2. Neither test reproduced the failure
+> described in the patch.
 >=20
-> I didn't add everyone to Cc: who was emitted by get_maintainer.pl to not
-> trigger mail server limits. Even only keeping maintainers and lists was t=
-oo
-> much.
-
-I got mostly positive feedback for this series, only some concerns about
-patch #9 that I don't care about much (the patch, not the concerns) and
-which also isn't needed for my quest described above. What is the
-maintainer opinion here? Should these go in all together? Or should I
-prod the respective submaintainer given that the patches #1 - #8 have no
-interdependencies? Would you prefer a pull-request?
-
-The series isn't applicable to next-20261214, due to commit
-86808ff9b455 ("drm/panel: ilitek-ili9881c: add Mingjun MJ070BI30IA2").
-The conflict is simple to resolve:
-
-diff --cc drivers/gpu/drm/panel/panel-ilitek-ili9881c.c
-index 0854c4cf7ebd,bdbe1fe9c879..000000000000
---- a/drivers/gpu/drm/panel/panel-ilitek-ili9881c.c
-+++ b/drivers/gpu/drm/panel/panel-ilitek-ili9881c.c
-@@@ -3145,9 -2924,8 +3145,9 @@@ static const struct of_device_id ili988
-  	{ .compatible =3D "wanchanglong,w552946aba", .data =3D &w552946aba_desc =
-},
-  	{ .compatible =3D "waveshare,7.0-dsi-touch-a", .data =3D &waveshare_7inc=
-h_a_desc },
-  	{ .compatible =3D "ampire,am8001280g", .data =3D &am8001280g_desc },
- +	{ .compatible =3D "mingjun,mj070bi30ia2", .data =3D &mj070bi30ia2_desc },
-- 	{ .compatible =3D "raspberrypi,dsi-5inch", &rpi_5inch_desc },
-- 	{ .compatible =3D "raspberrypi,dsi-7inch", &rpi_7inch_desc },
-+ 	{ .compatible =3D "raspberrypi,dsi-5inch", .data =3D &rpi_5inch_desc },
-+ 	{ .compatible =3D "raspberrypi,dsi-7inch", .data =3D &rpi_7inch_desc },
-  	{ }
-  };
-  MODULE_DEVICE_TABLE(of, ili9881c_of_match);
-
-Should I resend?
-
-Best regards
-Uwe
-
---6wmesjc76ke5t6xp
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmshDr8ACgkQj4D7WH0S
-/k6dIQf/dqWzmDeji8JGZBvyjBa4oTxO1dVRYHJLIBq2+K71lQ11B3wfKHoSHWLU
-89Eop+UNFSjGDW1yJPWMBtPDFDvyrJEZCdGkEbc6ho5rs+LFQz/ouBzgUrhSoBzt
-n1fq9qNS6KoGD0M3Q4+9rWm7/io9jmhQM62qEZuBIOugDdoOPPN/GdYDX04VAYMp
-NqlV8tBh00aUGjn4++UFXPboedKuk/Lc21fYDBr96+URWiFQn0g4KoUeUU9Qhyfp
-m0Es/A21O36hxMxPjL4ihctWe2oiBP1szPl7BEuUhWmFlS441V0nvI/8poJs1auj
-Ct9cPMsWIsbZpnCWKv3TSrkkMQhM8g==
-=0HY4
------END PGP SIGNATURE-----
-
---6wmesjc76ke5t6xp--
+> Our hardware logs show controller resets, but they don't tell us what tri=
+ggered
+> them. I don't have a field trace showing either failure.
+>=20
+> I'll defer to Ryan. If he doesn't think the evidence warrants taking the =
+series, I'll
+> drop it.
+>=20
+> Thanks,
+> Felix
 
