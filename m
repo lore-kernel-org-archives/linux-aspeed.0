@@ -2,75 +2,77 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9C45606A31D
-	for <linux-aspeed@archiver.kernel.org>; Wed, 16 Dec 2026 03:28:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0DE0606A31D
+	for <linux-aspeed@archiver.kernel.org>; Wed, 16 Dec 2026 03:28:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rzNMa54p
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xwzC4zCB
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jpzsZ199Gz3cJk;
-	Wed, 16 Dec 2026 14:28:50 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::433"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797391730;
-	cv=none; b=kTQ1zkrvAO7gb0iSjRnBn6omKHg2GcHfm/fzptCnN6iOXItN1FFhzTt54PsxITlU/oTjmA/+oKLSfgSkgZfMeT2HvQ/2vRY3MXJRgyTsjFYCkoJkzqGeph9/VwILmvHQ2swf0jewCP58nBCsvyvhqp6LCmDzrN89Oq72Wpw9MHVhUk1tgXnk+kKp4NVL1dmjn0DlfaUnnVpHXRWZS6dY50tpgw/ifJ4RzuN1sm6otPh6DMPmBon6is3w2vA8JBEAQuTipwntRE9idClnFmMFa+gTYDC/ztonNRoVinc9g4zk1mjW0K+6ozCsMPTJ+ByEZ2A4BKbtxuF5jJqZnkcUQA==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jpzsd4wG8z3cJr;
+	Wed, 16 Dec 2026 14:28:53 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::1036"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797391733;
+	cv=none; b=UPT1aQAgp23gPgldIvtWXraGMt0JVZl2U/iVXiLzBlr41+BbesiTJ2ZXZiq6qLTjJNlbaoGo9suh6GnogqKeHmJdNCV9YEa7m0pjRZTNN/Q0l5lN95dMOYgU1Elx1hgFYlUB6xjyCYAnYMLEs4B011I/reHiZnvp5dXkxpYYyz1VIFVzTK0vatdSQv4d1lwlmiiFbg++fyumO3EWcXeTInu2VXE3y3db319quhekqyqEpetDA1BWsSUls/nNeWpoRi4TKaI3/n6qhiS03rU5hfKoWUEDzGpGWsZiG6yRtxZOd35ncHiY03SflGTmAB+Haz0s2RQuFJcfW6Y/HW37zg==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797391730; c=relaxed/relaxed;
-	bh=QeOWK4vIPcwlHBemX5voBMiMiWl5E3HikMGiCq9Ndxk=;
-	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version; b=iGQqLC/rvyxp9dn9fBzC2fKhOtzPVn/cr6TBXHDeBEQ5KLmr2/8tpLK3lhjemf5buZpGyvEmK6ck3hkuiaCVGoMCwKz5Dpm3UONARXl2lf3p7QmPQkYUhqCdPLxpSdAa3mUIkfKZKN88oGZdwMKAnFFID66xeuVCJc+rOsq1qLXERr1nCOAA8Fda52Q3bA0kRHLvqmxWz45SfkrYnc5uFHETn6xpSXoRocFc4kzqQh/LZmuTmRo6Uor55U0L+WXt1S1X54aa6uLDvw1HF5ewvI88y20U/gDjZsIYdR5rxZhT3/WeWFuImXlzI8W+FWhVRPWv8Ovj1bty5mTi8FRwEw==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rzNMa54p; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::433; helo=mail-pf1-x433.google.com; envelope-from=prasanth.padarthi10@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
+	t=1797391733; c=relaxed/relaxed;
+	bh=kQCZxZZtO64lLfyFCXXBPJZfcDkUx+EdoL3x3RlKTNs=;
+	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 MIME-Version; b=NxhFZDU0/9dBRC2FNGZ8c5h+Q5wuIJBM0QMCVuo3GFEX95ScZWauV1NTjrqwsOcrHfaibIJ86t7C+h9HMbyWb0CXYhJc9eurdVXb7/sIDJ+YsqaY16qQd63iPDpqXOFDwDuQtzc1CVyrZBaB72kjBM9w4toR3uIZxGc7kyJyojngXXMYxMcez9ArKhoHOWZKusN3YmwErdzwNUAagqJKoE7USBEoDwsyhj21149cmcYEAwpFvm7M10FBMIxcEZOYJwt050/UJwxt25JAe2pwD5Fz6AAjNocyBX9xR9lH10q6FHNqiyBu6D8EuiD1t4wb54DxBchpw9ibzaY2BT2Ctw==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xwzC4zCB; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::1036; helo=mail-pj1-x1036.google.com; envelope-from=prasanth.padarthi10@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rzNMa54p;
+	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xwzC4zCB;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2607:f8b0:4864:20::433; helo=mail-pf1-x433.google.com; envelope-from=prasanth.padarthi10@gmail.com; receiver=lists.ozlabs.org)
-Received: from mail-pf1-x433.google.com (mail-pf1-x433.google.com [IPv6:2607:f8b0:4864:20::433])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2607:f8b0:4864:20::1036; helo=mail-pj1-x1036.google.com; envelope-from=prasanth.padarthi10@gmail.com; receiver=lists.ozlabs.org)
+Received: from mail-pj1-x1036.google.com (mail-pj1-x1036.google.com [IPv6:2607:f8b0:4864:20::1036])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jpzsX3KLpz3cJD
-	for <linux-aspeed@lists.ozlabs.org>; Wed, 16 Dec 2026 14:28:48 +1100 (AEDT)
-Received: by mail-pf1-x433.google.com with SMTP id d2e1a72fcca58-8c4cc85a315so1049339b3a.0
-        for <linux-aspeed@lists.ozlabs.org>; Tue, 15 Dec 2026 19:28:47 -0800 (PST)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jpzsc6H9mz3cJD
+	for <linux-aspeed@lists.ozlabs.org>; Wed, 16 Dec 2026 14:28:52 +1100 (AEDT)
+Received: by mail-pj1-x1036.google.com with SMTP id 98e67ed59e1d1-3b567ae3c66so638128a91.0
+        for <linux-aspeed@lists.ozlabs.org>; Tue, 15 Dec 2026 19:28:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797391725; x=1797996525; darn=lists.ozlabs.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=QeOWK4vIPcwlHBemX5voBMiMiWl5E3HikMGiCq9Ndxk=;
-        b=rzNMa54pRzUd4Qlqlm6imA69e5/aYo5qolNkcXK6bqMr8vWvFw1mCzinPcWUtuWEbW
-         MkKCKf6sY+oJUkB9yQZBKUDHUI4r6wcnbzt4CROmG4Pl96qjuCtNJndkORgmALe9b8kY
-         aU0wIpGhDiPHYY09jxcA22lDFc3ZjAsDMEooCnAyk+bVjxJSbbxEOF3aqnkdb9L60ah0
-         kE3f0DrjE9f94fTaoBvdo6wu3roGUMLSvZ9jFQbm9qW8FZkGuKAElEkwXRagU1ZbS9nP
-         p5E5YJ+IJJbGcEe/cWKqnUaGjtQkJ86gXbubHSMKgbXlxYPmHJke95pq9lkeCnq+nArD
-         bztQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797391725; x=1797996525;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797391731; x=1797996531; darn=lists.ozlabs.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=QeOWK4vIPcwlHBemX5voBMiMiWl5E3HikMGiCq9Ndxk=;
-        b=2bl9uj3erIkJJoVYp+f7fOJfMsDnvJPcWQF6BE0xgFAltuKaKjk3bRWAzkvndyagjX
-         J8sbYEPS3WKk3IJsGfzckoLhzkKELu2XLlbWRlpRdoQN0KjzX2J0+EZZNV5LXMvxrkKM
-         aQEg4VelCGc1rYMaaDfQF0lAko1J6KTiWRjaSxHCZejXdeJU/wpbNYkXmHpFPiz3XZmJ
-         KVq6bzZb9j702vjT83MxQyysxHYj/ThJMt5vyoOVdCl/Py6rtAl8bhaNJqLFzyU/3v6t
-         nIbvJUX8pXtJ0dbL+ScmNT/F/LyKrincFWgf89QDd/xOGJKQMTcHkVDZ/fl/hxwWvEnn
-         aTWQ==
-X-Forwarded-Encrypted: i=1; AL+hErH5vJRfDk3xtgQwu/4+PCSPJ2irbgTrCK//ugxBBDBT7AfbEfup0MfyszAt6Pl6yUyNzwlrqyNfwSOT3Y8=@lists.ozlabs.org
-X-Gm-Message-State: AB4q+uFgGquDUecO7m0tqFMXeBmAdPvWSVXDbia1WWqPmoRXeFXZtRCJ
-	Ueh0If3KVtUsumvIaKu4G/Tkfg8qTMOanh4oFIl4jrxgMrpBeWAInIuP
-X-Gm-Gg: AZFdTZcztKsjZbEY3cJIcO8j/e1T2z0yZuux9pDUylU7OiUW6WxPUT4caYJHOzirtxQ
-	cBMsATAZuckKskaLe7uP+qOCGJnV/H7CXmlo/gqQqM9+7zWRFBuOzpG2WMPcPLwN8pjIBfibXzv
-	/oUb+ectbyp3oDZmuGKsNj9k3aaVRjDixMC9DTEuepEi66zhm8uQ04MYQ8DM/PXE6qcTt2h/Tzx
-	m7CrTNpbXwWvCkdnQBPNdP7kSEbArclp7AhVDBGv97FpvexGaqftM08eZLS1zkFf64Nxmpi3Wl+
-	mH71tQQfl6grkAHeqMbJtIR5no8fpSRzsEzpDNdNiar1smbLx7HzNOrjwe7r6WnPzO0BhyCWIDU
-	2VX+8v01Rc7DwybbsZllukIQIgFWf8UvEP2/RX6SR2bZ2isW2p6tTR1PV25+koGxWYavD5rxmh/
-	ALh5Hxfa7vPlKlNEGSAkl83dNZkwvBT5Hr3nD3NtxpncauNS+2uZVDB2mwHsEBAdX+T/G0JrWt4
-	gzR93PAguZ70XjTK1Y0uZLQXF+yJu4BgDjs89S2c2znrh8n1nlMnpQQhI+e+w9Dfo6OTdEu9oTh
-	lBB3zUpSLFZhVyo6klvz7QAYct7LSulEIqdvmnGA/O9sqI7aKYlisAOs7EYA4uXqNqCn
-X-Received: by 2002:a05:6a00:194b:b0:8e3:beab:f56e with SMTP id d2e1a72fcca58-8f0a3fc80f8mr752314b3a.37.1797391724600;
-        Tue, 15 Dec 2026 19:28:44 -0800 (PST)
+        bh=kQCZxZZtO64lLfyFCXXBPJZfcDkUx+EdoL3x3RlKTNs=;
+        b=xwzC4zCBiIo6k4qzSasQpRUpOSa0+nwrGReu+7tMHJ4AyI3KeAFgXL0oNliBQ6UUAt
+         reChBKZrpH0ksxs3LxUqWp6Asmfk2LJxeNNU2lfHTkspjJ4dBPgy0O8ck096XHYsUmEz
+         EllIMm7Sagk8g7FHdFLW7rf/ivUHm5rAiWDuiInuGWxDMdFyMmVZmdnWBti8RkW478Uh
+         cndIXxcyzqP+lH+WMQb32xagBL5qSidCTGgEDFxn5PnGkHnG6cL0uEtYCL8Gw7wHc7nh
+         eh/7D88/Xh8FEDxq6YqSYaG3ZO0ZurDBdubPN/YQoVXkToRgZ3hHHIWTIHSlfYAuGMwo
+         s95Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797391731; x=1797996531;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=kQCZxZZtO64lLfyFCXXBPJZfcDkUx+EdoL3x3RlKTNs=;
+        b=vNQRKpHNw3ENlqXvoh/3OD7ZwFsAQPYLZP5aRmtV4nAIO730Uz2T/Uv+LbHBkAJlhW
+         znYNIJtOFigY3COS4FIP97LCqhI+mPDADTKMq+eG4NhKhOmd38LmPEbbTcLtMYleqItE
+         c/cOBoab/LfHVWj02BY0bWBkpyLNmaZmm0mDcEA5fDrHujaUHPdYWukcUTYSkmEjDnuk
+         yzNEQL+JDFNceWlyCOIzWDegi+NsYBfE9StwQBibIFojhc6YcM779cLSVivJMG/jJKx+
+         A5klVExwxJ0++yrX5nb1mMbIa83QgT2Ygg7rWISIOE5N8TfbRXL4kQobMVeW7uxecb4K
+         jJ/g==
+X-Forwarded-Encrypted: i=1; AL+hErGJPF/WNV8u9rJxbv2BBvsNEWAXO+ehZK1SxSE4vOBiJ8tiPz559UmxlUWmITMoTHtvOvjLgxra+rBzk/E=@lists.ozlabs.org
+X-Gm-Message-State: AB4q+uGnmunVlgxIP/wUVOtKJ+vMMmXFbIPg/LY+oxhoSFLPYE3oAIDr
+	jnPrscEi1UNX+T5IBMKpTnbJTfGa2izEuT43Be3njIF+HlRDodQkWEYn
+X-Gm-Gg: AZFdTZczzfQty2Vc4qHVgOJPW8JjJG9HyrdzMQQTchR01oueH+BEn49XQdAR/3WxRHG
+	j1Xoki34uoKZ1MyhGuAFPVCFC5JNnb5bdNGmW+my41hz42Ihmby0CHHuHkTZ4m5SMKLeH5leibt
+	g/sPJyzJs0TqQVRVuApmQk8lPeBZAHIn8bfGF43ZdTuDCorNDqQDCapu6/l1jUZeCLHOkEoF9YH
+	wOWw9HFeWh2TZ0h05IYrwtjrZWzeeSvtNM8HXtBFA7TuR3JbpQyK0v31LeStW4465Cj9lsppPeU
+	I+3pkiwgSKKeNHZx00lQm4dn/2dA0j8FChzlGA7PTFDBuVad13Ul90rysI85akysvtTBXAk/+bb
+	KXhl4FOao5eCZvNQPM2eUwVBZiMIedl7vc8LBWezH1ZNXssg9jWr5eLJiHE17OrXPy0fsS4V1iA
+	m/fLcyF88uQydg0L1MqTNcaNuMFkdHaVyWglMRMPaQA3zLbMz2RvI3ZfMJUhc3ZgpT2Hrx9eqMX
+	ecxVwX8BoUPwWmU1HtyAkNGAcgoH5q64a9IAhrrXTLAwGgFJXYyb+NNqv9dL9wigKy32OCSGeot
+	xkDp4utD5P8CmwNw2A2BDcRF2wzPaSl9OlM6ZFMPbU8DLz37wDyVFV8WMzZzoj0/BSCk
+X-Received: by 2002:a17:90b:268c:b0:3ad:47ce:3876 with SMTP id 98e67ed59e1d1-3b94c9eaa8dmr551501a91.61.1797391730376;
+        Tue, 15 Dec 2026 19:28:50 -0800 (PST)
 Received: from debian.prasanth ([103.183.205.154])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef887666e9sm3570831b3a.22.2026.12.15.19.28.40
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef887666e9sm3570831b3a.22.2026.12.15.19.28.46
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 19:28:44 -0800 (PST)
+        Tue, 15 Dec 2026 19:28:50 -0800 (PST)
 From: Prasanth Kumar Padarthi <prasanth.padarthi10@gmail.com>
 To: Jassi Brar <jassisinghbrar@gmail.com>,
 	Rob Herring <robh@kernel.org>,
@@ -85,10 +87,12 @@ Cc: Ryan Chen <ryan_chen@aspeedtech.com>,
 	linux-aspeed@lists.ozlabs.org,
 	linux-kernel@vger.kernel.org,
 	Prasanth Kumar Padarthi <prasanth.padarthi10@gmail.com>
-Subject: [PATCH v1 0/2] ASPEED AST2600 SWVIC mailbox support
-Date: Wed, 16 Dec 2026 08:58:16 +0530
-Message-ID: <20261216032818.40643-1-prasanth.padarthi10@gmail.com>
+Subject: [PATCH v1 1/2] dt-bindings: mailbox: Add ASPEED AST2600 SWVIC
+Date: Wed, 16 Dec 2026 08:58:17 +0530
+Message-ID: <20261216032818.40643-2-prasanth.padarthi10@gmail.com>
 X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261216032818.40643-1-prasanth.padarthi10@gmail.com>
+References: <20261216032818.40643-1-prasanth.padarthi10@gmail.com>
 X-Mailing-List: linux-aspeed@lists.ozlabs.org
 List-Id: <linux-aspeed.lists.ozlabs.org>
 List-Help: <mailto:linux-aspeed+help@lists.ozlabs.org>
@@ -103,46 +107,94 @@ Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The AST2600 software interrupt controller (SWVIC) provides fifteen
-bidirectional doorbells between the Cortex-A7 and Cortex-M3. It has
-no payload buffer or separate transmit-completion interrupt. The
-receiver clears the pending bit, which lets the mailbox framework
-detect completion by polling. Clients can use the doorbells without
-accessing the controller registers directly.
+AST2600 provides fifteen bidirectional software interrupts between its
+Cortex-A7 and Cortex-M3. The A7 receives each channel on a separate
+interrupt. Use a channel index to describe both directions of a doorbell
+to the mailbox framework.
 
-The aspeed-g6.dtsi node and the SSP remoteproc consumer will follow
-in a separate series.
-
-On Linux 7.4-rc6, the prior revision passed ARM and ARM64 COMPILE_TEST
-driver-object builds with W=1. The binding and compiled example
-passed targeted schema validation. The final driver edits are
-pending build verification.
-
-A separate B650D4U lab implementation on AST2600 A3 verified both
-directions of channels 0 and 1 (GIC SPIs 182 and 183).
-
-AI assisted with driver revisions and patch text. The submitter ran the hardware tests.
-
-Prasanth Kumar Padarthi (2):
-  dt-bindings: mailbox: Add ASPEED AST2600 SWVIC
-  mailbox: Add ASPEED AST2600 SWVIC driver
-
- .../mailbox/aspeed,ast2600-swvic.yaml         |  63 +++++++
- drivers/mailbox/Kconfig                       |  12 ++
- drivers/mailbox/Makefile                      |   1 +
- drivers/mailbox/aspeed-swvic.c                | 168 ++++++++++++++++++
- 4 files changed, 244 insertions(+)
+Signed-off-by: Prasanth Kumar Padarthi <prasanth.padarthi10@gmail.com>
+---
+ .../mailbox/aspeed,ast2600-swvic.yaml         | 63 +++++++++++++++++++
+ 1 file changed, 63 insertions(+)
  create mode 100644 Documentation/devicetree/bindings/mailbox/aspeed,ast2600-swvic.yaml
- create mode 100644 drivers/mailbox/aspeed-swvic.c
 
+diff --git a/Documentation/devicetree/bindings/mailbox/aspeed,ast2600-swvic.yaml b/Documentation/devicetree/bindings/mailbox/aspeed,ast2600-swvic.yaml
+new file mode 100644
+index 000000000000..db815696c0d8
+--- /dev/null
++++ b/Documentation/devicetree/bindings/mailbox/aspeed,ast2600-swvic.yaml
+@@ -0,0 +1,63 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/mailbox/aspeed,ast2600-swvic.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: ASPEED AST2600 software interrupt mailbox
++
++maintainers:
++  - Prasanth Kumar Padarthi <prasanth.padarthi10@gmail.com>
++
++description:
++  The software interrupt controller provides 15 bidirectional doorbells
++  between the Cortex-A7 and Cortex-M3. Each Cortex-A7 receive channel has
++  its own interrupt, listed in channel order from 0 to 14.
++
++properties:
++  compatible:
++    const: aspeed,ast2600-swvic
++
++  reg:
++    maxItems: 1
++
++  interrupts:
++    minItems: 15
++    maxItems: 15
++
++  "#mbox-cells":
++    const: 1
++    description: Zero-based bidirectional channel number, from 0 to 14.
++
++required:
++  - compatible
++  - reg
++  - interrupts
++  - "#mbox-cells"
++
++additionalProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/interrupt-controller/arm-gic.h>
++
++    mailbox@1e6c0000 {
++        compatible = "aspeed,ast2600-swvic";
++        reg = <0x1e6c0000 0x80>;
++        interrupts = <GIC_SPI 182 IRQ_TYPE_LEVEL_HIGH>,
++                     <GIC_SPI 183 IRQ_TYPE_LEVEL_HIGH>,
++                     <GIC_SPI 184 IRQ_TYPE_LEVEL_HIGH>,
++                     <GIC_SPI 185 IRQ_TYPE_LEVEL_HIGH>,
++                     <GIC_SPI 186 IRQ_TYPE_LEVEL_HIGH>,
++                     <GIC_SPI 187 IRQ_TYPE_LEVEL_HIGH>,
++                     <GIC_SPI 188 IRQ_TYPE_LEVEL_HIGH>,
++                     <GIC_SPI 189 IRQ_TYPE_LEVEL_HIGH>,
++                     <GIC_SPI 190 IRQ_TYPE_LEVEL_HIGH>,
++                     <GIC_SPI 191 IRQ_TYPE_LEVEL_HIGH>,
++                     <GIC_SPI 192 IRQ_TYPE_LEVEL_HIGH>,
++                     <GIC_SPI 193 IRQ_TYPE_LEVEL_HIGH>,
++                     <GIC_SPI 194 IRQ_TYPE_LEVEL_HIGH>,
++                     <GIC_SPI 195 IRQ_TYPE_LEVEL_HIGH>,
++                     <GIC_SPI 196 IRQ_TYPE_LEVEL_HIGH>;
++        #mbox-cells = <1>;
++    };
 
 base-commit: 09a36f3815fa2b8b490d085bd52abe1817fe9b25
 -- 
