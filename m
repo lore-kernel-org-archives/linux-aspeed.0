@@ -2,77 +2,77 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10747606A327
-	for <linux-aspeed@archiver.kernel.org>; Wed, 16 Dec 2026 03:37:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C670606A331
+	for <linux-aspeed@archiver.kernel.org>; Wed, 16 Dec 2026 03:37:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dWlugUfS
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DyN3V/vH
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jq03X5XDpz3cJr;
-	Wed, 16 Dec 2026 14:37:28 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::431"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797392248;
-	cv=none; b=AtKvGB1sqT2pxXL8Pf8XgJWcUgwE6Jii8Wc27VKfQ8Yv3WLxVNzzyzuXe7s3DsugTrt6ebrdLgGzQozTyixfCojpoXI9VKIcI+t18HT5hKy5V19zHSH+RgxGQTzaoigoei+CVEI6hM5x9OhcYEgCv7tYZUz52g08avusC1ntipcUFqB2KCr8d5OdKtXK806ItH9RvTZzwqFRNr8IZENMmfl4REGCgSupRz/u8dvVCY7cgAMdnrCXHqDzjTEdXM78LdNLoWh5Ih0ytTJML8y+Lt8LktFxmR7rrS+kNZGg84z5YulZyf5tE0CUBnICvHkUVyK9+lf/DCK2Yt0Nw4HEfw==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jq03f1vyYz3cJk;
+	Wed, 16 Dec 2026 14:37:34 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::432"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797392254;
+	cv=none; b=azN62/kkSshN3YDKaAyW7sLhqD1X+0EwX0U0eWDLDh17Fk4jgjwy6o81JJiAv3pdpG6WmSY8OdDlULNh5IC9TY92Pndkz3IzpyBCpVDL3x2kgMaCQYbpViXd4yb3n3r8unI+JPI7xons4jghfvG9+1qUmy+8M/TdF1/yMlh2wzM0EW8nUkCstfKSxWZt8B9VoaENW/Ou3rcM6d1xStqe/EL4XBVmrq1HefFS8L5i0fek/i4/w2QNlu3vn1yLb55c0wDMDqUyBrsWEnYA2SlTQcc+kZgMXzXNTYYkMr/i6ZF9aSNymCBiU0PuQFSTBQZkNDKOXoE/6CAJbkfxOWitWA==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797392248; c=relaxed/relaxed;
-	bh=47T78InI2BHdze+hn12NWKJUnSgg4Kaxd+eD0bQqeIc=;
+	t=1797392254; c=relaxed/relaxed;
+	bh=E76VliudYm41hxWw37RHujvd2dP5W3ltEZylV2KQNyM=;
 	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version; b=abzAf9LxRNezGhnJzbQGEkhwDsFfcsYlZE9+nyduVpnTnNUGdBLZD4RlYZMNx0bAVgkv2cXXC++ImoDvOqTsR5omV1xt8BEN96XRzn29XmWIMPnmNmPpdZnjTMQ15SdIyrldbG09sKwMLHQq85hNmhLawHJJbRWKLZvqTpLkRJDpOFGrxr/JKqmTxjSSgCKYyXVx3ZgBdx/H0z1pE24n1nW9T60KgGYl1VWkmWSXcKnb8U8EQi8nyK6sR2w87DUVfs2G4hsxGWWJYPZhGrxajJuEznrAKT+PQgBCdlZZ7ADTd1sVR30aTCHMZiupOTSIjQAJfy/SC99vVBMpvUTRSA==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dWlugUfS; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::431; helo=mail-pf1-x431.google.com; envelope-from=prasanth.padarthi10@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
+	 MIME-Version; b=DLlSYWl44M3MH+rcmKobnF8E0ut5H6/Hb6Wurrbg3dWK/6oWDtUcuDOKJjbsZkWtBzkCba1HenBD2UcWHzGDUpGSKA+AXFofF6dyszVa8muu4MZVQLuAGP5EZfqQOcXVoYZ6LnKNUov670MPotB1GU/39NI/UFVrbL3Hobw2Hy8E8cOvN/Vse5CdkJJHvu7mcSezApfbF/XWz304IoRnJJyCJ+QGE+VADH5SocGfzfEYb67NyyENjz9Pv1UQNsL7ngK/5rKLlIlo3c/eKl7Sz18srIgudSs09sCyeQQT/YJ2CbjZcwEuu5ZZ9TCRs0JJt+LBiMIDyCegdPd+vlnogA==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DyN3V/vH; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::432; helo=mail-pf1-x432.google.com; envelope-from=prasanth.padarthi10@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dWlugUfS;
+	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DyN3V/vH;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2607:f8b0:4864:20::431; helo=mail-pf1-x431.google.com; envelope-from=prasanth.padarthi10@gmail.com; receiver=lists.ozlabs.org)
-Received: from mail-pf1-x431.google.com (mail-pf1-x431.google.com [IPv6:2607:f8b0:4864:20::431])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2607:f8b0:4864:20::432; helo=mail-pf1-x432.google.com; envelope-from=prasanth.padarthi10@gmail.com; receiver=lists.ozlabs.org)
+Received: from mail-pf1-x432.google.com (mail-pf1-x432.google.com [IPv6:2607:f8b0:4864:20::432])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jq03W5f9yz3cJD
-	for <linux-aspeed@lists.ozlabs.org>; Wed, 16 Dec 2026 14:37:27 +1100 (AEDT)
-Received: by mail-pf1-x431.google.com with SMTP id d2e1a72fcca58-8a4c72951b8so863171b3a.3
-        for <linux-aspeed@lists.ozlabs.org>; Tue, 15 Dec 2026 19:37:27 -0800 (PST)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jq03d4LDPz3cJD
+	for <linux-aspeed@lists.ozlabs.org>; Wed, 16 Dec 2026 14:37:33 +1100 (AEDT)
+Received: by mail-pf1-x432.google.com with SMTP id d2e1a72fcca58-8dfbecb6b2eso699410b3a.3
+        for <linux-aspeed@lists.ozlabs.org>; Tue, 15 Dec 2026 19:37:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797392245; x=1797997045; darn=lists.ozlabs.org;
+        d=gmail.com; s=20260707; t=1797392251; x=1797997051; darn=lists.ozlabs.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=47T78InI2BHdze+hn12NWKJUnSgg4Kaxd+eD0bQqeIc=;
-        b=dWlugUfSMJYKnJ3JLIFstIg9tfyOgJrRfeARRn3h6wpkFIa9Nmuj4dNVdTYNW4k2JK
-         sKtsoVC4v5XTavaHSi4/W2zUa6xkrlWrT/N4D1U9gDaHu3WVRk+Mss7dWO3tKmAkjvT7
-         dZnGvJ7Fbt2gkyjHtpI5LNrsjxBbU5MLzzxa9nqhEvXiO6W3cenaP8NgIq1gICJBln10
-         M+yI0j9xQHV6vf4iiuLU37Kx5QsSa1aJRaaiBxysdpb3h0I5dFK/Y1woHPXd58W3itaQ
-         v2XX4envP1dXyNucKxZWb/P4xbhabfUCCAvz2oBjyCMLUi6ahvMvFUhL44IZb02N3JP7
-         kEaA==
+        bh=E76VliudYm41hxWw37RHujvd2dP5W3ltEZylV2KQNyM=;
+        b=DyN3V/vH1F7mU93n7He+5LTcjXorCxWF38Hts8zaQIjiPvFGQJqjVhTkPOwMpnFAzp
+         uGY0SIHcog96FyOeL1xcrWIq4vGlmIQ14DEcEn8H3VTuNZfcYiNs1C9XV0rWmH26JXpl
+         zxOdFNKWuXY9uR6T4lzYPhiZiIZwWDDz75UJGUwxMRlVsuh7Wd99a/7FykG6CvAJGzId
+         4BVCpKDvghemtNGYowcJ896JHKBrboE14uXGWHD9D1vV8iPjpNcdssRePqWJPYGlbfpz
+         lq0wc8NG1W4G4OlyG4wvrz2jvZE+yX1ilqSXGfA943pzQ3DvSKTuHcx8hczAOcMWsLOw
+         L8ZA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797392245; x=1797997045;
+        d=1e100.net; s=20260707; t=1797392251; x=1797997051;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=47T78InI2BHdze+hn12NWKJUnSgg4Kaxd+eD0bQqeIc=;
-        b=mYteAGgkGpXv+Ha9gCU6kweom0QSoe2SGBhClivrZGn/rG1m+0/lLXlaeUGgBe0Aue
-         xV/gZiOnwcaWXBT6OwZNCZVACBCtUw0WaKQJ8lRJF5cHUAfIkDtTd1OTgu4rDvBIIuNE
-         iy9637qdJULWZsX/iiGUbqKNSr/sZSE8LVshuVgz3cjlCth8zBg6dbHMenxfF7BCoKBv
-         OsZOAg29f7JCEMPiQ7F4ymGKDGHuAsZJycayDavBcPySPx0tuAb7/xvkQG4zRy9/fBFA
-         nF0Tt/x5NwvN2eo+75QwMN9cioAWmebQyeDp0stQzCFkM4cR7b0ft0KVP3C7yUxjGpEg
-         3vkQ==
-X-Forwarded-Encrypted: i=1; AL+hErE3jFmbgwLB1zxWaF1RAeQVl8g2dTl1uO8yp5JPD/jcjZlyMPSVYHNrD2tQ2Y3s3V6EcKeFOFHR9qxRgmY=@lists.ozlabs.org
-X-Gm-Message-State: AB4q+uEq9pWiDIYqsQlY98OxdGuQSlBHTc66fCPMls5OUuu0r5aoEUSu
-	kga3QJLxY8trGwVZ9sZd9Ccr3FUV7wwQytDKlONHNmBoDIBqAFmnPmyP
-X-Gm-Gg: AZFdTZd9FwU5BdQXDI9DhCVjEQga5UxepXFxlfPdcq+InyUrqKwrIqLPGpgpHQd7j/B
-	aZxUeILJMzRs2VJe22wLWjj5PrxS/2dIY+YufBpgGqyhki9RN99nTwqXzBeJGPg/SHRIUjAwfu8
-	phaJvEHXGsPv/gW78f5aR1FQ4BmfDHe4jRThQlezRBvNzZHeBk9DnprLOUMT6aD7sB92z6ToKu+
-	w0A97pEq71ul0PTih5ZUyzYTC1KgiAXDKS0jZZhP3QhOKnYHQhrXqNHPRVo7DhIfkA4PHLe9evG
-	3VC3+jpHL6oBH5Xk7jJn+zMhbxXcVJFCRSQmlIFlAXPlCCoRcppN209fNw47fUUB7qgbyUq8dKI
-	U4/tDgKb2Kdi+cPuwx9WkZy+7VhHhVv1tP6Dm6pO6eMmx7utzsmB0LvtrgD5V04uT+KneUJ8e3P
-	ENf98gyJfFHWgJYdRPHdVQlGRRFzIV+ATcF4EitEbAIWIYPc+k9807r1uOCNBjfASizQUeOc6cE
-	ww2IIM++LQ6zMDThVY5PX/6p7HpI6ZA9EwB/TmtmL97P8vEf3ZW9EshOuCbWXnCvZxDw93Imco9
-	9xUSQnUDjzq5FweZQQVjmkqWIyNKotCc2oVvz8ou9BrCpyHRxXIkbXZIj8ugnN827TBl
-X-Received: by 2002:a05:6a00:9a4:b0:878:34d7:697b with SMTP id d2e1a72fcca58-8f0a3133378mr730347b3a.41.1797392245385;
-        Tue, 15 Dec 2026 19:37:25 -0800 (PST)
+        bh=E76VliudYm41hxWw37RHujvd2dP5W3ltEZylV2KQNyM=;
+        b=NVIhQH0GnkGtaJaviSs0BhilDgmqnsNiaFUk2mYvkf83ydX1rlDu3IBhBe1HBwDp3X
+         v1rnyZQF9XmLaIa0bQDmkzy6OVnNuE0s1yuolbadwfP4e4WAvS25VpioxlTA/l9qbMjk
+         6C1kJC1vszQxWtx5so0oMvhlsZlOLvqhsBkwbOpQrcJKrPBNKvznxL8iegq0c86gzkYf
+         R/4+7jcwOLJq/uwrLr4rfcF/Jm8zBskW8LxbuKj+oBwBZ4n5D0ZWrui7RSgb0HvDo25w
+         bSl6ovA869sq6vsdYkdwt1tNNKlBBA9xfu/0VM0UOZpQwvKz3S3HlR43u6dgsXYGvvgX
+         p+Iw==
+X-Forwarded-Encrypted: i=1; AL+hErH12HhUt0br21daSHOPq2E3N4wHiC8Q7MiDkqeleyiZMbkrLPMlMXKweivJqL6xKGdzJFJaO46Mw2U4xac=@lists.ozlabs.org
+X-Gm-Message-State: AB4q+uHehhBe2W3skiLiyMtf8dHA/iF5VbumCDuZqB8Mbz26BRiI+2Qk
+	C0jik3o+B37yPI00tynGiRJaoOSGgcm/QaJ71UNgmfO/xmT7dOekja+q
+X-Gm-Gg: AZFdTZdNi1bKp68JATOwZQVqzaDazw5PeB4EyFa6VlRvBzBlCItZbgNubLPuzZw2tGO
+	1QxXlDUDb8oBoSW0MnK6fsm9dlZp/IxkKwHiSLGqDLnadGb4tiPti0Ddyp/hCfs8JCphZIubIp1
+	RXT017KsUNKe3/fAtxIxhZMt+gRfS/dje4CK+oPbwNFkmuvhn8frFQoJLfivRxXOTvv01ectVCF
+	MVMcHH+ycaaJkSDT02pg3W8ws6OuC1Y7M15gAljuQcqc3eHngZqKY/UgUmP8j9M2Bt4yyfNr3Kr
+	ClPxY9ir2J30B45dNWFJT/rNFp6qMuZY6FALLuuW1ZvtFRCctnV9n6AQnmuus6j8FDSgramcruj
+	brmHx2XFEZ4ZkT6F2fOkSP3KbNzqAt/pg76PiRhc2XYMoX49skxawO+yK+4lIDRROY7nP7olGuI
+	G8Kh5zvh03sR/9r5l8mLxrZeVVqlqykBXnMB4r/n2DDkHmyfNPdtEnrZfFLy8rPsG9Toi6XKsI5
+	oGzLd5LUc29d2ZSfDS+wzai15DR72HND4vY6IhukuzTQWJMhjniQjidZCsh+SKuWelH/+1ofBwt
+	aGOSU8N4veJGZlcEnVzOC8iQRo8qL4lL6i7vZcjPb8pIGW24F4OWo3ayhmhSkuwLrSnk
+X-Received: by 2002:a05:6a00:1390:b0:8e2:80ca:532f with SMTP id d2e1a72fcca58-8f08c54769amr984408b3a.32.1797392251380;
+        Tue, 15 Dec 2026 19:37:31 -0800 (PST)
 Received: from debian.prasanth ([103.183.205.154])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7a1b0a8bsm3671472b3a.39.2026.12.15.19.37.21
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7a1b0a8bsm3671472b3a.39.2026.12.15.19.37.27
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 19:37:25 -0800 (PST)
+        Tue, 15 Dec 2026 19:37:31 -0800 (PST)
 From: Prasanth Kumar Padarthi <prasanth.padarthi10@gmail.com>
 To: Bjorn Andersson <andersson@kernel.org>,
 	Mathieu Poirier <mathieu.poirier@linaro.org>,
@@ -89,9 +89,9 @@ Cc: Ryan Chen <ryan_chen@aspeedtech.com>,
 	linux-aspeed@lists.ozlabs.org,
 	linux-kernel@vger.kernel.org,
 	Prasanth Kumar Padarthi <prasanth.padarthi10@gmail.com>
-Subject: [RFC PATCH v2 1/3] dt-bindings: remoteproc: Add ASPEED AST2600 SSP
-Date: Wed, 16 Dec 2026 09:06:57 +0530
-Message-ID: <20261216033659.46486-2-prasanth.padarthi10@gmail.com>
+Subject: [RFC PATCH v2 2/3] remoteproc: Add ASPEED AST2600 SSP driver
+Date: Wed, 16 Dec 2026 09:06:58 +0530
+Message-ID: <20261216033659.46486-3-prasanth.padarthi10@gmail.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261216033659.46486-1-prasanth.padarthi10@gmail.com>
 References: <20261216033659.46486-1-prasanth.padarthi10@gmail.com>
@@ -109,149 +109,223 @@ Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-21.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The AST2600 Secondary Service Processor executes from a DDR window
-configured by the system control unit. The SCU also holds the core's
-enable and reset controls. Require the SCU reference because the
-processor has no separate register block for those operations.
+The AST2600 SSP shares DDR with the application processor. Its firmware
+window maps device address zero to a base selected by the SCU, which
+also owns the CM3 enable and reset controls. An existing configuration
+may belong to an earlier boot stage, so Linux must establish ownership
+before replacing firmware.
 
-An enabled processor needs a dedicated DDR reservation and uses the
-SWVIC controller for queue notifications. Describe the transport through
-mailbox references so the SSP does not own the shared interrupt block.
+An asserted reset does not establish from the available specification
+that previously issued DDR transactions have drained. Register the
+processor for bring-up, with firmware writes and start gated until
+that prerequisite can be established.
 
+Link: https://github.com/AspeedTech-BMC/linux/commit/e2eb082ff25be4e8f0728ff06f9c7fe78953a7c9
 Signed-off-by: Prasanth Kumar Padarthi <prasanth.padarthi10@gmail.com>
 ---
- .../remoteproc/aspeed,ast2600-ssp.yaml        | 114 ++++++++++++++++++
- 1 file changed, 114 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/remoteproc/aspeed,ast2600-ssp.yaml
+ drivers/remoteproc/Kconfig              |  14 +++
+ drivers/remoteproc/Makefile             |   1 +
+ drivers/remoteproc/aspeed_ast2600_ssp.c | 146 ++++++++++++++++++++++++
+ 3 files changed, 161 insertions(+)
+ create mode 100644 drivers/remoteproc/aspeed_ast2600_ssp.c
 
-diff --git a/Documentation/devicetree/bindings/remoteproc/aspeed,ast2600-ssp.yaml b/Documentation/devicetree/bindings/remoteproc/aspeed,ast2600-ssp.yaml
+diff --git a/drivers/remoteproc/Kconfig b/drivers/remoteproc/Kconfig
+index 70dec8c3fe4e..d739094da58b 100644
+--- a/drivers/remoteproc/Kconfig
++++ b/drivers/remoteproc/Kconfig
+@@ -32,6 +32,20 @@ config AMD_MBV_BRAM_REMOTEPROC
+ 
+ 	  If unsure, say N.
+ 
++config ASPEED_AST2600_SSP_REMOTEPROC
++	tristate "ASPEED AST2600 SSP remoteproc support"
++	depends on ARCH_ASPEED || COMPILE_TEST
++	depends on OF && HAS_IOMEM && !CPU_BIG_ENDIAN
++	select MFD_SYSCON
++	help
++	  Expose the AST2600 Cortex-M3 Secondary Service Processor through
++	  remoteproc. Starting the processor is gated until its DDR stop
++	  and reset requirements are established.
++
++	  This driver can also be built as a module, called aspeed_ast2600_ssp.
++
++	  If unsure, say N.
++
+ config IMX_REMOTEPROC
+ 	tristate "i.MX remoteproc support"
+ 	depends on ARCH_MXC
+diff --git a/drivers/remoteproc/Makefile b/drivers/remoteproc/Makefile
+index 689686de0d41..019e3d068fc1 100644
+--- a/drivers/remoteproc/Makefile
++++ b/drivers/remoteproc/Makefile
+@@ -12,6 +12,7 @@ remoteproc-y				+= remoteproc_virtio.o
+ remoteproc-y				+= remoteproc_elf_loader.o
+ obj-$(CONFIG_REMOTEPROC_CDEV)		+= remoteproc_cdev.o
+ obj-$(CONFIG_AMD_MBV_BRAM_REMOTEPROC)	+= amd_mbv_bram_rproc.o
++obj-$(CONFIG_ASPEED_AST2600_SSP_REMOTEPROC) += aspeed_ast2600_ssp.o
+ obj-$(CONFIG_IMX_REMOTEPROC)		+= imx_rproc.o
+ obj-$(CONFIG_IMX_DSP_REMOTEPROC)	+= imx_dsp_rproc.o
+ obj-$(CONFIG_INGENIC_VPU_RPROC)		+= ingenic_rproc.o
+diff --git a/drivers/remoteproc/aspeed_ast2600_ssp.c b/drivers/remoteproc/aspeed_ast2600_ssp.c
 new file mode 100644
-index 000000000000..cdef0b55270c
+index 000000000000..ba879b0ead97
 --- /dev/null
-+++ b/Documentation/devicetree/bindings/remoteproc/aspeed,ast2600-ssp.yaml
-@@ -0,0 +1,114 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/remoteproc/aspeed,ast2600-ssp.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
++++ b/drivers/remoteproc/aspeed_ast2600_ssp.c
+@@ -0,0 +1,146 @@
++// SPDX-License-Identifier: GPL-2.0-only
++#include <linux/align.h>
++#include <linux/bits.h>
++#include <linux/err.h>
++#include <linux/ioport.h>
++#include <linux/limits.h>
++#include <linux/mfd/syscon.h>
++#include <linux/module.h>
++#include <linux/of.h>
++#include <linux/of_reserved_mem.h>
++#include <linux/platform_device.h>
++#include <linux/regmap.h>
++#include <linux/remoteproc.h>
++#include <linux/sizes.h>
 +
-+title: ASPEED AST2600 Secondary Service Processor
++#include "remoteproc_internal.h"
 +
-+maintainers:
-+  - Prasanth Kumar Padarthi <prasanth.padarthi10@gmail.com>
++#define SSP_CTRL_REG		0xa00
++#define  SSP_CTRL_EN		BIT(0)
++#define SSP_MEM_BASE_REG	0xa04
 +
-+description:
-+  The AST2600 Secondary Service Processor is a Cortex-M3. Its reset,
-+  enable and DDR window registers reside in the system control unit.
-+  The DDR window maps the reserved memory base to device address zero.
-+  The software interrupt controller carries notifications in both
-+  directions. The DDR window registers do not describe a protection
-+  boundary for untrusted firmware.
++struct ast2600_ssp {
++	struct regmap *scu;
++};
 +
-+properties:
-+  compatible:
-+    const: aspeed,ast2600-ssp
++static int ast2600_ssp_prepare(struct rproc *rproc)
++{
++	struct ast2600_ssp *ssp = rproc->priv;
++	unsigned int ctrl, base;
++	int ret;
 +
-+  memory-region:
-+    maxItems: 1
-+    description:
-+      Dedicated no-map DDR reservation for firmware and data. Both the
-+      base and the size must be multiples of 1 MiB.
++	ret = regmap_read(ssp->scu, SSP_CTRL_REG, &ctrl);
++	if (ret) {
++		dev_err(&rproc->dev, "could not read SSP control: %pe\n", ERR_PTR(ret));
++		return ret;
++	}
 +
-+  mboxes:
-+    items:
-+      - description: SWVIC doorbell for queue 0.
-+      - description: SWVIC doorbell for queue 1.
++	ret = regmap_read(ssp->scu, SSP_MEM_BASE_REG, &base);
++	if (ret) {
++		dev_err(&rproc->dev, "could not read SSP DDR base: %pe\n", ERR_PTR(ret));
++		return ret;
++	}
 +
-+  mbox-names:
-+    items:
-+      - const: vq0
-+      - const: vq1
++	if ((ctrl & SSP_CTRL_EN) || base)
++		return -EBUSY;
 +
-+  firmware-name:
-+    maxItems: 1
++	/*
++	 * The SCU reset state does not establish completion or cancellation
++	 * of outstanding DDR transactions. Refuse to overwrite the window
++	 * while that condition remains unknown.
++	 */
++	dev_err(&rproc->dev, "SSP DDR quiescence is unverified\n");
++	return -EOPNOTSUPP;
++}
 +
-+  aspeed,scu:
-+    $ref: /schemas/types.yaml#/definitions/phandle
-+    description: Phandle to the AST2600 system control unit.
++static int ast2600_ssp_load(struct rproc *rproc, const struct firmware *fw)
++{
++	return -EOPNOTSUPP;
++}
 +
-+required:
-+  - compatible
-+  - aspeed,scu
++static int ast2600_ssp_start(struct rproc *rproc)
++{
++	return -EOPNOTSUPP;
++}
 +
-+if:
-+  properties:
-+    status:
-+      not:
-+        const: disabled
-+then:
-+  required:
-+    - memory-region
-+    - mboxes
-+    - mbox-names
++static const struct rproc_ops ast2600_ssp_ops = {
++	.prepare = ast2600_ssp_prepare,
++	.sanity_check = rproc_elf_sanity_check,
++	.get_boot_addr = rproc_elf_get_boot_addr,
++	.load = ast2600_ssp_load,
++	.start = ast2600_ssp_start,
++};
 +
-+additionalProperties: false
++static int ast2600_ssp_probe(struct platform_device *pdev)
++{
++	struct device *dev = &pdev->dev;
++	const char *firmware = "aspeed-ast2600-ssp.elf";
++	struct ast2600_ssp *ssp;
++	struct resource memory;
++	struct rproc *rproc;
++	int ret;
++	struct device_node *scu __free(device_node) =
++		of_parse_phandle(dev->of_node, "aspeed,scu", 0);
++	struct device_node *region __free(device_node) =
++		of_parse_phandle(dev->of_node, "memory-region", 0);
 +
-+examples:
-+  - |
-+    #include <dt-bindings/interrupt-controller/arm-gic.h>
++	if (!scu || !of_device_is_available(scu) ||
++	    !of_device_is_compatible(scu, "aspeed,ast2600-scu"))
++		return dev_err_probe(dev, -EINVAL, "expected an AST2600 SCU phandle\n");
 +
-+    reserved-memory {
-+        #address-cells = <1>;
-+        #size-cells = <1>;
-+        ranges;
++	if (!region || !of_property_read_bool(region, "no-map") ||
++	    of_property_read_bool(region, "reusable"))
++		return dev_err_probe(dev, -EINVAL, "expected a dedicated no-map memory region\n");
 +
-+        ssp_memory: ssp-memory@99000000 {
-+            reg = <0x99000000 0x02000000>;
-+            no-map;
-+        };
-+    };
++	ret = of_reserved_mem_region_to_resource(dev->of_node, 0, &memory);
++	if (ret)
++		return dev_err_probe(dev, ret, "could not resolve SSP memory region\n");
 +
-+    syscon: syscon@1e6e2000 {
-+        compatible = "aspeed,ast2600-scu", "syscon", "simple-mfd";
-+        reg = <0x1e6e2000 0x1000>;
-+        #address-cells = <1>;
-+        #size-cells = <1>;
-+        ranges = <0x0 0x1e6e2000 0x1000>;
-+    };
++	/* The exclusive DDR limit must fit in a 32-bit SCU register. */
++	if (memory.end < memory.start || memory.end >= U32_MAX ||
++	    !IS_ALIGNED(memory.start, SZ_1M) || !IS_ALIGNED(memory.end + 1, SZ_1M) ||
++	    resource_size(&memory) > SZ_512M)
++		return dev_err_probe(dev, -EINVAL, "invalid SSP DDR window %pR\n", &memory);
 +
-+    swvic: mailbox@1e6c0000 {
-+        compatible = "aspeed,ast2600-swvic";
-+        reg = <0x1e6c0000 0x80>;
-+        interrupts = <GIC_SPI 182 IRQ_TYPE_LEVEL_HIGH>,
-+                     <GIC_SPI 183 IRQ_TYPE_LEVEL_HIGH>,
-+                     <GIC_SPI 184 IRQ_TYPE_LEVEL_HIGH>,
-+                     <GIC_SPI 185 IRQ_TYPE_LEVEL_HIGH>,
-+                     <GIC_SPI 186 IRQ_TYPE_LEVEL_HIGH>,
-+                     <GIC_SPI 187 IRQ_TYPE_LEVEL_HIGH>,
-+                     <GIC_SPI 188 IRQ_TYPE_LEVEL_HIGH>,
-+                     <GIC_SPI 189 IRQ_TYPE_LEVEL_HIGH>,
-+                     <GIC_SPI 190 IRQ_TYPE_LEVEL_HIGH>,
-+                     <GIC_SPI 191 IRQ_TYPE_LEVEL_HIGH>,
-+                     <GIC_SPI 192 IRQ_TYPE_LEVEL_HIGH>,
-+                     <GIC_SPI 193 IRQ_TYPE_LEVEL_HIGH>,
-+                     <GIC_SPI 194 IRQ_TYPE_LEVEL_HIGH>,
-+                     <GIC_SPI 195 IRQ_TYPE_LEVEL_HIGH>,
-+                     <GIC_SPI 196 IRQ_TYPE_LEVEL_HIGH>;
-+        #mbox-cells = <1>;
-+    };
++	if (of_property_present(dev->of_node, "firmware-name")) {
++		ret = rproc_of_parse_firmware(dev, 0, &firmware);
++		if (ret)
++			return dev_err_probe(dev, ret, "invalid firmware-name\n");
++	}
 +
-+    remoteproc {
-+        compatible = "aspeed,ast2600-ssp";
-+        memory-region = <&ssp_memory>;
-+        mboxes = <&swvic 0>, <&swvic 1>;
-+        mbox-names = "vq0", "vq1";
-+        aspeed,scu = <&syscon>;
-+    };
++	rproc = devm_rproc_alloc(dev, dev_name(dev), &ast2600_ssp_ops,
++				 firmware, sizeof(*ssp));
++	if (!rproc)
++		return -ENOMEM;
++
++	ssp = rproc->priv;
++	ssp->scu = syscon_regmap_lookup_by_phandle(dev->of_node, "aspeed,scu");
++	if (IS_ERR(ssp->scu))
++		return dev_err_probe(dev, PTR_ERR(ssp->scu), "could not resolve SSP SCU\n");
++
++	rproc->auto_boot = false;
++	rproc->recovery_disabled = true;
++	ret = devm_rproc_add(dev, rproc);
++	if (ret)
++		return dev_err_probe(dev, ret, "could not register SSP remoteproc\n");
++
++	return 0;
++}
++
++static const struct of_device_id ast2600_ssp_of_match[] = {
++	{ .compatible = "aspeed,ast2600-ssp" },
++	{}
++};
++MODULE_DEVICE_TABLE(of, ast2600_ssp_of_match);
++
++static struct platform_driver ast2600_ssp_driver = {
++	.probe = ast2600_ssp_probe,
++	.driver = {
++		.name = "aspeed-ast2600-ssp",
++		.of_match_table = ast2600_ssp_of_match,
++	},
++};
++module_platform_driver(ast2600_ssp_driver);
++
++MODULE_DESCRIPTION("ASPEED AST2600 SSP remoteproc driver");
++MODULE_LICENSE("GPL");
 -- 
 2.47.3
 
