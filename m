@@ -2,50 +2,50 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B24B606A32E
-	for <linux-aspeed@archiver.kernel.org>; Thu, 17 Dec 2026 14:03:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE3FC606A31D
+	for <linux-aspeed@archiver.kernel.org>; Thu, 17 Dec 2026 14:03:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JvjQ69lk
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i/nUl/TS
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jqsv475htz3bmM;
-	Fri, 18 Dec 2026 01:03:12 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jqsvt3TYkz3bmM;
+	Fri, 18 Dec 2026 01:03:54 +1100 (AEDT)
 Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797516192;
-	cv=none; b=Bm1v42XwVUBQ9LeTMzyiEJxAesh1PlC67xA6ankrG0sj6nl4J5kFQ8pYPCSXaLgI62ZG4nXPlfVLXMp/mqd6SvOU5vPCf/psnQCqEjzW6LN8ItRtXXid6iphVe83MiRHJG0OQOvPmY2gL1H34Qnm59RZaVj58Qos1lEUzrBrt0oCsTEaXOfqdg1UILh7gY8oo2lDcUXi/AJUI1qQlJTxLdjVt5LLENwRnM0pNqklrua3vzL1yNZqEMyXkcS0OuGyhCg/A5AiwzgLe3pvPxxecBUpfAg13+0rjsGuvPcSuLXcpKzH6R5EtLkPtGDzQfSG7tUYrd58K5wtQf9MnFnMyA==
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797516234;
+	cv=none; b=BHHSKFMg0aoSQOzmDUXv+FKLfo5sC7sttTzNe253nfgwY1JohSSJzYJaxW6y4HZVNI+huOqxoDOM9/krIDU5Io5P5HoFz0yU6n4f07yKbwH6eMHAxt5lJZE3wVc2ijen/FVvtnz3raNi0EntXuGSjaXF6cIru9V9Bpw8RTHBzOfitsexigGe8sCIfyfqRn4J0XCyikClkr5amDi711j+ItNSZ4klqyASGndF8PUbMBphftORruR21z/BqfGpjTRdcJ1mh9/7hy2mmt+LRdMHztk2jazG4gj6UA9jKKS1yWMQsogA5oNvzZEYs5s0rrISvvKr+lKdnTuBLAwZsBd6HQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797516192; c=relaxed/relaxed;
-	bh=5htPt6twcHhVtYjmFHlh/FHAO2mrf3yjDAaceXGoowA=;
+	t=1797516234; c=relaxed/relaxed;
+	bh=CoRzMX/BxCk4ptU5Vn7p0uqKkc3k5JjC2e17eJ0l0x0=;
 	h=Message-ID:Date:MIME-Version:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type; b=VJRuvnPuUHNhTO93frn6GTjDY3686etCVFlvmZG/6Ck1CmWQZ6vhIsQp9Rpt9+kwas2VdQsHzqwa1KpW8cnGD4Z3O1N/PXhkpVXWI52e7VERU1rb5qUrNghSlSQw4y5BtiqN2xdrbX+nE1wR8yQLyhTkT8BOxCe4XL/0+ODLn7pkPcimbiJxmC93qV9k/edTpec7whlLfHZO/sz8PppDSADBeAGjm7AsJvjlNO/PpsSlBM6ZRGZvgE6JN3Ugs0j9jolwu/Jjdgg/pWKneagDgvfKAzYz/VQf8D7wpj5lqIa5lwpStHx8ce0rR61MHi+VWaUGj5375pGnTY4q2nCuiQ==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JvjQ69lk; dkim-atps=neutral; spf=pass (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=krzk@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+	 In-Reply-To:Content-Type; b=ZLiBqwRpIpl1NrPoE2TSN21e47Vg4vG+gYh3ywIWMD2x/VLAG+5w+9McfKUVq1HWgrFc04IZ2IN2T9on4SpOCrXF9j2kNvNVKTTvpmbpSj42LoxQmaHGGXhcawue0cuCt6cNrUHgQ8RCvTdJDp8uw4B0tMPlO4aM6pIMY51I0ILZRhV+H3quWy9ETeMloNyNQD7PuNjNcjxJQAObKAfUEwb397igzhXLuezcrkDncws+pr9oMQH3pPDRZ29BCscW5+5FJenNOs4n+ypTigj5/0TTzBQFcdsDR+7wB7J4iNfq/UlrNpc4DnPGGf2cafJ62pvM7AgXpSeoWn+F5nnhQw==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i/nUl/TS; dkim-atps=neutral; spf=pass (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=krzk@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JvjQ69lk;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i/nUl/TS;
 	dkim-atps=neutral
 Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=krzk@kernel.org; receiver=lists.ozlabs.org)
 Received: from tor.source.kernel.org (tor.source.kernel.org [IPv6:2600:3c04:e001:324:0:1991:8:25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	 key-exchange x25519)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jqsv34tYkz3bmH
-	for <linux-aspeed@lists.ozlabs.org>; Fri, 18 Dec 2026 01:03:11 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jqsvs4q8xz3bmH
+	for <linux-aspeed@lists.ozlabs.org>; Fri, 18 Dec 2026 01:03:53 +1100 (AEDT)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 7CC3961184;
-	Thu, 17 Dec 2026 14:03:08 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 39BE61F00936;
-	Thu, 17 Dec 2026 14:03:02 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id CC82D61184;
+	Thu, 17 Dec 2026 14:03:51 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC0961F00936;
+	Thu, 17 Dec 2026 14:03:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797516188;
-	bh=5htPt6twcHhVtYjmFHlh/FHAO2mrf3yjDAaceXGoowA=;
+	s=k20260515; t=1797516231;
+	bh=CoRzMX/BxCk4ptU5Vn7p0uqKkc3k5JjC2e17eJ0l0x0=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=JvjQ69lkib/1yCjZ6Q6AY/k3bObwIPEwAGO0w+45vu/W39r8wO9WEhUF3PRvFmT6W
-	 UKSUdycXEo6djsZDyX0nWlPZcJH8bCBjC+mvk7JdB0fJVk6gwnpqlmv7lrK2L4X0q/
-	 vAoa/WBodY9DsSMdakt0ciYoRbT6HibIyuKYLbO1fjEhHT7hH+xKWPwCndODxw84uv
-	 5X6SQG0p7sIznLtHOFl2z6315RM0J3ctdQhUO57hJGu1UyIlZ8pTX+bcCFooBSa+kK
-	 VGzCDRPjDC7ufDBgwbe+h6iqI2T2FvLG88ZnpSCq2R8yutoIr40k4gokOzGlzVy2Gu
-	 lSuPxnPI2/t+g==
-Message-ID: <b3f084bc-fe53-4440-bb1c-0b6607944556@kernel.org>
-Date: Thu, 17 Dec 2026 15:02:59 +0100
+	b=i/nUl/TSyd9eROXIfn7mvLsnByEtNiG/9A/TeAvA34oDxJwepjBA7xsNW290VB8MI
+	 aoVVYr5ODf/LsVPcSVXEkbOneU7MchV0Jn7rZLLZYFDdca86QxdnxqGmeLYp2kZeDZ
+	 E6cr4Wxyh9DxbJ/HN55EBINLyNYfSQBRZH+UY5ZAG9ZRC6gJIjvHdfFu4ODxTalWF+
+	 +jVBmKdlTpLA7PfPGGCLboMnRZGXa06pl6gSs21XuYTKUxj0p5XXuv/7PoWpHahDsU
+	 GsIBN15gknb0Qn2k7wfEF9zDOU6MXdtg+LhcZ5Of1qIUhT5bQS/5HlwFe2X+VfCcfA
+	 K25o8Qp5o6dzw==
+Message-ID: <3c6f1f21-a46b-4dc4-8541-1232a56559b1@kernel.org>
+Date: Thu, 17 Dec 2026 15:03:43 +0100
 X-Mailing-List: linux-aspeed@lists.ozlabs.org
 List-Id: <linux-aspeed.lists.ozlabs.org>
 List-Help: <mailto:linux-aspeed+help@lists.ozlabs.org>
@@ -60,8 +60,7 @@ Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH v2 1/3] dt-bindings: remoteproc: Add ASPEED AST2600
- SSP
+Subject: Re: [RFC PATCH v2 0/3] remoteproc: Add ASPEED AST2600 SSP support
 To: Prasanth Kumar Padarthi <prasanth.padarthi10@gmail.com>,
  Bjorn Andersson <andersson@kernel.org>,
  Mathieu Poirier <mathieu.poirier@linaro.org>, Rob Herring <robh@kernel.org>,
@@ -73,7 +72,6 @@ Cc: Ryan Chen <ryan_chen@aspeedtech.com>,
  devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
  linux-aspeed@lists.ozlabs.org, linux-kernel@vger.kernel.org
 References: <20261216033659.46486-1-prasanth.padarthi10@gmail.com>
- <20261216033659.46486-2-prasanth.padarthi10@gmail.com>
 From: Krzysztof Kozlowski <krzk@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=krzk@kernel.org; keydata=
@@ -119,7 +117,7 @@ Autocrypt: addr=krzk@kernel.org; keydata=
  K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
  n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
  qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
-In-Reply-To: <20261216033659.46486-2-prasanth.padarthi10@gmail.com>
+In-Reply-To: <20261216033659.46486-1-prasanth.padarthi10@gmail.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 X-Spam-Status: No, score=-8.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
@@ -130,40 +128,11 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 On 16/12/2026 04:36, Prasanth Kumar Padarthi wrote:
-> +if:
-> +  properties:
-> +    status:
-> +      not:
-> +        const: disabled
-
-What is all this?
-
-> +then:
-> +  required:
-> +    - memory-region
-> +    - mboxes
-> +    - mbox-names
-> +
-> +additionalProperties: false
-> +
-> +examples:
-> +  - |
-> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
-> +
-> +    reserved-memory {
-> +        #address-cells = <1>;
-> +        #size-cells = <1>;
-> +        ranges;
-> +
-> +        ssp_memory: ssp-memory@99000000 {
-> +            reg = <0x99000000 0x02000000>;
-> +            no-map;
-> +        };
-> +    };
-
-That's RFC, so maybe you do not expect review, but just in case - your
-example should not have any irrelevant nods beside the device.
-
+> 
+> AI assistance was used for driver revisions and patch text. Hardware
+> tests were run by the submitter
+"by submitter", so LLM is speaking to us? OK, fair, we can ignore
+postings and discussions with you from now on.
 
 Best regards,
 Krzysztof
