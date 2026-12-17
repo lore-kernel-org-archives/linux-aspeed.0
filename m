@@ -1,65 +1,66 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C990C606A32D
-	for <linux-aspeed@archiver.kernel.org>; Thu, 17 Dec 2026 14:33:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26BFB606A329
+	for <linux-aspeed@archiver.kernel.org>; Thu, 17 Dec 2026 15:10:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AZE7jb9m
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TCqInghu
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jqtYv0GzNz3bmM;
-	Fri, 18 Dec 2026 01:33:23 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797518002;
-	cv=none; b=A2ptZ+hRblJphZWEMSeawfy/vxh5yFH061HAbgwdeE26co/huyWjYk46OSDRhLfMcz+TaTJUDUJptCcPfoYgNL6RxoRTbmoq5ZTCWijTxq5FgPPylkb2JPVGxvrkLiZj22HFpUSdyBcMZVj4eRWnnuWI3WhJFNnKk+3y2xsXeobJSFlAiaQdWjxB0LJR8J/1tFCjXVA+gmlUiwAqBxvMDHjlJwhN80KrbMQHG1u6GopYHXVGKT79HDGRbZtYF8ArpMerPt090sdJxrz6kkZUnpj4BNUJEKQU43dObdrG9jXufPc2bIQ7vRPVrMiD9NjDQ1gFhGZkz3EHS21+y7Qc3A==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jqvNx6GTvz3bmR;
+	Fri, 18 Dec 2026 02:10:41 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797520241;
+	cv=none; b=Y+PpRK1jt2/L/DyCx8+IxRRlqMQ2nLHgjCrpy4paSrb4w3EykW/G93oFBhCM32IwYtTXqwZuF8Ipz7aXygGDbVMXC3qLFVsXsmaTJGjMHyvzlPu3DAhQZaHzCmm2/SvRCCIkA1bABn4V13b3sv6WYwZDy0GXTG/NSO7tHhm6WAlFYf2VHuTsxd2l8qW6D8ob0IwLTds7W6XMVPSdGOmayv9hz5NpDoYK4Yp/ny5umjpM43ifU0Iqx3f78DB+CjnLPaWvgvx/zibVw26J3O6ibjf8rLHdJ7YoROyYfdfrobKGBaXaAFmnsc1GVU8zK4ky4+Fls/a83b7SWmODSgokWw==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797518002; c=relaxed/relaxed;
-	bh=U+ko7+SUA+WW9k/OWk6/uDJHAk/n4NXugEYum57spzk=;
-	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To; b=apbf8AJm3cmBqrY46HVJ6vUgtH5u8Mc2owCfLVojVJSAlaes3WL4hKKN/wKGwM7E5ghSGwhFfB1DilyvFioKagAzosVRj0EkYpfHLHJAIL0TtZSN836HCAlxpS+xvtzBW+gCHhX4MKF+u9w+9GLN7dmM6RL+N5O+CG9A0USoleA2okJN9iLQKMAa2WJ46yv57EbCVhgzXtLrWCrI/ogd2Q+EU6fmHbhb+DnEK02VTDe6b2REukLSQsvF7FW5S8mgDR+ghQDMi5q0DdUgUNZpWeJivSi6lBBBmRc39G6q49YTgsESKuOt7wuxlNnWdDvcPTT3AHm7HSyo17pCyBKeCQ==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AZE7jb9m; dkim-atps=neutral; spf=pass (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=robh@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+	t=1797520241; c=relaxed/relaxed;
+	bh=2Wl1TBBhl7qB0JxZD6bPakwqvjQuPgC6KoRWRIdr2bY=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
+	 MIME-Version:Content-Type; b=C66zYknaXbcEtuVKcQoO9KRShEJd8CNVxiaH4r7iO2D6hWNQEGmmUt62coFP92/m4vrvTJG3SaaCrPSwELXfX4VwC4eniteEXCGe+LM8GwHSgTiCC51HFhuIZP/GnRdUFciL/nI4dKafvzumSUFLEMzZi3TjmifAjyJzishV38EWe8q9IQHob/MS3OQYJV+S+v1mMWrDRlV7EeiVz1GBCjP0iJBGVYYp2FWNdME3QzgDothTy2WeA8SGgwI3UgEO6iqVu2oBhKiuZnURXn3eLJ0IR8mP77g3cBad9C8HitW2tivGRZUzWpfhrRM9oyKfFfrNTMYfV3DG28QNPxwWiA==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TCqInghu; dkim-atps=neutral; spf=pass (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=srs0=8p9j=ke=oss.qualcomm.com=manivannan.sadhasivam@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AZE7jb9m;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TCqInghu;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=robh@kernel.org; receiver=lists.ozlabs.org)
-Received: from tor.source.kernel.org (tor.source.kernel.org [IPv6:2600:3c04:e001:324:0:1991:8:25])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=srs0=8p9j=ke=oss.qualcomm.com=manivannan.sadhasivam@kernel.org; receiver=lists.ozlabs.org)
+Received: from sea.source.kernel.org (sea.source.kernel.org [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jqtYt1TbGz3bmH
-	for <linux-aspeed@lists.ozlabs.org>; Fri, 18 Dec 2026 01:33:22 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jqvNw3Vrkz3bmM
+	for <linux-aspeed@lists.ozlabs.org>; Fri, 18 Dec 2026 02:10:40 +1100 (AEDT)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id EA9A9613AB;
-	Thu, 17 Dec 2026 14:33:19 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 568FD1F00936;
-	Thu, 17 Dec 2026 14:33:19 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 45A62465CF;
+	Thu, 17 Dec 2026 15:10:36 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3679A1F000E8;
+	Thu, 17 Dec 2026 15:10:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797517999;
-	bh=U+ko7+SUA+WW9k/OWk6/uDJHAk/n4NXugEYum57spzk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=AZE7jb9mE6jVGUg+MhxA3hf4Bkqj5+RbXb1T51jeggAfFiufTPIIdKCTSYxyOPN5F
-	 FysSPfKjShwIODpO3JBiGJwFvIe1nL3k/97P7l3kdf3P4mB+NIO8TUaBQdKGHG0lM8
-	 B0xVGA9HGsUQ69PDASPP/4JY24d65MG3R5Aj0hcSOlbAz4v60QD1kfkgduClFS+HOS
-	 KwXcRte8DFN27LNaPpd81YfqRuE316MLZiSo8HiBOJ2+OHX9Q/gT+h8NIWrkVhKuk5
-	 6GdBpbLDZUi/iGGbd/QQWxuBkFrG4EEcHb3ogFl0TUX747ozvYDUPdr5SGwihtwdvd
-	 gFu7/AnbPoKXw==
-Date: Thu, 17 Dec 2026 08:33:18 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Prasanth Kumar Padarthi <prasanth.padarthi10@gmail.com>
-Cc: linux-arm-kernel@lists.infradead.org, joel@jms.id.au,
-	ryan_chen@aspeedtech.com, conor+dt@kernel.org,
-	linux-kernel@vger.kernel.org, andrew@codeconstruct.com.au,
-	srini@kernel.org, linux-aspeed@lists.ozlabs.org,
-	billy_tsai@aspeedtech.com, ndesaulniers@google.com,
-	morbo@google.com, nathan@kernel.org, krzk+dt@kernel.org,
-	justinstitt@google.com, llvm@lists.linux.dev,
-	devicetree@vger.kernel.org, neal_liu@aspeedtech.com
-Subject: Re: [PATCH v5 1/2] dt-bindings: arm: aspeed: sbc: Describe OTP NVMEM
- provider
-Message-ID: <179751799741.72688.8402936282395252045.robh@kernel.org>
-References: <20261211022228.124778-1-prasanth.padarthi10@gmail.com>
- <20261211022228.124778-2-prasanth.padarthi10@gmail.com>
+	s=k20260515; t=1797520215;
+	bh=2Wl1TBBhl7qB0JxZD6bPakwqvjQuPgC6KoRWRIdr2bY=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=TCqInghuzdFRYYRYdSJ0798dIimQ2+7QDoIf23nnISMsatVZGaE9h48z5S9GVt/rU
+	 L+l7/a9PkZ6+UCcZKnRKGU6ylcQWhMhiz85xkDtjS4z5wEk7vsZG8hOx/PBi8PivFd
+	 YDuH426IlWQu31AgXZW6Qk5NZluf2iNAO7Id4tAWSLxw4TbqsKAm9KwlFwLdHZ0VGZ
+	 Fefp5gcP62DNTnIG4owuISp+nQdeSQ+UlNRehWyK6hswvyu957uh/KX/AQVGrBMQB3
+	 nss+w9rfdL5nvATfGg6PLue1M9xJtXjoW4U3vBYAMDfajPreER/kwjGNhrwVVzrFs0
+	 0+shQT5b8L1bw==
+From: Manivannan Sadhasivam <mani@kernel.org>
+To: Jacky Chou <jacky_chou@aspeedtech.com>, 
+ Lorenzo Pieralisi <lpieralisi@kernel.org>, 
+ =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
+ Bjorn Helgaas <bhelgaas@google.com>, Mo Elbadry <elbadrym@google.com>
+Cc: Rob Herring <robh@kernel.org>, Joel Stanley <joel@jms.id.au>, 
+ Andrew Jeffery <andrew@codeconstruct.com.au>, 
+ Ryan Chen <ryan_chen@aspeedtech.com>, 
+ Billy Tsai <billy_tsai@aspeedtech.com>, linux-pci@vger.kernel.org, 
+ linux-aspeed@lists.ozlabs.org, linux-arm-kernel@lists.infradead.org, 
+ linux-kernel@vger.kernel.org
+In-Reply-To: <1797369397.series_3_pci_aspeed.00.elbadrym@google.com>
+References: <1797369397.series_3_pci_aspeed.00.elbadrym@google.com>
+Subject: Re: [PATCH] PCI: aspeed: Use fsleep() instead of mdelay() in
+ aspeed_host_reset()
+Message-Id: <179752021079.121130.9480164579357896223.b4-ty@b4>
+Date: Thu, 17 Dec 2026 20:40:10 +0530
 X-Mailing-List: linux-aspeed@lists.ozlabs.org
 List-Id: <linux-aspeed.lists.ozlabs.org>
 List-Help: <mailto:linux-aspeed+help@lists.ozlabs.org>
@@ -73,36 +74,37 @@ List-Subscribe: <mailto:linux-aspeed+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261211022228.124778-2-prasanth.padarthi10@gmail.com>
-X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-Mailer: b4 0.16.0
+X-Spam-Status: No, score=-10.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-On Fri, 11 Dec 2026 07:52:26 +0530, Prasanth Kumar Padarthi wrote:
-> The AST2600 secure boot controller also provides access to its OTP data
-> region. Reference the NVMEM provider schema and use unevaluatedProperties
-> so common NVMEM properties are accepted while unknown properties remain
-> rejected. Cell offsets address OTP data rather than controller registers.
+On Tue, 15 Dec 2026 21:16:37 +0000, Mo Elbadry wrote:
+> aspeed_host_reset() is called exclusively from sleepable platform setup
+> paths (aspeed_ast2600_setup() and aspeed_ast2700_setup()) during
+> asynchronous driver probe, alongside msleep(PCIE_RESET_CONFIG_WAIT_MS).
 > 
-> Signed-off-by: Prasanth Kumar Padarthi <prasanth.padarthi10@gmail.com>
-> ---
-> Validation: dt-doc-validate and the selected dt_binding_check target passed.
-> The binding target used dtschema 2026.4 with a local diagnostic lookup fix
-> for trailing # in schema IDs. No validation rules were disabled. Two
-> unrelated TI type diagnostics remain; no SBC diagnostics were emitted.
-> The valid example passed, and an unknown-property negative control failed
-> as expected.
+> Holding a CPU in a 10 ms busy-wait loop via mdelay(ASPEED_RESET_RC_WAIT_MS)
+> wastes boot CPU cycles that could run concurrent asynchronous probes on
+> 2-4 core Aspeed BMCs. Replace mdelay() with fsleep() so the thread yields
+> cleanly during the reset assertion window.
 > 
->  .../devicetree/bindings/arm/aspeed/aspeed,sbc.yaml     | 10 ++++++++--
->  1 file changed, 8 insertions(+), 2 deletions(-)
-> 
+> [...]
 
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+Applied, thanks!
+
+[1/1] PCI: aspeed: Use fsleep() instead of mdelay() in aspeed_host_reset()
+      commit: 8a7feb3ed69138f56962513ae57a1438819558c6
+
+Best regards,
+-- 
+மணிவண்ணன் சதாசிவம்
+
 
 
