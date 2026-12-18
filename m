@@ -1,95 +1,100 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A17C606A68C
-	for <linux-aspeed@archiver.kernel.org>; Fri, 18 Dec 2026 08:42:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C97860A3815
+	for <linux-aspeed@archiver.kernel.org>; Fri, 18 Dec 2026 08:57:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=WKK/2bsl
+	dkim=pass (2048-bit key) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=HzDBRviB
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jrLkS1zjRz3bZf;
-	Fri, 18 Dec 2026 19:42:24 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::1030"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797583344;
-	cv=none; b=mKUiOmPqwan+YGdeKi6t8UW5thDSQtIPgditLpvvac0xvI0hXFUY2L0JKVbdmSctszQxbmttI3guucZ4eXyE9Mf+N4aTOWI3pVNbJv9vKHVcoxhlgIn2EAUNOpOiMdGSyyXK2sCSgOxxW0e++RHXLD09l9E5IvnPC98gaBaT429CDfBCC7EbYamwHAhMyid05/jMStXY0N2vZ7zrPKRRxStEJ3wTXNIJXAChyHF7JIhgHIM9joirYB6cBQgMywT8+0q2aXpu7C95Y48ts+vs+iYR1TdnuTIb513TAV49N511oMr2ImcCE6cuvOF4OcPC+rOTaKi9rIla9/i4GwhopQ==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jrM3L6pylz3bbY;
+	Fri, 18 Dec 2026 19:57:02 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::52d"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797584222;
+	cv=none; b=nZxwmnAqV1XXCcYLesSUMjca4PT6q2AdR48ARiLcDFVSkkUsHuOfhVEsgAjF4pMRfR1fNpSKRy5kLo01dM2Z9sh/wQRPxlgt7BfXKFQcka3mdzkjuYF60TZClU1KwIN2AmD4sbfjYrLiT7H9VlM7a/NJBRqUJq6J2DEYpPLUCLzujw/rJAJ9ezRCw4rT4nlQZYC0PhyOwwhOMIeDt8J7k6p37o6nFW4hRb0jwIBcS7IfHrwbVcD4oYHxOc5BIVVjIkM128RF+Sf9BQv8IHDE7RF92W9zCjhCZdq90+CLXs+ObT0p02ztEce2vHtDp/FPVwZFPSEkStMki2ECwWf5VA==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797583344; c=relaxed/relaxed;
-	bh=oEFmce/FIm81bRcuvhlXn3iv8FgFhfj/d921j6JPtHs=;
-	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version; b=aY5iQksXZAztaSkhE/ltFnrZfE/ISLP9aoVFulJ0uWxeIufQdwdk8UCC0NuSkMyclDk2+4rwO4+rSkgqC+Y/7CujZqQf3WjDN3g4j2ChBXpUFe4goVe3jqbLQ8PLtMnmXwFlVc0wzA1lz4VXdRpFysAanmBZq9lpqJae+d8KUiMePdYR8Myc0QhGDWLGHoJRSx/0JQSkgh/RxoKQXuW4I8+IwzOlCP26dozqyRw+INFgqQOOqTtx+9kI241C3mj1cqwO38DdqHndvMmD1I94uvWwBwOdkA0zd4jFHWqtoYpXkTpOmjrtmXyhfTDhTMqbt53tmuxPAwSRHj+Y4r/1RA==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=wkennington.com; dkim=pass (2048-bit key; unprotected) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=WKK/2bsl; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::1030; helo=mail-pj1-x1030.google.com; envelope-from=william@wkennington.com; receiver=lists.ozlabs.org) smtp.mailfrom=wkennington.com
+	t=1797584222; c=relaxed/relaxed;
+	bh=zCL7wj/WFDQz/UJUnyIVh2AYhh6ETnVP5oOmoPOsrxI=;
+	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 MIME-Version; b=kY7H6xTtyUq4Ayy8oni1qQQ/y71e588F5qf8uYYYlK5o9O7eGRuBuUy7gqf8sDwytgWKX1dtskg32ebRRyk7cDZZCE99TW2YDz2yj3jp5teFw4WPDRYUKw977uYiaQelSRB2mdGyV5oNg2lWpiQp9/rdTw/i3aycrYQJotlzad1ZcZTnmb/AJ+8A9O/2tgzYUoh0E7IAfutFEifoaoUM++KGOZjG2TsvbsbRINNamPX9b3LLs00MuofbZ/TezRCwGEG72xq/LnjE7k7/WBLaGcXjgTo+xD5YQxzx/afRMyVCn/0lzhd0Vh/1NmGdMkzeNAwCyHFYrJPXdk39POfijQ==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=wkennington.com; dkim=pass (2048-bit key; unprotected) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=HzDBRviB; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::52d; helo=mail-pg1-x52d.google.com; envelope-from=william@wkennington.com; receiver=lists.ozlabs.org) smtp.mailfrom=wkennington.com
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=wkennington.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=WKK/2bsl;
+	dkim=pass (2048-bit key; unprotected) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=HzDBRviB;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=wkennington.com (client-ip=2607:f8b0:4864:20::1030; helo=mail-pj1-x1030.google.com; envelope-from=william@wkennington.com; receiver=lists.ozlabs.org)
-Received: from mail-pj1-x1030.google.com (mail-pj1-x1030.google.com [IPv6:2607:f8b0:4864:20::1030])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=wkennington.com (client-ip=2607:f8b0:4864:20::52d; helo=mail-pg1-x52d.google.com; envelope-from=william@wkennington.com; receiver=lists.ozlabs.org)
+Received: from mail-pg1-x52d.google.com (mail-pg1-x52d.google.com [IPv6:2607:f8b0:4864:20::52d])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jrLkR001hz2ynW
-	for <linux-aspeed@lists.ozlabs.org>; Fri, 18 Dec 2026 19:42:21 +1100 (AEDT)
-Received: by mail-pj1-x1030.google.com with SMTP id 98e67ed59e1d1-3b95ca1837dso735484a91.3
-        for <linux-aspeed@lists.ozlabs.org>; Fri, 18 Dec 2026 00:42:21 -0800 (PST)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jrM3K5Gkcz3bZf
+	for <linux-aspeed@lists.ozlabs.org>; Fri, 18 Dec 2026 19:57:01 +1100 (AEDT)
+Received: by mail-pg1-x52d.google.com with SMTP id 41be03b00d2f7-ce1b9b956ecso896605a12.2
+        for <linux-aspeed@lists.ozlabs.org>; Fri, 18 Dec 2026 00:57:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=wkennington.com; s=google; t=1797583339; x=1798188139; darn=lists.ozlabs.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=oEFmce/FIm81bRcuvhlXn3iv8FgFhfj/d921j6JPtHs=;
-        b=WKK/2bslvuWlLWP2naSjUTBfAMmQhaohjbzNg7Aa8xfIfxmcna0KRdbmPCWpB78mAi
-         SOz0jub7kGX1TgXhjvWHU0P/jaTVOFneV9jDoV/DKsX27ZdQo+e4r8JDMF8LGAor/esX
-         sFeS4iJhBUcv3ogsbmh36fDk1WOtRIQ2zt5j0TfXl4BkzUlBasu6gZdCudCsnytK5Zxf
-         /IiT2+bgFU0AdazSWXOs4J8lXOBMCFNXwm7bBgQ/v6FdMTZC1UwbYfL8tlgMU7XNI8aS
-         CDtRXJ4UtshqAzHKWhyyZa5je6JlRjSVZ13l3c7iDNI8v8yJMXBCJm25LXgSkAFr/C1w
-         4xpg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797583339; x=1798188139;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=wkennington.com; s=google; t=1797584219; x=1798189019; darn=lists.ozlabs.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=oEFmce/FIm81bRcuvhlXn3iv8FgFhfj/d921j6JPtHs=;
-        b=zUIGXkuiBjpa0mf7SiSDWmFuIa93wsDOnx/j/nXgZUicA5A+3PqzjhLWfuPaPxjDXa
-         wGxtSuCGk36NdV+m1+dhJ51h7QJxcCPGhklo13cXktBcv1uxPvPHCgJaqDxm4lZgLkl7
-         Kvlixb6bAKMNGExC3GVWuAGSpVU9gveaTExcFK6WjwEEnUo3E6ljaoF7293gSCm1HpKX
-         CeUrCSV1LmS/mWqma00wk326wv7OXGvHJ7PpMDAtM9fIly82NkfvDf4wTwyopPsjxMdj
-         +erTMcIIWpMR+ZgPWThhj1k9RtQS9J5NkGad50S+Wxzo7UM5T7l5zk6+bszjlR0fRYgJ
-         BfeQ==
-X-Forwarded-Encrypted: i=1; AL+hErGa+w9GQKxdDAIRgsO2mVKZooPEk37ooKMhzSB5WalE726eq/ts/wwT7OJ7rNgtBUw+ZGcM608ejgVI9xY=@lists.ozlabs.org
-X-Gm-Message-State: AB4q+uHsVhGCuv0ENxKr+M3hkmH+uYjdb+L8rDhsfJ0eP6k57LHDExl6
-	wvV7qKTrn1YUXgWNiWXupQUsqWnXYkLwaEEw+6gEdRzJ76SWkHE5lvAstAqRj1bKs0A=
-X-Gm-Gg: AZFdTZcRf/D3QEjFvrwTP/ehqmVPyhrbb54zLWkpBZIbptFFNmxaZHxNvG0wtiohJTg
-	NiRKggmyUjrfnfctt1OmxuVsrrYkaagn7EX/dSlOEWFnPzbKEXNInxG2DsN3KqoD0kNqiLPXvHM
-	Hnnoc4RVC0mp4DetwwFtD7tHdsA1Xb+Aa9NKlaiK6AWyJx/f/uzV3GJrB+0Yk0hGTfwEB7Z6XVW
-	AobW2M9I16v4l1MJrNQEyFuS6Dxe7fhb5jhDbi4cuallYKRuTFPs/FMvXL45qeUDh3DhfMrNv9t
-	Dk/w0qqIuQ+fXYjuu8Kt1Eksx7P4FIXurjPfys8doFTQAoHMXQXLFAEEEyH7p3hDRWvlflpXCZx
-	eWikm4xVbYzlN8gq4OzFiPyH3L57QxTG0sZ5KjyLwCnfx1UYhUI7MM9ToDG0pmkZFomITZTUZnM
-	wuiIJHawORX6XYigl31UKcxk0PsEig1uMCITHg78jUmz27Ug+ghOj/MOxtqkt+j22Vv0hKaVPVV
-	eU8ZwsjDkCSmbzzajzDv1GtYq5etvVNsH1wVI3S9aGFNrUmJm0go2FgJwF8PoyS5h84uCoo3RDj
-	hxy4XhACneFDeuKrG+Mtm4CjteiKufk+8tR163cIEdKilGnffthlTM+7ogvfArXN65o5nYcXOfB
-	DZ/+sP43MHxvD1nayp8TGGZS7AZji2XTOaYMk
-X-Received: by 2002:a17:90a:616:b0:3b9:7106:285c with SMTP id 98e67ed59e1d1-3b971062986mr2751635a91.39.1797583338955;
-        Fri, 18 Dec 2026 00:42:18 -0800 (PST)
+        bh=zCL7wj/WFDQz/UJUnyIVh2AYhh6ETnVP5oOmoPOsrxI=;
+        b=HzDBRviBpXZYC3Y/8XqPlRpBi8mpCxfXnxpTbbMgEsVoz81lF80J6rZrzPv/oHvu6V
+         nT4ZoaCRfTyzf4cPZaXwL0RXDsYT46Vu4EviOiA9PlmCYT73b0QDAf3QqPyDP68iV8xK
+         qxxnyflEIgn0zulTrQn9lgzfJ4q/h4InNh65BZu4llV3FaSturVtSR8Y2BsEZgKQuT2x
+         qM3zsIMKQaYVErU0xVVnCZljLW0tfX1u/Vpx9xNi/U3DGEsxbBCUH3zsL1Nc9HE/NkBv
+         rHKjlhb0VE/v9+BdyKyXAy9yfJ4duzBtkVWQyUFPQHrXX1udMruWIqx7Uxaq+OJfKFi9
+         KGuw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797584219; x=1798189019;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=zCL7wj/WFDQz/UJUnyIVh2AYhh6ETnVP5oOmoPOsrxI=;
+        b=O+mr6plrMyOTkpMEDqLO+Z5Xt61BZGG3Uon3CG1IVpvuALvAEHlqfK6i64+PN3mIAr
+         o/GZJoiv+oVLAe+KYnXi46G5MNKNCCMYFZrQx0aS31miC48bbo6LF7wk2dsiL+xKobOz
+         Vdldhb240Xq0vieJuwkbMD35bXlnWeN9cMD6aDJ/wfHgCdmuI8/2GzdliSYB/ekkdpiY
+         hvrETVtXKmtdnOufheB4F94LraeMBi3LAluoNbwn+7YlbIFG1VfSlgdhAKjytA8EvoAh
+         XvQJswcfxvttZxYk1/OpkMM0MG2FLoseANMfdRmKqKZFzg4MvveaWMtYUh4DpZ+hijJ4
+         7SCA==
+X-Forwarded-Encrypted: i=1; AL+hErFBPe4JwajtNqR4sj6XMR5UDSMEKwBEpHxmMHCQxupsvge2+3q1trC3BwrYk/V4DmpOX0cwllLa3JR1LxY=@lists.ozlabs.org
+X-Gm-Message-State: AB4q+uFgsw8C1Ze3eh039CZZOpSvqCueLL5gik4YseeIBCikNJE6J6q2
+	joAYQcoVAXIoUuK3G7BFVXNptORUldNPkxs2OymfttGJUSSXRrjLuwF7JbvgoFx7sjw=
+X-Gm-Gg: AZFdTZcwWqHAHmDJDKEEL6gqwWMXipqhWuKj4aAMwCWHA7QaitRxVlvkKy2TIZFD7ez
+	I50OfnZoUzyewXrW8Bj2aefaNiTQP4qdw5Kk3hZhCvJF4PKtpPoeSaTXU7uP9meP13LezOwmvEP
+	iVwXxVRXVmVGv0j3L0BnoNsaNugENlWZ6bI9aQZE/AnHbAbgObCFhBkHKdyNJ/AnFxu4px1ksV9
+	ji5dgwNH2vLx2D6o5e0hppbiRuhXyR3Vw+HAIWvWVIrRG7dqvTspG1NFfAi7dVQEILny6gByMwp
+	1AiQb2z2dCnbDTVaqmtjAUlAsDHh4pHeurs/8XKilh1EeKNasnwrUTVaFaKt1fvgCOl7O28dhUl
+	jPpxeyP3Port0pc/Sb6waTLovJv5hTqo7CkW7P/cZNVj8NngE39F7a9kAtcV0vVMROV6oWxk8cr
+	2o0iQ5qDQEfU7JaFDZu4hyFXQ6hDLl15xo/ylRUmDa4xmBSEtsTR+TpJUzZ3CcP0aXs4DnX1PHH
+	vFBOpxLumSXZE8R5r+ExVkyYs2PvjlmD5WShoNdMMm7egkVKalw9XIvXHXnXIWWX4a35uDQLeV6
+	kv+K0Sb855azBI7YDzUj20jzgtGn7JrCa8y6wIyaaVhXGRPR1Mos8kxEXEUoFJxJJBnNkPffM3c
+	7A7TUEt+Q1syOQsjPIiH3I8CY/hdipJiW3wkKFXnBysbhLgGU0duJqeDh
+X-Received: by 2002:a05:6a20:430e:b0:428:72fd:63e4 with SMTP id adf61e73a8af0-429e58fa86emr4910278637.12.1797584219262;
+        Fri, 18 Dec 2026 00:56:59 -0800 (PST)
 Received: from wak.c.googlers.com.com (115.163.82.34.bc.googleusercontent.com. [34.82.163.115])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934bbc45csm20416895a91.13.2026.12.18.00.42.17
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3daf8fdd5sm8023304a12.26.2026.12.18.00.56.58
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 00:42:18 -0800 (PST)
+        Fri, 18 Dec 2026 00:56:58 -0800 (PST)
 From: "William A. Kennington III" <william@wkennington.com>
-To: Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
+To: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@google.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: netdev@vger.kernel.org,
 	Joel Stanley <joel@jms.id.au>,
-	Andrew Jeffery <andrew@codeconstruct.com.au>
-Cc: Ryan Chen <ryan_chen@aspeedtech.com>,
+	Andrew Jeffery <andrew@codeconstruct.com.au>,
+	Ryan Chen <ryan_chen@aspeedtech.com>,
 	Billy Tsai <billy_tsai@aspeedtech.com>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
+	Jacky Chou <jacky_chou@aspeedtech.com>,
 	Benjamin Herrenschmidt <benh@kernel.crashing.org>,
-	linux-clk@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
 	linux-aspeed@lists.ozlabs.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] clk: aspeed: Add dummy read after reset deassert
-Date: Fri, 18 Dec 2026 08:42:15 +0000
-Message-ID: <20261218084215.3874832-1-william@wkennington.com>
+Subject: [PATCH net 01/13] net: ftgmac100: Program AST2600 TM register in ftgmac100_init_hw()
+Date: Fri, 18 Dec 2026 08:56:44 +0000
+Message-ID: <20261218085656.3904602-2-william@wkennington.com>
 X-Mailer: git-send-email 2.56.0.567.gdb80ae8cd5-goog
+In-Reply-To: <20261218085656.3904602-1-william@wkennington.com>
+References: <20261218085656.3904602-1-william@wkennington.com>
 X-Mailing-List: linux-aspeed@lists.ozlabs.org
 List-Id: <linux-aspeed.lists.ozlabs.org>
 List-Help: <mailto:linux-aspeed+help@lists.ozlabs.org>
@@ -111,101 +116,52 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-aspeed_clk_enable(), aspeed_reset_deassert(), aspeed_g6_clk_enable(),
-and aspeed_g6_reset_deassert() clear SCU reset bits via a posted APB
-regmap write without reading back the SCU register. Immediate
-peripheral AHB MMIO writes issued right after clk_prepare_enable() or
-reset_control_deassert() can race with the in-flight posted SCU write
-and be dropped while the IP block is still exiting reset.
+ftgmac100_probe() writes FTGMAC100_TM_DEFAULT to FTGMAC100_OFFSET_TM
+(MAC58) on AST2600 to configure hardware arbitration per the AST2600
+datasheet (recommended value 0x18000000). When
+ftgmac100_reset_and_config_mac() pulses the SCU reset line on Aspeed
+RMII interfaces, the entire MAC IP block resets and FTGMAC100_OFFSET_TM
+reverts to 0.
 
-Add a dummy regmap_read() of the readable reset control register after
-each reset-clear write in clk-aspeed.c and clk-ast2600.c to ensure the
-SCU reset deassertion completes before returning.
+Move the FTGMAC100_TM_DEFAULT write from ftgmac100_probe() into
+ftgmac100_init_hw() alongside the other MAC configuration registers so
+it is programmed once on open and reliably restored after every SCU or
+MAC reset.
 
-Fixes: 15ed8ce5f84e ("clk: aspeed: Register gated clocks")
-Fixes: f79898398238 ("clk: aspeed: Add reset controller")
-Fixes: d3d04f6c330a ("clk: Add support for AST2600 SoC")
+Fixes: af350ee72e9d ("net: ftgmac100: Add optional reset control for RMII mode on Aspeed SoCs")
 Signed-off-by: William A. Kennington III <william@wkennington.com>
 ---
- drivers/clk/aspeed/clk-aspeed.c  | 11 ++++++++++-
- drivers/clk/aspeed/clk-ast2600.c | 11 ++++++++++-
- 2 files changed, 20 insertions(+), 2 deletions(-)
+ drivers/net/ethernet/faraday/ftgmac100.c | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/clk/aspeed/clk-aspeed.c b/drivers/clk/aspeed/clk-aspeed.c
-index fe9058edd9e8c..b3c658e74b578 100644
---- a/drivers/clk/aspeed/clk-aspeed.c
-+++ b/drivers/clk/aspeed/clk-aspeed.c
-@@ -234,11 +234,15 @@ static int aspeed_clk_enable(struct clk_hw *hw)
- 	regmap_update_bits(gate->map, ASPEED_CLK_STOP_CTRL, clk, enval);
- 
- 	if (gate->reset_idx >= 0) {
-+		u32 val;
+diff --git a/drivers/net/ethernet/faraday/ftgmac100.c b/drivers/net/ethernet/faraday/ftgmac100.c
+index 6d2fe5c2f3903..3bda9eac81530 100644
+--- a/drivers/net/ethernet/faraday/ftgmac100.c
++++ b/drivers/net/ethernet/faraday/ftgmac100.c
+@@ -349,6 +349,11 @@ static void ftgmac100_init_hw(struct ftgmac100 *priv)
+ 	reg |= (tfifo_sz << 27);
+ 	reg |= (rfifo_sz << 24);
+ 	iowrite32(reg, priv->base + FTGMAC100_OFFSET_TPAFCR);
 +
- 		/* A delay of 10ms is specified by the ASPEED docs */
- 		mdelay(10);
- 
- 		/* Take IP out of reset */
- 		regmap_update_bits(gate->map, ASPEED_RESET_CTRL, rst, 0);
-+		/* Dummy read to ensure the reset clear transfer completes */
-+		regmap_read(gate->map, ASPEED_RESET_CTRL, &val);
- 	}
- 
- 	spin_unlock_irqrestore(gate->lock, flags);
-@@ -294,13 +298,18 @@ static int aspeed_reset_deassert(struct reset_controller_dev *rcdev,
- 	struct aspeed_reset *ar = to_aspeed_reset(rcdev);
- 	u32 reg = ASPEED_RESET_CTRL;
- 	u32 bit = aspeed_resets[id];
-+	u32 val;
-+	int ret;
- 
- 	if (bit >= ASPEED_RESET2_OFFSET) {
- 		bit -= ASPEED_RESET2_OFFSET;
- 		reg = ASPEED_RESET_CTRL2;
- 	}
- 
--	return regmap_update_bits(ar->map, reg, BIT(bit), 0);
-+	ret = regmap_update_bits(ar->map, reg, BIT(bit), 0);
-+	/* Dummy read to ensure the reset clear transfer completes */
-+	regmap_read(ar->map, reg, &val);
-+	return ret;
++	/* Disable ast2600 problematic HW arbitration */
++	if (priv->mac_id == FTGMAC100_AST2600)
++		iowrite32(FTGMAC100_TM_DEFAULT,
++			  priv->base + FTGMAC100_OFFSET_TM);
  }
  
- static int aspeed_reset_assert(struct reset_controller_dev *rcdev,
-diff --git a/drivers/clk/aspeed/clk-ast2600.c b/drivers/clk/aspeed/clk-ast2600.c
-index 5ae7b775812f5..4b7abb4237a3c 100644
---- a/drivers/clk/aspeed/clk-ast2600.c
-+++ b/drivers/clk/aspeed/clk-ast2600.c
-@@ -342,10 +342,14 @@ static int aspeed_g6_clk_enable(struct clk_hw *hw)
+ static void ftgmac100_start_hw(struct ftgmac100 *priv)
+@@ -2052,11 +2057,6 @@ static int ftgmac100_probe(struct platform_device *pdev)
+ 			goto err;
  	}
  
- 	if (gate->reset_idx >= 0) {
-+		u32 val;
-+
- 		/* A delay of 10ms is specified by the ASPEED docs */
- 		mdelay(10);
- 		/* Take IP out of reset */
- 		regmap_write(gate->map, get_reset_reg(gate) + 0x4, rst);
-+		/* Dummy read to ensure the reset clear transfer completes */
-+		regmap_read(gate->map, get_reset_reg(gate), &val);
- 	}
- 
- 	spin_unlock_irqrestore(gate->lock, flags);
-@@ -383,9 +387,14 @@ static int aspeed_g6_reset_deassert(struct reset_controller_dev *rcdev,
- 	struct aspeed_reset *ar = to_aspeed_reset(rcdev);
- 	u32 rst = get_bit(id);
- 	u32 reg = id >= 32 ? ASPEED_G6_RESET_CTRL2 : ASPEED_G6_RESET_CTRL;
-+	u32 val;
-+	int ret;
- 
- 	/* Use set to clear register */
--	return regmap_write(ar->map, reg + 0x04, rst);
-+	ret = regmap_write(ar->map, reg + 0x04, rst);
-+	/* Dummy read to ensure the reset clear transfer completes */
-+	regmap_read(ar->map, reg, &val);
-+	return ret;
- }
- 
- static int aspeed_g6_reset_assert(struct reset_controller_dev *rcdev,
+-	/* Disable ast2600 problematic HW arbitration */
+-	if (priv->mac_id == FTGMAC100_AST2600)
+-		iowrite32(FTGMAC100_TM_DEFAULT,
+-			  priv->base + FTGMAC100_OFFSET_TM);
+-
+ 	/* Default ring sizes */
+ 	priv->rx_q_entries = priv->new_rx_q_entries = DEF_RX_QUEUE_ENTRIES;
+ 	priv->tx_q_entries = priv->new_tx_q_entries = DEF_TX_QUEUE_ENTRIES;
 -- 
 2.98.0.rc1.299.g237ac43ce3-goog
 
