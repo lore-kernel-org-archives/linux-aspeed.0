@@ -1,61 +1,62 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EEDB606A32F
-	for <linux-aspeed@archiver.kernel.org>; Sat, 19 Dec 2026 11:03:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4DC2606A334
+	for <linux-aspeed@archiver.kernel.org>; Sat, 19 Dec 2026 17:44:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=cO5syI/Z
+	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=Ag1fihgq
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4js1pC1Fp8z3bSw;
-	Sat, 19 Dec 2026 22:02:59 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jsBjg4J1xz30Bd;
+	Sun, 20 Dec 2026 04:44:39 +1100 (AEDT)
 Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=156.67.10.101
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797678179;
-	cv=none; b=hDhMRon162de58CZco8AIOr+YkVcW1Y0ep9HQIVKu6yabaTKpeJDGn+Yy6y/b+oRPts1W1GK46K93RwoR9/Y0zYZ475Sy7JfRBBqsBwaXgh00gZtzQJLx0iFE5kSeqU32+aphuOBzo8jbWodmRDnJn0mRZ9rn3pTYw+4oWJ7G/qkTprCJ8utGrNRtlvhvIs/LgWmRhF6KDXdN7SFuf56HNY8mJpyMtvLGzjluMLTLPap+laUv+WVZx/JLXS7XeGGb9WxusmZXeReImE2+MxjgfU5W9J+KCPYijghb8aCsjh1oBRhsVIYtfMosgZtZuoXSSYgPfha249FUL+gQEf2uQ==
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797702279;
+	cv=none; b=GucRYvA2H07c4J+myZo18Hxo3WE1BE1up3Iv9XZJWVRsk9A5BmPe16dFNm/vGl0+dp4hJ9SUipuLN/xImE09HGtcfDJHsLU7TeA+o16ASO9uaiZFeuP7LYJ/EgRcz92+xXsPvDq38y++gtKK1HzsmJb14KYeZyDHSJrIK04tEhP57m5jdXQ21FTuoWBza2FWl86dkYJpMP2BVaT3NW2DU6HzPI4844vEVAEIP/AKgl+537JADKu6xltQgsK8Yjg+/uzyRQ3VFqOhxtygtW00prLAud/wGYvYWVZ0J17U7gAkproDDTAJ/BuTLqusuo8TVmIS1SD+2g/zHqfNT6ndVw==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797678179; c=relaxed/relaxed;
-	bh=/5BHkFBxJWR3BiyvMGKdR0WFg/+Gxc7ETVu3SvrfZxc=;
+	t=1797702279; c=relaxed/relaxed;
+	bh=R55EVXyTjPh4Qp3UxCejYr1s7PYB0tDAI9V7s7PChj4=;
 	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To; b=CTat0/bQB092mX4aiL1NrgPTQ/JAMXUeoIZ9pOfVWaRScxE+DGTN+I+AW/QhRmCDe4Z8pbwNT2JEl3WyHexUwzHpZjZeOjHb7+CEpJoxyeLBzpvWz+TrpELG0GRiIVgg4tOi7MIO9DRq4CasZze6jwcfnaVdhejWs+W8owK7l0JwI5xKCUUD7Udaz+SFTFb2y8QKMIf3KyHkgOHhDomBoVjnx/kA2zXgXtGjIeV1Jbm3Oiv+sKqm6pseCljFcD4mKN+CrViYayEc8SE3e/8ynQkeq+ltyn5VlCyAFZ41UlY0RN662WbiLOTue1MMem/3P5e3ZkLuxKqZrKJzhUGq8Q==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=lunn.ch; dkim=pass (1024-bit key; unprotected) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=cO5syI/Z; dkim-atps=neutral; spf=pass (client-ip=156.67.10.101; helo=vps0.lunn.ch; envelope-from=andrew@lunn.ch; receiver=lists.ozlabs.org) smtp.mailfrom=lunn.ch
+	 Content-Type:Content-Disposition:In-Reply-To; b=jychrQyOoGQNz6OFPNdxD3ve9eSTyDjJgWpUb62/XvtWpsP+eG4hGUF/PvzyGcIi5l1AqByGD3EF95zb4Wwo+Uh+DShQb+0Brmk7jxeSOWiTrmzTE4W+0Qr/SOyviTTAeBmyLDfFOlYOfvV1m0H31ZO4AAI143SVpTxMcLfZ1vh6r8UgUD7JbPW8rRtJOzqiTQZpdsxuv0KQ6YtrqSZe+pMXScyfxgdJGOXH/G2Pj1BbEMiB8AnvGKS8VI7kJCu1ptFdQna9Vd0f14cVk4mgQWhkE8C3bHqE1XKdtz9AY4K/S2qR8EoMLBM9v8rqaC6IqmMO2TKpi7Y2a+nYiEeSOg==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=lunn.ch; dkim=pass (1024-bit key; unprotected) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=Ag1fihgq; dkim-atps=neutral; spf=pass (client-ip=156.67.10.101; helo=vps0.lunn.ch; envelope-from=andrew@lunn.ch; receiver=lists.ozlabs.org) smtp.mailfrom=lunn.ch
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (1024-bit key; unprotected) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=cO5syI/Z;
+	dkim=pass (1024-bit key; unprotected) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=Ag1fihgq;
 	dkim-atps=neutral
 Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=lunn.ch (client-ip=156.67.10.101; helo=vps0.lunn.ch; envelope-from=andrew@lunn.ch; receiver=lists.ozlabs.org)
 Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4js1pB38yvz3bQm
-	for <linux-aspeed@lists.ozlabs.org>; Sat, 19 Dec 2026 22:02:58 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jsBjd12Xnz30B9
+	for <linux-aspeed@lists.ozlabs.org>; Sun, 20 Dec 2026 04:44:36 +1100 (AEDT)
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
 	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
 	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
 	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=/5BHkFBxJWR3BiyvMGKdR0WFg/+Gxc7ETVu3SvrfZxc=; b=cO5syI/ZKN/ZqAlAZy0Lpiywlg
-	sm1qj6zhMvGVw68YWz0/cU3qpJiVTV6ZHuVplgqn1PhWIhFg6qRF83Lb99kObn4BFAeIt4JxyqqfG
-	bFECbeyRUeCAtaDmQVjtoV4Jah3FgLWFYvzouuKu8fJiVSIskyilDBUBkY3+PlpJtltQ=;
+	bh=R55EVXyTjPh4Qp3UxCejYr1s7PYB0tDAI9V7s7PChj4=; b=Ag1fihgqbmV85Q+BLcMw242AhZ
+	5JItJBWqqZAUMp4+Uzw1QvCrJiggE5FM0K7ySSfELedn4t2FX4bOpJ9WnW1hEu3xhuXh+ErfqWEFB
+	/Qc8erlnU6i/w/G59SmbL8s63jmdfFrTL8ZHtnwjFco/c0WFR0pbV3RNTOP+jh+ztR2E=;
 Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
 	(envelope-from <andrew@lunn.ch>)
-	id 1xesDA-0063y5-3L; Sat, 19 Dec 2026 12:02:48 +0100
-Date: Sat, 19 Dec 2026 12:02:48 +0100
+	id 1xeyTY-0066ZK-GR; Sat, 19 Dec 2026 18:44:08 +0100
+Date: Sat, 19 Dec 2026 18:44:08 +0100
 From: Andrew Lunn <andrew@lunn.ch>
-To: "William A. Kennington III" <william@wkennington.com>
-Cc: "David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@google.com>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	netdev@vger.kernel.org, Joel Stanley <joel@jms.id.au>,
+To: Peter Yin <peteryin.openbmc@gmail.com>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Joel Stanley <joel@jms.id.au>,
 	Andrew Jeffery <andrew@codeconstruct.com.au>,
+	Ryan Chen <ryan_chen@aspeedtech.com>,
+	Billy Tsai <billy_tsai@aspeedtech.com>, Kees Cook <kees@kernel.org>,
+	Tony Luck <tony.luck@intel.com>,
+	"Guilherme G. Piccoli" <gpiccoli@igalia.com>,
+	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
 	linux-aspeed@lists.ozlabs.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net 11/13] net: ftgmac100: Preserve pause frames on NC-SI
- fixed PHY
-Message-ID: <a4d6cf6c-5aea-46e9-9670-252529b6593e@lunn.ch>
-References: <20261218085656.3904602-1-william@wkennington.com>
- <20261218085656.3904602-12-william@wkennington.com>
- <8425e305-fbce-405f-98ee-9e3b1d1e3f76@lunn.ch>
- <20261219070145.2228505-1-william@wkennington.com>
+Subject: Re: [PATCH 2/2] ARM: dts: aspeed: baliisland: add Facebook
+ Baliisland BMC
+Message-ID: <546834d9-25dc-4ed6-a0ae-2d679e5fa050@lunn.ch>
+References: <20261211102821.1874867-1-peteryin.openbmc@gmail.com>
+ <20261211102821.1874867-3-peteryin.openbmc@gmail.com>
 X-Mailing-List: linux-aspeed@lists.ozlabs.org
 List-Id: <linux-aspeed.lists.ozlabs.org>
 List-Help: <mailto:linux-aspeed+help@lists.ozlabs.org>
@@ -71,7 +72,7 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261219070145.2228505-1-william@wkennington.com>
+In-Reply-To: <20261211102821.1874867-3-peteryin.openbmc@gmail.com>
 X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
 	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
@@ -79,23 +80,23 @@ X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sat, Dec 19, 2026 at 07:01:45AM +0000, William A. Kennington III wrote:
-> On Fri, Dec 18, 2026 at 02:20:33PM +0100, Andrew Lunn wrote:
-> > > +	phy_support_asym_pause(phydev);
-> >
-> > I cannot say i understand what is going on here, but it seems odd you
-> > set .pause = 1, .asym_pause = 0, But then say
-> > phy_support_asym_pause().  Does the fake negotiation used by
-> > fixed-link result in symmetric pause being passed to adjust link? Can
-> > async pause be configured by ethtool --pause?
-> 
-> Using phy_support_asym_pause() there was a mismatch with .pause = 1,
-> .asym_pause = 0. I switched it to phy_support_sym_pause(phydev) for v2.
+> +&mac0 {
+> +	status = "okay";
+> +	pinctrl-names = "default";
+> +	/* TX delay is handled by MAC/PCB; RX delay is enabled on RTL8211F PHY */
 
-Which i'm not sure is correct. You say in your reply the hardware can
-do asym pause. You might never get it via 'negotiation', but if it can
-be forced, then you should declare the MAC capability via
-phy_support_asym_pause().
+Could you expand on that:
 
-	Andrew
+https://elixir.bootlin.com/linux/v6.15/source/Documentation/devicetree/bindings/net/ethernet-controller.yaml#L287
+
+> +	phy-mode = "rgmii-rxid";
+> +	max-speed = <1000>;
+
+RGMII is limited to 1000, so while correct, it is pointless.
+
+> +	phy-handle = <&ethphy0>;
+> +	pinctrl-0 = <&pinctrl_rgmii1_default>;
+> +};
+
+  Andrew
 
