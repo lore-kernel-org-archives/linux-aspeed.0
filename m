@@ -2,77 +2,79 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C31CC606A31A
-	for <linux-aspeed@archiver.kernel.org>; Mon, 21 Dec 2026 00:01:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAEA0606A31A
+	for <linux-aspeed@archiver.kernel.org>; Mon, 21 Dec 2026 00:01:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=oyKo3zE4
+	dkim=pass (2048-bit key) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=d9IiNyWW
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jsz2H0fMWz308f;
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jsz2H3mcXz2yk6;
 	Mon, 21 Dec 2026 11:01:43 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=209.85.214.177
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797755916;
-	cv=none; b=nDUEvPCg/uPT1LcAIqXOjg/eRVZHuxz57YQfcRtuhtAlZ1lQzTPUCiyZiRDs42P+FOwjkl5n0W5mbmt3wVdHbeuIxrSB0SreMP96NJYUBBv4N81WI3+ZKjUgR8DywZSKJYkOlQZRSO+kUgexD56vETS0aGrCL6RYKbSp44znFyz1tuUdknNc+i6O5yCVDr4il5hp37dg5OOE9liNikMo7MXZO6LCjedjysoSqStvcW4qpE9uNWVSxYN5ss/wdQCskYJ3PYrcGYm/N3EJtoErn39vvqRdZeDLgOmdQyVZfaPK02PE9Cl/vKjjZoUzKB/x/LAi4mpXLkAsYfkivtSxwg==
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=209.85.214.180
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797755920;
+	cv=none; b=ml/t3rkncEhx7qhKiFlldX46LH72bC5HGP8xRrEGK1vi7DYAor8OGRuq/loW6baSk+SrFSipecp20lTgKygn3k+rxNOJn1a+yAt8On69UM0tpgJJ/RfvvJvjzUvO6uIhuG0B8fpDYu1K+LTYfohfIF0TsT9s/3+eQW1+Bz2Ro1NBcFnjbdg84fpPDgsLPY51JVaFf98Dt7msPPcR14tsX2FnlMTShClLoJjpzg4HpDt2+aukDdhdnAeKOnKwR/ri9JjR5/2gC0ZS3s6nOFSf08BAxlnKAEwW/ZR3jAjPC5NvzJ2KybNkskY9L+BUZdIfgm/pN4mXZN0r/4J+hMx1qw==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797755916; c=relaxed/relaxed;
-	bh=NU4tX0wYRSdOscX2qYFgZE0VNdaIL6TxVeT619Ez0GU=;
-	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type; b=aqLRTGXVu89JWGfE2ocxyJwhBZ57DyNt9Eqgn+ghumfuyZYa7cJ1wZywmht7xhkWnLzKXHSGCcGatcJ8UojB85/uzMtbDK6lW6uw7jBQZv2XvWq/kUoG+xC8cZ0PbphnHjWIrJAuAoeWrK5HcxbMrvqkhimDZ+ir+Cq96+gegXvdb5399aTglwh8GzJjPw+U2/g3EVsLa4Tk5T3nCGRRwK2Vk/wU2rJ2066o7FuZJeYYlIVPePzA5ZvEj1kEd0BqR+EqJy5IJdBeuYCgsYXLQeZ7XKlFYOD7Rkr+RErV5lQJuSYxRhGV9q0VJAoGCVSzcss2h1irdyJqbYUK73bAvA==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=wkennington.com; dkim=pass (2048-bit key; unprotected) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=oyKo3zE4; dkim-atps=neutral; spf=pass (client-ip=209.85.214.177; helo=mail-pl1-f177.google.com; envelope-from=william@wkennington.com; receiver=lists.ozlabs.org) smtp.mailfrom=wkennington.com
+	t=1797755920; c=relaxed/relaxed;
+	bh=/brdrM/uaFhL7sKEU/tf6hAsEG+8tV9oc6GElreyquA=;
+	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 MIME-Version:Content-Type; b=aOf97cgu7a34VoKNiHwt4iDQBMC9lehKq7xbOs8Y7HwC5fpCVREwWysPmD+fPPtloqHfHjSnWUCA8w2dNP+ZxPnHOWlM3GZhT+cWSWhVWGoYy5axr3foDEc9QmSmBma3ie/+HzKvv5gzBb95LwOCpwwSzzZQTcNZGudr2pbL8JKxF+gs3gLI04OUxmc8eAtFD9f80pRh6IRQqvZCc2qU+rgCd37N0VpiKIA9kEsSlFSY8TqACjqcOIHmX2WWJYrNW+sdQ49AXYeVcFPE8g6Cn/xQMvGAFYASXVxhVGbFieIqnFEFP2V+FbjEPiC46qb2R7lWYLA7VhSjNodF/TUTxA==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=wkennington.com; dkim=pass (2048-bit key; unprotected) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=d9IiNyWW; dkim-atps=neutral; spf=pass (client-ip=209.85.214.180; helo=mail-pl1-f180.google.com; envelope-from=william@wkennington.com; receiver=lists.ozlabs.org) smtp.mailfrom=wkennington.com
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=wkennington.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=oyKo3zE4;
+	dkim=pass (2048-bit key; unprotected) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=d9IiNyWW;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=wkennington.com (client-ip=209.85.214.177; helo=mail-pl1-f177.google.com; envelope-from=william@wkennington.com; receiver=lists.ozlabs.org)
-Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com [209.85.214.177])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=wkennington.com (client-ip=209.85.214.180; helo=mail-pl1-f180.google.com; envelope-from=william@wkennington.com; receiver=lists.ozlabs.org)
+Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jsZY75qltz30VT
-	for <linux-aspeed@lists.ozlabs.org>; Sun, 20 Dec 2026 19:38:35 +1100 (AEDT)
-Received: by mail-pl1-f177.google.com with SMTP id d9443c01a7336-2f045b921caso18554265ad.3
-        for <linux-aspeed@lists.ozlabs.org>; Sun, 20 Dec 2026 00:38:35 -0800 (PST)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jsZYC5nt8z30W9
+	for <linux-aspeed@lists.ozlabs.org>; Sun, 20 Dec 2026 19:38:39 +1100 (AEDT)
+Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f71330bc20so3640235ad.0
+        for <linux-aspeed@lists.ozlabs.org>; Sun, 20 Dec 2026 00:38:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=wkennington.com; s=google; t=1797755913; x=1798360713; darn=lists.ozlabs.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=NU4tX0wYRSdOscX2qYFgZE0VNdaIL6TxVeT619Ez0GU=;
-        b=oyKo3zE4NcVmkoZNdL3mtjixKrqzQ6+7Bv2bN37s7FDU68Y674gm7/dfNXkYcrKgLR
-         S7iVCM+UMJJotaxgb9725TNAgbe6VS9RR1ml/3WTEEQdKElRSgWIHjlTP0q6b/mB/MSi
-         2rjx2GjbgUNh5pwRcu+517k47QpgA7GVcslpkhBMvA0MlFldyfVLaCNiq2Gzd6TSezjQ
-         3S/H7Z7UjumX5T5b/aQ3mFSVrTs3scZN1zUTqLVFqprUvmWCtTmMn9oPNPDYcgEyPH+0
-         /AlzuT0qColeDBlB5rFmDgosiBUzlvLqa95IddDyLLq3s8DPg7qFHabka1EMWfrUPDF9
-         R5Nw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797755913; x=1798360713;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+        d=wkennington.com; s=google; t=1797755917; x=1798360717; darn=lists.ozlabs.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=NU4tX0wYRSdOscX2qYFgZE0VNdaIL6TxVeT619Ez0GU=;
-        b=X9aY4WxmoanPUK2vzVvmVC63r4USyJLNM7acLQ2C5S7G9qSpI6pay8p6SBQY7WGgQh
-         JNI9ZxY3ya+MPcKskpQfNOULStpBXS3tAUPSEJCdN9r0ntRwVVq5y3T5lYnroNypYwih
-         JW3GE+mAG1zfQOsBde9Rd1jegrCPSmAdxSxy4Ud9Nr0AEBUkhaJoRHNO4KA3HV8n48sD
-         o3v9L/51xQMUBKNEcskLHQvmQrNlcC8ssd0CZFum+8CLOynJ8GwJI/7QwNecK+aBx0vk
-         eNlG3qqfptcrqKclVA9CKNAP/1klVR5XmRPAn+gwsjmVb4L5/f9rCbnvt87+k6Z69wIX
-         sGqg==
-X-Forwarded-Encrypted: i=1; AL+hErHCjramTc6jvmCqZxU9TXrlDAXI66kPl6sE25gv9py84BQ1PDNLC52mHuYse/tHW3TDVo0WvudKG/t3gsE=@lists.ozlabs.org
-X-Gm-Message-State: AB4q+uHJiqmDO++V18MfEpcWZ7XSPUk2G9ya0J58b986VCoZsWo7NJDT
-	UCfn1UERKQUg4g/uH9vzmAGJiKdH8P8eOdHU4JLwTsUwFUBM+xFZHpJe9PzRwlVmmbM=
-X-Gm-Gg: AZFdTZc2+NMBr37hzZsnS3fJwJ0Xzuwj+Co700QJhQH1oev3cKUUtI5YNTkniZR4sWC
-	XKluEWFfqKrRUIgqC0mK1dGwRPJzf5O3uN9fTzXeqU1ejqNp7ZsM18toRLxhlrmPqU+NtBMk9Lz
-	Py+0j/pAQRNdXD0czQLt4lXO88vsVuVvbNNtfwkPVxBQlvEK1sWH1lHn5+PMzFXIuUJmN/Ime63
-	DMWEzyVZu6VRXjHZsdsG+yyytEA4HUVwi8G7sDVqhfv/ruTueEoNHNv3+Nl15pehzLHnVd9Y3KQ
-	ZPGRshHBulXYO5nYLGgPjSdNaBqCv1HZxKsFKrLXauYIVnTXIoMAz0Qijpau7+slHLMOBUuixgK
-	HubHhu5THVReGn4n8ZjmLDrn9Il+PiPac2+aR39t0N6h9Ab7lRof4g0XFMJVHF3hrlErPSm4A0r
-	yS+skz+ZZVAWs+9B1Cf6AXPFfT/WKXLCdHG988Alm86yORX21xnO2vTTT5SQQY+cnRKPQqb9RMS
-	P4BH9mmQTKvmLiQwOD6v9UZP5iRfGtBUQ11JPtLGdqjB9Fzps66NRlIyXg9ijPoeBwYYZerB+cr
-	EEQk8YQnX3eBYjKXVRX1snOOv7fU71O9WrTBZ9QlFqkElq+EfMDYT3rH9lsqaKNt9aC7dwNIZ+g
-	io0NE9NoWKhEQZUeb2LQfY3a+GOoUWduL+P0=
-X-Received: by 2002:a17:902:d545:b0:2ef:dff3:47e7 with SMTP id d9443c01a7336-2f58ccbdc5cmr32807565ad.33.1797755913278;
-        Sun, 20 Dec 2026 00:38:33 -0800 (PST)
+        bh=/brdrM/uaFhL7sKEU/tf6hAsEG+8tV9oc6GElreyquA=;
+        b=d9IiNyWW0uXZYtMeDF3JITlQmptsOjrjVL1GI6HUzQOWvtEfeaGNI6KBbvdbZ8dMX5
+         q7fLFQpPUk8MecnJud8jMKIayPmwUuVMd+hbwU14C8uXu/t+hC71ZqcRPWm9pt8v80xS
+         BoCkwKul8NrxEEI71I3h72BSxbFLYIiLhafXVDmMtd8MPquCzCS7xQXHBns2PDa7AIGC
+         DQuXUCNf16qa3hxeGL7QhXNQKraUCpRz2SINx2JMoH3jneRMU+hAWAvud/LUIlWGMBbf
+         3foQhaOteFPL2kMwDPTHLIFSvej5f4gfeEfUx2dvTRMXGKIyytpFgS0UYdDHlkZdxJsp
+         I3rw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797755917; x=1798360717;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=/brdrM/uaFhL7sKEU/tf6hAsEG+8tV9oc6GElreyquA=;
+        b=BVdsPpnPK6/QFif8A4qXxONmAzyGW4AwOX4A82E4SQULO1enPyvp3tQ4WzDuS7SuBw
+         hxqmv0kgUYH6OPuydp2SFPoA8NjLLmejI9ehbTezco+ZhIwUDfRZrF3rzR1rq9VCRaLa
+         wqSSZ65PEppq/OiRhJRi9iY1exuRtX8p7mS6EtoB4pzJ+lctaqvcFkY2Sh3pMbNtFNkb
+         E0uA4LqInXNbdULszvFJpEr48cVN6/D/a5Amo/cW3oiirTigqveKpM+uKti+L/ai+3S7
+         TBhKrdCabsJLHZLcmjRY5szKCoj2362FAsMyPz3JcwuwwMy3flIccu6D1HiNL9jB18ZP
+         AlJA==
+X-Forwarded-Encrypted: i=1; AL+hErGLHeF9K36jEpx3f6lHl8wW2A9JMvhCBGYg9lcrkiA2TY9B00z61oXu0vKe0vAtmLjCuAHLykdQo41nv8I=@lists.ozlabs.org
+X-Gm-Message-State: AB4q+uGncIOnyzCjjF+qujOhLNyPjWTMCufKHS+0VQfnsVRGA1ypq2pX
+	efsIyG3qhi3InI1SshhHNzC0V/hpMZFKLn79ecZX8dgZuOuG/8t+ydzMa5Y5ASk1h4I=
+X-Gm-Gg: AZFdTZcC3HV943TjB8uGO7hyeleTEUoXHaRSRHZDK8YvPAPnjouGPJfrxB7v1kSuYC/
+	zBfYoGzpaBQWXatejsMehRWsjpU+GPiewH+CBQmVny3Ht3A+RuUN31qQdGK1WMrBIyWzzSzkoYO
+	e2QCpEb62//NBrTrkLMgUT/J0k7haIsCgA1GsktiCd158Q2Mip6ZQ0J1OP2e0ooETVNQrwPz+JN
+	zsJ6QR9hlI0MTQF8JtUbS3Odf06Fn8IGzgNkBf6t5f9wnoLx8/JE2iDNx+uM/bddNltJGdRxGtg
+	ZKDFhvI9pEAc6W+j+M5dzvAYcnBsjFftTC7mUP5HiCf2LawAHFNMQz1FcBtK4fCyv51v+YKHIFS
+	Seac7xuBytd1MEVVhr9ZziiiXjCbAULskIHSQ+FQ+xmqHOrAHGIg7UesWL14rgRibYuSeGWb+6p
+	ueq0ObdCOH/AtWbEVsVKpc5fzzKi9NJZrwHGqeDuVLYhHbyMX4qM7608+yZ8S9ExiDO8tPjFMFL
+	pCfHXyJ6P1G71yyEuMjwiBiU7se7cREG1XiGnD7qGa2uURzguFN+vU4zkDgGNA7/NoMV25BzUKV
+	iabtI2yt4N/TqfRVf1n6rYH8qkqULSBAgQQK9NG02AwJJ9nD9z6OcU32WaBlIUTPexULyxYPGe0
+	LN/vrCYqCvCsK/ruwhfYbjgKl5PZ8gStr8hA=
+X-Received: by 2002:a17:903:2448:b0:2f7:1c0a:2457 with SMTP id d9443c01a7336-2f71c0a2767mr8994845ad.29.1797755917611;
+        Sun, 20 Dec 2026 00:38:37 -0800 (PST)
 Received: from wak.c.googlers.com.com (115.163.82.34.bc.googleusercontent.com. [34.82.163.115])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f59f117a32sm15724895ad.33.2026.12.20.00.38.32
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f59f117a32sm15724895ad.33.2026.12.20.00.38.37
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 00:38:33 -0800 (PST)
+        Sun, 20 Dec 2026 00:38:37 -0800 (PST)
 From: "William A. Kennington III" <william@wkennington.com>
 To: Andrew Lunn <andrew+netdev@lunn.ch>,
 	"David S. Miller" <davem@davemloft.net>,
@@ -90,10 +92,12 @@ Cc: "William A. Kennington III" <william@wkennington.com>,
 	Benjamin Herrenschmidt <benh@kernel.crashing.org>,
 	linux-aspeed@lists.ozlabs.org,
 	linux-kernel@vger.kernel.org
-Subject: [RFC PATCH net-next 00/07] net: ftgmac100: Locking cleanup, phylink, page_pool, and 64-bit stats
-Date: Sun, 20 Dec 2026 08:38:25 +0000
-Message-ID: <20261220083900.1-1-william@wkennington.com>
+Subject: [RFC PATCH net-next 7/7] net: ftgmac100: Use per-CPU 64-bit netstats
+Date: Sun, 20 Dec 2026 08:38:32 +0000
+Message-ID: <20261220083900.1-8-william@wkennington.com>
 X-Mailer: git-send-email 2.56.0.567.gdb80ae8cd5-goog
+In-Reply-To: <20261220083900.1-1-william@wkennington.com>
+References: <20261220083900.1-1-william@wkennington.com>
 X-Mailing-List: linux-aspeed@lists.ozlabs.org
 List-Id: <linux-aspeed.lists.ozlabs.org>
 List-Help: <mailto:linux-aspeed+help@lists.ozlabs.org>
@@ -109,107 +113,60 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This RFC series modernizes ftgmac100 on top of "[PATCH net v3 00/11]"
-for early review while net-next is closed for the merge window. Once net
-v3 is merged and net-next reopens, I will rebase onto net-next and drop
-the RFC tag.
+Use NETDEV_PCPU_STAT_TSTATS with dev_sw_netstats_rx_add() and
+dev_sw_netstats_tx_add() for RX/TX packet and byte counters so 32-bit
+ARM platforms do not wrap byte counters every 4 GiB while preserving
+error counters in netdev->stats (dev_get_stats() dispatches to
+dev_get_tstats64() automatically when pcpu_stat_type is
+NETDEV_PCPU_STAT_TSTATS).
 
-Depends-on: <20261220083800.1-1-william@wkennington.com>
-Link: https://lore.kernel.org/netdev/20261220083800.1-1-william@wkennington.com/
-Base tree: origin/master (14f0bcf3021b) + [PATCH net v3 00/11] (0f51445a5d6b)
+Signed-off-by: William A. Kennington III <william@wkennington.com>
+---
+ drivers/net/ethernet/faraday/ftgmac100.c | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
-Motivation:
-During review of the earlier net reset-locking fixes, it became clear
-that ftgmac100's legacy "lock the world" reset pattern (taking
-rtnl_lock() and dropping/re-acquiring phydev->lock inside
-ftgmac100_reset()) should be structurally fixed in net-next rather than
-patched incrementally in net. Doing that refactor in net-next also opens
-the door to modernizing link management (phylink), RX buffer management
-(page_pool + napi_build_skb()), TX completion recycling
-(napi_consume_skb()), and 64-bit per-CPU netstats.
-
-Overview of patches:
-1. Segment SoC quirks via match_data flags: replace scattered mac_id and
-   is_aspeed checks with declarative per-compatible quirk bits verified
-   against Faraday FTGMAC100 and Aspeed AST2400/AST2500/AST2600
-   datasheets.
-2. Close netdev before unregistering NC-SI device on remove: fix the
-   ftgmac100_stop() -> ncsi_stop_dev() use-after-free when unbinding an
-   UP NC-SI interface without re-introducing the netdev_run_todo()
-   ptype_specific BUG_ON (close and detach priv->ndev under rtnl_lock(),
-   then release rtnl_lock() before ncsi_unregister_dev() so
-   disable_work_sync(&ndp->work) cannot deadlock, then
-   unregister_netdev()).
-3. Serialize reset paths and handle reset failure safely: replace
-   rtnl_lock()/phydev->lock juggling in ftgmac100_reset() with
-   priv->reset_lock strictly ordered below rtnl_lock() and PHY/phylink
-   locks, drain in-flight DMA/SW_RST before external reset control, execute
-   set_ringparam() and set_features() synchronously with rollback,
-   quiesce IRQs/NAPI/TX/set_rx_mode() across reset, and handle reset
-   failure safely via quiesced TX drop and capped exponential-backoff
-   delayed_work retries.
-4. Convert to phylink: replace phylib/fixed_phy management with phylink
-   for phy-handle, DT fixed-link, and legacy embedded-MDIO auto-scan
-   (keeping use-ncsi directly managed at 100Mbps/Full RMII so ndo_open()
-   raises carrier synchronously before ncsi_start_dev() queues control
-   frames and preserves direct ethtool -A FCR pause control).
-5. Handle zero-length TX segments and use napi_consume_skb(): pull
-   linear head if skb_headlen() == 0, skip zero-length frags without
-   uncached DMA RMW on txdes0, and recycle TX skbs in NAPI poll via
-   napi_consume_skb().
-6. Convert RX path to page_pool and napi_build_skb(): switch RX ring
-   from per-packet skb/dma_map_single churn to page_pool_alloc() with
-   per-fragment truesize and RX_BUF_SIZE DMA sync, napi_build_skb() +
-   skb_mark_for_recycle(), in-place descriptor reuse on drops, and
-   page_pool_disable_direct_recycling() before netif_napi_del() so
-   GRO-held SKBs flush cleanly before page_pool_destroy().
-7. Use per-CPU 64-bit netstats: adopt NETDEV_PCPU_STAT_TSTATS with
-   dev_sw_netstats_rx_add() and dev_sw_netstats_tx_add() so 32-bit ARM
-   BMCs do not wrap byte counters every 4 GiB.
-
-Hardware verification:
-- Backported and tested on an Aspeed AST2700A2 (6.18.7) platform with
-  both a 1Gbps RGMII PHY (BCM54210E via phylink) and a use-ncsi RMII
-  interface:
-  - phylink: "Link is Up - 1Gbps/Full - flow control rx/tx", 2x link
-    flaps cleanly disconnecting/reconnecting BCM54210E (5/5 ping6).
-  - use-ncsi: 100Mbps/Full RMII, FCR=0x00100405, 2x live unbind/rebind
-    while UP preserving chip MAC with zero ftgmac100/page_pool/phylink
-    warnings or BUG_ONs.
-  - Data path & locking stress: 15,000 true zero-copy SG TX packets
-    (1428B, zc_ok=15000, zc_copied=0, errs=0), 16 MiB TCP SG streams on
-    both interfaces, 50 synchronous ringparam resets racing with >512k
-    multicast filter updates + 3000 SG TX + 100/100 concurrent pings
-    (0% loss, MCAST_FILTER_OK), 30x 32<->1024 ring resizes, warm reboot
-    (75s, chip MAC preserved, 5/5 ping6), and 64-bit tstats counters.
-- Compiled per-commit against mainline (14f0bcf3021b, W=1 KCFLAGS=-Werror,
-  CONFIG_NETPOLL=y/n, CONFIG_NET_NCSI=y/n, arm and arm64) with
-  checkpatch.pl --strict 0 errors, 0 warnings, 0 checks on all 7 patches.
-
-William A. Kennington III (7):
-  net: ftgmac100: Segment SoC quirks via match_data flags
-  net: ftgmac100: Close netdev before unregistering NC-SI device on
-    remove
-  net: ftgmac100: Serialize reset paths and handle reset failure safely
-  net: ftgmac100: Convert to phylink
-  net: ftgmac100: Handle zero-length TX segments and use
-    napi_consume_skb()
-  net: ftgmac100: Convert RX path to page_pool and napi_build_skb()
-  net: ftgmac100: Use per-CPU 64-bit netstats
-
- drivers/net/ethernet/faraday/Kconfig     |    4 +-
- drivers/net/ethernet/faraday/ftgmac100.c | 1251 ++++++++++++++--------
- 2 files changed, 788 insertions(+), 467 deletions(-)
-
-
-base-commit: 0f51445a5d6bdeb8667d5d68a88efe39a20b81f7
+diff --git a/drivers/net/ethernet/faraday/ftgmac100.c b/drivers/net/ethernet/faraday/ftgmac100.c
+index 35ca544d17f5b..3757c5697e13f 100644
+--- a/drivers/net/ethernet/faraday/ftgmac100.c
++++ b/drivers/net/ethernet/faraday/ftgmac100.c
+@@ -663,8 +663,7 @@ static bool ftgmac100_rx_packet(struct ftgmac100 *priv, int *processed)
+ 
+ 	skb->protocol = eth_type_trans(skb, netdev);
+ 
+-	netdev->stats.rx_packets++;
+-	netdev->stats.rx_bytes += size;
++	dev_sw_netstats_rx_add(netdev, size);
+ 
+ 	/* push packet to protocol stack */
+ 	if (skb->ip_summed == CHECKSUM_NONE)
+@@ -759,10 +758,8 @@ static bool ftgmac100_tx_complete_packet(struct ftgmac100 *priv, int budget)
+ 		return false;
+ 
+ 	skb = priv->tx_skbs[pointer];
+-	if (ctl_stat & FTGMAC100_TXDES0_LTS) {
+-		netdev->stats.tx_packets++;
+-		netdev->stats.tx_bytes += skb->len;
+-	}
++	if (ctl_stat & FTGMAC100_TXDES0_LTS)
++		dev_sw_netstats_tx_add(netdev, 1, skb->len);
+ 	ftgmac100_free_tx_packet(priv, pointer, skb, txdes, ctl_stat, budget);
+ 	txdes->txdes0 = cpu_to_le32(ctl_stat & priv->txdes0_edotr_mask);
+ 
+@@ -2292,6 +2289,7 @@ static int ftgmac100_probe(struct platform_device *pdev)
+ 
+ 	netdev->ethtool_ops = &ftgmac100_ethtool_ops;
+ 	netdev->netdev_ops = &ftgmac100_netdev_ops;
++	netdev->pcpu_stat_type = NETDEV_PCPU_STAT_TSTATS;
+ 	netdev->watchdog_timeo = 5 * HZ;
+ 
+ 	platform_set_drvdata(pdev, netdev);
 -- 
 2.98.0.rc2.307.g244b56dba8-goog
 
