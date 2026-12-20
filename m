@@ -2,75 +2,75 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE044606A31A
-	for <linux-aspeed@archiver.kernel.org>; Sun, 20 Dec 2026 23:52:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46270606A31A
+	for <linux-aspeed@archiver.kernel.org>; Sun, 20 Dec 2026 23:52:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=horsGpN5
+	dkim=pass (2048-bit key) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=XI+AOzJr
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jsyqw4sxDz2yk0;
-	Mon, 21 Dec 2026 10:52:44 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::634"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797755890;
-	cv=none; b=laUXlTtIYn+//zX6m4EwUBV+1SsX+yUv3BQj3nYBOEtb0e3k1zC8P7o4mnB96DEKn/wjabEsiV57NGtRxtthi5c14603hhES3zCxg7VViS482eJlq6vtpwMz7kwXTte7//DEU/f8BDC1M3EkCKKanRvTfh2YddPs/m2svODG3hvvSIOjZok8ON9NuUgQRrTNkx2NtAYZgInyHIpjhO0mn8Vpuo0u4ivR3f0hL6DnQpTl41cZ7iRJ3+kG0v8RMvRHN/4/VuWG4UDKmd7CDwW6kOFJUETqsc7r42arK57XuWNr78F0dSNHvlouzcT4tIi7SvLIFshXdhQOh6ohzBGqKA==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jsyqz00sQz2yk6;
+	Mon, 21 Dec 2026 10:52:47 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::629"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797755891;
+	cv=none; b=Blov57UBEZkiDsXvRHVvHf4mSpo1EIQ60i0vnuMlJ1t25tl7UAXSD1cQ96ViMMHLfurjIVsq4cnrxv2hpCL0pAOYsen7JS1shG4dmwx/6uZMaihJAJW7xGyvnZe338x2j9vUQVpCOR48ZcxBl9nP2yqM1Lkcco8Rk3h9wLDNia+9aGXEqA64wWDVi/R3iOAOSDtdJxRPSAZKBBq4E0dtng9JAYq8oim4OlcsHixlF0hoVVBH+lnlHY/Q0EFyBfSXN8bZkaNBaY+4W5Ju5RuuwXCUNsFNXrNuuYL3au8mP1mYeLqJ6NuDApi8zYm5GTbTI6MPA1JTf9BTbRDVYc7Seg==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797755890; c=relaxed/relaxed;
-	bh=feeOLfRPlIxG3CGHzymxRHI5Ag582xjeu/alOcHM3DU=;
+	t=1797755891; c=relaxed/relaxed;
+	bh=rJn82vtN861SnfTDNWbdzFPG5wVvX0unocdynZbZ8a8=;
 	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Type; b=U6mO8t8pi7BdeZmD6nEnBFQ+sP+tUrjS92xifyW2XitBhzJ4kzYfwsVCYmRwVAgrX+y6JySfOsb76q/WfsZ9/szHaQNRNygSO+Uik53k9kuAnUkqs6I8jnr28CEejj+23Are38ErkodJHVGTog2XReyqp3ESjGGlIFd3PSK5gyHB+XTalljw+GG8fQ8uPJXuBtkJT7yPKFPs91gjMU0IRw8q1DMIxmLtc/qkeJMQ0xUcquuVOSq7u+nnhaf8ziSZoq+4WZ2VjlRmCh9d3VT3c2W9FZdlcnqC6qctWP0c6+2sEPI9F57xxtg9vgkC8UlVMYbDezVGGPOrIQ87HFC27g==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=wkennington.com; dkim=pass (2048-bit key; unprotected) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=horsGpN5; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::634; helo=mail-pl1-x634.google.com; envelope-from=william@wkennington.com; receiver=lists.ozlabs.org) smtp.mailfrom=wkennington.com
+	 MIME-Version:Content-Type; b=JPDmTQNW7NgsLEHl3ygGvKbdxGTXSaZir7nBPjQOotCKu2JU9TWLOCclrArkvGXr4sY4e9H0BV7a1evNApbyicwawc3N8VaKkRQP1Vpvylf0C58mP3GI8z9/Xhv0JLnkoErWyXH/ZMjDcrd9dmSA0mRTSXR+Lc+JphlxKjDDh13e8s/GIT7dUfX++7MFpnjv91PepBekQZ8G8ZmpMz1ojcUqAMo+qMq0ht2/0kpAVT9cl8z9SUpb+4yjYnM2J2zTBH3gecrdVCTMVK2Gl/K2P7DySsfMwB3JDqUA9r/4awfLUZ52eALoQ55mgGKpNVVTgztEGR0Uqn1DUDV9VnOqBg==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=wkennington.com; dkim=pass (2048-bit key; unprotected) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=XI+AOzJr; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::629; helo=mail-pl1-x629.google.com; envelope-from=william@wkennington.com; receiver=lists.ozlabs.org) smtp.mailfrom=wkennington.com
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=wkennington.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=horsGpN5;
+	dkim=pass (2048-bit key; unprotected) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=XI+AOzJr;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=wkennington.com (client-ip=2607:f8b0:4864:20::634; helo=mail-pl1-x634.google.com; envelope-from=william@wkennington.com; receiver=lists.ozlabs.org)
-Received: from mail-pl1-x634.google.com (mail-pl1-x634.google.com [IPv6:2607:f8b0:4864:20::634])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=wkennington.com (client-ip=2607:f8b0:4864:20::629; helo=mail-pl1-x629.google.com; envelope-from=william@wkennington.com; receiver=lists.ozlabs.org)
+Received: from mail-pl1-x629.google.com (mail-pl1-x629.google.com [IPv6:2607:f8b0:4864:20::629])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jsZXd4dDkz30WF
-	for <linux-aspeed@lists.ozlabs.org>; Sun, 20 Dec 2026 19:38:09 +1100 (AEDT)
-Received: by mail-pl1-x634.google.com with SMTP id d9443c01a7336-2f721f49a7eso797745ad.1
-        for <linux-aspeed@lists.ozlabs.org>; Sun, 20 Dec 2026 00:38:09 -0800 (PST)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jsZXf5Bd4z30WF
+	for <linux-aspeed@lists.ozlabs.org>; Sun, 20 Dec 2026 19:38:10 +1100 (AEDT)
+Received: by mail-pl1-x629.google.com with SMTP id d9443c01a7336-2f05b465cd1so18071695ad.3
+        for <linux-aspeed@lists.ozlabs.org>; Sun, 20 Dec 2026 00:38:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=wkennington.com; s=google; t=1797755887; x=1798360687; darn=lists.ozlabs.org;
+        d=wkennington.com; s=google; t=1797755888; x=1798360688; darn=lists.ozlabs.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=feeOLfRPlIxG3CGHzymxRHI5Ag582xjeu/alOcHM3DU=;
-        b=horsGpN5VYvHIt7HDuAjIzg076hnhPXzA4LJpMp/+6NEqYCnUV2jCI5uOTcaN98Z/g
-         FWCte97aLFBvxnN7yc6U5JTPgYRuvLcd4VKbOl15dR5pZf62c8vM+ThNhRsBu+rELiS4
-         HYHVFQt6b6UhL/RqHFWWxK8x6xC8UfNjsj1lMQmCcCKz3kbBpVJvCpix7OWM19ZDhpF+
-         mWK47dPumGZcvtyPE23cGogA0saO4Eat/he03bql0fgv5RB4ue+sUcKQy7L/MkjSGP80
-         LhepF2ikEBtK7PnjzaaDeCes/TTm2OzbebcTfVPAU8EELBsbnSFa2hh3WMGX9yBT/MRe
-         6D7A==
+        bh=rJn82vtN861SnfTDNWbdzFPG5wVvX0unocdynZbZ8a8=;
+        b=XI+AOzJrex45XB3s8gsUixLEF/rTD9cBi5dal1b8tZU0CJokSy21ARZ9foN1vyc7lk
+         NeYF9FyLIVfMac7aFbtgKyaOtvPz4wZBn4YfLbRIpUU1biIOWEzdT2ID+WWQbbZCbQQP
+         +WL7fbkzEEX1bkjaO3ZqSSbdK4tpst75OO+rGfF2+XU87qyNC9be+UFvB5HFFqq40/YO
+         qIkCXkNkSJNUot4ZZV3N/nq8UU+IRC+RoLpQePsg+6DdX3zT7C8WpMgYZM9QMxGfxhHD
+         u9KLvhfG7m6pOghpmg8k9XExjHSEAE6SLs7CBS9QKslnUJd51jgRXehupW4Cg3vxIBrm
+         aFIA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797755887; x=1798360687;
+        d=1e100.net; s=20260707; t=1797755888; x=1798360688;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=feeOLfRPlIxG3CGHzymxRHI5Ag582xjeu/alOcHM3DU=;
-        b=YLXpAHAFCptKdrQNHDmpb/u9kdLyBZEo87dV+R/wlKV/vGMVo8Z+TIUHblq8JLfXOd
-         WxqYwr9sSvdCAIho+mrbm/cFYnNqNFadHhsL2eiKXeOJEcFhwoHitnqjbtscO50RxCCg
-         SJssBWj5CWb/0/1cflKZWYDctL8vnjy16TAgiHfAEh4rBsqA30KHDWTLlgo42PMxvbzv
-         MTy9DB9U0HjBmOthOkPpSNJkiIxIIVDiFfyWeUt2obFbYO6+yJxRXXs+3zncEroW21ms
-         gRkMhxZ8nPnY8HQZiQX608KxvFszBzLpLnuBgWREa03g6UCkqYHS9u9SjgKYVs5xVj1Q
-         ihng==
-X-Forwarded-Encrypted: i=1; AL+hErEoixiz/WpCVrlZbkhcHdj9ayrEFb+5oCIMc8+pO3PkVE5Nf/T3hQfvKWni6fxZueF800N7cNxFEx8Z454=@lists.ozlabs.org
-X-Gm-Message-State: AB4q+uHuMsGcsX3V8da1lTkyE0aRVVN31AQaAMZEM2VHYuH3lRYMmvHS
-	dq5zs2rCCkyb9Tt7yR1OkKgUbaso/g0Z4G92ZD5S14jeccM8bdy9Ul9x9hC/1csqd8Q=
-X-Gm-Gg: AZFdTZfHaIhu9L7fBm/kt+JZEqXUr1GcPjXqHSkenWy6nCVLw+v7EmvIjMkrhE5HdeX
-	k8e6P/ClkQUbJikCeOCWs0/f3nWeCO+4HAVEZ3pJZUbfj1L94M9/arWqEwOmTBN842JA/jhcIbR
-	f0HgO61wk33WmwEyOXx0zaIu7UaITXvqilBfmgCYOu5pCBiDbclD5S/T9pcb/n/ArbPFMcyV0XF
-	FL99dOn2AEw5xXI0jgXWJOnX0LJh7T0G9KtRWW35sMUteXewkJrJHOuJrLrNlPSYabBc9b1BAml
-	uuaT7pHR99BawFTk6Op9uKKyZO6iMxHdH6BganxVlMxOukpYMZI5a9Q83KMZ4orFHVB6RnCUyle
-	FYJwJKTPf9Wo5OoJA5r5MyzYagG+N4IpJ25N2tamLGka7+vxkcthffxcxzYRyi79dsmW+G1brys
-	AuW5z5fTxdQ+gAhEO1VsUqa0SJQgSu5t46FdiQ0Km7+RYC0r+FiMZbaLRuH8UOY1FNC9kjZyCCa
-	WGXFymG+LfPpLNR5i0W/sgXlqGggvpGhmIBR8OLk+Cg/SgQXmtoTzg1QBG5DZIlSwV/rXO9Z1i4
-	5/AG5363hypBGZqF0apllgunt9ogvR21UtjRXLb0Zd0JwFhD0ZCf5clMfX4KkxbbduzBAAYusbw
-	8tCoJBad39AQes7v7IN0GSyZqfgkuFNCTrbk=
-X-Received: by 2002:a17:902:ce8b:b0:2f5:8a21:742d with SMTP id d9443c01a7336-2f58d21f4c3mr34274215ad.64.1797755887500;
-        Sun, 20 Dec 2026 00:38:07 -0800 (PST)
+        bh=rJn82vtN861SnfTDNWbdzFPG5wVvX0unocdynZbZ8a8=;
+        b=FFUld1txU8aEMCJIB5F7UbVfpPBiQzeuGKPKqVFUXm11OnHGpu5sr/3xh/zlYziLA7
+         wMK9cgDNtqHNy2g0wC00iNlHQtGGRuI9YqJjAQ3bvpdTS7B4ECb6wyPuaamzQLgRZOs1
+         8JGvZVJSnreivNvz6H0ChOI08ISLMbegnCZV8SogomsH5uUVsVJ3VPl4i1PG7AHR2p4u
+         QVThRrZ9ni+cRrqfFKRTf/hJFQVw9Pmf0m+a70U/3shsxKiVQpi5iti5OpC98dQPhz1Y
+         AI6M6eE3aT1i7QBl/rZlhois33QxM45f7dJSmulXWO1Wkhmvcsct8QiwesTvJgn9uyfq
+         JBwQ==
+X-Forwarded-Encrypted: i=1; AL+hErGjb5mFPIWDSRGdUgVbnaZvPnBhgTZLy1KKK2CZCmFDaSb1w5UTi74HVGI/7tCk6lveFTPRyB1lQmk8k28=@lists.ozlabs.org
+X-Gm-Message-State: AB4q+uGxYAx2t05SViBnrVlf9gM1BEi/Z3+Cpp5ZWV38rKjqxMHjJEDw
+	dJHKM5AxuA8Uy2KnH0QF5NNKJhrteCWSdPIvjIYyPCq4ckQkIH968huGFZp0QvIaHu0=
+X-Gm-Gg: AZFdTZfYwkyW+V5q0ZI4cpI2HPpH1B7yJ6gCogeaekOVxO91Z6xiJHHMXVL4kXo07zL
+	FMAV3+dRfpUaG7Ix4VALphc92CkeQEhuu2C/iF0ZKIavJl8ntPG9P+Z/5VyGbA4SfHcjU53KB3w
+	8wfUDrWstL+0l/5qZikCtc7KP1nx1dfjZOFL7oAdVYtsdSSCqbvmoP5vFZWDJVBASfNMs7zLJGl
+	niIxWrwepeyP2WWSVxefzJ718N6RKHCM7S6YQbHhj0dZsoua1StuFRQdXppn/OoHXCwihJ7S59s
+	wUPciASMN247S1+lnBvdZ6TNlIJVyr5RvXTpDDFJxqTfgSTqTWMgCdKLJzt5D4M9Ful06U9h3Et
+	NR5//zLwghWNe0PTjr8JctAfUTFBpCdY6RVPlinpRk1ClYBfMruXghSO4h42nr4n0KIGY8VOt06
+	x1Q/Zm3NhNCB5cUkedx1/Y16eBAe+HuSWPGxy07AZmFKz/HuGUmgVp2IucU/ZsQ6o+uqlT40N1J
+	DXqcroji7Mo9ShOFQFk//ogQiIgzVWkUbEty/q9hy/y4i4EnxwE48QZD0yRU22FpndEg7Dizewh
+	faB+MRiR4Zpff2B/NrKXfCwtmlhh+fUiFETg8wrKpyxubgDn3V6DcbKv9frfH4NystNERi4YteN
+	Pb52lF/zTISD1XlbMC/wkwbSVE5eByHom0Mo=
+X-Received: by 2002:a17:902:ec82:b0:2f7:2388:2d25 with SMTP id d9443c01a7336-2f723882eaemr3318095ad.48.1797755888500;
+        Sun, 20 Dec 2026 00:38:08 -0800 (PST)
 Received: from wak.c.googlers.com.com (115.163.82.34.bc.googleusercontent.com. [34.82.163.115])
         by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f59f117a32sm15718625ad.33.2026.12.20.00.38.07
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
@@ -92,9 +92,9 @@ Cc: "William A. Kennington III" <william@wkennington.com>,
 	Benjamin Herrenschmidt <benh@kernel.crashing.org>,
 	linux-aspeed@lists.ozlabs.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH net v3 07/11] net: ftgmac100: Reject TX ring sizes too small for TX_THRESHOLD
-Date: Sun, 20 Dec 2026 08:37:58 +0000
-Message-ID: <20261220083800.1-8-william@wkennington.com>
+Subject: [PATCH net v3 08/11] net: ftgmac100: Remove obsolete ndo_poll_controller
+Date: Sun, 20 Dec 2026 08:37:59 +0000
+Message-ID: <20261220083800.1-9-william@wkennington.com>
 X-Mailer: git-send-email 2.56.0.567.gdb80ae8cd5-goog
 In-Reply-To: <20261220083800.1-1-william@wkennington.com>
 References: <20261220083800.1-1-william@wkennington.com>
@@ -120,38 +120,77 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-ftgmac100_tx_buf_avail() reserves one sentinel slot, so an empty TX
-ring has at most (tx_q_entries - 1) available descriptors. Both
-ftgmac100_hard_start_xmit() and ftgmac100_tx_complete() require at
-least TX_THRESHOLD (MAX_SKB_FRAGS + 1) available descriptors to keep
-or wake the TX queue.
+netpoll_poll_dev() already drives all registered NAPI instances via
+poll_napi() (which serializes against napi_disable() through
+NAPI_STATE_NPSVC). Implementing .ndo_poll_controller by calling
+ftgmac100_interrupt() directly is obsolete for NAPI drivers and can
+invoke the interrupt handler outside normal IRQ serialization while
+also ignoring budget == 0 semantics.
 
-When CONFIG_MAX_SKB_FRAGS is configured to 31..45 (TX_THRESHOLD =
-32..46), setting tx_pending to MIN_TX_QUEUE_ENTRIES (32) via ethtool -G
-leaves TX_THRESHOLD >= tx_pending, so the first transmit stops the TX
-queue and ftgmac100_tx_complete() can never wake it again.
+Remove ftgmac100_poll_controller() and .ndo_poll_controller, convert
+the RX loop in ftgmac100_poll() from do-while to while, and guard
+need_mac_restart on budget > 0 so netpoll's budget == 0 calls only
+clean TX completions without polling RX or restarting the MAC.
 
-Reject ering->tx_pending <= TX_THRESHOLD with -EINVAL in
-ftgmac100_set_ringparam().
-
-Fixes: 3948b05950fd ("net: introduce a config option to tweak MAX_SKB_FRAGS")
+Fixes: 030d9828703e ("ftgmac100: Add netpoll support")
 Signed-off-by: William A. Kennington III <william@wkennington.com>
 ---
- drivers/net/ethernet/faraday/ftgmac100.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/net/ethernet/faraday/ftgmac100.c | 22 +++++-----------------
+ 1 file changed, 5 insertions(+), 17 deletions(-)
 
 diff --git a/drivers/net/ethernet/faraday/ftgmac100.c b/drivers/net/ethernet/faraday/ftgmac100.c
-index dde3ebe055627..0801fade5ec29 100644
+index 0801fade5ec29..41b6a5e5e4dc6 100644
 --- a/drivers/net/ethernet/faraday/ftgmac100.c
 +++ b/drivers/net/ethernet/faraday/ftgmac100.c
-@@ -1194,6 +1194,7 @@ ftgmac100_set_ringparam(struct net_device *netdev,
- 	    ering->tx_pending > MAX_TX_QUEUE_ENTRIES ||
- 	    ering->rx_pending < MIN_RX_QUEUE_ENTRIES ||
- 	    ering->tx_pending < MIN_TX_QUEUE_ENTRIES ||
-+	    ering->tx_pending <= TX_THRESHOLD ||
- 	    !is_power_of_2(ering->rx_pending) ||
- 	    !is_power_of_2(ering->tx_pending))
- 		return -EINVAL;
+@@ -1320,15 +1320,17 @@ static int ftgmac100_poll(struct napi_struct *napi, int budget)
+ 		ftgmac100_tx_complete(priv);
+ 
+ 	/* Handle RX packets */
+-	do {
++	while (work_done < budget) {
+ 		more = ftgmac100_rx_packet(priv, &work_done);
+-	} while (more && work_done < budget);
++		if (!more)
++			break;
++	}
+ 
+ 
+ 	/* The interrupt is telling us to kick the MAC back to life
+ 	 * after an RX overflow
+ 	 */
+-	if (unlikely(priv->need_mac_restart)) {
++	if (budget && unlikely(priv->need_mac_restart)) {
+ 		ftgmac100_start_hw(priv);
+ 		priv->need_mac_restart = false;
+ 
+@@ -1725,17 +1727,6 @@ static int ftgmac100_set_features(struct net_device *netdev,
+ 	return 0;
+ }
+ 
+-#ifdef CONFIG_NET_POLL_CONTROLLER
+-static void ftgmac100_poll_controller(struct net_device *netdev)
+-{
+-	unsigned long flags;
+-
+-	local_irq_save(flags);
+-	ftgmac100_interrupt(netdev->irq, netdev);
+-	local_irq_restore(flags);
+-}
+-#endif
+-
+ static const struct net_device_ops ftgmac100_netdev_ops = {
+ 	.ndo_open		= ftgmac100_open,
+ 	.ndo_stop		= ftgmac100_stop,
+@@ -1746,9 +1737,6 @@ static const struct net_device_ops ftgmac100_netdev_ops = {
+ 	.ndo_tx_timeout		= ftgmac100_tx_timeout,
+ 	.ndo_set_rx_mode	= ftgmac100_set_rx_mode,
+ 	.ndo_set_features	= ftgmac100_set_features,
+-#ifdef CONFIG_NET_POLL_CONTROLLER
+-	.ndo_poll_controller	= ftgmac100_poll_controller,
+-#endif
+ 	.ndo_vlan_rx_add_vid	= ncsi_vlan_rx_add_vid,
+ 	.ndo_vlan_rx_kill_vid	= ncsi_vlan_rx_kill_vid,
+ };
 -- 
 2.98.0.rc2.307.g244b56dba8-goog
 
