@@ -2,79 +2,79 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FD43606A31A
-	for <linux-aspeed@archiver.kernel.org>; Mon, 21 Dec 2026 00:01:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47EFA606A32F
+	for <linux-aspeed@archiver.kernel.org>; Mon, 21 Dec 2026 00:01:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=H0PMF3+h
+	dkim=pass (2048-bit key) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=Lor2ggXS
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jsz2D6KTNz2ynW;
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jsz2D6ZFCz2yr0;
 	Mon, 21 Dec 2026 11:01:40 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::62d"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797755888;
-	cv=none; b=NMd+4AitzlWQeDhJsrSTNCQWX5IHqRtCoj8o9N+HAe/VRDIFBL3hCifoCnVhsG88xpKcE+Kkfu8450uSK9hLUMN/wc+G8/OeNqH6e9ycjSA2DUj/745nBRV1KBsTI2yRmOaczNaE+rHZt2NlRS53xwKlty/b3fHvCFnOlShdZj22zrH5pGIPgqETZSPFlTFrwM6k0ErdOjXPUYSw1MWYAVsYZLK2AnLEhFuSxtWWjf/o+bPftzoy9zYZ/nsZS16GabHAbUBxkXLneuUlewtgg0XSI571WdV/+2P85ALOb24QIDIHmSLjxZeR/3zqNkNWHtSHWmY2JdjeogkMEfredA==
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::436"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797755887;
+	cv=none; b=GKIp2gG5B3fh2E1x3I7DdQ0FKQuIx2+mAhWe5aEdov0/naOFK5q+w1L9jjEZg2TpYRJhlHjq0CZl+M4h4nX9Pl11nO9vyPbXx9IwLALfaEIipzPOlFK7cvrAPox8Per9bfZEl0e9JTM9qsSytXBJIJK3QGLZ7xdldyW9XHi2zYPEabxLtHAP0PRzH68Pyy9+JNf/MkwVD7jDzpS3TQfJffJYtsZWBY3Ho8ZnTGDjLM3btY4eJuLQZCiCjsUnz282Fd8/oIKiINiA1YSx5ZNiOSzSynY0S2uz1FQz5mYurqoyEGuG9Y5HRCTbH1+It5B8IZrJd2dR8Dr3CgVu+gIo2w==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797755888; c=relaxed/relaxed;
-	bh=aayGQq4GTW0OsS7ZpHtYwKbffmxpPdE/L86aJvTtqpo=;
+	t=1797755887; c=relaxed/relaxed;
+	bh=cS5AHwIzLofx17McHvM3EZhHWkQQAMgzvf8h+fOvNJc=;
 	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Type; b=ObL7HLlKhn/tVnWcOAEm18WbPcU8z2QcNy0d2N4ebD4CISmHRcD38Hg+IHEj0O4l3xpGQCoXe6CFWwWCuVoMmCtCoPeFKrHzqn6VcRaW0Q8XmfZiXWf1uLvZBlM41pQ91dW+3v9mXq5d6RchJmK4qpWei6zkYNChIv1W1LIitm7xx+h8Le8juoL9RKO72H3eO0/VLz1J6HS6esmK69tfaLJ/LUWgLFCW8ldWwRiw06aaCaTHVrc2impvTfuDocxFx/vkbgR3nUeAAQKWA29TI9AXqbyNKszcBmhbIGe1tnhFwALmET2Q2Un062vlqBGegHm5A1itbCCESU26+XLRpA==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=wkennington.com; dkim=pass (2048-bit key; unprotected) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=H0PMF3+h; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::62d; helo=mail-pl1-x62d.google.com; envelope-from=william@wkennington.com; receiver=lists.ozlabs.org) smtp.mailfrom=wkennington.com
+	 MIME-Version:Content-Type; b=icpOgqxZ+5Y1Rctmdav4qj+/7n0Nm3zNRxAlHPBPOhkCMVtGFdshWmXgiit3aDqNYsqMnPg2ZVc7pqDhbHaiN/rjxZBTggvPECmdT8tkfCDbWD8ky44QjUGbjqhWBpqXGCTcj5I3teVmg2cViAJAvu5kYeqKgm5gPjxi8EYGuA/ClEFnq8/nK6hjBTXMAVrC3cR3wal2MunGfk5ap9Maom7B0AfCfBZM59jabzOCNGr6UP4FtxJJZflZhRAfcsT50r2xYTyq2XUOuVdExG34d77H44d0TEz7XwGYcxIsJj4mEQlrX36knnqzPFm2MoaqucIJJj8pPad+IpPa/KhnwA==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=wkennington.com; dkim=pass (2048-bit key; unprotected) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=Lor2ggXS; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::436; helo=mail-pf1-x436.google.com; envelope-from=william@wkennington.com; receiver=lists.ozlabs.org) smtp.mailfrom=wkennington.com
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=wkennington.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=H0PMF3+h;
+	dkim=pass (2048-bit key; unprotected) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=Lor2ggXS;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=wkennington.com (client-ip=2607:f8b0:4864:20::62d; helo=mail-pl1-x62d.google.com; envelope-from=william@wkennington.com; receiver=lists.ozlabs.org)
-Received: from mail-pl1-x62d.google.com (mail-pl1-x62d.google.com [IPv6:2607:f8b0:4864:20::62d])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=wkennington.com (client-ip=2607:f8b0:4864:20::436; helo=mail-pf1-x436.google.com; envelope-from=william@wkennington.com; receiver=lists.ozlabs.org)
+Received: from mail-pf1-x436.google.com (mail-pf1-x436.google.com [IPv6:2607:f8b0:4864:20::436])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jsZXc22NNz3bbx
-	for <linux-aspeed@lists.ozlabs.org>; Sun, 20 Dec 2026 19:38:08 +1100 (AEDT)
-Received: by mail-pl1-x62d.google.com with SMTP id d9443c01a7336-2f5298ef30cso29613015ad.1
-        for <linux-aspeed@lists.ozlabs.org>; Sun, 20 Dec 2026 00:38:07 -0800 (PST)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jsZXZ3XfBz30W9
+	for <linux-aspeed@lists.ozlabs.org>; Sun, 20 Dec 2026 19:38:06 +1100 (AEDT)
+Received: by mail-pf1-x436.google.com with SMTP id d2e1a72fcca58-8e18ee32ab6so1548332b3a.2
+        for <linux-aspeed@lists.ozlabs.org>; Sun, 20 Dec 2026 00:38:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=wkennington.com; s=google; t=1797755886; x=1798360686; darn=lists.ozlabs.org;
+        d=wkennington.com; s=google; t=1797755884; x=1798360684; darn=lists.ozlabs.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=aayGQq4GTW0OsS7ZpHtYwKbffmxpPdE/L86aJvTtqpo=;
-        b=H0PMF3+hyoohKAooDVaR3ORvlEnvW2UmVpMMXL0PZi3oa4ed80tvLlZvGFgaKLbyax
-         q7ovIQE/tnb9oRzI1Ui6CBXc8vSUpzwz/PdSJ4Ay+vNLhJ54Pjj96oqTEuw3cRTO5Xh3
-         q+Z3zmuYZh/Pflh+O4Z/OusblsNgaJr3fnS3s2qtHJUd59tW1s6p93SAzRrduo3Ake8r
-         rKEaKn4W5r0rJCyu/sOb9snczOsTcjiPln9Uze+2+TPCmp7R+bsP0HnvRX+32q+mUwBI
-         4YWkkzWWK/IyBAqOMWA6ubd3cfSGVoEjbh7uM++8lZejaiPAeKm9KKIWNoXZ1KyjXpYr
-         qoFA==
+        bh=cS5AHwIzLofx17McHvM3EZhHWkQQAMgzvf8h+fOvNJc=;
+        b=Lor2ggXSVyRV2piur5YUIet8SHPysMYcNdb3lyoYMv98BAyZfV40vHmzCAMmU55eEJ
+         vndncqmb3NsnFhOKr5YRHmsh5TZkyz3cSGRwYg2mna3uJopwXMbTdPN8pRQDeWW7Ak4H
+         9zWZ628D6NN90sxCeVLSsnzvanPT02af26uDV9AJbfRhEGU/irnz4ttdMcir7Bzy5CcK
+         Gslfl7ntzB4sWmlrJMPar8RytqUB38B2/v0IKsX3cT/S0gfM0mktI/SN1H6X8iGPCIy3
+         KxdOeKLylzOlcvtNcINd9jhzhJpm/DCbSqfVrmXkMzJ98SJfAw8rdEKhY10eRBQxduHL
+         XDLA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797755886; x=1798360686;
+        d=1e100.net; s=20260707; t=1797755884; x=1798360684;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=aayGQq4GTW0OsS7ZpHtYwKbffmxpPdE/L86aJvTtqpo=;
-        b=Bh5SUihlNy+ZRmbwrKE31r7YTc3Qn5206IGsOoifvkV4aXf6ngP3COxdbyL6ky3dCU
-         y/0Yx/Ntv0xmn8kAa04TJA494weCU8G1ObEj7BKCXOuQV+PmqHlaQrubRbcr57E5iKdM
-         1c82yt6cAo9eXCwqYnOkvD6Z4f9hGXw/W9v8f//39neHq35aDUHZlqGUoIwOJ2t5rbYK
-         izH/VFFvzTTBexDIfXJxLWdRGcRyVxu7wJmFMrCEHmBH1/ZWm1e/JnbjIMYNY6hjfeq8
-         S69fcSVT6rAnJl9FR3TcI+tCydwmaZhWACgVj2RzaSWHJTzBguUPr5mnSeiMJA+0I9Ey
-         qsjw==
-X-Forwarded-Encrypted: i=1; AL+hErE2DnR1YMqulyWffF+wZnpPe8c/cHozAixTjevykj3u3GLIqREur/xJsOcB19al6mvXShMQWTF4JRYhXDM=@lists.ozlabs.org
-X-Gm-Message-State: AB4q+uGlOvI0j3dgQ0F5FjyKymOeD6VMNki7Em+yiykEZ3vcuIqCfaHf
-	qMdtRGAm+R6zjKdLYamIpqdoSf9ORiJe2fPnx53hUxkOslY8/jEmKPczWE2XdeNJySg=
-X-Gm-Gg: AZFdTZfmLh3BAOxPoMRtjUV5r159S3Gb8NTHADHjc99yjiNKIsDfGWgpjv4jP+wr5Q6
-	IyHWvoZjaFEXAw/OyF6PnXBbnaq0Pl+EDoN2BWdF8ZvZGWMpzizN7w3pTcnlnLbwFmYxtO1/U+e
-	3LDHcd0b9zv0LH5207dN6aFzpqPWS2MUatXHv/RY1u7X3s4FcXiqRw7OI2B0k/RYYJ6ELDcGKfG
-	HfNcYwSMge2zjiozjxzlMcPxntWhfzOmSX5udwVTUgGW9j/inNLo17/POgSnwx5alPW5DWPGAAF
-	imC8A3QrFXq4Rd9WOwyeb+pFdgDaGh798+jg/WNIzmvuLOXMjo43K13DhnfxLXqj4zTObKrB0lZ
-	aoHZ/BYA9eYWQnwO53uF0mGFHypcQGdQm9UD8SKXS+EZ6+iUU1xHwcQTEy7zVKLUJjpHOMFoaub
-	hHq35Q9ibBrV2pM90uxCZei2dU+skxRU9IFxpLSCI7ixfd6z88XwIVTI/IU8u+gkQ3KIR7op0IL
-	P9EBvZ0fNjfGoXaVYABey9h5P1SNr0yIJqO25w42dNLQV8T0rKkI7rTmqaiX7ewUt5a/e1bD0Mq
-	i02Xped2ZKcx+yXAkG+9Hb9Mtk2vJlqQKNgFQgzlIW+e36c1UHD8RtwT47imSP9CAI5baBgBie5
-	zC2sdTh208NLWNUPtDe8aU160iFAX4fwShC4=
-X-Received: by 2002:a17:902:cf05:b0:2ed:8bce:aa38 with SMTP id d9443c01a7336-2f58cb334d7mr28875905ad.3.1797755886001;
-        Sun, 20 Dec 2026 00:38:06 -0800 (PST)
+        bh=cS5AHwIzLofx17McHvM3EZhHWkQQAMgzvf8h+fOvNJc=;
+        b=oION8UJb7mRzFQdwfkWOM6qWqskbWiWJeS1iF3/ltpOD02/a8HIKstKqyVEnhN+BL0
+         o89LcB8z3d3RjOUgr2RUMF7xNBsphJf3u8m8E3R9bfwpP3sFYnsM7uqB8PDzOC8iif7n
+         q1oeWmCC8hU7Iw5phht4dVhblmCm549fxcBR3Y6unZ/ABXZs3srk7v/pLqeC4Jp+fbc8
+         aWewVEMooTzMgw47oDaW18YBDasNPhv6K8C+1iTdVZwyfgtMUCgy/D6PjjLY9St9zWCA
+         GaT9gmx0t1kxJ3gfacSQ0rSRDJkigbALXFp19nzrv1F/ib9m0SgoOWGe6wp9lQ9cpIgK
+         y/9Q==
+X-Forwarded-Encrypted: i=1; AL+hErGIVXIoiezxBAC8Oav236LR4E/QwmiSM093G/6AExOz8aUc57yxwNCsXiES4mmzDofPpSZVZDIQF63kkvg=@lists.ozlabs.org
+X-Gm-Message-State: AB4q+uH7OAEd+iL62i3TNuEOT7HAVFVTA6k34aU5vrQiy5kWkyP5s3yp
+	NbU99v3C0Vxdfg47IgSUhaj3AGHmgJKFMQILSAK27tUbywYoDvDRlHmFYIBRts9v3gY=
+X-Gm-Gg: AZFdTZeBHJReNge3x/5igpl3Xbh7XecPGsTAarSa8LkSj4KYlOurSFyFm6bQ3yGsEqN
+	QX9b7yjJaABYmGZoKGe0l8o2rihXfxqN7E3LjMJCTmD4gEImDN1PPsfjw1F0aaARlIVuRyFI/5p
+	8XcnUb6UoCdPhtKwqpBg3iCbFvJ3ANz2b2ZUFObHKyTpoCIAEJSMsmxn9bIAV2VFCmBn6vngIVf
+	/Yo99NcwMI4I+GNxwwKTbB730C1QCEmS2qr0d1eXc7+Ku0ND4PaxStTWWVoULQcoyKs5F6D1L8r
+	I/Aa6ycJ7Iy2OOvEwJ5OiGLXGw/q8VJy64oSfWyUD9xcPlM5wopliR3DnCCysQs8HejVeDEFyz8
+	1MYaNGAteEUIXtjRaI602sMG6xorfoKqsoHhJFtHoBUuKGk1y1J2U87+sNgJWzM7Kk/ruEvcM3D
+	eoLM1GwoYWR8K9Hso7gh0lu6uMACCXJkZi9zs//E/ZgSsI0r/86SDmMzEbd9CsupbmpUEPvKYHQ
+	Rh/7IANENdt3pp4wT9aYwNOmKIgN1Ry6rPsGRSFVrpfQ3YGgRKMP8vn49PsUbtmRlGt0Wj/9zhV
+	nmHkzR+grWpFR2JNlyLZNVzGB61LwFbCTwvDME5c8N5pSHHXdjVLU4/3IQFrg/2uH6xf6LaHyEi
+	/PNgEurlbYcRw2gIbPR+POHlEq7aFM8Go+L4=
+X-Received: by 2002:a17:90b:5887:b0:3b9:b9e2:2c84 with SMTP id 98e67ed59e1d1-3b9b9e22cd9mr2415502a91.18.1797755884113;
+        Sun, 20 Dec 2026 00:38:04 -0800 (PST)
 Received: from wak.c.googlers.com.com (115.163.82.34.bc.googleusercontent.com. [34.82.163.115])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f59f117a32sm15718625ad.33.2026.12.20.00.38.05
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f59f117a32sm15718625ad.33.2026.12.20.00.38.03
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 00:38:05 -0800 (PST)
+        Sun, 20 Dec 2026 00:38:03 -0800 (PST)
 From: "William A. Kennington III" <william@wkennington.com>
 To: Andrew Lunn <andrew+netdev@lunn.ch>,
 	"David S. Miller" <davem@davemloft.net>,
@@ -92,9 +92,9 @@ Cc: "William A. Kennington III" <william@wkennington.com>,
 	Benjamin Herrenschmidt <benh@kernel.crashing.org>,
 	linux-aspeed@lists.ozlabs.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH net v3 05/11] net: ftgmac100: Validate IP header before reading protocol in TX csum
-Date: Sun, 20 Dec 2026 08:37:56 +0000
-Message-ID: <20261220083800.1-6-william@wkennington.com>
+Subject: [PATCH net v3 01/11] net: ftgmac100: Program AST2600 TM register in ftgmac100_init_hw()
+Date: Sun, 20 Dec 2026 08:37:52 +0000
+Message-ID: <20261220083800.1-2-william@wkennington.com>
 X-Mailer: git-send-email 2.56.0.567.gdb80ae8cd5-goog
 In-Reply-To: <20261220083800.1-1-william@wkennington.com>
 References: <20261220083800.1-1-william@wkennington.com>
@@ -120,86 +120,52 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-ftgmac100_prep_tx_csum() reads ip_hdr(skb)->protocol directly without
-checking that the network header offset is valid or pulled into the
-linear head. On non-linear scatter-gather skbs whose IPv4 header lies
-in paged fragments or on malformed frames, this can read past
-skb_headlen(skb). In addition, ftgmac100_hard_start_xmit() ran
-eth_skb_pad(skb) before ftgmac100_prep_tx_csum(), zero-extending short
-frames to 60 bytes and hiding truncated IPv4 headers from
-pskb_may_pull().
+ftgmac100_probe() writes FTGMAC100_TM_DEFAULT to FTGMAC100_OFFSET_TM
+(MAC58) on AST2600 to configure hardware arbitration per the AST2600
+datasheet (recommended value 0x18000000). When
+ftgmac100_reset_and_config_mac() pulses the SCU reset line on Aspeed
+RMII interfaces, the entire MAC IP block resets and FTGMAC100_OFFSET_TM
+reverts to 0.
 
-Run ftgmac100_prep_tx_csum() before eth_skb_pad(skb) (still reading
-nr_frags and skb_headlen(skb) after both), and validate
-skb_network_offset(skb) and pull the IPv4 header with pskb_may_pull()
-before reading ip_hdr(skb)->protocol, falling back to
-skb_checksum_help() otherwise.
+Move the FTGMAC100_TM_DEFAULT write from ftgmac100_probe() into
+ftgmac100_init_hw() alongside the other MAC configuration registers so
+it is programmed once on open and reliably restored after every external or
+MAC reset.
 
-Fixes: 69785b79ca9b ("net: add Faraday FTGMAC100 Gigabit Ethernet driver")
+Fixes: af350ee72e9d ("net: ftgmac100: Add optional reset control for RMII mode on Aspeed SoCs")
 Signed-off-by: William A. Kennington III <william@wkennington.com>
 ---
- drivers/net/ethernet/faraday/ftgmac100.c | 28 +++++++++++++++---------
- 1 file changed, 18 insertions(+), 10 deletions(-)
+ drivers/net/ethernet/faraday/ftgmac100.c | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/drivers/net/ethernet/faraday/ftgmac100.c b/drivers/net/ethernet/faraday/ftgmac100.c
-index 86aaeb0b46a1e..4619678dac1d5 100644
+index 6d2fe5c2f3903..3bda9eac81530 100644
 --- a/drivers/net/ethernet/faraday/ftgmac100.c
 +++ b/drivers/net/ethernet/faraday/ftgmac100.c
-@@ -736,8 +736,14 @@ static void ftgmac100_tx_complete(struct ftgmac100 *priv)
- static bool ftgmac100_prep_tx_csum(struct sk_buff *skb, u32 *csum_vlan)
- {
- 	if (skb->protocol == cpu_to_be16(ETH_P_IP)) {
--		u8 ip_proto = ip_hdr(skb)->protocol;
-+		int nh_off = skb_network_offset(skb);
-+		u8 ip_proto;
- 
-+		if (nh_off < 0 ||
-+		    !pskb_may_pull(skb, nh_off + sizeof(struct iphdr)))
-+			return skb_checksum_help(skb) == 0;
+@@ -349,6 +349,11 @@ static void ftgmac100_init_hw(struct ftgmac100 *priv)
+ 	reg |= (tfifo_sz << 27);
+ 	reg |= (rfifo_sz << 24);
+ 	iowrite32(reg, priv->base + FTGMAC100_OFFSET_TPAFCR);
 +
-+		ip_proto = ip_hdr(skb)->protocol;
- 		*csum_vlan |= FTGMAC100_TXDES1_IP_CHKSUM;
- 		switch(ip_proto) {
- 		case IPPROTO_TCP:
-@@ -762,12 +768,6 @@ static netdev_tx_t ftgmac100_hard_start_xmit(struct sk_buff *skb,
- 	u32 f_ctl_stat, ctl_stat, csum_vlan;
- 	dma_addr_t map;
++	/* Disable ast2600 problematic HW arbitration */
++	if (priv->mac_id == FTGMAC100_AST2600)
++		iowrite32(FTGMAC100_TM_DEFAULT,
++			  priv->base + FTGMAC100_OFFSET_TM);
+ }
  
--	/* The HW doesn't pad small frames */
--	if (eth_skb_pad(skb)) {
--		netdev->stats.tx_dropped++;
--		return NETDEV_TX_OK;
--	}
--
- 	/* Reject oversize packets */
- 	if (unlikely(skb->len > MAX_PKT_SIZE)) {
- 		if (net_ratelimit())
-@@ -775,14 +775,22 @@ static netdev_tx_t ftgmac100_hard_start_xmit(struct sk_buff *skb,
- 		goto drop;
+ static void ftgmac100_start_hw(struct ftgmac100 *priv)
+@@ -2052,11 +2057,6 @@ static int ftgmac100_probe(struct platform_device *pdev)
+ 			goto err;
  	}
  
--	/* Setup HW checksumming */
-+	/* Setup HW checksumming before padding so header validation sees
-+	 * the real unpadded packet length.
-+	 */
- 	csum_vlan = 0;
- 	if (skb->ip_summed == CHECKSUM_PARTIAL &&
- 	    !ftgmac100_prep_tx_csum(skb, &csum_vlan))
- 		goto drop;
- 
--	/* Read fragment count after csum prep, which may linearize
--	 * or pull fragments from the skb.
-+	/* The HW doesn't pad small frames */
-+	if (eth_skb_pad(skb)) {
-+		netdev->stats.tx_dropped++;
-+		return NETDEV_TX_OK;
-+	}
-+
-+	/* Read fragment count after csum prep and padding, which may
-+	 * linearize or pull fragments from the skb.
- 	 */
- 	nfrags = skb_shinfo(skb)->nr_frags;
- 
+-	/* Disable ast2600 problematic HW arbitration */
+-	if (priv->mac_id == FTGMAC100_AST2600)
+-		iowrite32(FTGMAC100_TM_DEFAULT,
+-			  priv->base + FTGMAC100_OFFSET_TM);
+-
+ 	/* Default ring sizes */
+ 	priv->rx_q_entries = priv->new_rx_q_entries = DEF_RX_QUEUE_ENTRIES;
+ 	priv->tx_q_entries = priv->new_tx_q_entries = DEF_TX_QUEUE_ENTRIES;
 -- 
 2.98.0.rc2.307.g244b56dba8-goog
 
