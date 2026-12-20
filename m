@@ -2,77 +2,77 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D237D606A31A
-	for <linux-aspeed@archiver.kernel.org>; Mon, 21 Dec 2026 00:01:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E655A606A31A
+	for <linux-aspeed@archiver.kernel.org>; Mon, 21 Dec 2026 00:01:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=xEt+Iijo
+	dkim=pass (2048-bit key) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=OE+VKgJt
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jsz2F3cVWz2yjs;
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jsz2F6fBbz2yk0;
 	Mon, 21 Dec 2026 11:01:41 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=209.85.214.181
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797755920;
-	cv=none; b=KSrDFw+Ertdxfz3010QUhf+8tiFyWIRUwXaZ/Ruht+VkowdSAJfaAamDVbRuv7jLifZPWirADSILUO7SLrSvR7CEjabHfFBuhctHFzcJuIalotSEkSBWtnhG5FGm/rzWkji7TyS4CBKelp/BgrKQjgr/otNdpcv0pFEAShIK2+k1QF4zdDRZb8KIklZiQgBFtF7jZLtql4o4Px40GmJ9tqJE9Fq596LlUeISINarKaJ8Q65+5a0DwzHz3tpn+J21x0U5oGy3qVailmvDXc61vnworKCNZ37A74+gARg9R4mfRUzna+UvgW+9qE5tmvtGoCTIU7XiLGMt94QS1zVk1g==
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=209.85.214.173
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797755919;
+	cv=none; b=oYE8wMqe71lHR9rsZoEzDPBbQg2WdLjnqAyFtCVvGgVOLYp5hh7bIFqYy4sn1uTKlQQIoHk6o6O2zwxKb9agbEvQ7PPKxbjuiGplY1P1bHNzrhH3nhFnll8XxOUQY8K1IE9THywfjVqflH4hZM0gKQhL25OgWmZi/9ejeYYIXSLagUsEXmRJaYAaOQesdP3utBzgv1dV7ttnW0EPKYeg4xLgkGvuLkCmvAWvje5RZHK51uZ9O1sFBoNrkuWpY4m69M1+daiUWUGatsR2aX3vGvVZ8akV3CsP6yIg4TNBF9mbwui+TmHLw6OoFwxDk0/rktPQWoBUAGhJy1JOd0wICg==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797755920; c=relaxed/relaxed;
-	bh=3MdMjL8/4zfXjxoEOTKpnrljZLAf78qkzvL4dlX0kO4=;
+	t=1797755919; c=relaxed/relaxed;
+	bh=iVpur0N03Bt/7lhfq1MjP+aMmrwp3VW/+2uAz5p5tDU=;
 	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Type; b=FMnYpco04g35s60npMN9ErhkYjrS1fGzxJJ9pfuOjWUwRbaGkNuOT3nl1slM4Es7SmKhf7KSJDxph8i6hajnazx3k04YCs+n89A7D5BlOv0RAxQ98+FwG+ahV0sQA6M1vK/v5CjQx1juJ9/mWS+qnEUHX3TRCnblnTu+7Rt/hN/lGLpdJW3Hbs+wcoaqJTHgapDA7TmIcAz7OkXdwrnIq7pqHlnKS868ssRUQgdLeaoNvgW9744U+hIFJS8aOH6OQRRH2/jSjoIMvf+h8hWtaBL1Fkh2+rdRwnbib+UvGJnvW0nNVEg7rIR0T21hTYHazD+6vkKH5kccBqcsG0SGjA==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=wkennington.com; dkim=pass (2048-bit key; unprotected) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=xEt+Iijo; dkim-atps=neutral; spf=pass (client-ip=209.85.214.181; helo=mail-pl1-f181.google.com; envelope-from=william@wkennington.com; receiver=lists.ozlabs.org) smtp.mailfrom=wkennington.com
+	 MIME-Version:Content-Type; b=VgwpV2l2EaXcH/qiZsmzjwcQ69j2ZIHvnBwh+VAjfxct8WC6Czz6DQe478Q9wLa+sKh1CBRkVu2ivaKyxZhMf2oIvnmwKSvwaTiUSwuN9h/kIqSrKj2ifZor6qZgWOYWcfB9wOfu/sQmq2zsXjpI1Iq/1MdmR7dprxYGRH5xDOtRuq3Jw2+yCSqMLwswE1XSIf6pvy96bsdjgeTFRrMRjy3aEoblUm94RayWJi90t1igvHiZIUBghyWxmoTGqOPYv/lZBWkwoB1c1XkP3hduwGiHULbS49rk99bX78MfHsSClFwuStPwnS1eukeKzmR5U2mLl1pQd5lo9i5kyXFgpQ==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=wkennington.com; dkim=pass (2048-bit key; unprotected) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=OE+VKgJt; dkim-atps=neutral; spf=pass (client-ip=209.85.214.173; helo=mail-pl1-f173.google.com; envelope-from=william@wkennington.com; receiver=lists.ozlabs.org) smtp.mailfrom=wkennington.com
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=wkennington.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=xEt+Iijo;
+	dkim=pass (2048-bit key; unprotected) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=OE+VKgJt;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=wkennington.com (client-ip=209.85.214.181; helo=mail-pl1-f181.google.com; envelope-from=william@wkennington.com; receiver=lists.ozlabs.org)
-Received: from mail-pl1-f181.google.com (mail-pl1-f181.google.com [209.85.214.181])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=wkennington.com (client-ip=209.85.214.173; helo=mail-pl1-f173.google.com; envelope-from=william@wkennington.com; receiver=lists.ozlabs.org)
+Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jsZYC4g18z3bVh
-	for <linux-aspeed@lists.ozlabs.org>; Sun, 20 Dec 2026 19:38:39 +1100 (AEDT)
-Received: by mail-pl1-f181.google.com with SMTP id d9443c01a7336-2f71d900664so1613095ad.0
-        for <linux-aspeed@lists.ozlabs.org>; Sun, 20 Dec 2026 00:38:39 -0800 (PST)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jsZYB68Cpz30W9
+	for <linux-aspeed@lists.ozlabs.org>; Sun, 20 Dec 2026 19:38:38 +1100 (AEDT)
+Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f402a5e13bso19310085ad.0
+        for <linux-aspeed@lists.ozlabs.org>; Sun, 20 Dec 2026 00:38:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=wkennington.com; s=google; t=1797755917; x=1798360717; darn=lists.ozlabs.org;
+        d=wkennington.com; s=google; t=1797755916; x=1798360716; darn=lists.ozlabs.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=3MdMjL8/4zfXjxoEOTKpnrljZLAf78qkzvL4dlX0kO4=;
-        b=xEt+IijoVee6jpI3e8gSpQxTAgY6DIWLtTVCImpCoEkC6uI9r4ezXELiUEejkm0SUe
-         vPK5swSXM6EM3+Id9r1RkM1anBvf3t2Tu/aIlWlkzLqJvSkLw3156OPMt4p1OqgSS6Ee
-         ZoTKmkVMSVQhJWCaNY1OzHGjzRX2Nwor4R2l6dyRXLDd24+MpBkt878rZZbxGhWrWx6r
-         1WzXxKWhrYnTzw3otvCn2fpr6VEWT/cFwdKoUJNjWl9P5JDSp89vMQv1UfUCMcgVCRBE
-         ggfFUgR+Nv/YVaxWUMCW0zhgeuTWuzHqkBxxFKqyBCeCX8D2AIjgMLqrZToEIXdr68ii
-         Oa8g==
+        bh=iVpur0N03Bt/7lhfq1MjP+aMmrwp3VW/+2uAz5p5tDU=;
+        b=OE+VKgJtXBY2xrnmCJXpVNz6/lHBidMkd+5Ct0yf7k5TvX0+CxpBMRvS3+oKWKL/Zs
+         J1uZXDA3gv0lV4vvWqRRHNgvEsLNdulzoxVetcWNcWbpv5uUKKulCCfyI8ashBgeS5/T
+         R1S6tmoGYvyP2iG6mika5QR4CzHlTO0K3i657TIPQzIUiYL1wiazZDD/Ywlby7ZfObsx
+         +Epa2uxgGqfNX9RAbWQIWr5OGnrNaaF28kNPBzsYp1nc4fOhN/XUIm229J+Xv3ZF4Sxd
+         pbt8rLpEVaKlyDj6RjrtE98jGRU8z75i3I/fDu9b+NEqe2eRhOMecLCACghzaInLYVL7
+         bTtg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797755917; x=1798360717;
+        d=1e100.net; s=20260707; t=1797755916; x=1798360716;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=3MdMjL8/4zfXjxoEOTKpnrljZLAf78qkzvL4dlX0kO4=;
-        b=P1/0AbB3AW2/G9f9zZDV9DAC5X7CvvKrYg2bpRSr4i3sERqqGN7Ewlr8qQ9nDBC1+d
-         xjWExIaFIOM8PBhCPpubseYcI/35VP9If9myZehK2LrF/DNiXTw+t/61n9ZVXlA3E/8h
-         6QdSn0Cy280XftGWuSW+Hc/scR2Vqw7RjZ4dam2AQjRZxyNVcdLLTd7BsX8ADAJM9PUJ
-         rHE4UpnuWvv3ri1qzpGLWZDgtEpyHB+mPFfacs10+0INtqpz+TSFHdTfIByk8afW2e3K
-         kScaFnYEvqABXeGZn0cn9LXbZQBYizE7v6GG1PvP4hCOV91qznWBgNsDYTupHDV4/c5z
-         5vvg==
-X-Forwarded-Encrypted: i=1; AL+hErENXSriZrPGVCMJQrCI0bUvG9gSCcQ3Y655uBYXmJSEMf/SK393by/Z0pVCjyCf8v+nPcNcSgCw6mcS69c=@lists.ozlabs.org
-X-Gm-Message-State: AB4q+uGnLi3mPb1sRcskEBjEOycM7XDEZ6lA4zjV0T5r7QTc3RJB/SY3
-	79CtwmwCTvXHvWnJQFDvmFF865/pAxnoWP6Eum6XOqpgBziUUs4I7ftpXzguCgcZWGA=
-X-Gm-Gg: AZFdTZcW87mroT/PAAs930vy/Zr50rYc633X6Lh3IGe4gSQtnFNki4kXLfr0C/MzJcV
-	a5mPd5dVm7nWLfsSp0xFJn4QySNsrjSdbvkLIT0MU3Zmw1LQqBWDfqU2HC3GSkjWOAv0elV5s6U
-	1tHZJbkON4VP7zba6r/n449tAqlpM0bUjFUqAKa1Vgv6oD70ZLB+U0xJsRf6pfjWkYfbw7sduk+
-	GYp8huzNnlzKgG1e6PCq38d/wrxKTDXTlo6pvxmKmn7z0LIhw/Dc/lPKs+eqvR0q4HGeRo5MPzs
-	NXgKgrs3/fQ5w/+nF4oA8dW6GAzOUGyAekBJiImVWka7sfBxqvsJ9OMIPoz2wMZQSc5Y9oaAcVv
-	icvpS3l/s9aTwFabnW1l5ZsbzuzOe72PsyAB0u/6ae/jvwSUNdTFJgOKDnRmemclCqCq0ouBZQF
-	3/gzeisX1Mj+Od3gLaUGOJ+/z3dCC4ZA4BpxKFyJaXK+DpgFA3VJlVglTIcERgL8w4t0wsdtKzG
-	awHIIfjEUJqS71Ov0Jgf0LLLJTYHwnNNDCliysEnnCDv248UXL0DyYF5a/49UhdzjdG5zoAtYMO
-	RJK6FWEgN28hJQv/kbfIK3sbfmJ8+H3GF3VCeakCqOqC9fHZGlD6CtWS7rCubz12DV3v2W1/aL6
-	X9yxVHFbJGgNQlYohotoMWbgajuD2gTduundE
-X-Received: by 2002:a17:903:181:b0:2f5:3e3f:1e8d with SMTP id d9443c01a7336-2f58d218015mr34680815ad.57.1797755917125;
-        Sun, 20 Dec 2026 00:38:37 -0800 (PST)
+        bh=iVpur0N03Bt/7lhfq1MjP+aMmrwp3VW/+2uAz5p5tDU=;
+        b=04Gp3CTSLWZkHakktraprgFarNBJyNnKxrpXK6FafOhUyym7ZedI1YQHy7Xhj3f+Bd
+         3Xkrc2fyuDX85O5WFChT6bKW/qGnhqYXNWxZobxOIiFQOBUDpoJOdf0WtdsudTZro3yW
+         qUQOKNPo35ls095ASD3BPI2C8Wej6raGHgcBSK3GTxE/mssBwX/rrh1DZGAc0q5eueYU
+         sogpW9jSA4pSqO8XHxAcISjcQxLPu1TEpulmaVJAPgY77n/J8atiZZlAyFy6o59RiOOU
+         7yYuo1nf7zVWmwMFfYmh7jh3UpqeW1TnnKKcdob7GPztX22AoIb3f1FDAMmrhQ5zn1yu
+         kD9w==
+X-Forwarded-Encrypted: i=1; AL+hErFLspPyttforZmChSABK9DK5RMqVacBAC8CigAKhKYy89gRz931LQZJZ0tbDXn7bFOA+WT2+IxDYhYsNHQ=@lists.ozlabs.org
+X-Gm-Message-State: AB4q+uGcBFvrwTdB/6YP4jKKEsqTQ/YiX6oxUKIiAJsLH7xUUdxB0Zvq
+	Ipv6HWhvqbX3Bmq2ymajN/8rwvG0tM9CB4aJ4DaPEQfgYNW9m543Qq5Pq4eU/WAvKCo=
+X-Gm-Gg: AZFdTZdI6akQrdAf3ZJbE1Vp7iHElpd2m2pBtMXzlzcn6VqNP6DbtLiVt7B9QRT5y95
+	RL5dJu1whrNZht2X9TLOU9s+/YU3t0vzqRamE92rx1SLk61QKsbWdh2XwmzCgWcQ0PN5jq1Aqu9
+	h37nq/ZHhbZ5QX2hQ5LUpOdPvFVAEBc398+/LI1gXuE68+jk0yxL79TNr5UM5lMQwUjk+etKZve
+	XtM5bsdqsEwKPFz2AJFX2chb5GIKFum+uXlqTd8tFt21Oj1l0FV18K6A+IOBGcQschqr2M2mbsU
+	652x+UYZR2WZv6+jfiS6AdU+U3aZf7pAu4IY4aP4KuuyaKgb6ar/i1UblnYesWMhzWicTK+0R3D
+	a1WKXYrTPF9/qKppo0L9YEQr74GztgNh9SAxWtI/S7VAHNvh11SvtguKJYy6I6tKAAU6ojPjI2u
+	Y3ARxiLDs4gRmAQBtBsniVC9C4os4La61Y2yyyUzFrYxyYxh6jd01GVAjgaAm27e65HQEUJs2sY
+	V8DVE+EW49+aDHnCekls8N+OHltZvBwdCpB9sOHlSORyXn9imlyGA3ddJEx+rRgxs7/D+gpt1CR
+	5vyyJ7LQPEXIriCd5luVMrP6/6tqj6flmC65HtTa/ckz5BZpv3mK1eBiIKDoSewVCuAKQyo4kp7
+	sWbMknS0UZ0BF7O89XRUk741JVT13XhzwY50=
+X-Received: by 2002:a17:902:fc4f:b0:2f0:2547:a302 with SMTP id d9443c01a7336-2f590d50c16mr32032825ad.28.1797755916566;
+        Sun, 20 Dec 2026 00:38:36 -0800 (PST)
 Received: from wak.c.googlers.com.com (115.163.82.34.bc.googleusercontent.com. [34.82.163.115])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f59f117a32sm15724895ad.33.2026.12.20.00.38.36
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f59f117a32sm15724895ad.33.2026.12.20.00.38.35
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
         Sun, 20 Dec 2026 00:38:36 -0800 (PST)
 From: "William A. Kennington III" <william@wkennington.com>
@@ -92,9 +92,9 @@ Cc: "William A. Kennington III" <william@wkennington.com>,
 	Benjamin Herrenschmidt <benh@kernel.crashing.org>,
 	linux-aspeed@lists.ozlabs.org,
 	linux-kernel@vger.kernel.org
-Subject: [RFC PATCH net-next 6/7] net: ftgmac100: Convert RX path to page_pool and napi_build_skb()
-Date: Sun, 20 Dec 2026 08:38:31 +0000
-Message-ID: <20261220083900.1-7-william@wkennington.com>
+Subject: [RFC PATCH net-next 5/7] net: ftgmac100: Handle zero-length TX segments and use napi_consume_skb()
+Date: Sun, 20 Dec 2026 08:38:30 +0000
+Message-ID: <20261220083900.1-6-william@wkennington.com>
 X-Mailer: git-send-email 2.56.0.567.gdb80ae8cd5-goog
 In-Reply-To: <20261220083900.1-1-william@wkennington.com>
 References: <20261220083900.1-1-william@wkennington.com>
@@ -120,385 +120,226 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Convert the ftgmac100 RX ring from per-packet __netdev_alloc_skb_ip_align()
-+ dma_map_single()/dma_unmap_single() churn to page_pool fragment
-allocation with napi_build_skb() and skb_mark_for_recycle():
-- Select PAGE_POOL in Kconfig and create a DMA-mapped page_pool bound to
-  priv->napi in ftgmac100_alloc_rings() (ordering netif_napi_add() before
-  page_pool_create(), and disabling direct recycling or destroying the
-  page pool on open error paths before netif_napi_del()).
-- Allocate RX buffers via page_pool_alloc() (splitting 4 KiB pages into
-  fragments with accurate truesize when two fragments fit per page, and
-  falling back cleanly to whole pages when rx_frag_size > PAGE_SIZE / 2),
-  sync only the received length for CPU, and build SKBs via
-  napi_build_skb() with recycling.
-- Reuse RX descriptors in-place without reallocation on error/drop paths
-  and guard against hardware VDBC > RX_BUF_SIZE.
+Avoid submitting zero-length DMA mappings or zero-length TX descriptors
+when a paged skb has skb_headlen(skb) == 0 or contains zero-length
+fragments (for example after TC/eBPF header pop):
+- Pull up to ETH_HLEN into the linear head when skb_headlen(skb) == 0.
+- Skip zero-length fragments in ftgmac100_hard_start_xmit(), mark LTS on
+  the final actually-mapped descriptor, and unwind only mapped
+  descriptors on DMA mapping failure.
+
+Also switch NAPI TX completion from dev_kfree_skb() to
+napi_consume_skb(skb, budget) so completed TX skbs use the per-CPU NAPI
+recycle cache while non-NAPI cleanup paths keep dev_kfree_skb_any().
 
 Signed-off-by: William A. Kennington III <william@wkennington.com>
 ---
- drivers/net/ethernet/faraday/Kconfig     |   1 +
- drivers/net/ethernet/faraday/ftgmac100.c | 183 ++++++++++++++---------
- 2 files changed, 113 insertions(+), 71 deletions(-)
+ drivers/net/ethernet/faraday/ftgmac100.c | 82 ++++++++++++++++--------
+ 1 file changed, 55 insertions(+), 27 deletions(-)
 
-diff --git a/drivers/net/ethernet/faraday/Kconfig b/drivers/net/ethernet/faraday/Kconfig
-index c8d72bd8e20e9..d915c2766f6d6 100644
---- a/drivers/net/ethernet/faraday/Kconfig
-+++ b/drivers/net/ethernet/faraday/Kconfig
-@@ -30,6 +30,7 @@ config FTGMAC100
- 	tristate "Faraday FTGMAC100 Gigabit Ethernet support"
- 	depends on ARM || COMPILE_TEST
- 	depends on !64BIT || BROKEN
-+	select PAGE_POOL
- 	select PHYLINK
- 	select MDIO_ASPEED if MACH_ASPEED_G6
- 	select CRC32
 diff --git a/drivers/net/ethernet/faraday/ftgmac100.c b/drivers/net/ethernet/faraday/ftgmac100.c
-index d65225b04dc96..35ca544d17f5b 100644
+index ba5afae03ff62..d65225b04dc96 100644
 --- a/drivers/net/ethernet/faraday/ftgmac100.c
 +++ b/drivers/net/ethernet/faraday/ftgmac100.c
-@@ -28,6 +28,7 @@
- #include <linux/of_net.h>
- #include <net/ip.h>
- #include <net/ncsi.h>
-+#include <net/page_pool/helpers.h>
- 
- #include "ftgmac100.h"
- 
-@@ -60,6 +61,7 @@ struct ftgmac100_match_data {
- 
- #define MAX_PKT_SIZE		1536
- #define RX_BUF_SIZE		MAX_PKT_SIZE	/* must be smaller than 0x3fff */
-+#define FTGMAC100_RX_HEADROOM	(NET_SKB_PAD + NET_IP_ALIGN)
- 
- /* Min number of tx ring entries before stopping queue */
- #define TX_THRESHOLD		(MAX_SKB_FRAGS + 1)
-@@ -78,7 +80,13 @@ struct ftgmac100 {
- 	unsigned int rx_q_entries;
- 	struct ftgmac100_rxdes *rxdes;
- 	dma_addr_t rxdes_dma;
--	struct sk_buff **rx_skbs;
-+	struct page_pool *page_pool;
-+	struct ftgmac100_rx_buf {
-+		struct page *page;
-+		unsigned int offset;
-+		unsigned int truesize;
-+	} *rx_bufs;
-+	unsigned int rx_frag_size;
- 	unsigned int rx_pointer;
- 	u32 rxdes0_edorr_mask;
- 
-@@ -480,31 +488,29 @@ static int ftgmac100_alloc_rx_buf(struct ftgmac100 *priv, unsigned int entry,
- 				  struct ftgmac100_rxdes *rxdes, gfp_t gfp)
+@@ -707,7 +707,7 @@ static void ftgmac100_free_tx_packet(struct ftgmac100 *priv,
+ 				     unsigned int pointer,
+ 				     struct sk_buff *skb,
+ 				     struct ftgmac100_txdes *txdes,
+-				     u32 ctl_stat)
++				     u32 ctl_stat, int budget)
  {
- 	struct net_device *netdev = priv->netdev;
--	struct sk_buff *skb;
-+	unsigned int truesize = priv->rx_frag_size;
-+	unsigned int offset = 0;
-+	struct page *page;
- 	dma_addr_t map;
- 	int err = 0;
- 
--	skb = __netdev_alloc_skb_ip_align(netdev, RX_BUF_SIZE, gfp);
--	if (unlikely(!skb)) {
-+	page = page_pool_alloc(priv->page_pool, &offset, &truesize, gfp);
-+	if (unlikely(!page)) {
- 		if (net_ratelimit())
--			netdev_warn(netdev, "failed to allocate rx skb\n");
-+			netdev_warn(netdev, "failed to allocate rx buffer\n");
- 		err = -ENOMEM;
- 		map = priv->rx_scratch_dma;
- 	} else {
--		map = dma_map_single(priv->dev, skb->data, RX_BUF_SIZE,
--				     DMA_FROM_DEVICE);
--		if (unlikely(dma_mapping_error(priv->dev, map))) {
--			if (net_ratelimit())
--				netdev_err(netdev, "failed to map rx page\n");
--			dev_kfree_skb_any(skb);
--			map = priv->rx_scratch_dma;
--			skb = NULL;
--			err = -ENOMEM;
--		}
-+		map = page_pool_get_dma_addr(page) + offset +
-+		      FTGMAC100_RX_HEADROOM;
-+		dma_sync_single_for_device(priv->dev, map, RX_BUF_SIZE,
-+					   DMA_FROM_DEVICE);
+ 	dma_addr_t map = le32_to_cpu(txdes->txdes3);
+ 	size_t len;
+@@ -721,12 +721,16 @@ static void ftgmac100_free_tx_packet(struct ftgmac100 *priv,
  	}
  
--	/* Store skb */
--	priv->rx_skbs[entry] = skb;
-+	/* Store page fragment */
-+	priv->rx_bufs[entry].page = page;
-+	priv->rx_bufs[entry].offset = offset;
-+	priv->rx_bufs[entry].truesize = truesize;
- 
- 	/* Store DMA address into RX desc */
- 	rxdes->rxdes3 = cpu_to_le32(map);
-@@ -547,8 +553,10 @@ static bool ftgmac100_rx_packet(struct ftgmac100 *priv, int *processed)
- {
- 	struct net_device *netdev = priv->netdev;
- 	struct ftgmac100_rxdes *rxdes;
-+	struct ftgmac100_rx_buf *buf;
- 	struct sk_buff *skb;
--	unsigned int pointer, size;
-+	struct page *page;
-+	unsigned int pointer, size, offset;
- 	u32 status, csum_vlan;
- 	dma_addr_t map;
- 
-@@ -566,6 +574,19 @@ static bool ftgmac100_rx_packet(struct ftgmac100 *priv, int *processed)
- 	/* Order subsequent reads with the test for the ready bit */
- 	dma_rmb();
- 
-+	/* If the slot had no buffer (failed to allocate earlier), try to
-+	 * replenish it now and drop whatever landed in rx_scratch.
-+	 */
-+	buf = &priv->rx_bufs[pointer];
-+	page = buf->page;
-+	if (unlikely(!page)) {
-+		ftgmac100_alloc_rx_buf(priv, pointer, rxdes,
-+				       GFP_ATOMIC | __GFP_NOWARN);
-+		priv->rx_pointer = ftgmac100_next_rx_pointer(priv, pointer);
-+		netdev->stats.rx_dropped++;
-+		return true;
+ 	/* Free SKB on last segment */
+-	if (ctl_stat & FTGMAC100_TXDES0_LTS)
+-		dev_kfree_skb(skb);
++	if (ctl_stat & FTGMAC100_TXDES0_LTS) {
++		if (budget >= 0)
++			napi_consume_skb(skb, budget);
++		else
++			dev_kfree_skb_any(skb);
 +	}
-+
- 	/* We don't cope with fragmented RX packets */
- 	if (unlikely(!(status & FTGMAC100_RXDES0_FRS) ||
- 		     !(status & FTGMAC100_RXDES0_LRS)))
-@@ -594,14 +615,22 @@ static bool ftgmac100_rx_packet(struct ftgmac100 *priv, int *processed)
- 		}
+ 	priv->tx_skbs[pointer] = NULL;
+ }
+ 
+-static bool ftgmac100_tx_complete_packet(struct ftgmac100 *priv)
++static bool ftgmac100_tx_complete_packet(struct ftgmac100 *priv, int budget)
+ {
+ 	struct net_device *netdev = priv->netdev;
+ 	struct ftgmac100_txdes *txdes;
+@@ -746,7 +750,7 @@ static bool ftgmac100_tx_complete_packet(struct ftgmac100 *priv)
+ 		netdev->stats.tx_packets++;
+ 		netdev->stats.tx_bytes += skb->len;
+ 	}
+-	ftgmac100_free_tx_packet(priv, pointer, skb, txdes, ctl_stat);
++	ftgmac100_free_tx_packet(priv, pointer, skb, txdes, ctl_stat, budget);
+ 	txdes->txdes0 = cpu_to_le32(ctl_stat & priv->txdes0_edotr_mask);
+ 
+ 	/* Ensure the descriptor config is visible before setting the tx
+@@ -759,13 +763,13 @@ static bool ftgmac100_tx_complete_packet(struct ftgmac100 *priv)
+ 	return true;
+ }
+ 
+-static void ftgmac100_tx_complete(struct ftgmac100 *priv)
++static void ftgmac100_tx_complete(struct ftgmac100 *priv, int budget)
+ {
+ 	struct net_device *netdev = priv->netdev;
+ 
+ 	/* Process all completed packets */
+ 	while (ftgmac100_tx_buf_cleanable(priv) &&
+-	       ftgmac100_tx_complete_packet(priv))
++	       ftgmac100_tx_complete_packet(priv, budget))
+ 		;
+ 
+ 	/* Restart queue if needed */
+@@ -813,9 +817,9 @@ static netdev_tx_t ftgmac100_hard_start_xmit(struct sk_buff *skb,
+ 					     struct net_device *netdev)
+ {
+ 	struct ftgmac100 *priv = netdev_priv(netdev);
+-	struct ftgmac100_txdes *txdes, *first;
+-	unsigned int pointer, nfrags, len, i, j;
+-	u32 f_ctl_stat, ctl_stat, csum_vlan;
++	struct ftgmac100_txdes *txdes, *first, *prev = NULL;
++	unsigned int pointer, end_ptr, nfrags, len, i;
++	u32 f_ctl_stat, ctl_stat, prev_ctl_stat = 0, csum_vlan;
+ 	dma_addr_t map;
+ 
+ 	/* Drop packets while hardware is quiesced after a failed MAC reset */
+@@ -843,8 +847,15 @@ static netdev_tx_t ftgmac100_hard_start_xmit(struct sk_buff *skb,
+ 		return NETDEV_TX_OK;
  	}
  
--	/* If the packet had no skb (failed to allocate earlier)
--	 * then try to allocate one and skip
--	 */
--	skb = priv->rx_skbs[pointer];
--	if (!unlikely(skb)) {
--		ftgmac100_alloc_rx_buf(priv, pointer, rxdes, GFP_ATOMIC);
-+	if (unlikely(size > RX_BUF_SIZE))
+-	/* Read fragment count after csum prep and padding, which may
+-	 * linearize or pull fragments from the skb.
++	/* Ensure the linear head is non-empty so we never submit a
++	 * zero-length DMA mapping or FTS descriptor.
++	 */
++	if (unlikely(!skb_headlen(skb)) &&
++	    !pskb_may_pull(skb, min_t(unsigned int, skb->len, ETH_HLEN)))
 +		goto drop;
 +
-+	offset = buf->offset;
-+	map = page_pool_get_dma_addr(page) + offset + FTGMAC100_RX_HEADROOM;
-+	dma_sync_single_for_cpu(priv->dev, map, size, DMA_FROM_DEVICE);
++	/* Read fragment count after csum prep, padding, and head pull,
++	 * which may linearize or consume fragments from the skb.
+ 	 */
+ 	nfrags = skb_shinfo(skb)->nr_frags;
+ 
+@@ -867,7 +878,8 @@ static netdev_tx_t ftgmac100_hard_start_xmit(struct sk_buff *skb,
+ 
+ 	/* Grab the next free tx descriptor */
+ 	pointer = priv->tx_pointer;
+-	txdes = first = &priv->txdes[pointer];
++	first = &priv->txdes[pointer];
++	txdes = first;
+ 
+ 	/* Setup it up with the packet head. Don't write the head to the
+ 	 * ring just yet
+@@ -877,8 +889,6 @@ static netdev_tx_t ftgmac100_hard_start_xmit(struct sk_buff *skb,
+ 	f_ctl_stat |= FTGMAC100_TXDES0_TXDMA_OWN;
+ 	f_ctl_stat |= FTGMAC100_TXDES0_TXBUF_SIZE(len);
+ 	f_ctl_stat |= FTGMAC100_TXDES0_FTS;
+-	if (nfrags == 0)
+-		f_ctl_stat |= FTGMAC100_TXDES0_LTS;
+ 	txdes->txdes3 = cpu_to_le32(map);
+ 	txdes->txdes1 = cpu_to_le32(csum_vlan);
+ 
+@@ -890,6 +900,8 @@ static netdev_tx_t ftgmac100_hard_start_xmit(struct sk_buff *skb,
+ 		skb_frag_t *frag = &skb_shinfo(skb)->frags[i];
+ 
+ 		len = skb_frag_size(frag);
++		if (unlikely(!len))
++			continue;
+ 
+ 		/* Map it */
+ 		map = skb_frag_dma_map(priv->dev, frag, 0, len,
+@@ -897,23 +909,35 @@ static netdev_tx_t ftgmac100_hard_start_xmit(struct sk_buff *skb,
+ 		if (dma_mapping_error(priv->dev, map))
+ 			goto dma_err;
+ 
++		/* Flush the previous fragment's txdes0 now that we know it is
++		 * not the last descriptor, avoiding any uncached RMW.
++		 */
++		if (prev)
++			prev->txdes0 = cpu_to_le32(prev_ctl_stat);
 +
-+	skb = napi_build_skb(page_address(page) + offset, buf->truesize);
-+	if (unlikely(!skb)) {
-+		dma_sync_single_for_device(priv->dev, map, size,
-+					   DMA_FROM_DEVICE);
- 		goto drop;
+ 		/* Setup descriptor */
+ 		priv->tx_skbs[pointer] = skb;
+ 		txdes = &priv->txdes[pointer];
+ 		ctl_stat = ftgmac100_base_tx_ctlstat(priv, pointer);
+ 		ctl_stat |= FTGMAC100_TXDES0_TXDMA_OWN;
+ 		ctl_stat |= FTGMAC100_TXDES0_TXBUF_SIZE(len);
+-		if (i == (nfrags - 1))
+-			ctl_stat |= FTGMAC100_TXDES0_LTS;
+-		txdes->txdes0 = cpu_to_le32(ctl_stat);
+ 		txdes->txdes1 = 0;
+ 		txdes->txdes3 = cpu_to_le32(map);
++		prev = txdes;
++		prev_ctl_stat = ctl_stat;
+ 
+ 		/* Next one */
+ 		pointer = ftgmac100_next_tx_pointer(priv, pointer);
  	}
-+	skb_mark_for_recycle(skb);
-+	skb_reserve(skb, FTGMAC100_RX_HEADROOM);
-+	skb_put(skb, size);
  
- 	if (unlikely(status & FTGMAC100_RXDES0_MULTICAST))
- 		netdev->stats.multicast++;
-@@ -623,30 +652,13 @@ static bool ftgmac100_rx_packet(struct ftgmac100 *priv, int *processed)
- 			skb->ip_summed = CHECKSUM_UNNECESSARY;
+-	/* Order the previous packet and descriptor udpates
++	/* Mark the final actually-mapped descriptor with LTS */
++	if (prev)
++		prev->txdes0 = cpu_to_le32(prev_ctl_stat |
++					   FTGMAC100_TXDES0_LTS);
++	else
++		f_ctl_stat |= FTGMAC100_TXDES0_LTS;
++
++	/* Order the previous packet and descriptor updates
+ 	 * before setting the OWN bit on the first descriptor.
+ 	 */
+ 	dma_wmb();
+@@ -948,17 +972,21 @@ static netdev_tx_t ftgmac100_hard_start_xmit(struct sk_buff *skb,
+ 	if (net_ratelimit())
+ 		netdev_err(netdev, "map tx fragment failed\n");
+ 
+-	/* Free head */
++	/* Free head and all mapped fragments up to end_ptr */
++	if (prev)
++		prev->txdes0 = cpu_to_le32(prev_ctl_stat);
++	end_ptr = pointer;
+ 	pointer = priv->tx_pointer;
+-	ftgmac100_free_tx_packet(priv, pointer, skb, first, f_ctl_stat);
++	ftgmac100_free_tx_packet(priv, pointer, skb, first, f_ctl_stat, -1);
+ 	first->txdes0 = cpu_to_le32(f_ctl_stat & priv->txdes0_edotr_mask);
+ 
+-	/* Then all fragments */
+-	for (j = 0; j < i; j++) {
+-		pointer = ftgmac100_next_tx_pointer(priv, pointer);
++	for (pointer = ftgmac100_next_tx_pointer(priv, pointer);
++	     pointer != end_ptr;
++	     pointer = ftgmac100_next_tx_pointer(priv, pointer)) {
+ 		txdes = &priv->txdes[pointer];
+ 		ctl_stat = le32_to_cpu(txdes->txdes0);
+-		ftgmac100_free_tx_packet(priv, pointer, skb, txdes, ctl_stat);
++		ftgmac100_free_tx_packet(priv, pointer, skb, txdes, ctl_stat,
++					 -1);
+ 		txdes->txdes0 = cpu_to_le32(ctl_stat & priv->txdes0_edotr_mask);
  	}
  
--	/* Transfer received size to skb */
--	skb_put(skb, size);
--
- 	/* Extract vlan tag */
- 	if (priv->rx_vlan && (csum_vlan & FTGMAC100_RXDES1_VLANTAG_AVAIL))
- 		__vlan_hwaccel_put_tag(skb, htons(ETH_P_8021Q),
- 				       csum_vlan & 0xffff);
- 
--	/* Tear down DMA mapping, do necessary cache management */
--	map = le32_to_cpu(rxdes->rxdes3);
--
--#if defined(CONFIG_ARM) && !defined(CONFIG_ARM_DMA_USE_IOMMU)
--	/* When we don't have an iommu, we can save cycles by not
--	 * invalidating the cache for the part of the packet that
--	 * wasn't received.
--	 */
--	dma_unmap_single(priv->dev, map, size, DMA_FROM_DEVICE);
--#else
--	dma_unmap_single(priv->dev, map, RX_BUF_SIZE, DMA_FROM_DEVICE);
--#endif
--
--
--	/* Resplenish rx ring */
--	ftgmac100_alloc_rx_buf(priv, pointer, rxdes, GFP_ATOMIC);
-+	/* Replenish rx ring */
-+	ftgmac100_alloc_rx_buf(priv, pointer, rxdes, GFP_ATOMIC | __GFP_NOWARN);
- 	priv->rx_pointer = ftgmac100_next_rx_pointer(priv, pointer);
- 
- 	skb->protocol = eth_type_trans(skb, netdev);
-@@ -664,7 +676,8 @@ static bool ftgmac100_rx_packet(struct ftgmac100 *priv, int *processed)
- 	return true;
- 
- drop:
--	/* Clean rxdes0 (which resets own bit) */
-+	/* Reuse the existing buffer in-place by clearing OWN */
-+	dma_wmb();
- 	rxdes->rxdes0 = cpu_to_le32(status & priv->rxdes0_edorr_mask);
- 	priv->rx_pointer = ftgmac100_next_rx_pointer(priv, pointer);
- 	netdev->stats.rx_dropped++;
-@@ -1008,16 +1021,13 @@ static void ftgmac100_free_buffers(struct ftgmac100 *priv)
- 
- 	/* Free all RX buffers */
- 	for (i = 0; i < priv->rx_q_entries; i++) {
--		struct ftgmac100_rxdes *rxdes = &priv->rxdes[i];
--		struct sk_buff *skb = priv->rx_skbs[i];
--		dma_addr_t map = le32_to_cpu(rxdes->rxdes3);
-+		struct page *page = priv->rx_bufs[i].page;
- 
--		if (!skb)
-+		if (!page)
+@@ -1004,7 +1032,7 @@ static void ftgmac100_free_buffers(struct ftgmac100 *priv)
+ 		if (!skb)
  			continue;
- 
--		priv->rx_skbs[i] = NULL;
--		dma_unmap_single(priv->dev, map, RX_BUF_SIZE, DMA_FROM_DEVICE);
--		dev_kfree_skb_any(skb);
-+		priv->rx_bufs[i].page = NULL;
-+		page_pool_put_full_page(priv->page_pool, page, false);
+ 		ftgmac100_free_tx_packet(priv, pointer, skb, txdes,
+-					 le32_to_cpu(txdes->txdes0));
++					 le32_to_cpu(txdes->txdes0), -1);
  	}
  
- 	/* Free all TX buffers in ring order so multi-fragment SKBs are
-@@ -1042,9 +1052,15 @@ static void ftgmac100_free_buffers(struct ftgmac100 *priv)
+ 	priv->rx_pointer = 0;
+@@ -1439,7 +1467,7 @@ static int ftgmac100_poll(struct napi_struct *napi, int budget)
  
- static void ftgmac100_free_rings(struct ftgmac100 *priv)
- {
--	/* Free skb arrays */
--	kfree(priv->rx_skbs);
-+	/* Destroy page pool (teardown disables direct recycling before NAPI del) */
-+	page_pool_destroy(priv->page_pool);
-+	priv->page_pool = NULL;
-+
-+	/* Free buffer arrays */
-+	kfree(priv->rx_bufs);
-+	priv->rx_bufs = NULL;
- 	kfree(priv->tx_skbs);
-+	priv->tx_skbs = NULL;
+ 	/* Handle TX completions */
+ 	if (ftgmac100_tx_buf_cleanable(priv))
+-		ftgmac100_tx_complete(priv);
++		ftgmac100_tx_complete(priv, budget);
  
- 	/* Free descriptors */
- 	if (priv->rxdes)
-@@ -1063,19 +1079,42 @@ static void ftgmac100_free_rings(struct ftgmac100 *priv)
- 	if (priv->rx_scratch)
- 		dma_free_coherent(priv->dev, RX_BUF_SIZE,
- 				  priv->rx_scratch, priv->rx_scratch_dma);
-+	priv->rx_scratch = NULL;
- }
- 
- static int ftgmac100_alloc_rings(struct ftgmac100 *priv)
- {
--	/* Allocate skb arrays */
--	priv->rx_skbs = kcalloc(MAX_RX_QUEUE_ENTRIES, sizeof(void *),
-+	struct page_pool_params pp_params = {
-+		.flags = PP_FLAG_DMA_MAP,
-+		.order = 0,
-+		.pool_size = MAX_RX_QUEUE_ENTRIES,
-+		.nid = dev_to_node(priv->dev),
-+		.dev = priv->dev,
-+		.napi = &priv->napi,
-+		.netdev = priv->netdev,
-+		.dma_dir = DMA_FROM_DEVICE,
-+	};
-+	int err = -ENOMEM;
-+
-+	priv->rx_frag_size = SKB_DATA_ALIGN(FTGMAC100_RX_HEADROOM + RX_BUF_SIZE) +
-+			     SKB_DATA_ALIGN(sizeof(struct skb_shared_info));
-+
-+	priv->page_pool = page_pool_create(&pp_params);
-+	if (IS_ERR(priv->page_pool)) {
-+		err = PTR_ERR(priv->page_pool);
-+		priv->page_pool = NULL;
-+		return err;
-+	}
-+
-+	/* Allocate buffer arrays */
-+	priv->rx_bufs = kcalloc(MAX_RX_QUEUE_ENTRIES, sizeof(*priv->rx_bufs),
- 				GFP_KERNEL);
--	if (!priv->rx_skbs)
--		return -ENOMEM;
-+	if (!priv->rx_bufs)
-+		goto err_destroy_pp;
- 	priv->tx_skbs = kcalloc(MAX_TX_QUEUE_ENTRIES, sizeof(void *),
- 				GFP_KERNEL);
- 	if (!priv->tx_skbs)
--		goto err_free_rx_skbs;
-+		goto err_free_rx_bufs;
- 
- 	/* Allocate descriptors */
- 	priv->rxdes = dma_alloc_coherent(priv->dev,
-@@ -1114,10 +1153,13 @@ static int ftgmac100_alloc_rings(struct ftgmac100 *priv)
- err_free_tx_skbs:
- 	kfree(priv->tx_skbs);
- 	priv->tx_skbs = NULL;
--err_free_rx_skbs:
--	kfree(priv->rx_skbs);
--	priv->rx_skbs = NULL;
--	return -ENOMEM;
-+err_free_rx_bufs:
-+	kfree(priv->rx_bufs);
-+	priv->rx_bufs = NULL;
-+err_destroy_pp:
-+	page_pool_destroy(priv->page_pool);
-+	priv->page_pool = NULL;
-+	return err;
- }
- 
- static void ftgmac100_init_rings(struct ftgmac100 *priv)
-@@ -1794,6 +1836,7 @@ static void ftgmac100_teardown(struct ftgmac100 *priv)
- 	free_irq(netdev->irq, netdev);
- 	if (!priv->hw_quiesced)
- 		napi_disable(&priv->napi);
-+	page_pool_disable_direct_recycling(priv->page_pool);
- 	netif_napi_del(&priv->napi);
- 	netif_tx_disable(netdev);
- 	priv->need_mac_restart = false;
-@@ -1839,12 +1882,14 @@ static int ftgmac100_open(struct net_device *netdev)
- 	priv->resetting = true;
- 	netif_addr_unlock_bh(netdev);
- 
-+	/* Initialize NAPI before creating the page pool */
-+	netif_napi_add(netdev, &priv->napi, ftgmac100_poll);
-+
- 	/* Allocate ring buffers */
- 	err = ftgmac100_alloc_rings(priv);
- 	if (err) {
- 		netdev_err(netdev, "Failed to allocate descriptors\n");
--		mutex_unlock(&priv->reset_lock);
--		goto err_phy;
-+		goto err_rings;
- 	}
- 
- 	/* When using NC-SI we force 100Mbit/s full duplex on RMII.
-@@ -1870,14 +1915,11 @@ static int ftgmac100_open(struct net_device *netdev)
- 	priv->reset_retries = 0;
- 	atomic_set(&priv->reset_pending, 0);
- 
--	/* Initialize NAPI */
--	netif_napi_add(netdev, &priv->napi, ftgmac100_poll);
--
- 	/* Grab our interrupt */
- 	err = request_irq(netdev->irq, ftgmac100_interrupt, 0, netdev->name, netdev);
- 	if (err) {
- 		netdev_err(netdev, "failed to request irq %d\n", netdev->irq);
--		goto err_irq;
-+		goto err_hw;
- 	}
- 
- 	/* Start things up */
-@@ -1911,12 +1953,11 @@ static int ftgmac100_open(struct net_device *netdev)
- err_alloc:
- 	free_irq(netdev->irq, netdev);
- 	ftgmac100_free_buffers(priv);
--err_irq:
--	netif_napi_del(&priv->napi);
- err_hw:
- 	ftgmac100_free_rings(priv);
-+err_rings:
-+	netif_napi_del(&priv->napi);
- 	mutex_unlock(&priv->reset_lock);
--err_phy:
- 	if (priv->phylink)
- 		phylink_disconnect_phy(priv->phylink);
- 	return err;
+ 	/* Handle RX packets */
+ 	while (work_done < budget) {
 -- 
 2.98.0.rc2.307.g244b56dba8-goog
 
