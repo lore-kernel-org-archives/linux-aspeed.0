@@ -2,79 +2,79 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E719606A31A
-	for <linux-aspeed@archiver.kernel.org>; Sun, 20 Dec 2026 23:52:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4732D606A31A
+	for <linux-aspeed@archiver.kernel.org>; Sun, 20 Dec 2026 23:52:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=L4RA6j/D
+	dkim=pass (2048-bit key) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=c7Dx51f/
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jsyqS0jnDz2yk6;
-	Mon, 21 Dec 2026 10:52:20 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=209.85.214.177
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797755916;
-	cv=none; b=R+OHHCNgTzgcYAy7vHoQ2iGBamWDYkl3K1be/CXoRM0hETBo2ucLCGgM1f2u+MeGvvwBW8nuTTxcO4metzOfl6LoqgoCXUJuIPgnaVtkoH9XHEKwpxhTJDUhckCbYCo+J57sxS2cwWP1HDMEdIkMZSJ50KcRV8EktqY6SqApozBoTyX/rgo4k9ybyTDrzsPNslLPAwcRf7B2a6aQ5vzotUtMbyf0d7hiIQcDOhsk8WMHM9K0lu0gSRLsRUVecQw5Q+cO3kT04Tn3uPVzYZyAZxDNnBRQM9+m3rU+3qNoG0/nl4JhJS4p5bgoMaXe5iPzVOxGysXLMr+EuyETYHdaiw==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jsyql04Wcz2yk0;
+	Mon, 21 Dec 2026 10:52:35 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=209.85.214.173
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797755894;
+	cv=none; b=YX7TzLLqonlOEmeHSkVGmuIDOjwCXKO5VHbKqvbuGmbupQ4GSg+XEx6DNr38uyrCZWwbHbE8N9tlPj1KgSfeaWUvhoRR+CpoB7dl0pteMCxOdzh5BYsr23xkCkZ58ou49xgnal7DYQ0dbuPSFcmeS6fEjeaHO4BcwLH9RoFR1vq95XkU4rWC7e/xy8dir/FRL8f1/sibTqgTs6XcslPahsFhIfV6yGKf8ZSE8FRkksPoWcSPcvvbvi9ON43fBr8M4/s6N7pcG+erNeGT58qRKTZ9vsthoFKMpLcOnMkLSyRrCUiOaBwlqWPq29oX2eJUyakASOT9Hr2RXvTtmLGZGQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797755916; c=relaxed/relaxed;
-	bh=UlcUSNMKkk490UVcBNDGIP2US+5uIlqPKVbnIPmNqqU=;
+	t=1797755894; c=relaxed/relaxed;
+	bh=5g4iwe6ZGQRg5lwIanemLFNdzqbm9ecVJl2crw+yaPA=;
 	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Type; b=oevpatdp7hxPr9YIG1z3vhwr5tWuMLw2PbeJkdpu9qjDPGi42HQz/2PTFoT6IDtokSl+hZJGWxVF7nPoS4l/+uaEMNo4aNiT5+nTPidWbzIfh9RqgnfT1H0Zh3WyIsGr4zJRY5td/MD7ceknqI5e0/d1Cx6ZMIlUMA5EKIaGQqH0AW6r/6NaDtwPQWl/q5hDhKAmrLM/NiCUI7VfwABr5FLLUlza1XUBI1d5qbqvGH9I+wwT33nWXniTyH1gDm+uDA1AdnEFgoyFKD9sTxDT8+cZXSsZppxhkMa5+ejM1w6ExFuQefiHH4eH7L7MHYX5OM35vcfW+lEl7Jd4iOwSag==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=wkennington.com; dkim=pass (2048-bit key; unprotected) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=L4RA6j/D; dkim-atps=neutral; spf=pass (client-ip=209.85.214.177; helo=mail-pl1-f177.google.com; envelope-from=william@wkennington.com; receiver=lists.ozlabs.org) smtp.mailfrom=wkennington.com
+	 MIME-Version:Content-Type; b=NW6RhHirxar1oljmfjrllEBsic9WnvDJsjnitq6kwhHcWJzk84n6rZ9RM1qVuNavOONNGy76m511M0X3MENQi+6z0UYKHyDEJgpcEcAD0eAlihTGzXTOi9P1KoPjmEmCA7NkmQEMYXoL3krY7DkuhEAKmF6fsmQzLa3CPywQwDsGMcO8hxYx8KWlnNsNb5jrQDIoRJnuRo9jLtyAtlzl6/cVT4R0UgYLSKn9TQwi95WjZbadWJKMmVl28vjagIxiwPFSCBHnwP/tKa23eK2FsCWzMzCqP/QF9K7U5dl96ICOZR2PvvZvt4lxF4yXraXZLhDlBUkdSUMRcMv9iyF0kg==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=wkennington.com; dkim=pass (2048-bit key; unprotected) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=c7Dx51f/; dkim-atps=neutral; spf=pass (client-ip=209.85.214.173; helo=mail-pl1-f173.google.com; envelope-from=william@wkennington.com; receiver=lists.ozlabs.org) smtp.mailfrom=wkennington.com
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=wkennington.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=L4RA6j/D;
+	dkim=pass (2048-bit key; unprotected) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=c7Dx51f/;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=wkennington.com (client-ip=209.85.214.177; helo=mail-pl1-f177.google.com; envelope-from=william@wkennington.com; receiver=lists.ozlabs.org)
-Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com [209.85.214.177])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=wkennington.com (client-ip=209.85.214.173; helo=mail-pl1-f173.google.com; envelope-from=william@wkennington.com; receiver=lists.ozlabs.org)
+Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jsZY80dlqz30W9
-	for <linux-aspeed@lists.ozlabs.org>; Sun, 20 Dec 2026 19:38:36 +1100 (AEDT)
-Received: by mail-pl1-f177.google.com with SMTP id d9443c01a7336-2f47a869962so13957315ad.3
-        for <linux-aspeed@lists.ozlabs.org>; Sun, 20 Dec 2026 00:38:36 -0800 (PST)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jsZXj6TPHz30W9
+	for <linux-aspeed@lists.ozlabs.org>; Sun, 20 Dec 2026 19:38:13 +1100 (AEDT)
+Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f53ee71e36so19902915ad.2
+        for <linux-aspeed@lists.ozlabs.org>; Sun, 20 Dec 2026 00:38:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=wkennington.com; s=google; t=1797755914; x=1798360714; darn=lists.ozlabs.org;
+        d=wkennington.com; s=google; t=1797755890; x=1798360690; darn=lists.ozlabs.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=UlcUSNMKkk490UVcBNDGIP2US+5uIlqPKVbnIPmNqqU=;
-        b=L4RA6j/DAzXe2YAFQyQBZef+Xq96WqOsPid40VxaX71B/SutW+aFz5pLLBTsQNtM4r
-         IsKpnyzAbU5xlF0GbXj7z6lSYS+dTDm5+duM97aVA1fWBssOMZGF0K+xEtA00+jfL0ID
-         jAisATY1tzwQf4bjuy4ppFCJ1062njsa4ZumwMgFzssU+yeZAQv647quU+jl3h6cnKZF
-         +Fz++khTdBmvbIrEL4eVBKoiroePLvM9vQPo5DighRrpTvfu14LrZfD/s3ZXX9xMhK+X
-         VuQVOmuIh/NTaAd2ETkiHD9KwCAgzn4osw6gSpwrjJac2R8IbWakAJ44VEP/kSWoiJ85
-         xEow==
+        bh=5g4iwe6ZGQRg5lwIanemLFNdzqbm9ecVJl2crw+yaPA=;
+        b=c7Dx51f/Bp+1w5w+ealDtjVWJfMIoooOKlMwHg+F60KaQmE2m/+rQrhBVttoqnD4rM
+         MH9yKwwMAiwNVz9EPhQpE1BpSNdKj90qzObkprH81A8orESwckrkIzqG2bjSe4YQA42m
+         oIWNMmW8ptwyTAIQWL09H/yGEIIpY75kDYgLx9L81b4X80rVT3WlSu2eUrvyguhq/ys3
+         h2cEBTgF1htCHxBjlY1CrgTso1XBpZt81qxwjIrXfMM/ea9z7uqRUlGd0xwn02tjqqxF
+         AZty8JqWQMWrkBMbnMCFpNAjeUAsyZX40x9qfkkfnACDXPOoagP8CblGTMZqnVQDL9bZ
+         AmWA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797755914; x=1798360714;
+        d=1e100.net; s=20260707; t=1797755890; x=1798360690;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=UlcUSNMKkk490UVcBNDGIP2US+5uIlqPKVbnIPmNqqU=;
-        b=YaZd4sDlK8dUsx/Iey/OpMU2m2975v7Jza7zvNh02V6q+NTVi2j01/GTfZUbiY0LkX
-         JuImM5QMY5e6COaRogkebCZaKW39kYrr+P52cmRdlMtg6gILjcpHTQCOaIPczGSwkRD6
-         m3Aa582HfSgKN8JCjab3Y2hMrM6Qo/9Zrn11I5AizV0bkpXq66JrMkTeA5FLWidwKejs
-         oz5O9+vtFsn/PZQdMT9dBlo9jkzO00hFyzwxzq9x4345FthlBCCV0EG0VkNq/jULp+Z9
-         1bvPOkF3rS2BGHGxTOmMsTYT5X9akK0nPQ6umMTmxt7Bq2fu54hqMI4guw+gat0RBkEB
-         u5Bw==
-X-Forwarded-Encrypted: i=1; AL+hErH2ScOwRrREu40NMvw2addCn5W5fim6yMPGlIuxWl9L6KU+yzrKI2ITPD0Sif2+mn2Jm4U8SCh/sR/ogAo=@lists.ozlabs.org
-X-Gm-Message-State: AB4q+uHZ1oK6CvjGvlK+og/v3FNxmN/8sdijSXl/LiGngbB2G4tv/NJ1
-	WhRKAnudUcgX6aRK4f2djWVsQZ8cRXuIVcJR71PIFZPQJgtEJH8LsnZVjIeElqz6Z8w=
-X-Gm-Gg: AZFdTZcz2iaNRnuqYdGpK18ptBjyerFQa11pPVwxl/ba9UPfTCcf4K3JS1FU3a+VREz
-	cKPRIFeSUIrWBT6hTsIoNJVahu7JuuZZQIdZYZ21DdeV8pWcw8O75O6tq77ScvcT6P6MsOCEHJR
-	+vdbxtK4vvoTa8UaRF1nDgIPdc0NCAeyd60/l1jYwEZVMAVW/cseMDTsfEOlyABnd6o5g5xjyaB
-	QCe992MXmNZ0jVLzdrcMbFJtCYmi6YlBWgYkohIpwFleHBmWEX9hiWu1q3v6zOedmgj13hLRna7
-	jkmxKuvHFJzKErDv2gAsBWj6Vtb6GkRMJhoWl5PNxdRQB2s2qVQwNDLkxOuNVJLWPqaRIgPRMwV
-	0NXQ3rWL5a6a5of7noUuEE6/WDwQ7z1hSM7XwCqpip2ILmlNUdiFQC+rxE6CDEpbnGVVTiEHqnO
-	w7ozNEUhyEuV7ocufm2kbgCpXf3ufggMXMKSmBTKsqyG/DoR4+NRbysm45mDM3TePjNVjZ0wRKh
-	rCQLbANXsD75cIkNQgnJ44v9CIMw2qYQrsXB3Nd8WEiZnNQZIEK9BzJiUAKegg0W5VGhlpwBXEM
-	NT3ajzEJLL6gYhEIr+SNbhCoFN2mPpWV5OuEAxIKK4nhkux8b9FMY9OHtEUvVd0Ux5rG40EiQN7
-	qwKMvgnia8zjCWE4W7M33Wpk5dZxHBRiWBsA=
-X-Received: by 2002:a17:902:dac7:b0:2f1:6bb:55e4 with SMTP id d9443c01a7336-2f58cccdfbcmr31488645ad.44.1797755913763;
-        Sun, 20 Dec 2026 00:38:33 -0800 (PST)
+        bh=5g4iwe6ZGQRg5lwIanemLFNdzqbm9ecVJl2crw+yaPA=;
+        b=uZ4N6U6zPqc1wsmIdQINiTDvemKL5j9Ob3KvgKrEyA8ogfAoHLlzJuFHGbxS6cBq1e
+         e19fdvsHnzjhR6Tje13MnpR1gAMLlPjyZA7wqkGJHBLVdmAcblNJlL1ihz4UdyNlMmnh
+         ADfsGcslC6ysr49KQxUxdRRpPjnovsA/Unf1UmVsiELomAgCU2IWgX/Ptj8AJrCMOiym
+         o3XKks0/yeT7E1oyvP31ggB3rcjv5DmweexJbKQtAGJ2LZWgWnknvVvUSvDUZljU+ojq
+         wuCmAzFCdDyJiB1UukWXcnJJUHG0qvioHXn0my5YbTVFY6HSz9sJuegUBtSpCaKkzyAr
+         +srg==
+X-Forwarded-Encrypted: i=1; AL+hErGC0CozrhwlMAwJz0ZsrF66IGkBB13kjXQg8U8+nq0ZR4J+I4WQWSn4CAhS7qW2rPQ11H6yTHF3aSRBuII=@lists.ozlabs.org
+X-Gm-Message-State: AB4q+uHHqn2Hycj6iRrERUEGbHLHku8ybl5U0EM3jB1sKxS/6Fd46b2F
+	FPPpO9OoKX2fxeJArpiaHzB2Vfc5wIWDHQLRj1LpetY5qwYjmT5bgzvOQd2ZlNcDxRo=
+X-Gm-Gg: AZFdTZcIIIyQ5r67jz0vQcdgw/KfI6oJsVHCj5HelPXbTzmnK2hULbrCqvGMjRB+TdK
+	sjiRRzLdc08af27C1f3WmsvE48LgE2rwPeFkKbaFY73rZ4VmnPZodqT2h4r4syCgP3swlb8ZJa3
+	orEe/0DIjuHIXxUSCfUbSX7ELun6FcJychnE/VXGK+nt26lT0VD15M//MLqV5f5KGVYCCSk8s3T
+	tlPlvbuoYegGl1xGoymKjpAYOH93Qqe773RxJlOJUsJ9/uKYNQqBxa+PffP3wLmLnC9J7m9OX+r
+	9paXvsTktO3JNEHIbrZtzOV2vHkGyBMn3dEOEFk7dSEYhpF2GX34HGrlySOQvWJBquhJc7wSzNb
+	oXGsYj233k78/KFR27EY2QBmBcKbDIlHDPOmvRxBTEb0agmUr3zd3GjYo3rxZE4m1iRzMhP00y8
+	A/Lbcdzu7rM+qDktsA8zSgVMfJEFIMQF5rPll9tVyLVRlDpsRUYw9DebHogbR0oQPuY/ccMU6Xg
+	q1mvbIiuRJ3D9WNGRY6ZBqDbf2J+VvKLv30Rh7Ls0iDrG+S9DI3hFU6abnv2EIcch1EFpsHZe0H
+	E2zRbXPxcwQ05nyt+TlyO89G08pArc1tHsvUWcz/gpljR1o10sg+fA0svdpamDZKj0lxFvwHPb8
+	Sk3wqaHQdzYaMgV7RXN8INIDBGQWpApRFHN0=
+X-Received: by 2002:a17:902:e883:b0:2f6:a2:e62e with SMTP id d9443c01a7336-2f600a2e738mr18706705ad.6.1797755889921;
+        Sun, 20 Dec 2026 00:38:09 -0800 (PST)
 Received: from wak.c.googlers.com.com (115.163.82.34.bc.googleusercontent.com. [34.82.163.115])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f59f117a32sm15724895ad.33.2026.12.20.00.38.33
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f59f117a32sm15718625ad.33.2026.12.20.00.38.09
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 00:38:33 -0800 (PST)
+        Sun, 20 Dec 2026 00:38:09 -0800 (PST)
 From: "William A. Kennington III" <william@wkennington.com>
 To: Andrew Lunn <andrew+netdev@lunn.ch>,
 	"David S. Miller" <davem@davemloft.net>,
@@ -92,12 +92,12 @@ Cc: "William A. Kennington III" <william@wkennington.com>,
 	Benjamin Herrenschmidt <benh@kernel.crashing.org>,
 	linux-aspeed@lists.ozlabs.org,
 	linux-kernel@vger.kernel.org
-Subject: [RFC PATCH net-next 1/7] net: ftgmac100: Segment SoC quirks via match_data flags
-Date: Sun, 20 Dec 2026 08:38:26 +0000
-Message-ID: <20261220083900.1-2-william@wkennington.com>
+Subject: [PATCH net v3 10/11] net: ftgmac100: Guard optional reset control and phydev dereference
+Date: Sun, 20 Dec 2026 08:38:01 +0000
+Message-ID: <20261220083800.1-11-william@wkennington.com>
 X-Mailer: git-send-email 2.56.0.567.gdb80ae8cd5-goog
-In-Reply-To: <20261220083900.1-1-william@wkennington.com>
-References: <20261220083900.1-1-william@wkennington.com>
+In-Reply-To: <20261220083800.1-1-william@wkennington.com>
+References: <20261220083800.1-1-william@wkennington.com>
 X-Mailing-List: linux-aspeed@lists.ozlabs.org
 List-Id: <linux-aspeed.lists.ozlabs.org>
 List-Help: <mailto:linux-aspeed+help@lists.ozlabs.org>
@@ -120,233 +120,42 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Replace scattered mac_id comparisons and priv->is_aspeed checks with
-explicit per-compatible quirk flags in struct ftgmac100_match_data
-describing each hardware difference verified against the Faraday
-FTGMAC100 and Aspeed AST2400/AST2500/AST2600 datasheets:
-- FTGMAC100_QUIRK_EDOR_BIT30: ring-end descriptor bit at bit 30
-- FTGMAC100_QUIRK_ASPEED_CLK: Aspeed MACCLK/RCLK rate management
-- FTGMAC100_QUIRK_EMBEDDED_MDIO: MAC-embedded MDIO bus (non-AST2600)
-- FTGMAC100_QUIRK_LEGACY_MDIO: clear MAC40[31] legacy MDIO select
-- FTGMAC100_QUIRK_NO_TX_CSUM: AST2400 broken HW TX checksum
-- FTGMAC100_QUIRK_NO_NCSI_TX_CSUM: AST2600 broken NC-SI TX checksum
-- FTGMAC100_QUIRK_TM_DEFAULT: AST2600 MAC58 (TM) 0x18000000 setting
-- FTGMAC100_QUIRK_RMII_RESET: Aspeed RMII SCU reset control requirement
-- FTGMAC100_QUIRK_RGMII_ONLY_WARN: warn on non-RGMII legacy MII probe
+ftgmac100_reset_and_config_mac() slept 10-20 ms and called
+reset_control_assert()/deassert() even when optional priv->rst was
+NULL, dereferenced priv->netdev->phydev without a NULL check, and
+would pulse the external reset control even when the MAC hosts an
+embedded MDIO bus sharing the MAC reset domain (Aspeed AST2400/AST2500).
 
-This keeps SoC-specific behavior declarative in the match table and
-avoids adding further mac_id branches for future SoC variants.
+Guard the reset control block with priv->rst, !priv->mii_bus, and
+priv->netdev->phydev so platforms without a MAC reset line or with
+embedded MDIO skip the reset pulse safely.
 
+Fixes: af350ee72e9d ("net: ftgmac100: Add optional reset control for RMII mode on Aspeed SoCs")
 Signed-off-by: William A. Kennington III <william@wkennington.com>
 ---
- drivers/net/ethernet/faraday/ftgmac100.c | 81 ++++++++++++++----------
- 1 file changed, 48 insertions(+), 33 deletions(-)
+ drivers/net/ethernet/faraday/ftgmac100.c | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/net/ethernet/faraday/ftgmac100.c b/drivers/net/ethernet/faraday/ftgmac100.c
-index 0163d95de2074..570f746e98c3c 100644
+index 565bda9328146..b0c74b3392a7f 100644
 --- a/drivers/net/ethernet/faraday/ftgmac100.c
 +++ b/drivers/net/ethernet/faraday/ftgmac100.c
-@@ -33,15 +33,19 @@
- 
- #define DRV_NAME	"ftgmac100"
- 
--enum ftgmac100_mac_id {
--	FTGMAC100_FARADAY = 1,
--	FTGMAC100_AST2400,
--	FTGMAC100_AST2500,
--	FTGMAC100_AST2600
--};
-+/* SoC hardware quirk flags */
-+#define FTGMAC100_QUIRK_EDOR_BIT30		BIT(0)
-+#define FTGMAC100_QUIRK_ASPEED_CLK		BIT(1)
-+#define FTGMAC100_QUIRK_EMBEDDED_MDIO		BIT(2)
-+#define FTGMAC100_QUIRK_LEGACY_MDIO		BIT(3)
-+#define FTGMAC100_QUIRK_NO_TX_CSUM		BIT(4)
-+#define FTGMAC100_QUIRK_NO_NCSI_TX_CSUM		BIT(5)
-+#define FTGMAC100_QUIRK_TM_DEFAULT		BIT(6)
-+#define FTGMAC100_QUIRK_RMII_RESET		BIT(7)
-+#define FTGMAC100_QUIRK_RGMII_ONLY_WARN		BIT(8)
- 
- struct ftgmac100_match_data {
--	enum ftgmac100_mac_id mac_id;
-+	u32 quirks;
- };
- 
- /* Arbitrary values, I am not sure the HW has limits */
-@@ -77,7 +81,7 @@ struct ftgmac100 {
- 	struct resource *res;
- 	void __iomem *base;
- 
--	enum ftgmac100_mac_id mac_id;
-+	u32 quirks;
- 
- 	/* Rx ring */
- 	unsigned int rx_q_entries;
-@@ -134,7 +138,6 @@ struct ftgmac100 {
- 
- 	/* Misc */
- 	bool need_mac_restart;
--	bool is_aspeed;
- };
- 
- static int ftgmac100_reset_mac(struct ftgmac100 *priv, u32 maccr)
-@@ -168,7 +171,8 @@ static int ftgmac100_reset_and_config_mac(struct ftgmac100 *priv)
- 	 * line exists or when this MAC hosts an embedded MDIO bus sharing
- 	 * the MAC reset domain.
- 	 */
--	if (priv->is_aspeed && priv->rst && !priv->mii_bus &&
-+	if ((priv->quirks & FTGMAC100_QUIRK_RMII_RESET) &&
-+	    priv->rst && !priv->mii_bus &&
- 	    priv->netdev->phydev &&
- 	    priv->netdev->phydev->interface == PHY_INTERFACE_MODE_RMII) {
- 		int err;
-@@ -353,7 +357,7 @@ static void ftgmac100_init_hw(struct ftgmac100 *priv)
- 	iowrite32(reg, priv->base + FTGMAC100_OFFSET_TPAFCR);
- 
- 	/* Disable ast2600 problematic HW arbitration */
--	if (priv->mac_id == FTGMAC100_AST2600)
-+	if (priv->quirks & FTGMAC100_QUIRK_TM_DEFAULT)
- 		iowrite32(FTGMAC100_TM_DEFAULT,
- 			  priv->base + FTGMAC100_OFFSET_TM);
- }
-@@ -1558,7 +1562,8 @@ static int ftgmac100_mii_probe(struct net_device *netdev)
- 	 * right and the SCU has been configured properly by pinmux
- 	 * or the firmware.
- 	 */
--	if (priv->is_aspeed && !(phy_interface_mode_is_rgmii(phy_intf))) {
-+	if ((priv->quirks & FTGMAC100_QUIRK_RGMII_ONLY_WARN) &&
-+	    !phy_interface_mode_is_rgmii(phy_intf)) {
- 		netdev_warn(netdev,
- 			    "Unsupported PHY mode %s !\n",
- 			    phy_modes(phy_intf));
-@@ -1762,8 +1767,7 @@ static int ftgmac100_setup_mdio(struct net_device *netdev)
- 	if (!priv->mii_bus)
- 		return -EIO;
- 
--	if (priv->mac_id == FTGMAC100_AST2400 ||
--	    priv->mac_id == FTGMAC100_AST2500) {
-+	if (priv->quirks & FTGMAC100_QUIRK_LEGACY_MDIO) {
- 		/* The AST2600 has a separate MDIO controller */
- 
- 		/* For the AST2400 and AST2500 this driver only supports the
-@@ -1965,7 +1969,7 @@ static int ftgmac100_probe_dt(struct net_device *netdev,
- static int ftgmac100_probe(struct platform_device *pdev)
+@@ -164,8 +164,13 @@ static int ftgmac100_reset_and_config_mac(struct ftgmac100 *priv)
  {
- 	const struct ftgmac100_match_data *match_data;
--	enum ftgmac100_mac_id mac_id;
-+	u32 quirks;
- 	struct resource *res;
- 	int irq;
- 	struct net_device *netdev;
-@@ -1978,9 +1982,9 @@ static int ftgmac100_probe(struct platform_device *pdev)
- 		match_data = of_device_get_match_data(&pdev->dev);
- 		if (!match_data)
- 			return -EINVAL;
--		mac_id = match_data->mac_id;
-+		quirks = match_data->quirks;
- 	} else {
--		mac_id = FTGMAC100_FARADAY;
-+		quirks = FTGMAC100_QUIRK_EMBEDDED_MDIO;
- 	}
+ 	u32 maccr = 0;
  
- 	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
-@@ -2008,7 +2012,7 @@ static int ftgmac100_probe(struct platform_device *pdev)
- 	priv = netdev_priv(netdev);
- 	priv->netdev = netdev;
- 	priv->dev = &pdev->dev;
--	priv->mac_id = mac_id;
-+	priv->quirks = quirks;
- 	INIT_WORK(&priv->reset_task, ftgmac100_reset_task);
+-	/* Aspeed RMII needs SCU reset to clear status */
+-	if (priv->is_aspeed && priv->netdev->phydev->interface == PHY_INTERFACE_MODE_RMII) {
++	/* Aspeed RMII needs SCU reset to clear status; skip when no reset
++	 * line exists or when this MAC hosts an embedded MDIO bus sharing
++	 * the MAC reset domain.
++	 */
++	if (priv->is_aspeed && priv->rst && !priv->mii_bus &&
++	    priv->netdev->phydev &&
++	    priv->netdev->phydev->interface == PHY_INTERFACE_MODE_RMII) {
+ 		int err;
  
- 	/* map io memory */
-@@ -2038,20 +2042,15 @@ static int ftgmac100_probe(struct platform_device *pdev)
- 	if (err)
- 		return err;
- 
--	if (priv->mac_id == FTGMAC100_AST2400 ||
--	    priv->mac_id == FTGMAC100_AST2500 ||
--	    priv->mac_id == FTGMAC100_AST2600) {
-+	if (priv->quirks & FTGMAC100_QUIRK_EDOR_BIT30) {
- 		priv->rxdes0_edorr_mask = BIT(30);
- 		priv->txdes0_edotr_mask = BIT(30);
--		priv->is_aspeed = true;
- 	} else {
- 		priv->rxdes0_edorr_mask = BIT(15);
- 		priv->txdes0_edotr_mask = BIT(15);
- 	}
- 
--	if (priv->mac_id == FTGMAC100_FARADAY ||
--	    priv->mac_id == FTGMAC100_AST2400 ||
--	    priv->mac_id == FTGMAC100_AST2500) {
-+	if (priv->quirks & FTGMAC100_QUIRK_EMBEDDED_MDIO) {
- 		err = ftgmac100_setup_mdio(netdev);
- 		if (err)
- 			return err;
-@@ -2069,7 +2068,7 @@ static int ftgmac100_probe(struct platform_device *pdev)
- 		goto err;
- 	}
- 
--	if (priv->is_aspeed) {
-+	if (priv->quirks & FTGMAC100_QUIRK_ASPEED_CLK) {
- 		err = ftgmac100_setup_clk(priv);
- 		if (err)
- 			goto err;
-@@ -2087,12 +2086,12 @@ static int ftgmac100_probe(struct platform_device *pdev)
- 	if (priv->use_ncsi)
- 		netdev->hw_features |= NETIF_F_HW_VLAN_CTAG_FILTER;
- 
--	/* AST2400  doesn't have working HW checksum generation */
--	if (priv->mac_id == FTGMAC100_AST2400)
-+	/* AST2400 doesn't have working HW checksum generation */
-+	if (priv->quirks & FTGMAC100_QUIRK_NO_TX_CSUM)
- 		netdev->hw_features &= ~NETIF_F_HW_CSUM;
- 
- 	/* AST2600 tx checksum with NCSI is broken */
--	if (priv->use_ncsi && priv->mac_id == FTGMAC100_AST2600)
-+	if (priv->use_ncsi && (priv->quirks & FTGMAC100_QUIRK_NO_NCSI_TX_CSUM))
- 		netdev->hw_features &= ~NETIF_F_HW_CSUM;
- 
- 	if (np && of_get_property(np, "no-hw-checksum", NULL))
-@@ -2138,19 +2137,35 @@ static void ftgmac100_remove(struct platform_device *pdev)
- }
- 
- static const struct ftgmac100_match_data ftgmac100_match_data_ast2400 = {
--	.mac_id = FTGMAC100_AST2400
-+	.quirks = FTGMAC100_QUIRK_EDOR_BIT30 |
-+		  FTGMAC100_QUIRK_ASPEED_CLK |
-+		  FTGMAC100_QUIRK_EMBEDDED_MDIO |
-+		  FTGMAC100_QUIRK_LEGACY_MDIO |
-+		  FTGMAC100_QUIRK_NO_TX_CSUM |
-+		  FTGMAC100_QUIRK_RMII_RESET |
-+		  FTGMAC100_QUIRK_RGMII_ONLY_WARN,
- };
- 
- static const struct ftgmac100_match_data ftgmac100_match_data_ast2500 = {
--	.mac_id = FTGMAC100_AST2500
-+	.quirks = FTGMAC100_QUIRK_EDOR_BIT30 |
-+		  FTGMAC100_QUIRK_ASPEED_CLK |
-+		  FTGMAC100_QUIRK_EMBEDDED_MDIO |
-+		  FTGMAC100_QUIRK_LEGACY_MDIO |
-+		  FTGMAC100_QUIRK_RMII_RESET |
-+		  FTGMAC100_QUIRK_RGMII_ONLY_WARN,
- };
- 
- static const struct ftgmac100_match_data ftgmac100_match_data_ast2600 = {
--	.mac_id = FTGMAC100_AST2600
-+	.quirks = FTGMAC100_QUIRK_EDOR_BIT30 |
-+		  FTGMAC100_QUIRK_ASPEED_CLK |
-+		  FTGMAC100_QUIRK_NO_NCSI_TX_CSUM |
-+		  FTGMAC100_QUIRK_TM_DEFAULT |
-+		  FTGMAC100_QUIRK_RMII_RESET |
-+		  FTGMAC100_QUIRK_RGMII_ONLY_WARN,
- };
- 
- static const struct ftgmac100_match_data ftgmac100_match_data_faraday = {
--	.mac_id = FTGMAC100_FARADAY
-+	.quirks = FTGMAC100_QUIRK_EMBEDDED_MDIO,
- };
- 
- static const struct of_device_id ftgmac100_of_match[] = {
+ 		err = reset_control_assert(priv->rst);
 -- 
 2.98.0.rc2.307.g244b56dba8-goog
 
