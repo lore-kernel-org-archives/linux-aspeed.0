@@ -2,84 +2,92 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE5F6606A31A
-	for <linux-aspeed@archiver.kernel.org>; Mon, 21 Dec 2026 23:10:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8EEC606A31A
+	for <linux-aspeed@archiver.kernel.org>; Tue, 22 Dec 2026 02:39:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=a2+guTtN
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=baFUjQCC
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jtYry3RXjz2yl0;
-	Tue, 22 Dec 2026 10:10:42 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::1334"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797894642;
-	cv=none; b=Aod/L7/vgRHoJ3m2/V/eWFdK3DPFTWGLjMuIrX3UlqP/5ZumNxHxMOBTP+bM87MAnokFNI6q7ZWvH85d+QIDhJoXuJGmUH79Htu6SlqGYVb5Ipx8W2zAfD6fwA6vvxe406cFQrZfvHlIZg5ZoyBiecHSx59uCsnHYy6FT6xhJBh9G5n7oVxKJjNP1HojBC0gkUDIKqBo/y+/OjL08B9xSfCth0KL9TprZC4rjE4kLlZuVtsDtzuSIs4eetMR1ITufa546Ffb0r7EWeO0dCbuQdwcqt0+VLo1GHSdS3PDvZNUj9B6uqJ60wR/8G4bflGjLXA6DevuvrwZk6bE/vCyPw==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jtfTs4lvxz3bdW;
+	Tue, 22 Dec 2026 13:39:29 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::829"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797816063;
+	cv=none; b=AmTCCX/HpEQGQNpM4mqmAta2SmqLdNtCGugUW/U5WxI7tyEH824VCLOzEJLQiM+zuSn1w1rJ4RaEbjaHtKLunMwy47Lzwx+hfJ5+HmYoIQeppNwM7gkD2PB+ZqyoUBRp8mvxQOUMsOMfO+bXBNj0CdfHGsZ11cr9nhC+vGBQ4EjrrI7/cnz2q1rAIv+YqqmQyP3s3SIig7YmDO+KXYkIlxfOWc5nvrHCpVXdFAEajmAEXe+L+Ma8pIsd1p62qwX6SXWayyourm+oX9J2niRC3TTegNs1dbTpsVZpqp7XmflfkfbaL2Hhi4e5Gc7wAQyrckNLyqNKyMvA6hzKi3G3uw==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797894642; c=relaxed/relaxed;
-	bh=0n5OOAMnZQWdQTp4gzkaxcLUgz1FCdIS0BQ8PXDIH2c=;
-	h=Message-ID:Date:MIME-Version:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type; b=T36dwmVyJtbi+lDbU+CZqeb0f73LJHIyo/CNkszGh9QqMnyMOZuFLuWTPoF/3u9A0xj7wdUrFC5t9GVzUtD41PL+y8ckAiVGtD+XxxxAKp73UhFcX/bKck2hcqVfoQjevVe1fz7Vq1vQJNYiRt70DJ9smBWGAzjgGsBr/G/b+JK8YvNSaf5KJHJBoCRe/LPzBdNCUB1kDQ8CZGOsnRJwczOoohcfT9Bef8mbJ9lkb20U6qxx7AqECsj+HIa+F8JZi8oy/u9RCCjpN/5eqy1IvWa8BkbbJYMmvQTm2keP/gc+cYT/IfeskI/Qisphzqt370Bv6ORiVELMO0elS0G9oQ==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=wkennington.com; dkim=pass (2048-bit key; unprotected) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=a2+guTtN; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::1334; helo=mail-dy1-x1334.google.com; envelope-from=william@wkennington.com; receiver=lists.ozlabs.org) smtp.mailfrom=wkennington.com
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=wkennington.com
+	t=1797816063; c=relaxed/relaxed;
+	bh=+2wItnhYH42VvpundlrN5gZqpqRgqKJYe1L2qXJ3bhM=;
+	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version; b=Tc11FUTb/Y5WZtv99TlS4HvxvNDcXX9HSxbxxPgGn4Wnm6uXvDFiQ8hMT+je0bcp2WUVw35v7qlS7cK0jo5Fuy5yd3CzZ8UUUW7pxeqvlf5MHBPO3oDBYUOipdWxelERKlIIHHE/8+2mmZ3DiBp/s381EwlTyaT3oSXiTqej5Ph2SZda6C5r03Ih6xsLgOFJbDWJYWdsekCqraAJ5DHXBBNzWTgS+MOor25unxcBT1oJyJlL54zaWdpYFwPAb4jXKVQ4tP675Ix0j3ZRg2CPSOzWGsLGZ2NqUW/dTJckQTlTSFfg8WHPMskohToFHUJaze0vbFrbllk8BWYH0iXmLw==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com; dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=baFUjQCC; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::829; helo=mail-qt1-x829.google.com; envelope-from=gyf161023@gmail.com; receiver=lists.ozlabs.org) smtp.mailfrom=gmail.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=a2+guTtN;
+	dkim=pass (2048-bit key; unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=baFUjQCC;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=wkennington.com (client-ip=2607:f8b0:4864:20::1334; helo=mail-dy1-x1334.google.com; envelope-from=william@wkennington.com; receiver=lists.ozlabs.org)
-Received: from mail-dy1-x1334.google.com (mail-dy1-x1334.google.com [IPv6:2607:f8b0:4864:20::1334])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=gmail.com (client-ip=2607:f8b0:4864:20::829; helo=mail-qt1-x829.google.com; envelope-from=gyf161023@gmail.com; receiver=lists.ozlabs.org)
+Received: from mail-qt1-x829.google.com (mail-qt1-x829.google.com [IPv6:2607:f8b0:4864:20::829])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jtYrx2yqZz2yfN
-	for <linux-aspeed@lists.ozlabs.org>; Tue, 22 Dec 2026 10:10:40 +1100 (AEDT)
-Received: by mail-dy1-x1334.google.com with SMTP id 5a478bee46e88-38adbe81e8dso151763eec.1
-        for <linux-aspeed@lists.ozlabs.org>; Mon, 21 Dec 2026 15:10:40 -0800 (PST)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jt0nn51y8z2ySJ
+	for <linux-aspeed@lists.ozlabs.org>; Mon, 21 Dec 2026 12:21:01 +1100 (AEDT)
+Received: by mail-qt1-x829.google.com with SMTP id d75a77b69052e-5601f4d41eeso29336311cf.1
+        for <linux-aspeed@lists.ozlabs.org>; Sun, 20 Dec 2026 17:21:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=wkennington.com; s=google; t=1797894638; x=1798499438; darn=lists.ozlabs.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=0n5OOAMnZQWdQTp4gzkaxcLUgz1FCdIS0BQ8PXDIH2c=;
-        b=a2+guTtN/uea5iI+02YE+dzUbFjGilz6ngdJO5H3XCpUQ+Up4rR24JA96yLb3kqzMt
-         G+qxeQf4dtStMDkUqa9ureUi9Zh53ncXKEaOq0FdaXQFsvA3YY0pBAukka11yUHRJTYs
-         KcMRiZhEoAecum3kf9xc2qRAjiMLEBb3EtQ9Ix6YFiQsFYn6326JJcysOM/SQLSl1lhD
-         /HeZiGRpGFOGhPfWb2XNmIg1zJbNT7YVcHThTNB01VJtiuoi/8u80efspAov3aFrxJS8
-         Avgg90HVJXTU4LgN0slFhQy6K+Ee1mFt9VVUlYdKCcyQqDM5uw4XsDOFOPbSlD/IQWjr
-         Mtjg==
+        d=gmail.com; s=20260707; t=1797816059; x=1798420859; darn=lists.ozlabs.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=+2wItnhYH42VvpundlrN5gZqpqRgqKJYe1L2qXJ3bhM=;
+        b=baFUjQCC/frlxzCohqrE1v59y2t5aJAbZghIhbzi6y2DDv9XlEVwNcDyHfCVH/RQ9L
+         SNdTxXcx2W2aPjINM2hZcO/uMu2vfmrFkMB2ClkEKX18K4KrCNEON0bHhp1OK2dsVTFq
+         xeGfjeVnYZBeacwJeoLtkJUMzT72210YUaYmROVnrsZXYEuhDB1PuEhiT3fHC4uqECCB
+         GMOzEs2UNPf/ix7RWNhzm7Z/013x51SVVgf4V+HhGYF8Pl0HhOgwZitgK1qfUm/mrxsw
+         BwIpo2RJ/yO9ymoY+IwQDQin/1rdTS7T0LFfGMvJLISpxGD/i0zRHE+9hNQciSB2OUhs
+         bEXw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797894638; x=1798499438;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1797816059; x=1798420859;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=0n5OOAMnZQWdQTp4gzkaxcLUgz1FCdIS0BQ8PXDIH2c=;
-        b=HBKS4LUGEh+9LXevWc492/3bIc/OmYx000pPQ63UNbI1CqJ1YmDwNVIkU2vSB7KxzY
-         hS7tvf6zzTpi6ZpuwyhgzUCw5lcz+3j7phv8YAlqxzjSZkN+HUy4mIv36eqQKgFu/tQP
-         QndbVoQFSWxvZysxEDQ4xozt3KMP7pGb8yogAVSHQOcdBuRGPS6PbeRBWdXvI1HXhHy8
-         lcyBVCz9kWkKoWfBGCerlgtPTNAPs+eP5ojIbdJM6cBdNbDPfqpJ+d2IkUxnvXPW710t
-         lcgbzNTV4kseuueRLTv83YSBrlSDP1atz2o938hma7ed09yD+3U+IW9zZTwbuQZcNT+N
-         H4/g==
-X-Forwarded-Encrypted: i=1; AL+hErHCx8YHa0RMj6nt5IHgu94rjCdqYRbcFUANUxPYnUo/3tCqdhsBuUq3DML9k3Pw6ZaJT+54Y13WGm2L5RY=@lists.ozlabs.org
-X-Gm-Message-State: AB4q+uGsaLXMawZGelEvRieSrhPACeQHSsBQc2MqIGBLpMGG1/5dGDl3
-	DgOMSKDzvlkMGvqnG/LqnNaRGkBo537aAS+PInmAxiInGwImYeN3LhwxEDLNNztfNKB+Cw+Pk1t
-	DMSZg1/s=
-X-Gm-Gg: AZFdTZf7jKreD33xHSseI2z9bRu7Cp2Wi+1bwp7W+JQZ5wtLP4BT2jPzjwdITktDeQj
-	2BIz0M0WLrWAkyNUTx9Vb37g+qzVYuM1Cj3ZT/1+IurULWqiLV7Zy432CbCxpQPqOeXr3EyK4ho
-	Op9YlYdw7MwduV51R/1LDal6VW6q0JDP3FRE6TX0BEjhji4Xh/MV3rlddv7Xndwav3DfmC84Iag
-	9UlSIpiK96cKiGQDYS1jgmK2zhoPAuPtnL/Zkt/JsXFs6MPLjA49sw5c3eyq/Kps8Pgq9Bg+PMv
-	itt7b4ydMXyUevRFQgMrbd7aM1p2rikbbvY0RqFRBcUqLtzvo8wDmQV7vgoLJbaxOWRnrWoH+N/
-	+1YMbEIaCWhvPa3xiRCdygbsEmFyCg8/4dF8jPoykRdM5u4jkv5U89H9I6CFGKpADgNDL4jjDAz
-	DHTwuzHk9gqbliTfz68tXvOCXzafHSzfGfV0xYYAzcBivbJC5B7UNOubWTMdnTC/McV1iKuuLQx
-	MXJqal+ZUlEszT28K4HCPreG0F6VP7GwegoTU+HxedbRWZuqiC2+nYjmcB2+48rPBEcaKz594/O
-	mZim86nAbIPxSfPp4hAVm2GDRhRduBQ62sBXuDhaQwymox03NljR6IZaLpzQzZo+Xmzk4wITGli
-	Z9sB4rQxhfEH/e5VWWzPZ+qOrCiayLORzevm1M+kPfcekSCspYjB1vWTNNokoPCTQDLLHNk8tux
-	twVTVPmBC9Bh+0LWhl6zdyvGw+bw==
-X-Received: by 2002:a05:7300:2d15:b0:389:a95f:28ed with SMTP id 5a478bee46e88-38b18345f18mr116681eec.11.1797894638237;
-        Mon, 21 Dec 2026 15:10:38 -0800 (PST)
-Received: from ?IPV6:2a00:79e1:2e00:d201:edc7:af68:274e:349f? ([2a00:79e1:2e00:d201:edc7:af68:274e:349f])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a99cd3e62sm26854572eec.0.2026.12.21.15.10.36
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 21 Dec 2026 15:10:37 -0800 (PST)
-Message-ID: <4d70450a-03ad-4818-8844-2f9b89330891@wkennington.com>
-Date: Mon, 21 Dec 2026 15:10:36 -0800
+        bh=+2wItnhYH42VvpundlrN5gZqpqRgqKJYe1L2qXJ3bhM=;
+        b=2ffdNMzKVTO1i0DfQYczf9meXtPb5JjhYMAFTCvIk79ZMItpW4XVCJpqhEK5ecoHyL
+         lTE8h7PGLnpQpofQyX6AM7j9phv1mDdKZYrTeD/9iz/h9G9J/471KCIuCtprGBgKOCn2
+         aJ2FzyDr9a8gV/kojclHwTYhOd7sImjgSCvIYtGKDKoYC7sgG7b2ZE51YL9bjbwJUbhu
+         aNHeUE0csrPpnSnkWiHD5xk5eI/pAvL5a+8n62JzM2D7Z98gdG8BO1WomQO7fIEiHrGQ
+         YootgH1OI3dwZggNEdvTNtUcyWOphiOE//Qvtswtqopceh2fYjWXdzCTnnLCwiCTovRG
+         RNng==
+X-Forwarded-Encrypted: i=1; AL+hErEASnwPVzQDmdhEdhEdPwUTm5F07P9JURCU1zZlnUWHTJLfD9Y1ZkFMPXXIyE7dDoMeqwEpk91I2P0tjsw=@lists.ozlabs.org
+X-Gm-Message-State: AB4q+uENW+Jks4WfP3DpnBO97rcIdIZ7togABy6vWs2T4dal7ev7ZDso
+	tPcBiUBx7F+5VRBtL1oJyDtI2ojJp5pjXbTbMnRUGM+1RURGfQ6b31pm
+X-Gm-Gg: AZFdTZeLrgPDBEgqMZL1j/EZG6NAuJnqNFwRYCLkE01qNqg50tMpL4+KeMCGFGzy/zX
+	3grphZYjNOdIPRYmY+tL41r7W1hTeRdvaioWPGAo6A5jXd37YRCd+4dukxikX7qiJhAlRSmsFwW
+	Ajk4g3430vTYnj3mr/noo8nTM1b5tZYzGZrplu5//ZjJv2ciqrX+1pOaJlGFRIny5sOWRmYZO8t
+	yvhf6ho84aSwn68Xv3SnQEBJeJiZeKs/jVQ//Lze6yGX524fR4SnaFSBjHRY2T2yIYMNVjyY4Ys
+	NUX9NGqOpxCZJVuiVJGyCmJxUkyj6rswBdkOz4hO5ysMA22UDBL8TKa5D9T9Pa+lm3BTNsw5cxW
+	xcaalZRSQkc66G5jkCp50GDTi2b0d1D/AQXWaDrff5+9d/hhyMm6y2jImLfjbP4hOztk/N7h6Ti
+	D1oerji07e4MnNcgTJWc8fHMPJK5x9xVsjQ4KFdhQGAFZGI+U37tzZjcULa/54xRVa994zHwEnw
+	0VPMl8P92GacGf9ISJq2BpceFybammob5iSMuduw6/SvDzpOKfwGbxCaBm2tCamD+hTASeMh/vG
+	yKNMxzi6IikACnf57vC2EHot6wWvWtNFz0tLcjvSATer0czadNIxpVNCJqdu6X3HQXhQFJ0Jo8T
+	oi1xRvmMbhTj4UULXcZoR5c+kA8k5+w==
+X-Received: by 2002:a05:622a:512:b0:55e:e89:9f32 with SMTP id d75a77b69052e-56066a01896mr109311371cf.37.1797816058801;
+        Sun, 20 Dec 2026 17:20:58 -0800 (PST)
+Received: from LAPTOP-DPAKMOI4.it.purdue.edu (pal-210-106-74.itap.purdue.edu. [128.210.106.74])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5606fb3b58fsm42628741cf.11.2026.12.20.17.20.58
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 20 Dec 2026 17:20:58 -0800 (PST)
+From: Yifei Gao <gyf161023@gmail.com>
+To: Eddie James <eajames@linux.ibm.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Joel Stanley <joel@jms.id.au>,
+	Andrew Jeffery <andrew@codeconstruct.com.au>,
+	Ryan Chen <ryan_chen@aspeedtech.com>,
+	Billy Tsai <billy_tsai@aspeedtech.com>
+Cc: linux-media@vger.kernel.org,
+	openbmc@lists.ozlabs.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-aspeed@lists.ozlabs.org,
+	Yifei Gao <gyf161023@gmail.com>
+Subject: [PATCH] media: aspeed: Serialize resolution work with the v4l2 paths
+Date: Mon, 21 Dec 2026 01:20:51 +0000
+Message-ID: <20261221012052.21507-1-gyf161023@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-aspeed@lists.ozlabs.org
 List-Id: <linux-aspeed.lists.ozlabs.org>
 List-Help: <mailto:linux-aspeed+help@lists.ozlabs.org>
@@ -93,66 +101,170 @@ List-Subscribe: <mailto:linux-aspeed+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net] net: ftgmac100: Use phy_get_pause() to resolve
- negotiated pause
-To: Tan Siewert <tan.siewert@9elements.com>, Andrew Lunn <andrew@lunn.ch>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Simon Horman <horms@kernel.org>, netdev@vger.kernel.org,
- Joel Stanley <joel@jms.id.au>, Andrew Jeffery <andrew@codeconstruct.com.au>,
- Ryan Chen <ryan_chen@aspeedtech.com>, Billy Tsai
- <billy_tsai@aspeedtech.com>, Jacky Chou <jacky_chou@aspeedtech.com>,
- Benjamin Herrenschmidt <benh@kernel.crashing.org>,
- linux-aspeed@lists.ozlabs.org, linux-kernel@vger.kernel.org
-References: <20261220104733.891104-1-william@wkennington.com>
- <0355be12-dbe8-4e98-ba5e-60222a4f92f7@lunn.ch>
- <20261220211440.2427036-1-william@wkennington.com>
- <ce5c4497-1fbf-48db-895a-484b9f5995f7@lunn.ch>
- <77b9edb7-86f9-4947-a6f1-0bf2918c1e04@wkennington.com>
- <dba3052f-66d0-45f9-a80d-509a59a64fe4@9elements.com>
-Content-Language: en-US
-From: William A Kennington III <william@wkennington.com>
-In-Reply-To: <dba3052f-66d0-45f9-a80d-509a59a64fe4@9elements.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
+Content-Transfer-Encoding: 8bit
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+aspeed_video_resolution_work() runs mode detection and starts frames
+without any lock, racing with open(), S_INPUT, start_streaming() and
+buf_queue(). Concurrent detections steal each other's results, and
+concurrent frame starts can leak the BCD buffer. If stop_streaming()
+runs between the worker's STREAMING test and start_frame, the engine
+DMAs into a buffer already returned to vb2.
 
-On 12/21/26 3:01 PM, Tan Siewert wrote:
-> On 12/21/26 11:50 PM, William A Kennington III wrote:
->>
->> On 12/21/26 4:07 AM, Andrew Lunn wrote:
->>>> One step ahead of you :) I posted an RFC conversion to phylink (along
->>>> with locking, page_pool, and 64-bit stats) for net-next here:
->>>> https://lore.kernel.org/netdev/20261220083900.1-1- 
->>>> william@wkennington.com/
->>> Cool. I will try to find time to look at this over the next couple of
->>> weeks. There are some interesting corner cases in the driver with the
->>> aspeed hardware. What variants have you been able to test it on?
->> Right now it is tested in the 2600 and 2750. I don't have easy access 
->> to 2400 and 2500 unfortunately, though I might be able to find 2500 
->> in a lab somewhere...
->
-> I should have an 2400 board somewhere laying around in my lab (A 2500 
-> system is right on my desk).
->
-> If you need hardware test assistance let me know!
+The worker cannot take video_lock, so add hw_lock nested inside it and
+take it around mode detection, frame start and the STREAMING clear.
 
-If you can build and test this fix series and the modernization series 
-linked (I'm about to update it again) that would be awesome. Ideally you 
-would be able to compile HEAD with these changes for your board.
+Found by static analysis.
 
-I think you also need some ncsi fixes I listed that other contributors 
-have been working on. They become more exposed / problematic after the 
-rewrites.
+Fixes: d2b4387f3bdf ("media: platform: Add Aspeed Video Engine driver")
+Assisted-by: Claude:claude-opus-5-5
+Signed-off-by: Yifei Gao <gyf161023@gmail.com>
+---
+Compile-tested only.
 
->
-> Tan
+ drivers/media/platform/aspeed/aspeed-video.c | 27 +++++++++++++++++++-
+ 1 file changed, 26 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/media/platform/aspeed/aspeed-video.c b/drivers/media/platform/aspeed/aspeed-video.c
+index 95bb3b75d..32dbee9a0 100644
+--- a/drivers/media/platform/aspeed/aspeed-video.c
++++ b/drivers/media/platform/aspeed/aspeed-video.c
+@@ -287,6 +287,8 @@ struct aspeed_video_perf {
+  *
+  * version:		holds the version of aspeed SoC
+  * res_work:		holds the delayed_work for res-detection if unlock
++ * hw_lock:		serializes mode detection and frame start between
++ *			res_work and the v4l2/vb2 paths
+  * buffers:		holds the list of buffer queued from user
+  * flags:		holds the state of video
+  * sequence:		holds the last number of frame completed
+@@ -323,6 +325,7 @@ struct aspeed_video {
+ 	struct vb2_queue queue;
+ 	struct video_device vdev;
+ 	struct mutex video_lock;	/* v4l2 and videobuf2 lock */
++	struct mutex hw_lock;
+ 
+ 	struct regmap *scu;
+ 	struct regmap *gfx;
+@@ -1408,6 +1411,8 @@ static void aspeed_video_init_regs(struct aspeed_video *video)
+ 
+ static void aspeed_video_start(struct aspeed_video *video)
+ {
++	mutex_lock(&video->hw_lock);
++
+ 	aspeed_video_on(video);
+ 
+ 	aspeed_video_init_regs(video);
+@@ -1417,6 +1422,8 @@ static void aspeed_video_start(struct aspeed_video *video)
+ 
+ 	/* Set timings since the device is being opened for the first time */
+ 	aspeed_video_update_timings(video, &video->detected_timings);
++
++	mutex_unlock(&video->hw_lock);
+ }
+ 
+ static void aspeed_video_stop(struct aspeed_video *video)
+@@ -1546,6 +1553,8 @@ static int aspeed_video_set_input(struct file *file, void *fh, unsigned int i)
+ 		return -EINVAL;
+ 	}
+ 
++	mutex_lock(&video->hw_lock);
++
+ 	video->input = i;
+ 
+ 	if (video->version == 6) {
+@@ -1565,6 +1574,8 @@ static int aspeed_video_set_input(struct file *file, void *fh, unsigned int i)
+ 	if (!video->v4l2_input_status)
+ 		aspeed_video_update_timings(video, &video->detected_timings);
+ 
++	mutex_unlock(&video->hw_lock);
++
+ 	return 0;
+ }
+ 
+@@ -1846,6 +1857,8 @@ static void aspeed_video_resolution_work(struct work_struct *work)
+ 	struct aspeed_video *video = container_of(dwork, struct aspeed_video,
+ 						  res_work);
+ 
++	mutex_lock(&video->hw_lock);
++
+ 	aspeed_video_on(video);
+ 
+ 	/* Exit early in case no clients remain */
+@@ -1873,6 +1886,8 @@ static void aspeed_video_resolution_work(struct work_struct *work)
+ 	}
+ 
+ done:
++	mutex_unlock(&video->hw_lock);
++
+ 	clear_bit(VIDEO_RES_CHANGE, &video->flags);
+ 	wake_up_interruptible_all(&video->wait);
+ }
+@@ -1966,9 +1981,10 @@ static int aspeed_video_start_streaming(struct vb2_queue *q,
+ 	video->perf.duration_max = 0;
+ 	video->perf.duration_min = 0xffffffff;
+ 
++	mutex_lock(&video->hw_lock);
+ 	aspeed_video_update_regs(video);
+-
+ 	rc = aspeed_video_start_frame(video);
++	mutex_unlock(&video->hw_lock);
+ 	if (rc) {
+ 		aspeed_video_bufs_done(video, VB2_BUF_STATE_QUEUED);
+ 		return rc;
+@@ -1983,7 +1999,9 @@ static void aspeed_video_stop_streaming(struct vb2_queue *q)
+ 	int rc;
+ 	struct aspeed_video *video = vb2_get_drv_priv(q);
+ 
++	mutex_lock(&video->hw_lock);
+ 	clear_bit(VIDEO_STREAMING, &video->flags);
++	mutex_unlock(&video->hw_lock);
+ 
+ 	rc = wait_event_timeout(video->wait,
+ 				!test_bit(VIDEO_FRAME_INPRG, &video->flags),
+@@ -1995,11 +2013,15 @@ static void aspeed_video_stop_streaming(struct vb2_queue *q)
+ 		 * Need to force stop any DMA and try and get HW into a good
+ 		 * state for future calls to start streaming again.
+ 		 */
++		mutex_lock(&video->hw_lock);
++
+ 		aspeed_video_reset(video);
+ 
+ 		aspeed_video_init_regs(video);
+ 
+ 		aspeed_video_get_resolution(video);
++
++		mutex_unlock(&video->hw_lock);
+ 	}
+ 
+ 	aspeed_video_bufs_done(video, VB2_BUF_STATE_ERROR);
+@@ -2018,9 +2040,11 @@ static void aspeed_video_buf_queue(struct vb2_buffer *vb)
+ 	list_add_tail(&avb->link, &video->buffers);
+ 	spin_unlock_irqrestore(&video->lock, flags);
+ 
++	mutex_lock(&video->hw_lock);
+ 	if (test_bit(VIDEO_STREAMING, &video->flags) &&
+ 	    !test_bit(VIDEO_FRAME_INPRG, &video->flags) && empty)
+ 		aspeed_video_start_frame(video);
++	mutex_unlock(&video->hw_lock);
+ }
+ 
+ static const struct vb2_ops aspeed_video_vb2_ops = {
+@@ -2331,6 +2355,7 @@ static int aspeed_video_probe(struct platform_device *pdev)
+ 	video->dev = &pdev->dev;
+ 	spin_lock_init(&video->lock);
+ 	mutex_init(&video->video_lock);
++	mutex_init(&video->hw_lock);
+ 	init_waitqueue_head(&video->wait);
+ 	INIT_DELAYED_WORK(&video->res_work, aspeed_video_resolution_work);
+ 	INIT_LIST_HEAD(&video->buffers);
+-- 
+2.34.1
+
 
