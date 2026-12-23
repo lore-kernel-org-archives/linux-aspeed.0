@@ -2,50 +2,50 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD98F606A31A
-	for <linux-aspeed@archiver.kernel.org>; Sat, 26 Dec 2026 04:12:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B2DB606A31A
+	for <linux-aspeed@archiver.kernel.org>; Sat, 26 Dec 2026 04:12:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YWjgD9h2
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eXb0KltE
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jx8MN2xNLz30Wd;
-	Sat, 26 Dec 2026 15:12:32 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.105.4.254
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1798012099;
-	cv=none; b=LRYJBGhECRb6lUT27kf7GdIL8prGQWuC2g+hvVTA9XRlPPmNzHqSEarF/SOlcjT3cQDk2j1uZPMTjGOalgBuZN4j63Iu281bwcW0WET2q2sHdfgOVteK+Ma6y8kwa0RKeHR7rKsUJbk80Gq46DaPn531jUT6ZFEWfoPDwiYVreHCoRr5qJmRY90GasOjOTpqwmM2jaXw8UB6zdkCaom84ihzDqAAvBXhX48op9N1yge2Hi1EHRhUZr8aa+yyRUWeUYtgaxrDcajWawez5ysKA6EHTMTMVr8cdgmHqWazpVcnSKbFvNsvOl2uG2trfXb7S5rYG8x8S4xvD+Mz9DaijA==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jx8MT6mBrz30Vm;
+	Sat, 26 Dec 2026 15:12:37 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1798012098;
+	cv=none; b=boeA8zkCp/FCoW6QlTz41IK0GgvRxH2JebxdQdNfYCk/2QmF3gReXkST4Ih4/qlpvFKQYBgj/XnLor1ZqodpNaRGetwZKK/DKFczPZgpUNO1ytQ7QYgivtUnadtFN/JCwvbNb4YSYG7WwbRHwVjqs2y11ouKJOuv/wnageBrtWDCNlHQ87/NSjjiIF/hXKmH0Bdbnsawo5KDAuTf2ylJ/fIpYmgP5uXTl7/WIr8S1hnrB/jnmgcBhSANQVQZOZ3siS02aQPnZPC0UPIXse3lNX9rp+THipO6A+VepTLZ77XslK+Ef+KapvnlehHI+TBNcWJC9XOL0gsLMXnMPf6kBQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1798012099; c=relaxed/relaxed;
-	bh=M7gujQbmJu3H3JHiuzlYXOl9cLzn3tkvFQx9SCtffUo=;
+	t=1798012098; c=relaxed/relaxed;
+	bh=sWXhMnuJRSKj3TLG1y1VxH6m9bLcT2E+I1Tb/0bMT9U=;
 	h=Subject:From:To:Cc:Date:Message-ID:In-Reply-To:References:
-	 Content-Type:MIME-Version; b=icjBfTNQQXFdhnlCZ7KwmiutFczsQdSY+4PDDXTG12bIR04T9C2u0kmkGFy6qdvAqV3yxuzJZIRWkO9XhENbaCCEM52miuOaKoBBdYl7riZ+hAzV2lQwGu0DNEYJ6DyPCsMr0K1fO6Y9yREHGNZk1xaQme1O081dUYanO0syKPy+KjlHPlkFxCrgf2IFkC5+kMtSDvFQyL8wXK99f8KMJRMJHpjescJ+HRt4VODoezJE62OoIui3KhHDn34bMYjV0o/XORIRZ5HoMaPdFoqwmrLBHNkVTcuvqYtY09GcqtFcbc/qjoASLgt9rlc0L9KYe8Ub+gYK3Rz/Dn/Aa/QaQg==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YWjgD9h2; dkim-atps=neutral; spf=pass (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=netdev-bot+sashiko@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+	 Content-Type:MIME-Version; b=USXSVQlkdSMBnOeWc8UEHz3knzA2i8z6vQ2XUSbeLRHqRzJxsIoie28N9V7yXEuM2nGzC3f/wUM55yWVMkbf4gc2UYAm6GZo1E+DbbTIz8ovZW4BbCQAmrtewR49OLrdNX1TZhXdX/72BSfyJrTzcf+D1rQ+PYn4aXNcHjx6CrycDNFb2oIQkDfHeK98OrkSU1mWxAcbDFhuvn4t5K8w3luqXk0puthZkAUMzHV2svg5JEO7y1IuWhZvmJwoJvn+2OLftrATcZYN1rQLg1xqsRDIbGoDUe1gL6EzfgyWzVqFkKWh2mrH4x2pm/EU1eq2T0YsS3tVnHxKmecP1xYorQ==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eXb0KltE; dkim-atps=neutral; spf=pass (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=netdev-bot+sashiko@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YWjgD9h2;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eXb0KltE;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=netdev-bot+sashiko@kernel.org; receiver=lists.ozlabs.org)
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=netdev-bot+sashiko@kernel.org; receiver=lists.ozlabs.org)
+Received: from tor.source.kernel.org (tor.source.kernel.org [IPv6:2600:3c04:e001:324:0:1991:8:25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jvPHk4Y0wz2yCP
-	for <linux-aspeed@lists.ozlabs.org>; Wed, 23 Dec 2026 18:48:18 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jvPHk04nWz2y2b
+	for <linux-aspeed@lists.ozlabs.org>; Wed, 23 Dec 2026 18:48:17 +1100 (AEDT)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 6386661872;
-	Wed, 23 Dec 2026 07:48:16 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C5B91F000DD;
-	Wed, 23 Dec 2026 07:48:15 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id F1A9061432;
+	Wed, 23 Dec 2026 07:48:14 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA42D1F000DD;
+	Wed, 23 Dec 2026 07:48:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798012096;
-	bh=M7gujQbmJu3H3JHiuzlYXOl9cLzn3tkvFQx9SCtffUo=;
+	s=k20260515; t=1798012094;
+	bh=sWXhMnuJRSKj3TLG1y1VxH6m9bLcT2E+I1Tb/0bMT9U=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=YWjgD9h22g2n0uknTRylFFQewySmI0QHUJE2Dsa8YGGhElSZU4GXXRgkvTIyVfHe5
-	 iTmlEagy3/mQl2ntnFgUJxbToQCbC7G6pwgerRUr+4y+37IGuk8gGOaOTGijpOQJ6e
-	 vBWNFNts1EV61dIDekUjJ5AKTh5aK+2CBuDfopnJt3qzVH2lTosPxpmi+ItU7tZhng
-	 gnbrBTfMMdHw+5r0BRexBF/dip76kzUoDf/Frij3SkTqPEfJlKPbyxaXGORS3DOoIk
-	 MYCIaHOIUTyT+YN4rJDa4fn/BXYeOch5bBnOmwYY0NlwbVmgr0Fz0F2wpKnKQys2Xb
-	 Gkakz1DKWT88A==
-Subject: Re: [PATCH net v2 09/13] net: ftgmac100: Serialize reset against
- interrupts and NAPI
+	b=eXb0KltE+eKKgYdjH3wINL9KjV/VWTKx47fVP8jHWUy/cKOZWNCvf8VnGpTOtAQTs
+	 UmCrNdyLKY0t42w7mWxw6bYPTMXnpBbRtTjd/fOM4JpLbuE0/KJuMGCsqheLdO/HkC
+	 ZV0JX9PD6cUf0faRdEkiKLTu8iN1Z9H08uX34yhjJ9A+MUPVuB3uyW+mzHZxwx/l/N
+	 JrsCULwd/zeNWhgVV1TNh56wUgGdjdG+GuH7ORD58mXQImpBBAZJVw0OPgaAPrMOKP
+	 lxXr5qU5Mn/JQZOHXLHaLSh4hrk0TWD5jItfWCW3F9hfS/h/LvDzbbznp0XvNskCLc
+	 A0F7sUVbrpKFg==
+Subject:
+ Re: [PATCH net v2 08/13] net: ftgmac100: Remove obsolete ndo_poll_controller
 From: netdev-bot+sashiko@kernel.org
 To: william@wkennington.com
 Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@google.com,
@@ -54,11 +54,11 @@ Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@google.com,
  billy_tsai@aspeedtech.com, jacky_chou@aspeedtech.com,
  benh@kernel.crashing.org, linux-aspeed@lists.ozlabs.org,
  linux-kernel@vger.kernel.org
-Date: Wed, 23 Dec 2026 07:48:14 +0000
-Message-ID: <179801209485.179043.5944304146386427424@kernel.org>
-In-Reply-To: <20261219070147.2228631-10-william@wkennington.com>
-References: <20261219070147.2228631-10-william@wkennington.com>
-X-sashiko-severity: High
+Date: Wed, 23 Dec 2026 07:48:13 +0000
+Message-ID: <179801209344.179043.9943219468797079723@kernel.org>
+In-Reply-To: <20261219070147.2228631-9-william@wkennington.com>
+References: <20261219070147.2228631-9-william@wkennington.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-aspeed@lists.ozlabs.org
@@ -84,7 +84,7 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue(s) to consider.
 
-Critical: 0 · High: 1 (1) · Medium: 0 · Low: 0
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -92,153 +92,96 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] At this commit, ftgmac100_reset() still does not exclude
-  ftgmac100_set_rx_mode()…
-
-Pre-existing issues:
-- [High] Deadlock between ftgmac100_stop() and the phylib state machine.
+- [Medium] After this patch, netpoll services ftgmac100 only through the
+  NAPI poll with budget 0, and that path still frees TX skbs in a way…
 
 --
 
-net: ftgmac100: Serialize reset against interrupts and NAPI
+net: ftgmac100: Remove obsolete ndo_poll_controller
 
-This patch reorders the quiesce sequence in ftgmac100_reset(),
-ftgmac100_stop() and the ftgmac100_open() err_ncsi unwind. The IRQ, NAPI,
-TX and MAC DMA are now shut down in a fixed order before rings and buffers
-are torn down. It also switches ftgmac100_poll() to napi_complete_done()
-and drops several unlocked IER writes.
+This removes ftgmac100_poll_controller(), so netpoll now services the
+device only through netpoll_poll_dev()->poll_napi(). It also changes the
+RX loop in ftgmac100_poll() to a while loop. It also skips the MAC restart
+when budget is 0, so a budget 0 poll only cleans TX completions.
 
 > diff --git a/drivers/net/ethernet/faraday/ftgmac100.c b/drivers/net/ethernet/faraday/ftgmac100.c
-> index 41b6a5e5e4dc6..8922dda169a25 100644
+> index 0801fade5ec29..41b6a5e5e4dc6 100644
 > --- a/drivers/net/ethernet/faraday/ftgmac100.c
 > +++ b/drivers/net/ethernet/faraday/ftgmac100.c
-
-[ ... ]
-
-> @@ -1421,11 +1421,18 @@ static void ftgmac100_reset(struct ftgmac100 *priv)
->  	if (!netif_running(netdev))
->  		goto bail;
+> @@ -1320,15 +1320,17 @@ static int ftgmac100_poll(struct napi_struct *napi, int budget)
+>  		ftgmac100_tx_complete(priv);
 >  
-> -	/* Stop the network stack */
-> +	/* Quiesce hardirqs first, then NAPI and TX */
-> +	disable_irq(netdev->irq);
->  	netif_trans_update(netdev);
->  	napi_disable(&priv->napi);
-> +	synchronize_net();
->  	netif_tx_disable(netdev);
+>  	/* Handle RX packets */
+> -	do {
+> +	while (work_done < budget) {
+>  		more = ftgmac100_rx_packet(priv, &work_done);
+> -	} while (more && work_done < budget);
+> +		if (!more)
+> +			break;
+> +	}
 >  
-> +	/* Mask and flush IER and clear any latched restart */
-> +	iowrite32(0, priv->base + FTGMAC100_OFFSET_IER);
-> +	ioread32(priv->base + FTGMAC100_OFFSET_IER);
-> +	priv->need_mac_restart = false;
-> +
->  	/* Stop and reset the MAC */
->  	ftgmac100_stop_hw(priv);
->  	err = ftgmac100_reset_and_config_mac(priv);
+>  
+>  	/* The interrupt is telling us to kick the MAC back to life
+>  	 * after an RX overflow
+>  	 */
+> -	if (unlikely(priv->need_mac_restart)) {
+> +	if (budget && unlikely(priv->need_mac_restart)) {
+>  		ftgmac100_start_hw(priv);
+>  		priv->need_mac_restart = false;
 
-[Severity: High]
-Can MAC DMA still be turned back on between ftgmac100_stop_hw() and
-ftgmac100_init_all() here?
+[Severity: Medium]
+With ndo_poll_controller removed, the budget 0 poll is now the only way
+netpoll services this driver. The commit message says "netpoll's budget
+== 0 calls only clean TX completions". Is that TX completion path safe to
+run in netpoll context?
 
-ftgmac100_set_rx_mode() only checks netif_running(), which stays true for
-the whole reset, and then rewrites MACCR:
+This is the call chain:
 
-drivers/net/ethernet/faraday/ftgmac100.c:ftgmac100_set_rx_mode() {
-    ...
-	/* Interface down ? that's all there is to do */
-	if (!netif_running(netdev))
-		return;
-    ...
-	/* Reconfigure MACCR */
-	ftgmac100_start_hw(priv);
-}
+netpoll_send_skb()                /* local_irq_save() */
+  __netpoll_send_skb()            /* lockdep_assert_irqs_disabled() */
+    netpoll_poll_dev()
+      poll_napi()
+        poll_one_napi()
+          napi->poll(napi, 0)
+            ftgmac100_poll()
+              ftgmac100_tx_complete()
+                ftgmac100_tx_complete_packet()
+                  ftgmac100_free_tx_packet()
 
-ftgmac100_start_hw() sets FTGMAC100_MACCR_TXDMA_EN, FTGMAC100_MACCR_RXDMA_EN,
-FTGMAC100_MACCR_TXMAC_EN and FTGMAC100_MACCR_RXMAC_EN.
+At the end of that chain, ftgmac100_free_tx_packet() frees the skb with:
 
-ndo_set_rx_mode can be reached without RTNL. For example, an unprivileged
-setsockopt(IPV6_ADD_MEMBERSHIP) goes through:
+	/* Free SKB on last segment */
+	if (ctl_stat & FTGMAC100_TXDES0_LTS)
+		dev_kfree_skb(skb);
 
-ipv6_sock_mc_join()
-  __ipv6_sock_mc_join()
-    __ipv6_dev_mc_inc()
-      dev_mc_add()
-        __dev_set_rx_mode()
-          ftgmac100_set_rx_mode()
-            ftgmac100_start_hw()
+dev_kfree_skb() is consume_skb(). The comment above dev_kfree_skb_any() in
+include/linux/netdevice.h says kfree_skb() and consume_skb() must not be
+called while hardware interrupts are disabled.
 
-For legacy drivers that are not ops-locked, __dev_set_rx_mode() calls
-ndo_set_rx_mode while holding only addr_list_lock. That means the
-rtnl_lock() taken in ftgmac100_reset() does not exclude it.
+The TX ring holds ordinary stack skbs, so consume_skb() here can run:
 
-If this runs after ftgmac100_stop_hw(), DMA could be re-enabled in any of
-these cases:
+  - skb_dst_drop()
+  - the socket destructor (tcp_wfree() or sock_wfree()), which can drop
+    the last socket reference
+  - nf_reset_ct(), which can free a conntrack and use spin_lock_bh()
 
-- the block is held in SCU reset
-- the SW reset has cleared the ring base registers
-- ftgmac100_free_buffers() is unmapping and freeing the RX skbs
+It can also trip DEBUG_NET_WARN_ON_ONCE(in_hardirq()) when netconsole
+prints from hardirq context.
 
-ftgmac100_stop() and the new err_ncsi unwind in ftgmac100_open() have the
-same window. It runs from ftgmac100_stop_hw()/ftgmac100_reset_mac() to
-ftgmac100_free_buffers()/ftgmac100_free_rings().
+netpoll handles this itself in netpoll_zap_completion_queue(). It frees
+only skb_irq_freeable() skbs directly with __kfree_skb() and passes the
+rest to dev_kfree_skb_any().
 
-The commit message says the patch will "Quiesce hardirqs, NAPI, TX, and MAC
-DMA in strict order". Should ftgmac100_set_rx_mode() be excluded during
-these windows as well?
+Could budget be passed down into ftgmac100_tx_complete() so the free uses
+napi_consume_skb(skb, budget)? Its documentation says core may pass a
+budget of 0 for netpoll / netconsole, and in that case it acts like
+dev_consume_skb_any(). Switching to dev_kfree_skb_any() would also work.
 
-A later commit in the series, "net: ftgmac100: Fix rtnl_lock deadlock and
-serialize reset paths", appears to close this gap. It adds priv->resetting
-under netif_addr_lock_bh() and makes ftgmac100_set_rx_mode() return early
-while that flag is set.
+The dev_kfree_skb() call is older than this patch, but this patch makes
+the budget 0 TX completion path the driver's only netpoll mechanism. The
+call is still unchanged at the end of the series.
 
 [ ... ]
-
-> @@ -1673,19 +1696,30 @@ static int ftgmac100_stop(struct net_device *netdev)
-
-[ ... ]
-
-> +	if (priv->mii_bus)
-> +		mutex_lock(&priv->mii_bus->mdio_lock);
-> +	ftgmac100_stop_hw(priv);
-> +	ftgmac100_reset_mac(priv, 0);
-> +	if (netdev->addr_assign_type != NET_ADDR_RANDOM)
-> +		ftgmac100_write_mac_addr(priv, netdev->dev_addr);
-> +	if (priv->mii_bus)
-> +		mutex_unlock(&priv->mii_bus->mdio_lock);
-> +
->  	if (netdev->phydev)
->  		phy_stop(netdev->phydev);
-
-[Severity: High]
-This is a pre-existing issue and was not introduced by this patch, but can
-this phy_stop() deadlock against ftgmac100_adjust_link()?
-
-ftgmac100_stop() runs with RTNL held. phy_stop() takes phydev->lock. Then
-phy_stop_machine() waits for the state machine work with
-cancel_delayed_work_sync(&phydev->state_queue).
-
-That work can be inside ftgmac100_adjust_link() handling a link-up change.
-If so, it drops phydev->lock and calls ftgmac100_reset(), which begins with
-rtnl_lock():
-
-CPU1 (ip link set down)            CPU2 (phylib state_queue work)
-ftgmac100_stop()  [RTNL held]      phy_state_machine()
-                                     ftgmac100_adjust_link()
-                                       mutex_unlock(&phydev->lock)
-                                       ftgmac100_reset()
-                                         rtnl_lock()  <- blocks
-  phy_stop()
-    mutex_lock(&phydev->lock)
-    phy_stop_machine()
-      cancel_delayed_work_sync()  <- waits for CPU2
-
-The err_ncsi unwind in ftgmac100_open() also calls phy_stop() under RTNL
-after phy_start(), so it seems to have the same problem.
-
-The same later commit, "net: ftgmac100: Fix rtnl_lock deadlock and
-serialize reset paths", appears to fix this. There, adjust_link takes
-priv->reset_lock and calls __ftgmac100_reset(), which no longer takes
-rtnl_lock() or phydev->lock.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261219070147.2228631-1-william%40wkennington.com
