@@ -1,70 +1,70 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33947606A31F
-	for <linux-aspeed@archiver.kernel.org>; Wed, 23 Dec 2026 17:26:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02A54606A68A
+	for <linux-aspeed@archiver.kernel.org>; Wed, 23 Dec 2026 17:35:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FqUiI26L
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=WQ+kycJi
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jvf6S2zS9z3bb6;
-	Thu, 24 Dec 2026 04:26:08 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::1346"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1798046768;
-	cv=none; b=gfsjsSPInoLMBioGvfelTV12wOy5+vezKKH1y1NSK7Gb3Cw55xt5FvP6ee79HR0Fq1JG/QFNGMwPhkBCssjwfLebGLKLZkl1qjN8NHz5xdMcc1AuS515w7JR9DcCwkZtFpfRb2KI5pHlTJYwoZH4i8CPnpusWaHc495YIJCPYffDo1jFm8RZ3q1QDaCxj2iDvtZzBouVa86XElFPf2qzK6Yv/GqMDC3fcwP4XikY2YIVwg68qgIYBdHA7qZz4zFMJ2QJ1mZGf1E13tdm4VUIwo+auyJmFVeZnfiUBBBLI/EMPeBeIJstedw4SVtH78FJ5zmogG2vijhJJpz2xSqQdw==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jvfJt53g2z30DZ;
+	Thu, 24 Dec 2026 04:35:10 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2607:f8b0:4864:20::1347"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1798047310;
+	cv=none; b=jJfEByBq1MrvX7gs6aXsn4wSxMgq0Vn+q0evhtuN5nWbqK1TwK/OL0BkT7Ituokv+eAIRwoNNRVIOLch7TNB7Zc3q2eLxGnxvGZvlwHZjdZBhO5AJpvRl+7HRlaLWlcqP8H1OSzBEjAvmtjGgmXN5TdzvC7VtnDbAGWHJr/3s4oY6WYgDvGMAZInRb/ixGalShn40lA6ih+9CK/PipknR4BjXDEsjfqQO0X77cPC2kemm39Fyd+KIqDwMq9ixDQWafWnZMP3wzWjsubnT1X4k0Jeo/bCZdb9FsAwmOKdYX8nm6kRPck/s00OOvGDWpuUxlMspuQg2QGGcs8wsB47lw==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1798046768; c=relaxed/relaxed;
-	bh=XmVQd9SvRCU2XUYQBnDZKQhba/XIDYUbSu+ge2FW/3E=;
+	t=1798047310; c=relaxed/relaxed;
+	bh=GisSgArgLBXu58ZXlj0LUi9CLaPPSg0huw36p6gNGlM=;
 	h=Date:In-Reply-To:Mime-Version:References:Message-ID:Subject:From:
-	 To:Cc:Content-Type; b=FvsKRDegUsoH2AVJo0sUDzNQjOzUX6S9s+8mRYEbR7w5afRyOoql7sfw/XItxnqr2HvakDAWDZhVk6gwAGaEv3FZxneSA85E6akzN0W51bB7JGWO6+NDfsss32ieLjoUud4jS8m5wsBrcwmPTRrL1vN4KNfNXJefBTJYzVqhJPLXygCNkcW0YNoXUBBcOdSIgEgc1AFNxd42QNkZbJ8PAVz7zU5Od8nJVbPf3xeXa8hAQXiYwqymRfSDoJ4PuwzbbgLdjDGc5Co8CYKB6QeXe0S0ShVBKO8YLjHcMKG/wUIOdwkVSGBDpK8tpqvr2YG/eh/wXzUo48dkArShRB4gQA==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=google.com; dkim=pass (2048-bit key; unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FqUiI26L; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::1346; helo=mail-dy1-x1346.google.com; envelope-from=3kwqsawgkdeqkrhgjx4smuumrk.iusrot03-gyvkkjroyzy.u5rghy.uxm@flex--elbadrym.bounces.google.com; receiver=lists.ozlabs.org) smtp.mailfrom=flex--elbadrym.bounces.google.com
+	 To:Cc:Content-Type; b=TvjjrTkCv4k/VGV7pgNj/xQh30OwVHfHP7Kqn+dTNLNvY+Inn1N3dKADGRSPPE2THhQr0X1YFaEzeIJGweOfviu+NmbN9vzyldPT0TKIU3paTy/l2FL4s8C08bDGEIOClcfdNzG2P3+5p0O6Qg2BMbKYxYHnMbDoZplEC785PSeNDh9sr/BhokuZd8Jz9y1N/d3ZBSBly2v2w9cNTCg42vpGXax7o4WDDY2jFpCc7KL2gzluAAc2sziNosIEmzKrR8USriCZQ//rRend7FkNLaHUlVZ5MEFABA+JIZg3xcWLcUijHmFKph7xCk162bsuZDhFWLTakdVYjhkq9gyvsw==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=google.com; dkim=pass (2048-bit key; unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=WQ+kycJi; dkim-atps=neutral; spf=pass (client-ip=2607:f8b0:4864:20::1347; helo=mail-dy1-x1347.google.com; envelope-from=3sgysawgkdgcjqgfiwdrlttlqj.htrqnszc-fxujjiqnxyx.teqfgx.twl@flex--elbadrym.bounces.google.com; receiver=lists.ozlabs.org) smtp.mailfrom=flex--elbadrym.bounces.google.com
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FqUiI26L;
+	dkim=pass (2048-bit key; unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=WQ+kycJi;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=flex--elbadrym.bounces.google.com (client-ip=2607:f8b0:4864:20::1346; helo=mail-dy1-x1346.google.com; envelope-from=3kwqsawgkdeqkrhgjx4smuumrk.iusrot03-gyvkkjroyzy.u5rghy.uxm@flex--elbadrym.bounces.google.com; receiver=lists.ozlabs.org)
-Received: from mail-dy1-x1346.google.com (mail-dy1-x1346.google.com [IPv6:2607:f8b0:4864:20::1346])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=flex--elbadrym.bounces.google.com (client-ip=2607:f8b0:4864:20::1347; helo=mail-dy1-x1347.google.com; envelope-from=3sgysawgkdgcjqgfiwdrlttlqj.htrqnszc-fxujjiqnxyx.teqfgx.twl@flex--elbadrym.bounces.google.com; receiver=lists.ozlabs.org)
+Received: from mail-dy1-x1347.google.com (mail-dy1-x1347.google.com [IPv6:2607:f8b0:4864:20::1347])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jvf6Q6ZCkz30VX
-	for <linux-aspeed@lists.ozlabs.org>; Thu, 24 Dec 2026 04:26:06 +1100 (AEDT)
-Received: by mail-dy1-x1346.google.com with SMTP id 5a478bee46e88-30bcb065bfdso2867123eec.0
-        for <linux-aspeed@lists.ozlabs.org>; Wed, 23 Dec 2026 09:26:06 -0800 (PST)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jvfJs5qTkz2yQG
+	for <linux-aspeed@lists.ozlabs.org>; Thu, 24 Dec 2026 04:35:09 +1100 (AEDT)
+Received: by mail-dy1-x1347.google.com with SMTP id 5a478bee46e88-38d15a426ccso531560eec.0
+        for <linux-aspeed@lists.ozlabs.org>; Wed, 23 Dec 2026 09:35:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1798046764; x=1798651564; darn=lists.ozlabs.org;
+        d=google.com; s=20260707; t=1798047307; x=1798652107; darn=lists.ozlabs.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=XmVQd9SvRCU2XUYQBnDZKQhba/XIDYUbSu+ge2FW/3E=;
-        b=FqUiI26LupsAfV9Uz0xd5YmYdf8cOT18kBFPSpHPvjJnCdmea4gzoLgMJW3tfG8LQ1
-         0CzCN4eSIV/Ey2IhMPzfcIA78tt/YSWOZHUyD4v1y8jxU6rBkMtRu4BetFPvlyqhfk24
-         wMN1I+SBYOtZgED0W1Euo0vlrCPeqHJ+M4YwmaUaruYM+icRIUxiSVvTMvy+86cvWvPH
-         +CkLqMhyOc7+eQtPl0v5LEwN8io0zERD3zXcb7mzr5t68j9v4E9lfVMYufOfSyuOX5d6
-         B6FmpwpK984XZhSVk7HovcqWPUHccRVtY8fhN/IDJ/jW/nMn/xD8DCPci8sQfIzTw79T
-         bAVw==
+        bh=GisSgArgLBXu58ZXlj0LUi9CLaPPSg0huw36p6gNGlM=;
+        b=WQ+kycJiZXifkXCMs6NQYwatzJWLqzIScVAxu/mlzj+ySVJTOiui2GtUmMxnrrWz+N
+         cKndOropKp+TBZNbcNn9wTFgHS02njXiQGQtwMMq4eypxGhuvyHntbW4sInRNjeu92wp
+         bv2Pb/Igg7mZu//buMSnevEErzGwQLQ2WSzpoS1dKWxIpmEsAWzkZeGDaIjTsbjehtV2
+         rnFDrinin78H7N/k+dpdQcrtA1YJnQaTAh37UvhQAdw4rKJ3n/q8Y0TK+UvKplvoWMUV
+         nK7DcySJi0OHhr4Ke5wa2Uzv6+2cssHdnyi/wSvtEc+X7GybCQhURJ0vMnBvhiwoigD6
+         HXEA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798046764; x=1798651564;
+        d=1e100.net; s=20260707; t=1798047307; x=1798652107;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=XmVQd9SvRCU2XUYQBnDZKQhba/XIDYUbSu+ge2FW/3E=;
-        b=mhEJZvYQU9RGhZPZYK3oRbff5BHnBG+u5kLOxRcBXKFXkIuD+fw8P2T6JEK0hyiNBu
-         gY5nA/BFp42P8eGW61ie0l4duMfcbb9rNMMTxoUX4Kx7Fh/al/Anc6X2yqeFZx7s5KDP
-         9JupKbnlSfMEyDX1oOXonT795NaJKQHFKtU7dOJDbn2gtZVhK/c0Me0lJITDooGuQ1aw
-         oy6rxcVK/KDfJN3ndjzCPL0SdngaTF3aap8mY3xvh/+YgWPW/SMvAIcuaiBTaq2N9gyb
-         PkmDglCHfPV3BNKxXORr2EbuTiZ3iawOvu+RF/goHE8C4CRdi0Ob3stm6424UK98NSek
-         1h/A==
-X-Forwarded-Encrypted: i=1; AL+hErH/IHLnFh//xUOJNwxLE++ZkMCFBSkVeafoo2huw/rxjO2wD2i+dxOP9aUvuvZhhrV20EouiIdPjolFQa0=@lists.ozlabs.org
-X-Gm-Message-State: AB4q+uGQSFrHB3hqygvkdvNZFVIQeNXofakrDjnOJAVEFAF/p7FSaate
-	7Yy2PhqmDiJAmvCKfl3dWo8+tNo2a/bcOTKmeFTcq65iNpXkwGgrcdmo2Uun0XXmMXKVhUyuPqJ
-	OZNY4f34QdI0RhA==
-X-Received: from dybnb34.prod.google.com ([2002:a05:7300:cca2:b0:387:516e:e611])
+        bh=GisSgArgLBXu58ZXlj0LUi9CLaPPSg0huw36p6gNGlM=;
+        b=mC/feO9IyMlAmjjn5pShl33k0sAm5Lk6gLILEX7LKPncjljcjrI7UrcK0O976Iw1Dq
+         EXvr5ku7SSicGO0Kj5v/J0JbdJGOHv2vjKgpa/tzI1m17JoChXJWfDUFder4eISRdFTG
+         Bb86QCnd8wFW9tl87MOH6H0fozOD1lWpv40FgThDR/tmJfraELbycsZZNM84XJPzFRRI
+         tXPeEr97VblofYokqEAaUtBVqUS2o0awUl1S/FCvhMEXs4u8ptmfQVXGqhKiVwQUbnnU
+         2TcZHArWozF/Qye0cMLInZ0dJ9rDjF1Ruu0Hal0d10Ah5RVmElFLYOtAFvAQPnv+PplN
+         rTKw==
+X-Forwarded-Encrypted: i=1; AL+hErG/LiT9ISZLSUBLzAh/tj2WLRBER2kHPZKM9xB4p+hZPZpzFjzu/Zqz4tKvLr9cA3NQ2ku0YZX2dK22QOA=@lists.ozlabs.org
+X-Gm-Message-State: AB4q+uFb4QyQCiqdy1mV23cd96pG4w/Gxh67aUnsEZ65SXGv35CMqY8D
+	IWhqrvFh8c6P95vvbUjD54JVeDWVNiNsMqZx0o9uo1DHkpFlszDPvJ0iHihMeaDh4WxK+1vv2kx
+	gm8xTFGBadzFhPA==
+X-Received: from dybsy14.prod.google.com ([2002:a05:7301:700e:b0:38a:6edf:5fc7])
  (user=elbadrym job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:7300:2d15:b0:389:a95f:28ed with SMTP id 5a478bee46e88-38b18345f18mr8915203eec.11.1798046763681;
- Wed, 23 Dec 2026 09:26:03 -0800 (PST)
-Date: Wed, 23 Dec 2026 17:26:03 GMT
-In-Reply-To: <PUZPR06MB7874918CEECE8D6FFC9333586FF258A@PUZPR06MB787491.apcprd06.prod.outlook.com>
+ 2002:a05:7300:80c8:b0:38d:ae9:2fcb with SMTP id 5a478bee46e88-38d0ae936ddmr4123704eec.26.1798047306567;
+ Wed, 23 Dec 2026 09:35:06 -0800 (PST)
+Date: Wed, 23 Dec 2026 17:35:05 GMT
+In-Reply-To: <1798046763.series_2_clk_ast2700.v4.elbadrym@google.com>
 X-Mailing-List: linux-aspeed@lists.ozlabs.org
 List-Id: <linux-aspeed.lists.ozlabs.org>
 List-Help: <mailto:linux-aspeed+help@lists.ozlabs.org>
@@ -82,8 +82,9 @@ References: <1797372954.series_2_clk_ast2700.00.elbadrym@google.com>
  <1797374303.series_2_clk_ast2700.v2.elbadrym@google.com> <1797378648.series_2_clk_ast2700.withdraw.elbadrym@google.com>
  <1797531294.series_2_clk_ast2700.ping.elbadrym@google.com>
  <1797617040.series_2_clk_ast2700.v3.elbadrym@google.com> <PUZPR06MB7874918CEECE8D6FFC9333586FF258A@PUZPR06MB787491.apcprd06.prod.outlook.com>
-Message-ID: <1798046763.series_2_clk_ast2700.v4.elbadrym@google.com>
-Subject: [PATCH v4] clk: aspeed: ast2700: Fix orphaned BCLK and MAC clock gate parents
+ <1798046763.series_2_clk_ast2700.v4.elbadrym@google.com>
+Message-ID: <1798047305.series_2_clk_ast2700.v5.elbadrym@google.com>
+Subject: [PATCH v5] clk: aspeed: ast2700: Fix orphaned BCLK and MAC clock gate parents
 From: Mo Elbadry <elbadrym@google.com>
 To: Ryan Chen <ryan_chen@aspeedtech.com>, Stephen Boyd <sboyd@kernel.org>, 
 	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>
@@ -124,8 +125,14 @@ ast2700_clk_hw_register_gate() is already devm-managed on clk-next,
 LIFO devres teardown unregisters bclk-gate before soc0-bclk,
 soc0-mpll, and clk_ctrl.
 
+Fixes: fdc1eb624ddc ("clk: aspeed: add AST2700 clock driver")
 Signed-off-by: Mo Elbadry <elbadrym@google.com>
 ---
+Changes in v5:
+- Added Fixes: fdc1eb624ddc ("clk: aspeed: add AST2700 clock driver")
+  trailer (per Sashiko AI).
+- v4: https://lore.kernel.org/r/1798046763.series_2_clk_ast2700.v4.elbadrym@google.com
+
 Changes in v4:
 - Renamed internal divider clock from "bclk" to "soc0-bclk" to match the
   other SCU0 clocks (per Ryan Chen).
