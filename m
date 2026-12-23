@@ -2,50 +2,50 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3374606A31A
-	for <linux-aspeed@archiver.kernel.org>; Sat, 26 Dec 2026 04:12:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D520D606A31A
+	for <linux-aspeed@archiver.kernel.org>; Sat, 26 Dec 2026 04:12:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GIo9fRQV
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AVhRuWjn
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jx8MW39WVz30Wg;
-	Sat, 26 Dec 2026 15:12:39 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25"
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jx8Mb3xW1z3bQm;
+	Sat, 26 Dec 2026 15:12:43 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.234.252.31
 ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1798012096;
-	cv=none; b=FHyH9+NksBczijlvbqSpd0bC3jkU8/JYRBquIRADK7gNxFym6kZURLZpNCAaxuynY1rimb1tsd0cVCsn19giDES/qBh40y8/4rhDjfw4s7yXq/aRn6omAAOUp6undcGMazdReAoNuxR+qmRTZfoTWmq52gKL2jxS775qAT8a+d5O23MiPaeen2VTuJOQljEn1FO/a7YgGiCOM4+cEEwd5H4J97v8kDk/2FaaW1HX0QzxcSbDT3e9IuB6j4YEGlbxIOeaMuSTFa/9fh07v7sK2gb+v7iQgeEEe49wVDGwvJB5aYxpy99kVCea/x+zfEmBEgXJ3We7SYLMW3JOzfq9kw==
+	cv=none; b=aI1qikOE7h0AFTTH++WVbMGhreVxOG/dDjGk78GvE+suX2rcybv3l555rBQA1gP/l6ujTeBeQOOizcO02xN5dYJp614xj/o93wBF/G1utLR89zv6tesLU8wRxy7uiSylQYfZ/A/H2GzS02ebqq0Zysk92KSPzi8U1N/i7itWx3FywF5M5QY6Hs8rPmVXwxQlAfCvgzDaPvoMwd2yIJQE3/eKzjfIN7Fgu/TEJPMcEZUV1tgi9DZcXIo76jFITyFdJWET865MXNZMdtwdbPFVJxOKiVp2HNXTmG4N0rDQenhqSt6/fl/bS/XJjpCpQ+p3pNDHcm3tfkzq37E7z8Vqfg==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
 	t=1798012096; c=relaxed/relaxed;
-	bh=hC6r2X+5K9piE+5ORY8u1PonXC7nslSDdvknpkwShHM=;
+	bh=8psReBuZ2+9bJywXLp8hDMHdzGslhoCBb6dQDxvFJMg=;
 	h=Subject:From:To:Cc:Date:Message-ID:In-Reply-To:References:
-	 Content-Type:MIME-Version; b=hSULfgdqwCAhs6wKs/My112oiFX8rBd9u2CownP4gUOQYioTHTEFT8QHHLZynJhBCfb6L318pls9kUEC9JYV+BZbEf9jZIRRtXQh+4gzE6ul6A2OE2nMWojveNsKbqQs+KuULKSqkw/mojNHl5AbH57ty/qhn9p0Ff6lJHSfTzi5wbgr8EW4y0pzfPqch+/8LjcR/L5BIAES1inME/zR8wKniLqitkOh41r2nn9ggrtctHCbBvHl3rFx2r9cEKSpzOkDb73YxxojeFqrmyO46fCNe4v3B2Qbq24Ggp1c5WhxHiXpHe2tVbW16+J6v6HNbG2Cd/5fIiZHNzzFxvf2KQ==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GIo9fRQV; dkim-atps=neutral; spf=pass (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=netdev-bot+sashiko@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+	 Content-Type:MIME-Version; b=PrAlnZLl9j3S1/eKL+WeqxCHknnafvV/UkUUvqH/fv+yQmQVx4m6+EqrlDNmpo9XZdRlrBDQRtSvYP8NyRkL14t7ZYSpB/aNequXUDADLgZnyfZX+CRf4YMUrvJcstVbvlw5O8RHd7hHfzL5lCpMqTiCq8T/8h7r3EuU0ReAPXVXkbVQmQY3A8pjfaNjWzLbSlrdJ3ONxmxf7HW7Ds3qrGYj897K5XDARGyb9bk3gEzRHmEbl+zwlR4GphKDk+A0UCsZqMBiYvbnqqftNVAPSp5tI3SLYYcr9JtLH6yqRAsFOGC/2RxjnpvvSv02cb2d5/pdrdoeP1E8Mwd/9xRTBQ==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AVhRuWjn; dkim-atps=neutral; spf=pass (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=netdev-bot+sashiko@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GIo9fRQV;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AVhRuWjn;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=netdev-bot+sashiko@kernel.org; receiver=lists.ozlabs.org)
-Received: from sea.source.kernel.org (sea.source.kernel.org [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=netdev-bot+sashiko@kernel.org; receiver=lists.ozlabs.org)
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jvPHg32Snz2yCP
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jvPHg1Zh5z2y2b
 	for <linux-aspeed@lists.ozlabs.org>; Wed, 23 Dec 2026 18:48:15 +1100 (AEDT)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 1387643947;
+	by sea.source.kernel.org (Postfix) with ESMTP id 616354238D;
+	Wed, 23 Dec 2026 07:48:13 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 88EE71F000D9;
 	Wed, 23 Dec 2026 07:48:12 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 25DBA1F000D9;
-	Wed, 23 Dec 2026 07:48:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798012092;
-	bh=hC6r2X+5K9piE+5ORY8u1PonXC7nslSDdvknpkwShHM=;
+	s=k20260515; t=1798012093;
+	bh=8psReBuZ2+9bJywXLp8hDMHdzGslhoCBb6dQDxvFJMg=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=GIo9fRQVexSxb3Rfcui5bmNtb7xZSsHfzGdtAxwrEl4bVCtvl7IYaFzIwoKGylbTQ
-	 H9uND50zbRexQUOTDUq4FezNUtHiv6iftAPZODdaCg1IPRqjkyVSfOvMJ3DEP2JKG5
-	 ZPLnXGkUxJrrw4aOeeazxOKlllh8+wn0Z65nEyRIL77+ftijmKL8mCs4HqKAB/18c8
-	 LY3KZj1bf9/cU6skqlBWP+CanI8Ui8/CqrcfRDOP+EnyMsj0peTSdXFQ5MbqQ0tIji
-	 zj4L4qwcdbxMS7CE1n8KBxFBAb4dgaqDGxWBFZoKaAVD3vz27SYYNcArB0nRM0RZru
-	 wLYgk3OsH2QYQ==
-Subject: Re: [PATCH net v2 01/13] net: ftgmac100: Program AST2600 TM register
- in ftgmac100_init_hw()
+	b=AVhRuWjnh8dp4uJjdPF46TLsR4/sW8lBBpYkIL4e60kgWrSt52TlWTqqPvy4dKfSP
+	 hZdGa8rIkRcjLWbXh7q17Birqfxgwc1HYGD9v163ttNCruikJtpIcN86tXKqw8aUP5
+	 KDjsNfC5kgxDD7icThB6OBfEOX6lzsEtsXayRkFrawvWhE95jyf1Hg0A45/oJpNCoy
+	 yM9mlJNAxfpXSXIX+V6Utf66EBwcO8ZN9guCX9hxJPcxM2iP9wIwkkggt50kp6QSpf
+	 Jsny2RIba/N6O9oea0Wmz5EgQKM2C/8PJCv0w7c/APQSSVcgahHk1q3/rQCNNMAY8W
+	 j2JSfIthTDb5w==
+Subject: Re: [PATCH net v2 04/13] net: ftgmac100: Reload nr_frags after TX
+ checksum preparation
 From: netdev-bot+sashiko@kernel.org
 To: william@wkennington.com
 Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@google.com,
@@ -54,11 +54,11 @@ Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@google.com,
  billy_tsai@aspeedtech.com, jacky_chou@aspeedtech.com,
  benh@kernel.crashing.org, linux-aspeed@lists.ozlabs.org,
  linux-kernel@vger.kernel.org
-Date: Wed, 23 Dec 2026 07:48:10 +0000
-Message-ID: <179801209067.179043.7696626707497671758@kernel.org>
-In-Reply-To: <20261219070147.2228631-2-william@wkennington.com>
-References: <20261219070147.2228631-2-william@wkennington.com>
-X-sashiko-severity: Medium
+Date: Wed, 23 Dec 2026 07:48:12 +0000
+Message-ID: <179801209213.179043.15576374230151614809@kernel.org>
+In-Reply-To: <20261219070147.2228631-5-william@wkennington.com>
+References: <20261219070147.2228631-5-william@wkennington.com>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-aspeed@lists.ozlabs.org
@@ -74,91 +74,112 @@ List-Subscribe: <mailto:linux-aspeed+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] The commit message and the Fixes: tag point to different
-  causes, and that affects which stable kernels get the fix.
+- [Low] The commit message and the new comment describe code that this
+  commit does not contain, and they state the trigger too broadly.
 
 --
 
-net: ftgmac100: Program AST2600 TM register in ftgmac100_init_hw()
+net: ftgmac100: Reload nr_frags after TX checksum preparation
 
-This patch moves the AST2600 FTGMAC100_TM_DEFAULT write from
-ftgmac100_probe() into ftgmac100_init_hw(). With that change the TM
-register (MAC58) gets programmed again after the SCU reset that
-ftgmac100_reset_and_config_mac() does on Aspeed RMII interfaces.
+This patch moves the read of skb_shinfo(skb)->nr_frags in
+ftgmac100_hard_start_xmit() to after the ftgmac100_prep_tx_csum() call.
+The reason given is that skb_checksum_help() may linearize the skb, which
+leaves the cached fragment count stale.
 
-> When
-> ftgmac100_reset_and_config_mac() pulses the SCU reset line on Aspeed
-> RMII interfaces, the entire MAC IP block resets and FTGMAC100_OFFSET_TM
-> reverts to 0.
+> diff --git a/drivers/net/ethernet/faraday/ftgmac100.c b/drivers/net/ethernet/faraday/ftgmac100.c
+> index 8994c06cd8d2e..86aaeb0b46a1e 100644
+> --- a/drivers/net/ethernet/faraday/ftgmac100.c
+> +++ b/drivers/net/ethernet/faraday/ftgmac100.c
+> @@ -775,17 +775,17 @@ static netdev_tx_t ftgmac100_hard_start_xmit(struct sk_buff *skb,
+>  		goto drop;
+>  	}
+>  
+> -	/* Do we have a limit on #fragments ? I yet have to get a reply
+> -	 * from Aspeed. If there's one I haven't hit it.
+> -	 */
+> -	nfrags = skb_shinfo(skb)->nr_frags;
+> -
+>  	/* Setup HW checksumming */
+>  	csum_vlan = 0;
+>  	if (skb->ip_summed == CHECKSUM_PARTIAL &&
+>  	    !ftgmac100_prep_tx_csum(skb, &csum_vlan))
+>  		goto drop;
+>  
+> +	/* Read fragment count after csum prep, which may linearize
+> +	 * or pull fragments from the skb.
+> +	 */
+> +	nfrags = skb_shinfo(skb)->nr_frags;
+> +
 
-[ ... ]
+[Severity: Low]
+The code change looks correct. Do the new comment and the commit message
+match what this revision actually does, though?
 
-> it is programmed once on open and reliably restored after every SCU or
-> MAC reset.
->
-> Fixes: af350ee72e9d ("net: ftgmac100: Add optional reset control for RMII mode on Aspeed SoCs")
+The commit message says:
 
-[Severity: Medium]
+    When TX checksum preparation falls
+    back to skb_checksum_help() (which linearizes the skb, for example on
+    IPv6 checksums or non-TCP/UDP IPv4) or pulls header bytes, nr_frags
+    shrinks or becomes 0.
 
-Is af350ee72e9d the right Fixes: target here?
+At this commit ftgmac100_prep_tx_csum() does not pull anything. It reads
+the IP header directly:
 
-The commit message says the SCU reset is what clears TM. However, a
-comment in ftgmac100_reset_mac() says the MAC soft reset clears all
-registers:
+drivers/net/ethernet/faraday/ftgmac100.c:ftgmac100_prep_tx_csum() {
+	if (skb->protocol == cpu_to_be16(ETH_P_IP)) {
+		u8 ip_proto = ip_hdr(skb)->protocol;
+    ...
+	}
+	return skb_checksum_help(skb) == 0;
+}
 
-drivers/net/ethernet/faraday/ftgmac100.c:ftgmac100_reset_mac() {
-	/* NOTE: reset clears all registers */
-	iowrite32(maccr, priv->base + FTGMAC100_OFFSET_MACCR);
-	iowrite32(maccr | FTGMAC100_MACCR_SW_RST,
-		  priv->base + FTGMAC100_OFFSET_MACCR);
+The pskb_may_pull() call first appears in the next patch in the series,
+"net: ftgmac100: Validate IP header before reading protocol in TX csum".
+The same goes for "or pull fragments" in the new comment above.
+
+Also, skb_checksum_help() only linearizes the skb when its frags are
+shared:
+
+net/core/dev.c:skb_checksum_help() {
+    ...
+	if (skb_has_shared_frag(skb)) {
+		ret = __skb_linearize(skb);
+		if (ret)
+			goto out;
+	}
     ...
 }
 
-In ftgmac100_reset_and_config_mac(), only the SCU reset is limited to
-is_aspeed with PHY_INTERFACE_MODE_RMII. The SW_RST is issued twice on
-every call, whatever the interface mode:
+This means an ordinary IPv6 or non-TCP/UDP IPv4 CHECKSUM_PARTIAL skb with
+private frags keeps its nr_frags, and the old cached value was correct for
+it.
 
-	/* The doc says reset twice with 10us interval */
-	if (ftgmac100_reset_mac(priv, maccr))
-		return -EIO;
-	usleep_range(10, 1000);
-	return ftgmac100_reset_mac(priv, maccr);
+The stale count only seems to happen with SKBFL_SHARED_FRAG payloads.
+Examples are sendfile, splice, MSG_SPLICE_PAGES and the software GSO
+segments built from them. These have to go out over IPv6 or non-TCP/UDP
+IPv4 with NETIF_F_SG and NETIF_F_HW_CSUM enabled.
 
-This runs from ftgmac100_open() and from ftgmac100_reset(), before
-ftgmac100_init_hw() is called.
+Could the commit message describe the shared frag trigger and drop the
+"pulls header bytes" wording? The "or pull fragments" part of the comment
+could also move to the patch that adds the pull.
 
-Suppose SW_RST also clears MAC58. Then the probe-time TM write has been
-lost on the first open of every AST2600 port, RGMII as well as RMII.
-That would be true since commit 137d23cea1c0 ("net: ftgmac100: Fix
-Aspeed ast2600 TX hang issue") added the write.
+>  	/* Add VLAN tag */
+>  	if (skb_vlan_tag_present(skb)) {
 
-In that case, should the Fixes: tag point at 137d23cea1c0 instead? As
-it stands, stable kernels that have 137d23cea1c0 but not af350ee72e9d
-would not get this fix.
-
-If SW_RST leaves MAC58 alone, the Fixes: tag is right. The "or MAC
-reset" wording would then claim more than the patch actually fixes.
-
-The code change looks correct either way. Could the commit message say
-which reset actually clears TM, with the Fixes: tag set to match?
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261219070147.2228631-1-william%40wkennington.com
