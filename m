@@ -2,50 +2,50 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22839606A31A
-	for <linux-aspeed@archiver.kernel.org>; Sat, 26 Dec 2026 04:10:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D00BB606A31A
+	for <linux-aspeed@archiver.kernel.org>; Sat, 26 Dec 2026 04:10:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H5WTEV2U
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mS5BEqi6
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jx8KC0Tknz30WQ;
-	Sat, 26 Dec 2026 15:10:39 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25"
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jx8KH3Y4xz30WT;
+	Sat, 26 Dec 2026 15:10:43 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.105.4.254
 ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1798104006;
-	cv=none; b=SpRjeGtbPvrLolywaZmUsM+qdWduFd1qTk68xr72cYHFrc0L8gWoyffTj3lg/8Led1NZSjG90jmJ4GygYjX7Y//i23KKHeydiu98ZTGIG5kWtfYD9tkjrL2S5ngY5DE3TIzGT+G88b1SS9JRHhi+G7bimttWT0jkBbyB3ljPvBPINUGWSRI+A6p2oDmmn+Ri2iB8Zwtthq8Qxnpzr6FNbXUL2qYnszalL+1U067+yEYmFk86psh2zkUIKIPVnvi3CNHECQv+GBDKuREiXHm5KslMwbAVG0aq8rrE1JDMpOojYb5v8FSSahJwoCMINHzJqJyJxliegcKYz83KGGvx/A==
+	cv=none; b=KiCRJyh3BLoFcSlNUmcLbx5M5sjHmBUevcXlDBxwAwbHZTYYPfP1HGdtUZfoMp16hETqxkXm7hn2QG4jJ83Sb/LED+FemuCKccNtGfbYVJsKgnUVjHi/yf730DHvyCb7tTho3R2cVJwlBmLEg04Gs3cqR361SHrS/J+pTKbaXND5QgcDuaX736DV5ERtRGYmPeAnCvchgXj0BK4pfkjuu4grMFIS9Xkyfsi6sclGvPN1gSNNl6+v6eqWY0eHQvDayX9rWt7m9HVLkgUp1C5RjUYtRXYYfqnPxGGBmHPWtF2HYbZ5InyYm0Tiw2F1k+3qM05mVZ5bHpqdaHIttU2LFQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
 	t=1798104006; c=relaxed/relaxed;
-	bh=iwM6yBuzE6nN8nYEf3Yijj0PrWb2QYuh82tJvTnUk4w=;
+	bh=Vzlm/m76ELxRqMAmHnJGayq9wFB/o443Y4nZBT+6vLA=;
 	h=Subject:From:To:Cc:Date:Message-ID:In-Reply-To:References:
-	 Content-Type:MIME-Version; b=aCB8TrizUqBXHBKZlI6iJugzbUxK8fkYD29qlCVb8erEWxwocirThuhJQ/RSfdBsQ07H8NMgSXX5Wt4Zug7+JFUpLhXlmxxjV3QNs+tFVUxmoo2ua2SeNM71tFfg3sStHa572geUQ798jCzHX7WM/+MswragD1GwdyydgsBA++D5PZMXDv8tkBju6PXywqm7ATjVBALYq+j50q5TB80EMQZV4WeplxalfrsmI+w20d5vhRau79ExOVb1Ku8NsXeufov0bUzZSVHSEiKJtlNsW73M6Z3KSNqpBz61fAGgL30XYDQgzZ6hG3e1HUuDmb1/Q3rIQIcqCFK9ZcB9rInPcQ==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H5WTEV2U; dkim-atps=neutral; spf=pass (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=netdev-bot+sashiko@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+	 Content-Type:MIME-Version; b=LjTZ1wPooAmqNRS6IgbxqB/G0kLH8fL9Thtx3VFgmSWK+CcXhQxWaQ9JKTog+tH66MfdLqTc6cQbi651dEscsD/aYSwrhWpmt0UqkQS0jhHt1ue9arF9I2Bfu3Bl43UeaakXcVvAWJQg3EyKrmuZ7WieXvp681CepFbN/JeC6Aov9vEkjdnpNw4k6IkN8DYBL8gF6WLgZIyOEqhrawIDiF/N4IBoxsD3GYOzee99H22H3iM9UjzWaao+dXFb6yMoqbacL6yNQBy0Xq8JyhstwceHpZvHc55fMm4aKBz6KaoVepL/FHiUXEFomzB5hIxXK8eUeoDYHbKmkLZjaLSuWQ==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mS5BEqi6; dkim-atps=neutral; spf=pass (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=netdev-bot+sashiko@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H5WTEV2U;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mS5BEqi6;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=netdev-bot+sashiko@kernel.org; receiver=lists.ozlabs.org)
-Received: from sea.source.kernel.org (sea.source.kernel.org [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.105.4.254; helo=tor.source.kernel.org; envelope-from=netdev-bot+sashiko@kernel.org; receiver=lists.ozlabs.org)
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jw3H96mYdz30P3
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jw3H93Zjrz2yhY
 	for <linux-aspeed@lists.ozlabs.org>; Thu, 24 Dec 2026 20:20:05 +1100 (AEDT)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id BB252436F6;
-	Thu, 24 Dec 2026 09:20:03 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D03E11F000DC;
+	by tor.source.kernel.org (Postfix) with ESMTP id 8376961927;
 	Thu, 24 Dec 2026 09:20:02 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6ABAF1F000DA;
+	Thu, 24 Dec 2026 09:20:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798104003;
-	bh=iwM6yBuzE6nN8nYEf3Yijj0PrWb2QYuh82tJvTnUk4w=;
+	s=k20260515; t=1798104002;
+	bh=Vzlm/m76ELxRqMAmHnJGayq9wFB/o443Y4nZBT+6vLA=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=H5WTEV2UVNeVe6kF4M5QW6em/kErAv7flRdx1zeK+eFPhgDRn2wZKq+vmM0N646Bl
-	 Pza4zdOVn4/Hpuo1L/6DPTtolZpwShIyAKjnmFX63udx/j/gfmnz5E8VvbE5k+SXE6
-	 kx7IxAdZelAikxmC56yoPpiKZv66c06x3lFJZ7iRqYGYf4e8Vk1fYox5IU2Smj6lmf
-	 smNfR7komrEHzGyLe4sS51ET2U5LjKdUhk2kSv/jcajF10EG+I4ns/derlLjX5OFob
-	 Zm249PiXZhaAyu1nqooBQcRvCAEPoXE61hCtYwXP0EDM4rNCsscbz92EhQP5FjN0Nv
-	 bxkV7Pkib/r8A==
-Subject: Re: [PATCH net v3 11/11] net: ftgmac100: Restore MAC address after
- probe clock enable
+	b=mS5BEqi6Zgr4GtSO8PfMOwZht4rqdramcg0jt902kertggxcJXShO61a7XvJZzbkF
+	 cGxqmLeia56furGgIZrjTv0QkCqrnXbHNUZKFrk4HQSX0JumrXM4VO1qvk2sxkOPMq
+	 vo6Id3IxUqAiPkdnfEjoiCwjuRH+/xSvgNhWvnt5ApfXrenypKQMuUpIV+atks/NfV
+	 scFg1cf5mkqTPRXkQXTmJxEKRgAMkaPWU6naKi13SV8TSase7TctjjZXPalUK8e+aU
+	 QQETNWZGBrr+sV2G2DcC7BIVjwDuE/kcM/4BT62OGCb1qYiqTc0oVjUz5NZKmUqEQY
+	 VpZMeIslU+pQQ==
+Subject: Re: [PATCH net v3 10/11] net: ftgmac100: Guard optional reset control
+ and phydev dereference
 From: netdev-bot+sashiko@kernel.org
 To: william@wkennington.com
 Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
@@ -54,10 +54,10 @@ Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
  billy_tsai@aspeedtech.com, jacky_chou@aspeedtech.com,
  benh@kernel.crashing.org, linux-aspeed@lists.ozlabs.org,
  linux-kernel@vger.kernel.org
-Date: Thu, 24 Dec 2026 09:20:02 +0000
-Message-ID: <179810400240.179043.17791497043866355998@kernel.org>
-In-Reply-To: <20261220083800.1-12-william@wkennington.com>
-References: <20261220083800.1-12-william@wkennington.com>
+Date: Thu, 24 Dec 2026 09:20:00 +0000
+Message-ID: <179810400099.179043.17558626794283462280@kernel.org>
+In-Reply-To: <20261220083800.1-11-william@wkennington.com>
+References: <20261220083800.1-11-william@wkennington.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -81,10 +81,10 @@ X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -92,110 +92,137 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] The patch puts MAC_MADR/MAC_LADR back after one reset site
-  only: the MACCLK enable in ftgmac100_setup_clk().
+- [Medium] In ftgmac100_reset_and_config_mac()
+  (drivers/net/ethernet/faraday/ftgmac100.c, lines 171-173), the new…
+- [Low] The commit message presents the NULL `priv->rst` case as a
+  defect, but it never says how the one real crash (the NULL…
 
 --
 
-net: ftgmac100: Restore MAC address after probe clock enable
+net: ftgmac100: Guard optional reset control and phydev dereference
 
-On Aspeed SoCs, enabling the MAC clock gate releases a coupled SCU reset
-that zeroes MAC_MADR/MAC_LADR. This patch writes the non-random
-dev_addr back to those registers right after MACCLK is enabled in
-ftgmac100_setup_clk(). It also adds a readback in
-ftgmac100_write_mac_addr() to flush the posted writes.
+This patch adds conditions to the Aspeed RMII SCU reset block in
+ftgmac100_reset_and_config_mac(). The block now runs only when
+priv->rst is set, priv->mii_bus is NULL and priv->netdev->phydev is
+non-NULL. The patch is described as fixing a needless sleep, a NULL
+phydev dereference and an unwanted reset pulse on AST2400/AST2500.
 
-> diff --git a/drivers/net/ethernet/faraday/ftgmac100.c b/drivers/net/ethernet/faraday/ftgmac100.c
-> index b0c74b3392a7f..0163d95de2074 100644
-> --- a/drivers/net/ethernet/faraday/ftgmac100.c
-> +++ b/drivers/net/ethernet/faraday/ftgmac100.c
+> ftgmac100_reset_and_config_mac() slept 10-20 ms and called
+> reset_control_assert()/deassert() even when optional priv->rst was
+> NULL, dereferenced priv->netdev->phydev without a NULL check, and
 
-[ ... ]
+[Severity: Low]
+Is the NULL priv->rst case really a defect? A NULL optional reset is a
+successful no-op in reset_control_assert() and reset_control_deassert():
 
-> @@ -1827,6 +1829,10 @@ static int ftgmac100_setup_clk(struct ftgmac100 *priv)
->  		return PTR_ERR(clk);
->  	priv->clk = clk;
->  
-> +	/* Restore non-random MAC address cleared by clock-coupled reset */
-> +	if (priv->netdev->addr_assign_type != NET_ADDR_RANDOM)
-> +		ftgmac100_write_mac_addr(priv, priv->netdev->dev_addr);
-> +
-
-[Severity: Medium]
-This restores MADR/LADR after the probe-time clock enable. Can the same
-zeroed-register state still be reached through the resets in
-ftgmac100_open()?
-
-ftgmac100_open() calls ftgmac100_reset_and_config_mac(). On Aspeed RMII
-without an embedded MDIO bus, that function pulses the same SCU MAC reset.
-This is the usual AST2600 NC-SI setup:
-
-ftgmac100_reset_and_config_mac() {
+drivers/reset/core.c:reset_control_assert() {
     ...
-	if (priv->is_aspeed && priv->rst && !priv->mii_bus &&
-	    priv->netdev->phydev &&
-	    priv->netdev->phydev->interface == PHY_INTERFACE_MODE_RMII) {
-		...
-		err = reset_control_assert(priv->rst);
-		...
-		err = reset_control_deassert(priv->rst);
-		if (err) {
-			...
-			return err;
-		}
-	}
+	if (!rstc)
+		return 0;
     ...
 }
 
-It then always issues the MACCR soft reset through ftgmac100_reset_mac():
+The !CONFIG_RESET_CONTROLLER stub in include/linux/reset.h also returns
+0. With rst == NULL, the old code only added an extra
+usleep_range(10000, 20000) on each open or reset. "skip the reset pulse
+safely" suggests something was unsafe before.
 
-	/* NOTE: reset clears all registers */
-	iowrite32(maccr, priv->base + FTGMAC100_OFFSET_MACCR);
-	iowrite32(maccr | FTGMAC100_MACCR_SW_RST,
+The real crash looks like the NULL phydev dereference, but the commit
+message doesn't say how it is triggered. ftgmac100_probe_dt() returns 0
+without connecting a PHY when an Aspeed MAC node has an mdio child node
+but no phy-handle, fixed-link or use-ncsi:
 
-The address is only written back later, in
-ftgmac100_init_all()->ftgmac100_init_hw()->ftgmac100_write_mac_addr().
-Several failure points sit between the reset and init_hw.
-
-The first is in ftgmac100_open():
-
-	err = request_irq(netdev->irq, ftgmac100_interrupt, 0, netdev->name, netdev);
-	if (err) {
+	if (!ftgmac100_has_child_node(np, "mdio")) {
 		...
-		goto err_irq;
+		err = ftgmac100_mii_probe(netdev);
+		...
 	}
 
-The second is in ftgmac100_init_all(priv, false):
+	return 0;
 
-	err = ftgmac100_alloc_rx_buffers(priv);
-	if (err && !ignore_alloc_err)
-		return err;
+After that, ftgmac100_open()->ftgmac100_reset_and_config_mac() reads
+priv->netdev->phydev->interface while phydev is NULL.
 
-	/* Reinit and restart HW */
-	ftgmac100_init_hw(priv);
+Could the message describe this configuration? Could the phydev NULL
+check also go in its own patch? Right now a single Fixes: tag covers
+the oops fix, the sleep optimisation and the mii_bus policy change. A
+stable backport can't take only the crash fix.
 
-The third is the reset_control_deassert() failure shown above.
+> diff --git a/drivers/net/ethernet/faraday/ftgmac100.c b/drivers/net/ethernet/faraday/ftgmac100.c
+> index 565bda9328146..b0c74b3392a7f 100644
+> --- a/drivers/net/ethernet/faraday/ftgmac100.c
+> +++ b/drivers/net/ethernet/faraday/ftgmac100.c
+> @@ -164,8 +164,13 @@ static int ftgmac100_reset_and_config_mac(struct ftgmac100 *priv)
+>  {
+>  	u32 maccr = 0;
+>  
+> -	/* Aspeed RMII needs SCU reset to clear status */
+> -	if (priv->is_aspeed && priv->netdev->phydev->interface == PHY_INTERFACE_MODE_RMII) {
+> +	/* Aspeed RMII needs SCU reset to clear status; skip when no reset
+> +	 * line exists or when this MAC hosts an embedded MDIO bus sharing
+> +	 * the MAC reset domain.
+> +	 */
+> +	if (priv->is_aspeed && priv->rst && !priv->mii_bus &&
 
-In each of these cases ftgmac100_open() unwinds through err_alloc, err_irq
-or err_hw without reprogramming MADR/LADR. Meanwhile netdev->dev_addr
-still holds the real address.
+[Severity: Medium]
+Does !priv->mii_bus actually detect a MAC that hosts an embedded MDIO
+bus sharing the reset domain?
 
-Nothing on the close or remove path rewrites them either.
-ftgmac100_stop_hw() only clears MACCR, and ftgmac100_remove() does not
-touch them.
+ftgmac100_probe() calls ftgmac100_setup_mdio() unconditionally for
+FARADAY, AST2400 and AST2500. This happens before ftgmac100_probe_dt()
+and before the NC-SI decision:
 
-If a kexec or unbind/rebind with no DT MAC follows, ftgmac100_initial_mac()
-would read zeros, fail is_valid_ether_addr() and fall back to
-eth_hw_addr_random(). That is the same symptom this patch is fixing.
+	if (priv->mac_id == FTGMAC100_FARADAY ||
+	    priv->mac_id == FTGMAC100_AST2400 ||
+	    priv->mac_id == FTGMAC100_AST2500) {
+		err = ftgmac100_setup_mdio(netdev);
 
-Would it make sense to restore the address after every reset that clears
-it? For example, this could go at the end of
-ftgmac100_reset_and_config_mac() or on the ftgmac100_open() error paths,
-not only at the probe clock-enable site.
+ftgmac100_setup_mdio() then always allocates the bus:
 
->  	/* Aspeed specifies a 100MHz clock is required for up to
->  	 * 1000Mbit link speeds. As NCSI is limited to 100Mbit, 25MHz
->  	 * is sufficient
+	priv->mii_bus = devm_mdiobus_alloc(priv->dev);
+
+AST2600 never calls ftgmac100_setup_mdio(). So for Aspeed MACs, this
+check seems to just mean mac_id == FTGMAC100_AST2600. An AST2500 MAC
+using NC-SI with nothing on its MDIO bus is treated the same as one
+with PHYs on the embedded bus.
+
+The commit message says the old code "would pulse the external reset
+control even when the MAC hosts an embedded MDIO bus sharing the MAC
+reset domain (Aspeed AST2400/AST2500)". Can that happen with a
+compliant DT?
+
+Documentation/devicetree/bindings/net/faraday,ftgmac100.yaml allows
+resets only for aspeed,ast2600-mac:
+
+    then:
+      properties:
+        resets: true
+    else:
+      properties:
+        resets: false
+
+The in-tree aspeed-g4 and aspeed-g5 MAC nodes have no resets property,
+so priv->rst is already NULL there. ftgmac100_probe() calls
+devm_reset_control_get_optional_exclusive() for every compatible, so
+only a DT that violates the binding reaches the AST2400/AST2500 case.
+
+In practice this check is an undocumented per-SoC filter. It would
+silently disable the RMII SCU reset on every AST2400/AST2500 board if
+resets were ever allowed there. af350ee72e9d says "On Aspeed SoCs, the
+internal MAC reset is insufficient to fully reset the RMII interface".
+That reason covers Aspeed SoCs in general, and this patch gives no
+evidence for the shared reset domain claim.
+
+Is the concern MAC-domain MDIO state being lost across the SCU reset,
+such as the REVR NEW_MDIO_INTERFACE bit that ftgmac100_setup_mdio()
+clears only once at probe? If so, would restoring that state after
+reset_control_deassert() work better than skipping the reset?
+
+> +	    priv->netdev->phydev &&
+> +	    priv->netdev->phydev->interface == PHY_INTERFACE_MODE_RMII) {
+>  		int err;
+>  
+>  		err = reset_control_assert(priv->rst);
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261220083800.1-1-william%40wkennington.com
