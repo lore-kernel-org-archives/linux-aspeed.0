@@ -1,66 +1,80 @@
 Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEB3F606A31A
-	for <linux-aspeed@archiver.kernel.org>; Sat, 26 Dec 2026 04:13:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F905606A31A
+	for <linux-aspeed@archiver.kernel.org>; Sat, 26 Dec 2026 13:25:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JXhnF29E
+	dkim=pass (2048-bit key) header.d=9elements.com header.i=@9elements.com header.a=rsa-sha256 header.s=google header.b=DEUxBYjL
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jx8Mx3R27z30Vm;
-	Sat, 26 Dec 2026 15:13:01 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1797986969;
-	cv=none; b=VjO/oTfqqAPPqF3/pqhK/xLVQhSb85nP44kc3HyHioPF8IBgJYKO1fgGCwE1sUPDdDTSFlxV2JMB/+cET7//KOeSe0YKu4JVLK4JVgygPIDDr5DazW2+KfuWcLn1lDkLqm8eG3uvk0KDJOkOPP4oD4A1qMZPLyGyhUsgGNXP6AndkaVXxslXdhncd9MMn1oiwaxFsbHreO4VdLWtstIqFMNRWi0NtA9LAbb4DZeBPYrc0FqdhyU0dF05XvE1UBULhf2DMedIug0pYNOhqtc5oxU7LlXZiHhNozs2wbD9c0ITdmEXiIA5y1Ncbrep9BZSPGYwBbYtgZY3YqZtHk1xlA==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jxNdj6z65z2y0B;
+	Sun, 27 Dec 2026 00:25:45 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2a00:1450:4864:20::62a"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1798291545;
+	cv=none; b=G+u2u/VeRAEi90VPDB5L/auq5VrWeQRl4BIxZ+KlFFNvbqZ7G8KwZgk/PxbBscUG+m5w4aW5B3HexZgjSTuTCE5aZcD9KnfgUsKAFSgZDxxqJhZ9rggQeMuQVRgy2nhqXzoWaAVv14XS4yts7BT5uWM+2PvmupwfCc9Azt+apBQsKPIS8xEgtrMheyt8PjCZdtYKmjvur/kEBPoL5mXlJZsN9CILMTFBJ6r8YNBP4NLpCoJPNanj2laHtwk85hAYm9SesxZHX1MkAbRbdGq+dDhOCSePGYTFoyfnuoLiwY/yduzXPPxYRyTPgTMYVer+fenw+WZvdG+keYMMqSARaQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1797986969; c=relaxed/relaxed;
-	bh=ZwOXBGS+vBDWa8zFmzXSqQU/ShinfLZ2ldfSDQKlVkc=;
-	h=Subject:From:To:Cc:Date:Message-ID:In-Reply-To:References:
-	 Content-Type:MIME-Version; b=JSsi8L1OFAQdbJ5BcQLibNQOEc8GDZDS7AquX5qHwOhDpSMZIp/PeR1zN9vT8MtCvVl09IQemzDZUCRX3IXzipBSuO8W47aBvSk5x0IQpLsSPaKiLE/tA+EyCXOZ0CAX9IZWBMcj9x4NTpGXBgb4/lnS2F9LZ5iKgIkFd26klAgqebjLC5SinH2fD4JJOqGjndkkD0+xHkVz6dFpDHbTYrd8ub7q2qllh6K52vT8oKFg7omFBlX9OkEo4iDHM5vBGydoMeuz2phTqAV7hxiJfSzxAEjkw9cu5rGXUCFbKu56LvwTBn2WMVK0Ch2ksu/3qk7TBQDXXCXN1FT+6REqmg==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JXhnF29E; dkim-atps=neutral; spf=pass (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=netdev-bot+sashiko@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
-Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
+	t=1798291545; c=relaxed/relaxed;
+	bh=QSMXBie7ffA+D+xY3eDl5K+4QIv+/x1/UFd9aCDmYic=;
+	h=MIME-Version:Content-Type:Subject:From:To:Cc:In-Reply-To:
+	 References:Date:Message-Id; b=TzflicGi5ll+dC7rZPqmvaLGJrtqCokFOBBEWhdW/SwRzE8kVKvUc1TZhwvrem6j7SekP/BZfj18M8+wsrBBIQrAepuGU0oFrWCGQ/WSm0FuLJbYiSvUyJwi22/fxsseT+N0zGDSdOvZ6ji6sbC5zVZful2lwcEC9vGJ9sNjeGTQApx6lYlpzvdyoGsefB/w6pd1jJBcRkv3n/CQHp2vQITK+ozYG2yqKXVypU84WE0JGdIy+W+00v44O3jtnzqzdG5AlNA8tmYrDUkOkF3gERJy3pcQOMwwuNRrbZmjZEYoCEertr+OYP1XWDUAt+YgiiLcE8/MtPIEa5grNxliyg==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=9elements.com; dkim=pass (2048-bit key; secure) header.d=9elements.com header.i=@9elements.com header.a=rsa-sha256 header.s=google header.b=DEUxBYjL; dkim-atps=neutral; spf=pass (client-ip=2a00:1450:4864:20::62a; helo=mail-ej1-x62a.google.com; envelope-from=tan.siewert@9elements.com; receiver=lists.ozlabs.org) smtp.mailfrom=9elements.com
+Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=9elements.com
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JXhnF29E;
+	dkim=pass (2048-bit key; secure) header.d=9elements.com header.i=@9elements.com header.a=rsa-sha256 header.s=google header.b=DEUxBYjL;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org; envelope-from=netdev-bot+sashiko@kernel.org; receiver=lists.ozlabs.org)
-Received: from tor.source.kernel.org (tor.source.kernel.org [IPv6:2600:3c04:e001:324:0:1991:8:25])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=9elements.com (client-ip=2a00:1450:4864:20::62a; helo=mail-ej1-x62a.google.com; envelope-from=tan.siewert@9elements.com; receiver=lists.ozlabs.org)
+Received: from mail-ej1-x62a.google.com (mail-ej1-x62a.google.com [IPv6:2a00:1450:4864:20::62a])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jvD0S5zMgz3bb6
-	for <linux-aspeed@lists.ozlabs.org>; Wed, 23 Dec 2026 11:49:28 +1100 (AEDT)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 9FE9F60D6E;
-	Wed, 23 Dec 2026 00:49:25 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8DB6F1F000D9;
-	Wed, 23 Dec 2026 00:49:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797986965;
-	bh=ZwOXBGS+vBDWa8zFmzXSqQU/ShinfLZ2ldfSDQKlVkc=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=JXhnF29ESAIlwVIMIHvDILcFDdCGlTcwJ4qOIhCSmRLk3jrOwdRZnDgELVxb5V9gh
-	 60+MvpTpcvqePcYn6j297X+nzJgExyrrdHeSoKg6eckC14EfjEbwXSh6lFBQJREdJQ
-	 D7W/gNWDB2bVSoLqOGeTYdb3TsD+J82IkczaweWiqWeU6yk7Wn6cXJNWnsKu8k/6ld
-	 NAEJL/qgysSE/GZSn0zAdtGVSFm6pr/7q254/B246EP/qbz6OT2s56XfYUZDUTekU6
-	 NYRsmUWiOTlU7FMzYvyaKSG/vhQOZvRSrEshLr82qQPK0ZQt6EzGUEqM4Dkyh84p3F
-	 p3Y8+URembveQ==
-Subject: Re: [PATCH net] net: ftgmac100: Use phy_get_pause() to resolve
- negotiated pause
-From: netdev-bot+sashiko@kernel.org
-To: william@wkennington.com
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, netdev@vger.kernel.org,
- joel@jms.id.au, andrew@codeconstruct.com.au, ryan_chen@aspeedtech.com,
- billy_tsai@aspeedtech.com, jacky_chou@aspeedtech.com,
- benh@kernel.crashing.org, linux-aspeed@lists.ozlabs.org,
- linux-kernel@vger.kernel.org
-Date: Wed, 23 Dec 2026 00:49:24 +0000
-Message-ID: <179798696414.179043.4309114362920804744@kernel.org>
-In-Reply-To: <20261220104733.891104-1-william@wkennington.com>
-References: <20261220104733.891104-1-william@wkennington.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jxNdg6Qb4z2xyh
+	for <linux-aspeed@lists.ozlabs.org>; Sun, 27 Dec 2026 00:25:42 +1100 (AEDT)
+Received: by mail-ej1-x62a.google.com with SMTP id a640c23a62f3a-c566eb60272so635323266b.1
+        for <linux-aspeed@lists.ozlabs.org>; Sat, 26 Dec 2026 05:25:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=9elements.com; s=google; t=1798291538; x=1798896338; darn=lists.ozlabs.org;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=QSMXBie7ffA+D+xY3eDl5K+4QIv+/x1/UFd9aCDmYic=;
+        b=DEUxBYjL65aN0M5X00Jrt+ja3Ntw/g0xAiEWYTVA9jKnhOD0WwE1GAmphvBeVN+Wqs
+         GCOLkwHdycq5WAS4mH3+qLy0pc8ASWgXd7LrVDdfOrDqanEQHit0tvX8iBnvW9MeOBCW
+         uaWA7+2ESWOwptszEEEHuE2DMi0RD64wr3lLpcwLtDdv5XTf+e9vqBg5cdQIDNc71ZQ0
+         VJqEaPE0tdpK7WpywcGF/Jk4fBcNZmHWQMmH9b69BD0k1L5r3pB4jwlggaAPHGfdz4Iu
+         Wc2icQPRldTQdGIDhOWkXSy61IDpoWEFZVYPS0Pjkc4Qg8UCDBt+i9u/iAqsBPc+Fe0W
+         qUSA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798291538; x=1798896338;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=QSMXBie7ffA+D+xY3eDl5K+4QIv+/x1/UFd9aCDmYic=;
+        b=mhH6y6KplOmqvep/OdqmnMf60pBjpqFQP3iX1utMlaHrgXigjuIWZhK6FIEzDaKOLp
+         en4LQB7EXGzCMaTTMM+VtWfzHDdlEcziSMhzdXt1gj4gUeR2xNt/85Zu/48xSDUtZ7r3
+         Q7ZKrdMFjVs+k3Swn64VZyK9brrWUdZboo1vqsdkuNQ7QcoW/GKDx96/fg2H90wGIcLz
+         Jwl4f4kWKlXdCUT0sDoHJzOXBxQmMZ8pmW+tr9gT4K8k7OeCqdCekhid7eZoYqn4vtPd
+         j0MZH9w0vImJY+du4aKovhnwDFo48T6aE+Zr7JlsrDGYioIwwpClyiqLM0t6MAxbeD5j
+         nzcQ==
+X-Forwarded-Encrypted: i=1; AL+hErHfCmQubNTdSmvxVh0CgGy9UGd2kgg/rFDt/tFPHU9A5xbezyw1z3AAoKFBbLUuzlamKQKuKtV+zrJLyFg=@lists.ozlabs.org
+X-Gm-Message-State: AB4q+uF5rHWYw0zEKxlBRWqMY/Okejf2+7E4rC+vSNaGCbMyqgmV2XSm
+	nO3aJ45xPGF+pQEhEYOimrThyunCUq3EwKTjYd0xyaWMfZaYQRArlXZDHZ4CFA9XUX4=
+X-Gm-Gg: AZFdTZeUJRuvCI0NPTdZ+VRFfgm7WOnBfb4wGvY9fbh15M9A7kMd+bqu7DKpz5ZU0xS
+	dbMztcyj4A73LIMdVJZMX875hW3bEX13Lg41mxOtWz1LEx6ULYwSKpuS55LZ9N85Hsl67zQGzju
+	csuQmIVo71eAjBQ9M/aSHgL00F9zgBohBvDMErjAUN8f4gkjJDfjqbPhEbwkGrHBp5FwvAEjQy1
+	mG+i2ZgFUTP+2/iSKPfhIKpKrOGXA8AyM7rC+s/y4kZYhyMlrde40v2Wx7SmaQltTyZLntK/MCU
+	10tTWuaunPPsgkyZPTngAcKkgnZfJnR952oQ+CmiN2LVmHMw9zjmoR9wSInNu2fyv+Q7FYncZSS
+	zvorOsqBELEnPV6ww5LE4IF2GQfSOkBvtnXVoT15EXTcdE9yLwL0vBq/EqcPdJ+q5bFLMiGG38a
+	0Mr1f9BfQYW1CiFt3q+yP95CNAmn/NXjedtHUUUoR6GGb2WOvNWSrB1H9oankdr45KIX/cZBulW
+	yN5LqlDArQQulQyGSVadwFI2c2YujUy+OQDSIt9DEgqif9T+mswHBhNCVvlAAkUaqweU3BQIYNd
+	Y2BYcnNcMN5/wdh3FUZvK4YhBSC0HSgtGPjytJJwOM9IneL7CwPp6aDVYHibF2KOruOljeGT2JA
+	iyisRSPe7aXzF+w==
+X-Received: by 2002:a17:907:1611:b0:c35:babe:ab44 with SMTP id a640c23a62f3a-c59ea4a0363mr903590366b.0.1798291537644;
+        Sat, 26 Dec 2026 05:25:37 -0800 (PST)
+Received: from white-mocha.local ([2001:67c:20a1:1911:1f5c:bc97:7fb3:af77])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5999fa7f9esm584693766b.0.2026.12.26.05.25.36
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 26 Dec 2026 05:25:37 -0800 (PST)
 X-Mailing-List: linux-aspeed@lists.ozlabs.org
 List-Id: <linux-aspeed.lists.ozlabs.org>
 List-Help: <mailto:linux-aspeed+help@lists.ozlabs.org>
@@ -74,168 +88,113 @@ List-Subscribe: <mailto:linux-aspeed+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v5] clk: aspeed: ast2700: Fix orphaned BCLK and MAC
+ clock gate parents
+From: Tan Siewert <tan.siewert@9elements.com>
+To: Mo Elbadry <elbadrym@google.com>
+Cc: Ryan Chen <ryan_chen@aspeedtech.com>, Stephen Boyd <sboyd@kernel.org>, 
+ Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, 
+ Cooper Huang <cooper_huang@aspeedtech.com>, Joel Stanley <joel@jms.id.au>, 
+ Andrew Jeffery <andrew@codeconstruct.com.au>, 
+ Billy Tsai <billy_tsai@aspeedtech.com>, 
+ Yongbing Chen <yongbingchen@google.com>, linux-clk@vger.kernel.org, 
+ linux-aspeed@lists.ozlabs.org, linux-arm-kernel@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, Tan Siewert <tan.siewert@9elements.com>
+In-Reply-To: <1798047305.series_2_clk_ast2700.v5.elbadrym@google.com>
+References: <1797372954.series_2_clk_ast2700.00.elbadrym@google.com>
+ <1797374303.series_2_clk_ast2700.v2.elbadrym@google.com>
+ <1797378648.series_2_clk_ast2700.withdraw.elbadrym@google.com>
+ <1797531294.series_2_clk_ast2700.ping.elbadrym@google.com>
+ <1797617040.series_2_clk_ast2700.v3.elbadrym@google.com>
+ <PUZPR06MB7874918CEECE8D6FFC9333586FF258A@PUZPR06MB787491.apcprd06.prod.outlook.com>
+ <1798046763.series_2_clk_ast2700.v4.elbadrym@google.com>
+ <1798047305.series_2_clk_ast2700.v5.elbadrym@google.com>
+Date: Sat, 26 Dec 2026 14:25:27 +0100
+Message-Id: <179829152710.6457.12737246677263988292.b4-review@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798291528; l=3348;
+ i=tan.siewert@9elements.com; s=20260527; h=from:subject:message-id;
+ bh=IS3ci1DoOxBOPdqdRCjAa/8YD10VJ9gB3Ccbb/nH0Hk=;
+ b=MVNK1yfiwxJ8UlOr5lfTpTTybnFPzEKBENJUAV1jB2y+iU3r1TMPE++LtyAMYIErjFpSWtkRW
+ 0INtA3cnIkUDVqYM9hS2cpssy8PrmjHd3Bl9IxiH5Dm7JTQQDchwSZs
+X-Developer-Key: i=tan.siewert@9elements.com; a=ed25519;
+ pk=ORQd/zQf+LsAvJGXP1CjQwVO6t6iEOGq/eGUsmRVTG4=
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+> In drivers/clk/aspeed/clk-ast2700.c, SCU0_CLK_GATE_BCLK ("bclk-gate")
+> and SCU1_CLK_GATE_MAC{0,1,2}CLK ("mac{0,1,2}clk-gate") are registered
+> with parent_id = -1, leaving them as parentless root gates that report
+> 0 Hz in the Common Clock Framework.
+> 
+> On AST2700:
+> - SCU0_CLK_SEL1[22:20] (SCU0 0x280) selects the P-Bus BCLK divider from
+>   MPLL as MPLL / ((div + 1) * 4) (divisors 4..32, default 0 = MPLL/4),
+>   gated by SCU0_CLK_STOP[4] (SCU0 0x240).
+> - SCU1_CLK_STOP[10:8] (SCU1 0x240) gate the MAC controller bus clock
+>   (SCU1_CLK_MACHCLK, selected by SCU1_CLK_SEL1[31:29]) for all three
+>   MAC controllers (MAC0/MAC1/MAC2).
+> 
+> Register an internal read-only "soc0-bclk" divider using a dedicated
+> ast2700_bclk_div_table ((div + 1) * 4) via
+> devm_clk_hw_register_divider_table_parent_hw() parented to
+> hws[SCU0_CLK_MPLL] when registering SCU0_CLK_GATE_BCLK, and reparent
+> SCU1_CLK_GATE_MAC{0,1,2}CLK to SCU1_CLK_MACHCLK. The "soc0-bclk"
+> divider is kept internal because no consumer needs it directly. Since
+> ast2700_clk_hw_register_gate() is already devm-managed on clk-next,
+> LIFO devres teardown unregisters bclk-gate before soc0-bclk,
+> soc0-mpll, and clk_ctrl.
+> 
+> Fixes: fdc1eb624ddc ("clk: aspeed: add AST2700 clock driver")
+> Signed-off-by: Mo Elbadry <elbadrym@google.com>
 
-Critical: 0 · High: 0 · Medium: 1 (1) · Low: 0 (1)
+Please fix your threading... You've sent all your new versions in reply to the
+previous version which makes it unnecessarily more complicated for reviewers.
+See the kernel documentation [0].
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+> ---
+> Changes in v5:
+> - Added Fixes: fdc1eb624ddc ("clk: aspeed: add AST2700 clock driver")
+>   trailer (per Sashiko AI).
+> - v4: https://lore.kernel.org/r/1798046763.series_2_clk_ast2700.v4.elbadrym@google.com
+> 
+> Changes in v4:
+> - Renamed internal divider clock from "bclk" to "soc0-bclk" to match the
+>   other SCU0 clocks (per Ryan Chen).
+> - Dropped the DT binding ABI / __counted_by rationale from the commit
+>   message; kept "soc0-bclk" internal simply because no consumer needs it
+>   directly (per Ryan Chen).
+> - Wrapped the comment and MAC gate table lines to <=80 columns. (Note: the v3 email reached
+>   vger.kernel.org / Patchwork unwrapped, so the wrapping seen on reply
+>   appears to have happened on the receiving mail client side; Patchwork
+>   v3: https://patchwork.kernel.org/project/linux-clk/patch/1797617040.series_2_clk_ast2700.v3.elbadrym@google.com/)
+> - v3: https://lore.kernel.org/r/1797617040.series_2_clk_ast2700.v3.elbadrym@google.com
+> - v2: https://lore.kernel.org/r/1797374303.series_2_clk_ast2700.v2.elbadrym@google.com
+> - v1: https://lore.kernel.org/r/1797372954.series_2_clk_ast2700.00.elbadrym@google.com
+> 
+> Testing: compile-tested only against clk-next (ARM64, W=1 with -Werror,
+> both CONFIG_PM=y + CONFIG_UBSAN_BOUNDS=y and CONFIG_PM=n). Runtime
+> /sys/kernel/debug/clk/clk_summary on AST2700 hardware has not been
+> exercised yet.
 
-- [Medium] The commit message gives a reason for the new `&& new_speed`
-  guard in ftgmac100_adjust_link() that does not hold for this tree.
+As Ryan has already pointed out, please test on hardware as well.
 
-Pre-existing issues:
-- [Medium] ftgmac100 uses priv->rx_pause/tx_pause both for the user's
-  ethtool pause configuration and for the negotiated MAC state.
-- [Low] ftgmac100_set_pauseparam() runs under RTNL only.
+> 
+> Disclosure: An AI coding assistant (Gemini) assisted with drafting and
+> compile verification against clk-next; code and register definitions
+> were reviewed by the author.
 
---
+The author?
 
-net: ftgmac100: Use phy_get_pause() to resolve negotiated pause
-
-This patch changes ftgmac100_adjust_link() to resolve rx/tx pause with
-phy_get_pause(). The local advertisement is now taken into account
-alongside the link partner's, per IEEE 802.3. It also updates the
-negotiated pause state only when the link is up, to avoid a spurious MAC
-reset on NC-SI reopen.
-
-> diff --git a/drivers/net/ethernet/faraday/ftgmac100.c b/drivers/net/ethernet/faraday/ftgmac100.c
-> index 6d2fe5c2f3903..85e7ca356022e 100644
-> --- a/drivers/net/ethernet/faraday/ftgmac100.c
-> +++ b/drivers/net/ethernet/faraday/ftgmac100.c
-> @@ -1447,10 +1447,8 @@ static void ftgmac100_adjust_link(struct net_device *netdev)
->  		new_speed = phydev->speed;
->  
->  	/* Grab pause settings from PHY if configured to do so */
-> -	if (priv->aneg_pause) {
-> -		rx_pause = tx_pause = phydev->pause;
-> -		if (phydev->asym_pause)
-> -			tx_pause = !rx_pause;
-> +	if (priv->aneg_pause && new_speed) {
-
-[Severity: Medium]
-The commit message says:
-
-    Only update negotiated pause when the link is up (new_speed != 0) so
-    link-down/phy_stop() does not clear priv->rx_pause/tx_pause to false
-    and trigger a spurious MAC reset on NC-SI reopen.
-
-Can that reset happen with the current code?
-
-The NC-SI fixed PHY is registered from ncsi_phy_status:
-
-static struct fixed_phy_status ncsi_phy_status = {
-	...
-	.pause = 0,
-	.asym_pause = 0
-};
-
-The partner never advertises Pause or Asym_Pause. So in NC-SI mode the
-resolved pause is false both before this patch (phydev->pause) and after
-it (phy_get_pause()). Once the first link-up has stored false, a later
-link-down has nothing to clear.
-
-Without the guard, phy_get_pause() on link-down would also return false.
-The PHY_HALTED handling in _phy_state_machine() sets duplex to
-DUPLEX_UNKNOWN and zeroes lp_advertising, which matches the old
-behaviour.
-
-In NC-SI mode, the one sequence where the guard changes anything seems
-to cause the reset it is meant to prevent:
-
-1. The NC-SI interface is up.
-
-2. The user runs "ethtool -A ethX autoneg on rx on tx on".
-   ftgmac100_set_pauseparam() sets priv->rx_pause/tx_pause = true. It
-   skips ftgmac100_config_pause() because phydev && priv->aneg_pause is
-   true. The fixed link does not bounce, so adjust_link is not called
-   again.
-
-3. On ifdown, the guarded else branch copies priv (true) and keeps it.
-
-4. On ifup, ftgmac100_open() sets cur_speed = SPEED_100 and the MAC is
-   programmed with pause enabled from priv. Link-up then resolves to
-   false, the comparison fails, and ftgmac100_reset() runs.
-
-Before this patch, and with this patch minus the guard, link-down stored
-false, so reopen did not reset.
-
-For real PHYs, ftgmac100_open() and link-down both set cur_speed to 0,
-so every link-up already fails the speed comparison and resets. The
-visible change there is different: while the link is down,
-ftgmac100_get_pauseparam() now reports the last negotiated tx/rx pause
-instead of off.
-
-Should the guard be dropped, or should the rationale in the commit
-message be corrected?
-
-> +		phy_get_pause(phydev, &tx_pause, &rx_pause);
-
-[Severity: Medium]
-This is a pre-existing issue, but it now affects the local resolution
-because that depends on phydev->advertising. priv->rx_pause and
-priv->tx_pause hold both the ethtool pause configuration and the
-negotiated MAC state.
-
-ftgmac100_adjust_link() stores the phy_get_pause() result there:
-
-	priv->rx_pause = rx_pause;
-	priv->tx_pause = tx_pause;
-
-ftgmac100_get_pauseparam() reports those values as the configuration.
-ethnl_set_pause() calls get_pauseparam(), updates only the attributes
-the user passed, then calls set_pauseparam(). ftgmac100_set_pauseparam()
-passes the values to phy_set_asym_pause(), which rewrites
-phydev->advertising.
-
-Can a partial ethtool -A turn a negotiated "no pause" into the local
-advertisement?
-
-For example, after linking to a partner without pause, false/false is
-stored. "ethtool -A eth0 autoneg off" then clears Pause and Asym_Pause
-from advertising, and they stay cleared after "autoneg on". With this
-patch, a later pause-capable partner then resolves to no pause.
-
-The same feedback loop cleared the advertisement before this patch too,
-and the commit message does not claim to address it.
-
->  	} else {
->  		rx_pause = priv->rx_pause;
->  		tx_pause = priv->tx_pause;
-
-[Severity: Low]
-This isn't a bug introduced by this patch, but is anything serializing
-ftgmac100_set_pauseparam() and ftgmac100_adjust_link() for these fields?
-
-ftgmac100_set_pauseparam() runs under RTNL only. It writes
-priv->aneg_pause, tx_pause and rx_pause, then calls
-phy_set_asym_pause(), which modifies phydev->advertising without
-phydev->lock.
-
-ftgmac100_adjust_link() runs from the PHY state machine under
-phydev->lock and without RTNL. It reads priv->aneg_pause, now also reads
-phydev->advertising through phy_get_pause(), and writes
-priv->rx_pause/tx_pause.
-
-Could adjust_link resolve against a half-updated advertisement, or
-overwrite priv between the user's write and the renegotiation? That
-could briefly reset the MAC with pause settings that match neither the
-user's request nor the final negotiated result.
-
-The old code had the same race on the priv fields and phydev->pause.
-This patch adds phydev->advertising as one more unsynchronized read.
+[0] https://docs.kernel.org/process/submitting-patches.html#explicit-in-reply-to-headers
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261220104733.891104-1-william%40wkennington.com
+Tan Siewert <tan.siewert@9elements.com>
 
