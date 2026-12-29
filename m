@@ -2,52 +2,63 @@ Received: from lists.ozlabs.org (lists.ozlabs.org [112.213.38.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C05EE606A335
-	for <linux-aspeed@archiver.kernel.org>; Tue, 29 Dec 2026 23:50:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E92EE606A335
+	for <linux-aspeed@archiver.kernel.org>; Tue, 29 Dec 2026 23:57:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a3SCBaO9
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JY2j4h2+
 Received: from boromir.ozlabs.org (localhost [127.0.0.1])
-	by lists.ozlabs.org (Postfix) with ESMTP id 4jzVLr3cRfz2y2h;
-	Wed, 30 Dec 2026 10:50:12 +1100 (AEDT)
-Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip=172.234.252.31
-ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1798588212;
-	cv=none; b=BFu9u8CQBe2G7dp1YR38g3SNidIL9okGCREzrcL1npXGtJbwe3hK+GJU52C5jv6hfRfQHcoXYKolmYcRxoAhDCIbLfX/jJXhMAAdDgZfAYdLcCegz1Nni1d5cspqWd2EohkJCdZBmzTtpeM5kLtGqJPjPO88OsVQJdYvD+OPhZdsQD5fa4OlF8HqL+Flfbvx6EqNfG6U+6+FE92WblXnKEbiRSys0oXd0Nac/h1fy++ZSPmzp+fT1W4vu4KijBq8r+ZBcrAf93j0RwHqf3dgG/8tS2yV1k5dwvtKXMvE/F4WuEFbrclb1+dZECMzhLfCa1shCLHVfIwPun2CX/LZLw==
+	by lists.ozlabs.org (Postfix) with ESMTP id 4jzVWM1vlvz2yMK;
+	Wed, 30 Dec 2026 10:57:35 +1100 (AEDT)
+Authentication-Results: lists.ozlabs.org; arc=none smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25"
+ARC-Seal: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707; t=1798588655;
+	cv=none; b=IHZ2qkgJ0Lv+BqMKag39psR8+lxcEhmF7pFQIexHkW7nc6mTqZicl48jdORlxW+lCL1g9xsI5jWyRladOufWLafvF95gmJicWL7Mf8nEMftteL+SkkESfCcgH/AawbXIuTBsxB7KTtv5rp3Vvt8eeKIgNNzuLKZbQMYvXdonQL1wEtp3AFnX9Is2jEDlXwQ5OxNsbKqBEgKLlDCBk2i1LhX7XJiZIE2uOtCw7/m7Px7dLEbA7aOBM78yTPdtu2/l9nXC1fZtvtP5OPdWSkU45G9xnPI3moacvRoHfxm8XLCXzOBrl2RpfiQok1SECe85QUYhjPNsDCwBq4sBhZO0fQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; d=lists.ozlabs.org; s=201707;
-	t=1798588212; c=relaxed/relaxed;
-	bh=Y6ebdf8t2kU0C6qvxA/W4zM/PX4vPoul0juV1ozI220=;
-	h=Content-Type:MIME-Version:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc; b=n22WS7ryiQV4mmrwlld2UAcTPv8GnBfZRNagYDQIrhLlhHCWYdZOuM+lRpupD6eJuiIYz9MBv5B3VXZ02y/HCv/SpwGEvJHnlf6gTs9nFGeAFjDkmP9HVWXY/YAFBaurvPv6g7aTRK5724gsG6+6iSm0TE4udQIi3BKfo+U31NBU0ELmjim/BRGvkhemYi4N0QWRDKT4fN1gPpLdwXg5ScuPkZaETHFLv0cEENeSK+lI5l2YASZ1atk2Q1O/FAKMWGpj90AOyxCuQWLw0ZRhmZDDzC2VaAYxxoHTxQl+KDDayNcgevPP5NxeIRYQw3ZhwZEaRNVHP+Aor5pSSi2R+A==
-ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a3SCBaO9; dkim-atps=neutral; spf=pass (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=patchwork-bot+netdevbpf@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
+	t=1798588655; c=relaxed/relaxed;
+	bh=DN6ukpSWhuhLrMTO8v1jQzyylR8KcmA4hSNP3ux329U=;
+	h=Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
+	 MIME-Version:Content-Type; b=O95QMQ5QaLMHJPkrUhd060fKeiuahDSYPzHt7y0OvVYh+awO5RiEOJr7yJPs9CjbpAQQrQEJHwFuLlGq2ihUrNkU7yEmCjwWTVuKLsABqD/biAN7h4UdgNrtgIeWoj7JoqaP6x+kyg5zulSk34nBSh4V6u3nGRmVyZcr2nw+p0BZSHECeznI0rXS5sXTVG5KCQMvkzlK5NUtiv7IVhSlBETxFjKOQMW1+ioLGlGrnwJr45/dtDdBUHmgbEADVw0pP1lvxRcBg6lQiSQ2KKMzeZoK7qjQwuRTGSOCQkom2tlm8aUCNxVhSD1qNSqfYY5ozkiVUp1TvNzzvoZ1iaGOAw==
+ARC-Authentication-Results: i=1; lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org; dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JY2j4h2+; dkim-atps=neutral; spf=pass (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=kuba@kernel.org; receiver=lists.ozlabs.org) smtp.mailfrom=kernel.org
 Authentication-Results: lists.ozlabs.org; dmarc=pass (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: lists.ozlabs.org;
-	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a3SCBaO9;
+	dkim=pass (2048-bit key; unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JY2j4h2+;
 	dkim-atps=neutral
-Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=172.234.252.31; helo=sea.source.kernel.org; envelope-from=patchwork-bot+netdevbpf@kernel.org; receiver=lists.ozlabs.org)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+Authentication-Results: lists.ozlabs.org; spf=pass (sender SPF authorized) smtp.mailfrom=kernel.org (client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org; envelope-from=kuba@kernel.org; receiver=lists.ozlabs.org)
+Received: from sea.source.kernel.org (sea.source.kernel.org [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by lists.ozlabs.org (Postfix) with ESMTPS id 4jzVLq5tkZz2y2B
-	for <linux-aspeed@lists.ozlabs.org>; Wed, 30 Dec 2026 10:50:11 +1100 (AEDT)
+	by lists.ozlabs.org (Postfix) with ESMTPS id 4jzVWL4Y4Pz2yFC
+	for <linux-aspeed@lists.ozlabs.org>; Wed, 30 Dec 2026 10:57:34 +1100 (AEDT)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 6764C40669;
-	Tue, 29 Dec 2026 23:50:09 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 46D501F000DA;
-	Tue, 29 Dec 2026 23:50:09 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 5194542336;
+	Tue, 29 Dec 2026 23:57:31 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B79D11F000D9;
+	Tue, 29 Dec 2026 23:57:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798588209;
-	bh=Y6ebdf8t2kU0C6qvxA/W4zM/PX4vPoul0juV1ozI220=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=a3SCBaO9Ytn3mO48mfp83eWkYrC9ABjfCZEWBd275ssbtT+p2Qtatlv1WqIzPyqL0
-	 KS00gqsx2/DXBD2/MHLOeJCdRi1mMzZ4XKMGGwYzMg+JjI0K8t4OxNaiy8h663S2/a
-	 0kIFKmtAsXPi70YncFWsUccR7zCLyX/EeEpAfnMblNFA2uDYZS7fC1SpmSw/uv8hHm
-	 qTQkkhSJmLRIr5HPMA5ALYIGgr9yNrYaMZoJdYwjbPAv6+HDX8opLuGIbYmNv98+tt
-	 tgzWBtpNhXcYcsmAOv4S1MYyaL3Wv3xhlKoxV08vJvtCuDQGRI8mpDuhnkblJBo5w2
-	 //9btpSsIpUzA==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 3D877380820F;
-	Tue, 29 Dec 2026 23:50:09 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	s=k20260515; t=1798588651;
+	bh=DN6ukpSWhuhLrMTO8v1jQzyylR8KcmA4hSNP3ux329U=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=JY2j4h2+hDEPIlDhmjN25cZJeGg5DxB01jrGHYuX9V6dqYw042vZcO9Jbu3JKgO2h
+	 ausQ6CFgab9E/ePGZz0CnrSH51OTTo/7+kIlzAbujLJtsuQro+rShMq5k+2UeQK7UO
+	 d68uCK5STqMcN1tLi+FuVu0nfOiDzWG9nJIkbgmhBDCOyNpWi3lTXb8XytKpdHM9gj
+	 XN66RQ8tEmjeSZWAwUw0vLCDkZ7BsIbA0m8Z1+x+1J9/qERhKRBCVEJ09sCFVBrhhb
+	 z4pzjUCzq3njPD8Zb5FhavPMO5BZ3lF5gBa//gQn6G0UmwUGoV4NnOg+uysSjelIfE
+	 XP0+cXzDfefgg==
+Date: Tue, 29 Dec 2026 15:57:29 -0800
+From: Jakub Kicinski <kuba@kernel.org>
+To: netdev-bot+sashiko@kernel.org
+Cc: william@wkennington.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, pabeni@redhat.com, horms@kernel.org,
+ netdev@vger.kernel.org, joel@jms.id.au, andrew@codeconstruct.com.au,
+ ryan_chen@aspeedtech.com, billy_tsai@aspeedtech.com,
+ jacky_chou@aspeedtech.com, benh@kernel.crashing.org,
+ linux-aspeed@lists.ozlabs.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net] net: ftgmac100: Use phy_get_pause() to resolve
+ negotiated pause
+Message-ID: <20261229155729.37d69748@kernel.org>
+In-Reply-To: <179798696414.179043.4309114362920804744@kernel.org>
+References: <20261220104733.891104-1-william@wkennington.com>
+	<179798696414.179043.4309114362920804744@kernel.org>
 X-Mailing-List: linux-aspeed@lists.ozlabs.org
 List-Id: <linux-aspeed.lists.ozlabs.org>
 List-Help: <mailto:linux-aspeed+help@lists.ozlabs.org>
@@ -61,74 +72,38 @@ List-Subscribe: <mailto:linux-aspeed+subscribe@lists.ozlabs.org>,
 Precedence: list
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v3 00/11] net: ftgmac100: Fix TX SG, NC-SI pause,
- and Aspeed probe/reset bugs
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179858820804.3116484.9959457226485651308.git-patchwork-notify@kernel.org>
-Date: Tue, 29 Dec 2026 23:50:08 +0000
-References: <20261220083800.1-1-william@wkennington.com>
-In-Reply-To: <20261220083800.1-1-william@wkennington.com>
-To: William A. Kennington III <william@wkennington.com>
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, netdev@vger.kernel.org,
- joel@jms.id.au, andrew@codeconstruct.com.au, ryan_chen@aspeedtech.com,
- billy_tsai@aspeedtech.com, jacky_chou@aspeedtech.com,
- benh@kernel.crashing.org, linux-aspeed@lists.ozlabs.org,
- linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 X-Spam-Status: No, score=-12.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hello:
-
-This series was applied to netdev/net.git (main)
-by Jakub Kicinski <kuba@kernel.org>:
-
-On Sun, 20 Dec 2026 08:37:51 +0000 you wrote:
-> To keep this series focused for the merge window, v3 splits out the
-> larger reset/locking restructure into a separate net-next series and
-> keeps only the 11 small, self-contained bug fixes for net.
+On Wed, 23 Dec 2026 00:49:24 +0000 netdev-bot+sashiko@kernel.org wrote:
+> > diff --git a/drivers/net/ethernet/faraday/ftgmac100.c b/drivers/net/ethernet/faraday/ftgmac100.c
+> > index 6d2fe5c2f3903..85e7ca356022e 100644
+> > --- a/drivers/net/ethernet/faraday/ftgmac100.c
+> > +++ b/drivers/net/ethernet/faraday/ftgmac100.c
+> > @@ -1447,10 +1447,8 @@ static void ftgmac100_adjust_link(struct net_device *netdev)
+> >  		new_speed = phydev->speed;
+> >  
+> >  	/* Grab pause settings from PHY if configured to do so */
+> > -	if (priv->aneg_pause) {
+> > -		rx_pause = tx_pause = phydev->pause;
+> > -		if (phydev->asym_pause)
+> > -			tx_pause = !rx_pause;
+> > +	if (priv->aneg_pause && new_speed) {  
 > 
-> We have been running similar fixes in production across large fleets of
-> Aspeed AST2600 and AST2700 systems as these issues surfaced under real
-> workloads, verified against the Faraday FTGMAC100 and Aspeed
-> AST2400/AST2500/AST2600/AST2700 datasheets.
+> [Severity: Medium]
+> The commit message says:
 > 
-> [...]
+>     Only update negotiated pause when the link is up (new_speed != 0) so
+>     link-down/phy_stop() does not clear priv->rx_pause/tx_pause to false
+>     and trigger a spurious MAC reset on NC-SI reopen.
+> 
+> Can that reset happen with the current code?
 
-Here is the summary with links:
-  - [net,v3,01/11] net: ftgmac100: Program AST2600 TM register in ftgmac100_init_hw()
-    https://git.kernel.org/netdev/net/c/98e5a86f1415
-  - [net,v3,02/11] net: ftgmac100: Honor gfp argument in ftgmac100_alloc_rx_buf()
-    https://git.kernel.org/netdev/net/c/5c653852d2b5
-  - [net,v3,03/11] net: ftgmac100: Free TX buffers in ring order and reset pointers on ring init
-    https://git.kernel.org/netdev/net/c/5054f1ee4272
-  - [net,v3,04/11] net: ftgmac100: Reload nr_frags after TX checksum preparation
-    https://git.kernel.org/netdev/net/c/42030623f4c6
-  - [net,v3,05/11] net: ftgmac100: Validate IP header before reading protocol in TX csum
-    https://git.kernel.org/netdev/net/c/cafe65093321
-  - [net,v3,06/11] net: ftgmac100: Count TX stats once per multi-fragment packet
-    https://git.kernel.org/netdev/net/c/540530088b9b
-  - [net,v3,07/11] net: ftgmac100: Reject TX ring sizes too small for TX_THRESHOLD
-    https://git.kernel.org/netdev/net/c/26d06f8db372
-  - [net,v3,08/11] net: ftgmac100: Remove obsolete ndo_poll_controller
-    https://git.kernel.org/netdev/net/c/5c1e37d05fba
-  - [net,v3,09/11] net: ftgmac100: Preserve pause frames on NC-SI fixed PHY
-    https://git.kernel.org/netdev/net/c/c69ce234438b
-  - [net,v3,10/11] net: ftgmac100: Guard optional reset control and phydev dereference
-    (no matching commit)
-  - [net,v3,11/11] net: ftgmac100: Restore MAC address after probe clock enable
-    (no matching commit)
-
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
-
+Fixed in the meantime by commit c69ce234438b
 
